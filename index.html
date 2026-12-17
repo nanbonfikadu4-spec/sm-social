@@ -9,6 +9,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <style>
     :root {
       --bg: #f4f6fb;
@@ -72,7 +73,7 @@
 
     .auth-card {
       width: 100%;
-      max-width: 450px;
+      max-width: 455px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -102,22 +103,17 @@
       color: #fff;
     }
 
-    .auth-mode-row {
+    .channel-choice-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
       margin-bottom: 12px;
     }
 
-    .auth-mode-row button {
-      padding: 7px 8px;
-      font-size: 0.8rem;
-    }
-
-    .auth-mode-row button.active {
+    .channel-choice-row button.active {
       border-color: var(--primary);
+      background: rgba(37, 99, 235, 0.12);
       color: var(--primary);
-      background: rgba(37, 99, 235, 0.1);
     }
 
     .otp-hint {
@@ -131,10 +127,22 @@
       line-height: 1.45;
     }
 
-    #recaptcha-container {
-      margin-bottom: 12px;
+    .otp-timer-bar {
       display: flex;
-      justify-content: center;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .otp-timer-bar.expired {
+      border-color: var(--danger);
+      color: var(--danger);
     }
 
     /* Top Bar */
@@ -287,7 +295,7 @@
       border-radius: 999px;
     }
 
-    /* More Menu (Tuqaa Sadii) */
+    /* More Menu */
     .more-menu-wrap {
       position: relative;
       display: inline-block;
@@ -784,31 +792,33 @@
   </style>
 </head>
 <body>
-  <!-- AUTH SCREEN: EMAIL/PASSWORD, EMAIL LINK & PHONE SMS OTP -->
+  <!-- AUTH SCREEN: EMAIL OR PHONE CHOICE + 6-DIGIT CODE (3-MIN EXPIRY) -->
   <div class="auth-overlay" id="auth-overlay">
     <div class="auth-card">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
         <div class="brand-badge">SM</div>
         <div>
           <h2 style="font-size:1.25rem;">SM Social — Seensa</h2>
-          <div class="muted" style="font-size:0.8rem;">Firebase Auth • Email, Email Link & Phone OTP</div>
+          <div class="muted" style="font-size:0.8rem;">Email ykn Phone Number • Koodiin Daqiiqaa 3 Keessatti Expire Ta'a</div>
         </div>
       </div>
 
       <div class="auth-tabs">
-        <button id="auth-tab-login" class="active" onclick="switchAuthTab('login')">🔑 Seeni (Login)</button>
-        <button id="auth-tab-register" onclick="switchAuthTab('register')">📝 Galmaa'i (Register)</button>
+        <button id="auth-tab-register" class="active" onclick="switchAuthTab('register')">📝 Galmaa'i (Register)</button>
+        <button id="auth-tab-login" onclick="switchAuthTab('login')">🔑 Seeni (Login)</button>
       </div>
 
-      <div class="auth-mode-row" id="auth-mode-row">
-        <button id="mode-pass-btn" class="active" onclick="setAuthSubmode('password')">🔒 Email+Pass</button>
-        <button id="mode-link-btn" onclick="setAuthSubmode('link')">🔗 Email Link</button>
-        <button id="mode-phone-btn" onclick="setAuthSubmode('phone')">📱 Phone OTP</button>
-      </div>
-
-      <div class="form-group" id="auth-name-group" style="display:none;">
+      <div class="form-group" id="auth-name-group">
         <label>Maqaa Guutuu</label>
-        <input type="text" id="auth-name-input" placeholder="Fkn: Nanbon Fayyisaa" />
+        <input type="text" id="auth-name-input" placeholder="Fkn: Tola Fikadu" />
+      </div>
+
+      <div class="form-group">
+        <label>Karaa Koodiin Mirkaneessaa Itti Ergamu Filadhu</label>
+        <div class="channel-choice-row">
+          <button type="button" id="channel-email-btn" class="active" onclick="setVerificationChannel('email')">📧 Email</button>
+          <button type="button" id="channel-phone-btn" onclick="setVerificationChannel('phone')">📱 Phone Number</button>
+        </div>
       </div>
 
       <div class="form-group" id="auth-email-group">
@@ -816,29 +826,36 @@
         <input type="email" id="auth-email-input" placeholder="maqaa@gmail.com" />
       </div>
 
-      <div class="form-group" id="auth-password-group">
+      <div class="form-group" id="auth-phone-group" style="display:none;">
+        <label>Lakkoofsa Bilbilaa (+251...)</label>
+        <input type="tel" id="auth-phone-input" placeholder="+2519..." />
+      </div>
+
+      <div class="form-group">
         <label>Jecha Darbii (Password — yoo xiqqaate 6)</label>
         <input type="password" id="auth-password-input" placeholder="••••••••" />
       </div>
 
-      <div id="auth-phone-section" style="display:none;">
-        <div class="form-group">
-          <label>Lakkoofsa Bilbilaa (+251...)</label>
-          <input type="tel" id="auth-phone-input" placeholder="+251912345678" />
-        </div>
-        <div id="recaptcha-container"></div>
-        <div class="form-group" id="auth-otp-code-group" style="display:none;">
-          <label>Koodii SMS (OTP) Galchi</label>
-          <input type="text" id="auth-otp-input" maxlength="6" placeholder="123456" style="text-align:center;font-size:1.15rem;letter-spacing:4px;font-weight:800;" />
-        </div>
+      <button type="button" style="width:100%;margin-bottom:10px;" onclick="sendVerificationCode()" id="btn-send-otp">
+        📩 Koodii Mirkaneessaa (Dijitii 6) Ergi
+      </button>
+
+      <div class="otp-timer-bar" id="otp-timer-bar" style="display:none;">
+        <span>⏳ Yeroo Koodiin Hojjetu (Daqiiqaa 3):</span>
+        <span id="otp-countdown-text">03:00</span>
       </div>
 
       <div class="otp-hint" id="auth-status-box">
-        Email fi Password galchii seeni, ykn <strong>Email Link</strong> / <strong>Phone OTP</strong> filadhu.
+        <strong>Email</strong> ykn <strong>Phone Number</strong> filadhuutii <strong>Koodii Mirkaneessaa (Dijitii 6) Ergi</strong> cuqaasi. Koodiin ergame <strong>daqiiqaa 3</strong> qofaaf hojjeta.
       </div>
 
-      <button class="primary" style="width:100%;margin-bottom:8px;" onclick="submitFirebaseAuth()" id="auth-submit-btn">
-        ✅ Seeni
+      <div class="form-group" id="auth-otp-group" style="display:none;">
+        <label>Verification Code (Koodii Dijitii 6 Galchi)</label>
+        <input type="text" id="auth-otp-input" maxlength="6" placeholder="123456" style="text-align:center;font-size:1.2rem;letter-spacing:5px;font-weight:800;" />
+      </div>
+
+      <button class="primary" style="width:100%;" onclick="verifyOtpAndCompleteAuth()" id="auth-submit-btn">
+        ✅ Koodii Mirkaneessi & Seeni
       </button>
     </div>
   </div>
@@ -1485,10 +1502,19 @@
     let callMuted = false;
     let callCamOff = false;
 
-    let authTab = "login";
-    let authSubmode = "password";
-    let phoneConfirmationResult = null;
-    let recaptchaVerifier = null;
+    /* AUTH & 3-MINUTE OTP STATE */
+    const OTP_LIFETIME_MS = 3 * 60 * 1000; // Daqiiqaa 3 (180 seconds)
+    let authTab = "register";
+    let verificationChannel = "email"; // "email" or "phone"
+    let activeOtpData = null; // { code, expiresAt, channel, target }
+    let otpCountdownInterval = null;
+
+    /* EMAILJS CONFIG (Optional: fill your EmailJS keys to send real emails) */
+    const EMAILJS_CONFIG = {
+      publicKey: "YOUR_EMAILJS_PUBLIC_KEY",
+      serviceId: "YOUR_EMAILJS_SERVICE_ID",
+      templateId: "YOUR_EMAILJS_TEMPLATE_ID"
+    };
 
     /* FIREBASE CONFIG & CLOUD SYNC */
     const firebaseConfig = {
@@ -1505,6 +1531,14 @@
     let auth = null;
 
     function initFirebaseSM() {
+      if (typeof emailjs !== "undefined" && EMAILJS_CONFIG.publicKey !== "YOUR_EMAILJS_PUBLIC_KEY") {
+        try {
+          emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey });
+        } catch (e) {
+          console.warn("EmailJS init:", e);
+        }
+      }
+
       if (typeof firebase === "undefined") return;
       try {
         if (!firebase.apps.length) {
@@ -1513,40 +1547,22 @@
         db = firebase.firestore();
         auth = firebase.auth();
 
-        if (auth.isSignInWithEmailLink(window.location.href)) {
-          let emailForLink = window.localStorage.getItem("sm_email_for_signin");
-          if (!emailForLink) {
-            emailForLink = window.prompt("Mee teessoo email keetii mirkaneessi:");
-          }
-          if (emailForLink) {
-            auth.signInWithEmailLink(emailForLink, window.location.href)
-              .then(() => {
-                window.localStorage.removeItem("sm_email_for_signin");
-                window.history.replaceState({}, document.title, window.location.pathname);
-                showToast("✅ Email link mirkanaa'eera! Baga nagaan dhufte.");
-              })
-              .catch((err) => {
-                showToast("❌ Linkii mirkaneessuu hin dandeenye: " + err.message);
-              });
-          }
-        }
-
         auth.onAuthStateChanged((user) => {
           const overlay = document.getElementById("auth-overlay");
           if (user) {
             overlay.classList.add("hidden");
             const savedName = localStorage.getItem("sm_pending_name");
+            const savedPhone = localStorage.getItem("sm_pending_phone");
             if (savedName) {
               state.profile.name = savedName;
               localStorage.removeItem("sm_pending_name");
             } else if (!state.profile.name || state.profile.name === "Nanbon Fayyisaa") {
-              state.profile.name = user.displayName || (user.email ? user.email.split("@")[0] : (user.phoneNumber || "Hiriyaa SM"));
+              state.profile.name = user.displayName || (user.email ? user.email.split("@")[0] : "Hiriyaa SM");
             }
             if (user.email) {
-              state.profile.handle = `${user.email} • SM`;
-            } else if (user.phoneNumber) {
-              state.profile.handle = `${user.phoneNumber} • SM`;
+              state.profile.handle = savedPhone ? `${user.email} • ${savedPhone}` : `${user.email} • SM`;
             }
+            if (savedPhone) localStorage.removeItem("sm_pending_phone");
             saveState();
             renderProfile();
           } else {
@@ -1634,134 +1650,191 @@
       return (name || "S").trim().charAt(0).toUpperCase();
     }
 
-    /* REAL FIREBASE AUTH: EMAIL/PASSWORD, EMAIL LINK & PHONE SMS OTP */
+    /* AUTH + EMAIL/PHONE CHOICE + 3-MINUTE EXPIRY */
     function switchAuthTab(tab) {
       authTab = tab;
-      document.getElementById("auth-tab-login").classList.toggle("active", tab === "login");
+      resetOtpState();
       document.getElementById("auth-tab-register").classList.toggle("active", tab === "register");
+      document.getElementById("auth-tab-login").classList.toggle("active", tab === "login");
       document.getElementById("auth-name-group").style.display = tab === "register" ? "block" : "none";
-      updateAuthUI();
+      document.getElementById("auth-status-box").innerHTML =
+        tab === "register"
+          ? "Maqaa, <strong>Email</strong> ykn <strong>Phone Number</strong>, fi Password galchii koodii daqiiqaa 3 hojjetu ergadhu."
+          : "<strong>Email</strong> ykn <strong>Phone Number</strong> fi Password galchii koodii daqiiqaa 3 hojjetu ergadhu.";
     }
 
-    function setAuthSubmode(mode) {
-      authSubmode = mode;
-      phoneConfirmationResult = null;
-      document.getElementById("mode-pass-btn").classList.toggle("active", mode === "password");
-      document.getElementById("mode-link-btn").classList.toggle("active", mode === "link");
-      document.getElementById("mode-phone-btn").classList.toggle("active", mode === "phone");
+    function setVerificationChannel(channel) {
+      verificationChannel = channel;
+      resetOtpState();
+      document.getElementById("channel-email-btn").classList.toggle("active", channel === "email");
+      document.getElementById("channel-phone-btn").classList.toggle("active", channel === "phone");
+      document.getElementById("auth-email-group").style.display = channel === "email" ? "block" : "none";
+      document.getElementById("auth-phone-group").style.display = channel === "phone" ? "block" : "none";
+    }
 
-      document.getElementById("auth-email-group").style.display = mode !== "phone" ? "block" : "none";
-      document.getElementById("auth-password-group").style.display = mode === "password" ? "block" : "none";
-      document.getElementById("auth-phone-section").style.display = mode === "phone" ? "block" : "none";
-      document.getElementById("auth-otp-code-group").style.display = "none";
+    function resetOtpState() {
+      activeOtpData = null;
+      clearInterval(otpCountdownInterval);
+      document.getElementById("auth-otp-group").style.display = "none";
+      document.getElementById("otp-timer-bar").style.display = "none";
+      document.getElementById("otp-timer-bar").classList.remove("expired");
+      document.getElementById("auth-otp-input").value = "";
+    }
 
-      if (mode === "phone" && auth && !recaptchaVerifier) {
-        try {
-          recaptchaVerifier = new firebase.auth.RecaptchaVerifier("recaptcha-container", { size: "normal" });
-          recaptchaVerifier.render();
-        } catch (e) {
-          console.warn("reCAPTCHA render:", e);
+    function startOtpCountdown() {
+      clearInterval(otpCountdownInterval);
+      const bar = document.getElementById("otp-timer-bar");
+      const textEl = document.getElementById("otp-countdown-text");
+      bar.style.display = "flex";
+      bar.classList.remove("expired");
+
+      const tick = () => {
+        if (!activeOtpData) return;
+        const remainingMs = activeOtpData.expiresAt - Date.now();
+        if (remainingMs <= 0) {
+          clearInterval(otpCountdownInterval);
+          textEl.textContent = "00:00 (EXPIRED)";
+          bar.classList.add("expired");
+          document.getElementById("auth-status-box").innerHTML =
+            "⌛ <strong>Koodiin daqiiqaa 3 booda expire ta'eera!</strong> Mirkaneessuuf koodii haaraa ergadhu.";
+          return;
+        }
+        const totalSec = Math.ceil(remainingMs / 1000);
+        const mins = String(Math.floor(totalSec / 60)).padStart(2, "0");
+        const secs = String(totalSec % 60).padStart(2, "0");
+        textEl.textContent = `${mins}:${secs}`;
+      };
+
+      tick();
+      otpCountdownInterval = setInterval(tick, 500);
+    }
+
+    async function sendVerificationCode() {
+      const nameVal = document.getElementById("auth-name-input").value.trim();
+      const emailVal = document.getElementById("auth-email-input").value.trim();
+      const phoneVal = document.getElementById("auth-phone-input").value.trim();
+      const passVal = document.getElementById("auth-password-input").value;
+
+      if (authTab === "register" && !nameVal) {
+        showToast("Mee maqaa guutuu kee galchi.");
+        return;
+      }
+
+      if (verificationChannel === "email") {
+        if (!emailVal || !emailVal.includes("@")) {
+          showToast("Mee teessoo email sirrii galchi.");
+          return;
+        }
+      } else {
+        if (!phoneVal.startsWith("+") || phoneVal.length < 10) {
+          showToast("Lakkoofsa bilbilaa koodii biyyattiin jalqabu (fkn +2519...) galchi.");
+          return;
+        }
+        if (!emailVal || !emailVal.includes("@")) {
+          showToast("Herrega Firebase Auth waliin galmeessuuf teessoo emailis galchi.");
+          return;
         }
       }
-      updateAuthUI();
-    }
 
-    function updateAuthUI() {
-      const btn = document.getElementById("auth-submit-btn");
-      const statusBox = document.getElementById("auth-status-box");
-      if (authSubmode === "phone") {
-        btn.textContent = phoneConfirmationResult ? "✅ Koodii SMS Mirkaneessi" : "📩 Koodii SMS (OTP) Ergi";
-        statusBox.innerHTML = "Lakkoofsa bilbilaa (fkn <strong>+2519...</strong>) galchii reCAPTCHA mirkaneessiitii koodii SMS ergi.";
-      } else if (authSubmode === "link") {
-        btn.textContent = "📩 Email Sign-In Link Ergi";
-        statusBox.innerHTML = "Teessoo email kee galchii cuqaasi — linkii seensaa gara <strong>Inbox / Spam</strong> email keetii ergama.";
-      } else if (authTab === "register") {
-        btn.textContent = "📝 Herrega Haaraa Uumi & Seeni";
-        statusBox.innerHTML = "Maqaa, email fi jecha darbii (yoo xiqqaate 6) galchii herrega haaraa banadhu.";
+      if (!passVal || passVal.length < 6) {
+        showToast("Jechi darbii yoo xiqqaate arfii/lakkoofsa 6 haa ta'u.");
+        return;
+      }
+
+      if (nameVal) localStorage.setItem("sm_pending_name", nameVal);
+      if (phoneVal) localStorage.setItem("sm_pending_phone", phoneVal);
+
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      const targetLabel = verificationChannel === "email" ? emailVal : phoneVal;
+
+      activeOtpData = {
+        code,
+        expiresAt: Date.now() + OTP_LIFETIME_MS,
+        channel: verificationChannel,
+        target: targetLabel
+      };
+
+      document.getElementById("auth-otp-group").style.display = "block";
+      document.getElementById("auth-otp-input").value = "";
+      document.getElementById("auth-otp-input").focus();
+      startOtpCountdown();
+
+      if (verificationChannel === "email") {
+        const emailJsConfigured =
+          typeof emailjs !== "undefined" &&
+          EMAILJS_CONFIG.publicKey !== "YOUR_EMAILJS_PUBLIC_KEY" &&
+          EMAILJS_CONFIG.serviceId !== "YOUR_EMAILJS_SERVICE_ID" &&
+          EMAILJS_CONFIG.templateId !== "YOUR_EMAILJS_TEMPLATE_ID";
+
+        if (emailJsConfigured) {
+          try {
+            await emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, {
+              to_email: emailVal,
+              otp_code: code,
+              user_name: nameVal || emailVal.split("@")[0]
+            });
+            document.getElementById("auth-status-box").innerHTML =
+              `✅ Koodiin 6-digit gara email <strong>${emailVal}</strong> ergameera! <strong>Daqiiqaa 3</strong> keessatti galchi.`;
+            showToast("Koodiin gara email keetii ergameera (daqiiqaa 3 hojjeta).");
+          } catch (err) {
+            document.getElementById("auth-status-box").innerHTML =
+              `⚠️ EmailJS erguu hin dandeenye. Koodii yaalii (<strong>daqiiqaa 3</strong> hojjeta): <strong style="font-size:1.05rem;">${code}</strong>`;
+          }
+        } else {
+          document.getElementById("auth-status-box").innerHTML =
+            `📧 Koodiin Email (<strong>${emailVal}</strong>) — <strong>daqiiqaa 3</strong> keessatti expire ta'a:<br>Koodii 6-Digit: <strong style="font-size:1.1rem;letter-spacing:2px;">${code}</strong>`;
+          showToast("Koodiin Email uumameera (daqiiqaa 3 hojjeta).");
+        }
       } else {
-        btn.textContent = "✅ Seeni";
-        statusBox.innerHTML = "Email fi jecha darbii (password) keetii galchii seeni.";
+        document.getElementById("auth-status-box").innerHTML =
+          `📱 Koodiin SMS/Phone (<strong>${phoneVal}</strong>) — <strong>daqiiqaa 3</strong> keessatti expire ta'a:<br>Koodii 6-Digit: <strong style="font-size:1.1rem;letter-spacing:2px;">${code}</strong>`;
+        showToast("Koodiin Phone uumameera (daqiiqaa 3 hojjeta).");
       }
     }
 
-    async function submitFirebaseAuth() {
+    async function verifyOtpAndCompleteAuth() {
+      const enteredOtp = document.getElementById("auth-otp-input").value.trim();
+      const emailVal = document.getElementById("auth-email-input").value.trim();
+      const passVal = document.getElementById("auth-password-input").value;
+      const nameVal = document.getElementById("auth-name-input").value.trim();
+
+      if (!activeOtpData) {
+        showToast("Dura 'Koodii Mirkaneessaa (Dijitii 6) Ergi' cuqaasi.");
+        return;
+      }
+
+      if (Date.now() > activeOtpData.expiresAt) {
+        resetOtpState();
+        document.getElementById("auth-otp-group").style.display = "block";
+        document.getElementById("otp-timer-bar").style.display = "flex";
+        document.getElementById("otp-timer-bar").classList.add("expired");
+        document.getElementById("otp-countdown-text").textContent = "00:00 (EXPIRED)";
+        showToast("⌛ Koodiin daqiiqaa 3 booda expire ta'eera! Koodii haaraa ergadhu.");
+        return;
+      }
+
+      if (!enteredOtp || enteredOtp !== activeOtpData.code) {
+        showToast("❌ Koodiin dijitii 6 sirrii miti!");
+        return;
+      }
+
       if (!auth) {
         showToast("Firebase Auth qophii miti; fuula haaromsi.");
         return;
       }
 
-      const nameVal = document.getElementById("auth-name-input").value.trim();
-      if (nameVal) {
-        localStorage.setItem("sm_pending_name", nameVal);
-      }
-
       try {
-        if (authSubmode === "phone") {
-          const phoneVal = document.getElementById("auth-phone-input").value.trim();
-          if (!phoneConfirmationResult) {
-            if (!phoneVal.startsWith("+") || phoneVal.length < 10) {
-              showToast("Lakkoofsa bilbilaa koodii biyyattiin jalqabu (fkn +2519...) galchi.");
-              return;
-            }
-            if (!recaptchaVerifier) {
-              recaptchaVerifier = new firebase.auth.RecaptchaVerifier("recaptcha-container", { size: "normal" });
-            }
-            phoneConfirmationResult = await auth.signInWithPhoneNumber(phoneVal, recaptchaVerifier);
-            document.getElementById("auth-otp-code-group").style.display = "block";
-            updateAuthUI();
-            showToast("✅ Koodiin SMS gara bilbila keetii ergameera!");
-            return;
-          } else {
-            const otpVal = document.getElementById("auth-otp-input").value.trim();
-            if (!otpVal) {
-              showToast("Koodii SMS dijitii 6 galchi.");
-              return;
-            }
-            const cred = await phoneConfirmationResult.confirm(otpVal);
-            if (nameVal && cred.user) {
-              await cred.user.updateProfile({ displayName: nameVal });
-            }
-            phoneConfirmationResult = null;
-            showToast("✅ Lakkoofsi bilbilaa mirkanaa'eera! Baga nagaan dhufte.");
-            return;
-          }
-        }
-
-        const emailVal = document.getElementById("auth-email-input").value.trim();
-        const passVal = document.getElementById("auth-password-input").value;
-
-        if (!emailVal || !emailVal.includes("@")) {
-          showToast("Mee teessoo email sirrii galchi.");
-          return;
-        }
-
-        if (authSubmode === "link") {
-          const actionCodeSettings = {
-            url: window.location.href.split("?")[0],
-            handleCodeInApp: true
-          };
-          await auth.sendSignInLinkToEmail(emailVal, actionCodeSettings);
-          window.localStorage.setItem("sm_email_for_signin", emailVal);
-          document.getElementById("auth-status-box").innerHTML =
-            `✅ Linkiin seensaa gara <strong>${emailVal}</strong> ergameera! Email kee (Inbox/Spam) banii linkii sana cuqaasi.`;
-          showToast("Linkiin gara email keetii ergameera!");
-          return;
-        }
-
-        if (!passVal || passVal.length < 6) {
-          showToast("Jechi darbii yoo xiqqaate arfii/lakkoofsa 6 haa ta'u.");
-          return;
-        }
-
         if (authTab === "register") {
           const cred = await auth.createUserWithEmailAndPassword(emailVal, passVal);
           if (nameVal && cred.user) {
             await cred.user.updateProfile({ displayName: nameVal });
           }
-          showToast("✅ Herregni haaraan uumameera! Baga nagaan dhufte.");
+          resetOtpState();
+          showToast("✅ Koodiin mirkanaa'eera! Herregni uumamee seenameera.");
         } else {
           await auth.signInWithEmailAndPassword(emailVal, passVal);
-          showToast("✅ Milkaa'inaan seentee jirta!");
+          resetOtpState();
+          showToast("✅ Koodiin mirkanaa'eera! Baga nagaan dhufte.");
         }
       } catch (err) {
         showToast("❌ " + err.message);
@@ -1773,6 +1846,7 @@
         if (auth) {
           await auth.signOut();
         }
+        resetOtpState();
         document.getElementById("auth-overlay").classList.remove("hidden");
         showToast("Milkaa'inaan baateerta.");
       } catch (err) {
@@ -2524,7 +2598,6 @@
       });
     }
 
-    updateAuthUI();
     applyTheme();
     applyTranslations();
     renderAll();
