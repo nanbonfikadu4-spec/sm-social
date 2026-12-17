@@ -6,6 +6,9 @@
   <title>SM — Social Media</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#2563eb" />
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <style>
     :root {
       --bg: #f4f6fb;
@@ -1457,6 +1460,83 @@
     let generatedOTP = "";
     let pendingContact = "";
 
+    /* FIREBASE CONFIG & CLOUD SYNC */
+    const firebaseConfig = {
+      apiKey: "AIzaSyBmzqJEp-ca1VZRRGP4ht3G7eirtMuHKqU",
+      authDomain: "sm-social-f19a7.firebaseapp.com",
+      projectId: "sm-social-f19a7",
+      storageBucket: "sm-social-f19a7.firebasestorage.app",
+      messagingSenderId: "656393957793",
+      appId: "1:656393957793:web:1378a3e8b704ab9798dbe0",
+      measurementId: "G-7PSX7GGFVW"
+    };
+
+    let db = null;
+    let auth = null;
+
+    function initFirebaseSM() {
+      if (typeof firebase === "undefined") return;
+      try {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(firebaseConfig);
+        }
+        db = firebase.firestore();
+        auth = firebase.auth();
+
+        db.collection("sm_posts").orderBy("createdAt", "desc").onSnapshot((snap) => {
+          const cloudPosts = [];
+          snap.forEach((doc) => cloudPosts.push(doc.data()));
+          if (cloudPosts.length > 0) {
+            state.posts = cloudPosts;
+            saveState();
+            renderPosts();
+            renderProfile();
+          }
+        }, (err) => {
+          console.warn("Firestore posts listener:", err.message);
+        });
+
+        db.collection("sm_stories").orderBy("createdAt", "desc").onSnapshot((snap) => {
+          const cloudStories = [];
+          snap.forEach((doc) => cloudStories.push(doc.data()));
+          if (cloudStories.length > 0) {
+            state.stories = cloudStories;
+            saveState();
+            renderHistories();
+            renderProfile();
+          }
+        }, (err) => {
+          console.warn("Firestore stories listener:", err.message);
+        });
+      } catch (err) {
+        console.warn("Firebase init error:", err);
+      }
+    }
+
+    async function syncPostToCloud(postObj) {
+      if (!db || !postObj) return;
+      try {
+        await db.collection("sm_posts").doc(String(postObj.id)).set({
+          ...postObj,
+          createdAt: postObj.createdAt || Date.now()
+        });
+      } catch (err) {
+        console.warn("Firestore post sync:", err.message);
+      }
+    }
+
+    async function syncStoryToCloud(storyObj) {
+      if (!db || !storyObj) return;
+      try {
+        await db.collection("sm_stories").doc(String(storyObj.id)).set({
+          ...storyObj,
+          createdAt: storyObj.createdAt || Date.now()
+        });
+      } catch (err) {
+        console.warn("Firestore story sync:", err.message);
+      }
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem("sm_app_state_v1");
@@ -1711,8 +1791,9 @@
       }
 
       const finish = (imgData = "") => {
-        state.stories.unshift({
+        const newStory = {
           id: Date.now(),
+          createdAt: Date.now(),
           author: state.profile.name,
           text: txt || "History suuraa",
           image: imgData,
@@ -1720,8 +1801,10 @@
           likes: 0,
           liked: false,
           seen: true
-        });
+        };
+        state.stories.unshift(newStory);
         saveState();
+        syncStoryToCloud(newStory);
         document.getElementById("story-text-input").value = "";
         document.getElementById("story-img-input").value = "";
         closeModal("add-story-modal");
@@ -1792,6 +1875,7 @@
       st.liked = !st.liked;
       st.likes += st.liked ? 1 : -1;
       saveState();
+      syncStoryToCloud(st);
       showCurrentStory();
     }
 
@@ -1873,8 +1957,9 @@
         showToast("Mee dura yaada barreessi ykn suuraa filadhu.");
         return;
       }
-      state.posts.unshift({
+      const newPost = {
         id: Date.now(),
+        createdAt: Date.now(),
         author: state.profile.name,
         handle: state.profile.handle.split("•")[0].trim(),
         time: "Amma",
@@ -1885,8 +1970,10 @@
         likes: 0,
         liked: false,
         comments: []
-      });
+      };
+      state.posts.unshift(newPost);
       saveState();
+      syncPostToCloud(newPost);
       document.getElementById("post-input").value = "";
       document.getElementById("post-img-input").value = "";
       pendingPostImage = "";
@@ -1902,6 +1989,7 @@
       p.liked = !p.liked;
       p.likes += p.liked ? 1 : -1;
       saveState();
+      syncPostToCloud(p);
       renderPosts();
     }
 
@@ -1920,6 +2008,7 @@
       if (!p) return;
       p.comments.push(text);
       saveState();
+      syncPostToCloud(p);
       inputEl.value = "";
       renderPosts();
     }
@@ -2294,6 +2383,7 @@
     applyTheme();
     applyTranslations();
     renderAll();
+    initFirebaseSM();
   </script>
 </body>
 </html>
