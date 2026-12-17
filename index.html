@@ -63,6 +63,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
+      overflow-y: auto;
     }
 
     .auth-overlay.hidden {
@@ -71,7 +72,7 @@
 
     .auth-card {
       width: 100%;
-      max-width: 430px;
+      max-width: 450px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -101,15 +102,39 @@
       color: #fff;
     }
 
+    .auth-mode-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .auth-mode-row button {
+      padding: 7px 8px;
+      font-size: 0.8rem;
+    }
+
+    .auth-mode-row button.active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(37, 99, 235, 0.1);
+    }
+
     .otp-hint {
       background: rgba(14, 165, 233, 0.14);
       border: 1px dashed var(--accent);
       color: var(--text);
       padding: 10px;
       border-radius: 10px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       margin-bottom: 12px;
-      text-align: center;
+      line-height: 1.45;
+    }
+
+    #recaptcha-container {
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: center;
     }
 
     /* Top Bar */
@@ -413,7 +438,7 @@
     }
 
     /* Composer & Forms */
-    textarea, input[type="text"], select {
+    textarea, input[type="text"], input[type="email"], input[type="password"], input[type="tel"], select {
       width: 100%;
       background: var(--surface-2);
       color: var(--text);
@@ -424,7 +449,7 @@
       outline: none;
     }
 
-    textarea:focus, input[type="text"]:focus, select:focus {
+    textarea:focus, input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus, input[type="tel"]:focus, select:focus {
       border-color: var(--primary);
     }
 
@@ -759,58 +784,62 @@
   </style>
 </head>
 <body>
-  <!-- AUTH SCREEN: LOGIN / REGISTER WITH EMAIL & PHONE OTP -->
+  <!-- AUTH SCREEN: EMAIL/PASSWORD, EMAIL LINK & PHONE SMS OTP -->
   <div class="auth-overlay" id="auth-overlay">
     <div class="auth-card">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
         <div class="brand-badge">SM</div>
         <div>
           <h2 style="font-size:1.25rem;">SM Social — Seensa</h2>
-          <div class="muted" style="font-size:0.8rem;">Nageenyaaf Email / SMS Verification Code fayyadama</div>
+          <div class="muted" style="font-size:0.8rem;">Firebase Auth • Email, Email Link & Phone OTP</div>
         </div>
       </div>
 
       <div class="auth-tabs">
-        <button id="auth-tab-phone" class="active" onclick="switchAuthMethod('phone')">📱 Lakkoofsa Bilbilaa (SMS)</button>
-        <button id="auth-tab-email" onclick="switchAuthMethod('email')">✉️ Email</button>
+        <button id="auth-tab-login" class="active" onclick="switchAuthTab('login')">🔑 Seeni (Login)</button>
+        <button id="auth-tab-register" onclick="switchAuthTab('register')">📝 Galmaa'i (Register)</button>
       </div>
 
-      <!-- Step 1: Enter Phone or Email -->
-      <div id="auth-step-1">
+      <div class="auth-mode-row" id="auth-mode-row">
+        <button id="mode-pass-btn" class="active" onclick="setAuthSubmode('password')">🔒 Email+Pass</button>
+        <button id="mode-link-btn" onclick="setAuthSubmode('link')">🔗 Email Link</button>
+        <button id="mode-phone-btn" onclick="setAuthSubmode('phone')">📱 Phone OTP</button>
+      </div>
+
+      <div class="form-group" id="auth-name-group" style="display:none;">
+        <label>Maqaa Guutuu</label>
+        <input type="text" id="auth-name-input" placeholder="Fkn: Nanbon Fayyisaa" />
+      </div>
+
+      <div class="form-group" id="auth-email-group">
+        <label>Teessoo Email</label>
+        <input type="email" id="auth-email-input" placeholder="maqaa@gmail.com" />
+      </div>
+
+      <div class="form-group" id="auth-password-group">
+        <label>Jecha Darbii (Password — yoo xiqqaate 6)</label>
+        <input type="password" id="auth-password-input" placeholder="••••••••" />
+      </div>
+
+      <div id="auth-phone-section" style="display:none;">
         <div class="form-group">
-          <label id="auth-name-label">Maqaa Guutuu (Galmee haaraaf)</label>
-          <input type="text" id="auth-name-input" placeholder="Fkn: Nanbon Fayyisaa" />
+          <label>Lakkoofsa Bilbilaa (+251...)</label>
+          <input type="tel" id="auth-phone-input" placeholder="+251912345678" />
         </div>
-
-        <div class="form-group" id="auth-phone-group">
-          <label>Lakkoofsa Bilbilaa</label>
-          <input type="text" id="auth-phone-input" placeholder="+251912345678" />
+        <div id="recaptcha-container"></div>
+        <div class="form-group" id="auth-otp-code-group" style="display:none;">
+          <label>Koodii SMS (OTP) Galchi</label>
+          <input type="text" id="auth-otp-input" maxlength="6" placeholder="123456" style="text-align:center;font-size:1.15rem;letter-spacing:4px;font-weight:800;" />
         </div>
-
-        <div class="form-group" id="auth-email-group" style="display:none;">
-          <label>Teessoo Email</label>
-          <input type="text" id="auth-email-input" placeholder="maqaa@gmail.com" />
-        </div>
-
-        <button class="primary" style="width:100%;" onclick="sendVerificationCode()">
-          📩 Koodii Mirkaneessaa (OTP) Ergi
-        </button>
       </div>
 
-      <!-- Step 2: Enter Verification Code -->
-      <div id="auth-step-2" style="display:none;">
-        <div class="otp-hint" id="otp-demo-box">
-          Koodiin mirkaneessaa ergameera.
-        </div>
-        <div class="form-group">
-          <label>Koodii Dijitii 6 Galchi</label>
-          <input type="text" id="auth-otp-input" maxlength="6" placeholder="Fkn: 123456" style="text-align:center;font-size:1.2rem;letter-spacing:4px;font-weight:800;" />
-        </div>
-        <button class="primary" style="width:100%;margin-bottom:8px;" onclick="verifyAndLogin()">
-          ✅ Mirkaneessi & Seeni
-        </button>
-        <button style="width:100%;" onclick="backToAuthStep1()">⬅️ Duubatti Deebi'i</button>
+      <div class="otp-hint" id="auth-status-box">
+        Email fi Password galchii seeni, ykn <strong>Email Link</strong> / <strong>Phone OTP</strong> filadhu.
       </div>
+
+      <button class="primary" style="width:100%;margin-bottom:8px;" onclick="submitFirebaseAuth()" id="auth-submit-btn">
+        ✅ Seeni
+      </button>
     </div>
   </div>
 
@@ -1456,9 +1485,10 @@
     let callMuted = false;
     let callCamOff = false;
 
-    let authMethod = "phone";
-    let generatedOTP = "";
-    let pendingContact = "";
+    let authTab = "login";
+    let authSubmode = "password";
+    let phoneConfirmationResult = null;
+    let recaptchaVerifier = null;
 
     /* FIREBASE CONFIG & CLOUD SYNC */
     const firebaseConfig = {
@@ -1482,6 +1512,47 @@
         }
         db = firebase.firestore();
         auth = firebase.auth();
+
+        if (auth.isSignInWithEmailLink(window.location.href)) {
+          let emailForLink = window.localStorage.getItem("sm_email_for_signin");
+          if (!emailForLink) {
+            emailForLink = window.prompt("Mee teessoo email keetii mirkaneessi:");
+          }
+          if (emailForLink) {
+            auth.signInWithEmailLink(emailForLink, window.location.href)
+              .then(() => {
+                window.localStorage.removeItem("sm_email_for_signin");
+                window.history.replaceState({}, document.title, window.location.pathname);
+                showToast("✅ Email link mirkanaa'eera! Baga nagaan dhufte.");
+              })
+              .catch((err) => {
+                showToast("❌ Linkii mirkaneessuu hin dandeenye: " + err.message);
+              });
+          }
+        }
+
+        auth.onAuthStateChanged((user) => {
+          const overlay = document.getElementById("auth-overlay");
+          if (user) {
+            overlay.classList.add("hidden");
+            const savedName = localStorage.getItem("sm_pending_name");
+            if (savedName) {
+              state.profile.name = savedName;
+              localStorage.removeItem("sm_pending_name");
+            } else if (!state.profile.name || state.profile.name === "Nanbon Fayyisaa") {
+              state.profile.name = user.displayName || (user.email ? user.email.split("@")[0] : (user.phoneNumber || "Hiriyaa SM"));
+            }
+            if (user.email) {
+              state.profile.handle = `${user.email} • SM`;
+            } else if (user.phoneNumber) {
+              state.profile.handle = `${user.phoneNumber} • SM`;
+            }
+            saveState();
+            renderProfile();
+          } else {
+            overlay.classList.remove("hidden");
+          }
+        });
 
         db.collection("sm_posts").orderBy("createdAt", "desc").onSnapshot((snap) => {
           const cloudPosts = [];
@@ -1556,80 +1627,157 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
     }
 
     function getInitials(name) {
       return (name || "S").trim().charAt(0).toUpperCase();
     }
 
-    /* AUTH: EMAIL & SMS VERIFICATION CODE (OTP) */
-    function switchAuthMethod(method) {
-      authMethod = method;
-      document.getElementById("auth-tab-phone").classList.toggle("active", method === "phone");
-      document.getElementById("auth-tab-email").classList.toggle("active", method === "email");
-      document.getElementById("auth-phone-group").style.display = method === "phone" ? "block" : "none";
-      document.getElementById("auth-email-group").style.display = method === "email" ? "block" : "none";
+    /* REAL FIREBASE AUTH: EMAIL/PASSWORD, EMAIL LINK & PHONE SMS OTP */
+    function switchAuthTab(tab) {
+      authTab = tab;
+      document.getElementById("auth-tab-login").classList.toggle("active", tab === "login");
+      document.getElementById("auth-tab-register").classList.toggle("active", tab === "register");
+      document.getElementById("auth-name-group").style.display = tab === "register" ? "block" : "none";
+      updateAuthUI();
     }
 
-    function sendVerificationCode() {
-      const name = document.getElementById("auth-name-input").value.trim();
-      const phone = document.getElementById("auth-phone-input").value.trim();
-      const email = document.getElementById("auth-email-input").value.trim();
+    function setAuthSubmode(mode) {
+      authSubmode = mode;
+      phoneConfirmationResult = null;
+      document.getElementById("mode-pass-btn").classList.toggle("active", mode === "password");
+      document.getElementById("mode-link-btn").classList.toggle("active", mode === "link");
+      document.getElementById("mode-phone-btn").classList.toggle("active", mode === "phone");
 
-      if (authMethod === "phone") {
-        if (phone.length < 9) {
-          showToast("Mee lakkoofsa bilbilaa sirrii galchi.");
-          return;
+      document.getElementById("auth-email-group").style.display = mode !== "phone" ? "block" : "none";
+      document.getElementById("auth-password-group").style.display = mode === "password" ? "block" : "none";
+      document.getElementById("auth-phone-section").style.display = mode === "phone" ? "block" : "none";
+      document.getElementById("auth-otp-code-group").style.display = "none";
+
+      if (mode === "phone" && auth && !recaptchaVerifier) {
+        try {
+          recaptchaVerifier = new firebase.auth.RecaptchaVerifier("recaptcha-container", { size: "normal" });
+          recaptchaVerifier.render();
+        } catch (e) {
+          console.warn("reCAPTCHA render:", e);
         }
-        pendingContact = phone;
+      }
+      updateAuthUI();
+    }
+
+    function updateAuthUI() {
+      const btn = document.getElementById("auth-submit-btn");
+      const statusBox = document.getElementById("auth-status-box");
+      if (authSubmode === "phone") {
+        btn.textContent = phoneConfirmationResult ? "✅ Koodii SMS Mirkaneessi" : "📩 Koodii SMS (OTP) Ergi";
+        statusBox.innerHTML = "Lakkoofsa bilbilaa (fkn <strong>+2519...</strong>) galchii reCAPTCHA mirkaneessiitii koodii SMS ergi.";
+      } else if (authSubmode === "link") {
+        btn.textContent = "📩 Email Sign-In Link Ergi";
+        statusBox.innerHTML = "Teessoo email kee galchii cuqaasi — linkii seensaa gara <strong>Inbox / Spam</strong> email keetii ergama.";
+      } else if (authTab === "register") {
+        btn.textContent = "📝 Herrega Haaraa Uumi & Seeni";
+        statusBox.innerHTML = "Maqaa, email fi jecha darbii (yoo xiqqaate 6) galchii herrega haaraa banadhu.";
       } else {
-        if (!email.includes("@") || !email.includes(".")) {
-          showToast("Mee teessoo email sirrii galchi.");
-          return;
-        }
-        pendingContact = email;
+        btn.textContent = "✅ Seeni";
+        statusBox.innerHTML = "Email fi jecha darbii (password) keetii galchii seeni.";
       }
-
-      generatedOTP = String(Math.floor(100000 + Math.random() * 900000));
-
-      document.getElementById("auth-step-1").style.display = "none";
-      document.getElementById("auth-step-2").style.display = "block";
-      document.getElementById("otp-demo-box").innerHTML =
-        `<strong>Demo (${authMethod === "phone" ? "SMS" : "Email"} → ${pendingContact}):</strong><br>Koodiin mirkaneessaa kee: <span style="font-size:1.1rem;font-weight:900;letter-spacing:2px;">${generatedOTP}</span>`;
-
-      if (name) {
-        state.profile.name = name;
-        saveState();
-      }
-      showToast(`Koodiin OTP gara ${pendingContact} ergameera!`);
     }
 
-    function verifyAndLogin() {
-      const entered = document.getElementById("auth-otp-input").value.trim();
-      if (entered !== generatedOTP) {
-        showToast("❌ Koodiin galchite dogoggora dha! Irra deebi'ii yaali.");
+    async function submitFirebaseAuth() {
+      if (!auth) {
+        showToast("Firebase Auth qophii miti; fuula haaromsi.");
         return;
       }
 
-      localStorage.setItem("sm_auth_verified", "true");
-      localStorage.setItem("sm_auth_contact", pendingContact);
-      document.getElementById("auth-overlay").classList.add("hidden");
-      renderProfile();
-      showToast("✅ Baga nagaan gara SM dhufte! Mirkaneessi milkaa'eera.");
+      const nameVal = document.getElementById("auth-name-input").value.trim();
+      if (nameVal) {
+        localStorage.setItem("sm_pending_name", nameVal);
+      }
+
+      try {
+        if (authSubmode === "phone") {
+          const phoneVal = document.getElementById("auth-phone-input").value.trim();
+          if (!phoneConfirmationResult) {
+            if (!phoneVal.startsWith("+") || phoneVal.length < 10) {
+              showToast("Lakkoofsa bilbilaa koodii biyyattiin jalqabu (fkn +2519...) galchi.");
+              return;
+            }
+            if (!recaptchaVerifier) {
+              recaptchaVerifier = new firebase.auth.RecaptchaVerifier("recaptcha-container", { size: "normal" });
+            }
+            phoneConfirmationResult = await auth.signInWithPhoneNumber(phoneVal, recaptchaVerifier);
+            document.getElementById("auth-otp-code-group").style.display = "block";
+            updateAuthUI();
+            showToast("✅ Koodiin SMS gara bilbila keetii ergameera!");
+            return;
+          } else {
+            const otpVal = document.getElementById("auth-otp-input").value.trim();
+            if (!otpVal) {
+              showToast("Koodii SMS dijitii 6 galchi.");
+              return;
+            }
+            const cred = await phoneConfirmationResult.confirm(otpVal);
+            if (nameVal && cred.user) {
+              await cred.user.updateProfile({ displayName: nameVal });
+            }
+            phoneConfirmationResult = null;
+            showToast("✅ Lakkoofsi bilbilaa mirkanaa'eera! Baga nagaan dhufte.");
+            return;
+          }
+        }
+
+        const emailVal = document.getElementById("auth-email-input").value.trim();
+        const passVal = document.getElementById("auth-password-input").value;
+
+        if (!emailVal || !emailVal.includes("@")) {
+          showToast("Mee teessoo email sirrii galchi.");
+          return;
+        }
+
+        if (authSubmode === "link") {
+          const actionCodeSettings = {
+            url: window.location.href.split("?")[0],
+            handleCodeInApp: true
+          };
+          await auth.sendSignInLinkToEmail(emailVal, actionCodeSettings);
+          window.localStorage.setItem("sm_email_for_signin", emailVal);
+          document.getElementById("auth-status-box").innerHTML =
+            `✅ Linkiin seensaa gara <strong>${emailVal}</strong> ergameera! Email kee (Inbox/Spam) banii linkii sana cuqaasi.`;
+          showToast("Linkiin gara email keetii ergameera!");
+          return;
+        }
+
+        if (!passVal || passVal.length < 6) {
+          showToast("Jechi darbii yoo xiqqaate arfii/lakkoofsa 6 haa ta'u.");
+          return;
+        }
+
+        if (authTab === "register") {
+          const cred = await auth.createUserWithEmailAndPassword(emailVal, passVal);
+          if (nameVal && cred.user) {
+            await cred.user.updateProfile({ displayName: nameVal });
+          }
+          showToast("✅ Herregni haaraan uumameera! Baga nagaan dhufte.");
+        } else {
+          await auth.signInWithEmailAndPassword(emailVal, passVal);
+          showToast("✅ Milkaa'inaan seentee jirta!");
+        }
+      } catch (err) {
+        showToast("❌ " + err.message);
+      }
     }
 
-    function backToAuthStep1() {
-      document.getElementById("auth-step-1").style.display = "block";
-      document.getElementById("auth-step-2").style.display = "none";
-      document.getElementById("auth-otp-input").value = "";
-    }
-
-    function logoutSM() {
-      localStorage.removeItem("sm_auth_verified");
-      document.getElementById("auth-overlay").classList.remove("hidden");
-      backToAuthStep1();
-      showToast("Milkaa'inaan baateerta.");
+    async function logoutSM() {
+      try {
+        if (auth) {
+          await auth.signOut();
+        }
+        document.getElementById("auth-overlay").classList.remove("hidden");
+        showToast("Milkaa'inaan baateerta.");
+      } catch (err) {
+        showToast("Ba'uu irratti rakkoon uumame: " + err.message);
+      }
     }
 
     function setLanguage(lang) {
@@ -2376,10 +2524,7 @@
       });
     }
 
-    if (localStorage.getItem("sm_auth_verified") === "true") {
-      document.getElementById("auth-overlay").classList.add("hidden");
-    }
-
+    updateAuthUI();
     applyTheme();
     applyTranslations();
     renderAll();
