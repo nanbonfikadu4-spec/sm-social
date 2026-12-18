@@ -1503,6 +1503,7 @@
     let callCamOff = false;
 
     /* AUTH & 3-MINUTE OTP STATE */
+    const OTP_WORKER_URL = "https://fragrant-king-fb88.nanbonfikadu4.workers.dev/send-otp";
     const OTP_LIFETIME_MS = 3 * 60 * 1000; // Daqiiqaa 3 (180 seconds)
     let authTab = "register";
     let verificationChannel = "email"; // "email" or "phone"
@@ -1787,8 +1788,27 @@
         }
       } else {
         document.getElementById("auth-status-box").innerHTML =
-          `📱 Koodiin SMS/Phone (<strong>${phoneVal}</strong>) — <strong>daqiiqaa 3</strong> keessatti expire ta'a:<br>Koodii 6-Digit: <strong style="font-size:1.1rem;letter-spacing:2px;">${code}</strong>`;
-        showToast("Koodiin Phone uumameera (daqiiqaa 3 hojjeta).");
+          `⏳ Koodiin SMS gara <strong>${phoneVal}</strong> ergamaa jira...`;
+        try {
+          const res = await fetch(OTP_WORKER_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ phone: phoneVal, otp: code })
+          });
+          const data = await res.json();
+          if (data.provider === "africastalking") {
+            document.getElementById("auth-status-box").innerHTML =
+              `✅ Koodiin SMS gara bilbila <strong>${phoneVal}</strong> ergameera! <strong>Daqiiqaa 3</strong> keessatti galchi.`;
+            showToast("SMS ergameera (daqiiqaa 3 hojjeta).");
+          } else {
+            document.getElementById("auth-status-box").innerHTML =
+              `🛠️ Worker hojjechaa jira, garuu <strong>AT_USERNAME</strong> fi <strong>AT_API_KEY</strong> hin qindaa'in.<br>Koodii yaalii (<strong>daqiiqaa 3</strong> hojjeta): <strong style="font-size:1.1rem;letter-spacing:2px;">${code}</strong>`;
+            showToast("Worker ready; AT_USERNAME & AT_API_KEY galchi.");
+          }
+        } catch (err) {
+          document.getElementById("auth-status-box").innerHTML =
+            `⚠️ Worker qunnamuu hin dandeenye (${err.message}).<br>Koodii yaalii (<strong>daqiiqaa 3</strong> hojjeta): <strong>${code}</strong>`;
+        }
       }
     }
 
