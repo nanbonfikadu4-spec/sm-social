@@ -178,6 +178,23 @@
       margin-bottom: 10px;
     }
 
+    .media-preview {
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      background: var(--surface-2);
+    }
+    .media-preview img, .media-preview video,
+    .post-media img, .post-media video {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      margin-top: 8px;
+    }
+
     .post-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
     .pill {
       font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
@@ -259,15 +276,28 @@
       <div id="tab-feed">
         <div class="card">
           <textarea id="post-input" rows="3" placeholder="Yaada kee hawaasaaf qoodi..."></textarea>
+
+          <input type="file" id="image-file" accept="image/*" class="hidden" />
+          <input type="file" id="video-file" accept="video/*" class="hidden" />
+
+          <div id="media-preview" class="media-preview hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <strong id="media-preview-label">Media</strong>
+              <button type="button" class="btn btn-danger" id="clear-media-btn">✕ Haqi</button>
+            </div>
+            <div id="media-preview-body"></div>
+          </div>
+
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button type="button" class="btn" id="pick-image-btn">🖼️ Suuraa</button>
+              <button type="button" class="btn" id="pick-video-btn">🎥 Viidiyoo</button>
               <button type="button" class="btn" id="voice-btn">🎙️ Sagaleen Barreessi</button>
               <select class="btn" id="post-source-lang" aria-label="Post language">
                 <option value="en">Post Lang: EN</option>
                 <option value="om">Post Lang: OM</option>
                 <option value="am">Post Lang: AM</option>
               </select>
-              <span class="muted" id="t-tts-note">Sagaleen afaan filatameen ni dubbifama.</span>
             </div>
             <button type="button" class="btn btn-primary" id="publish-btn">Maxxansi</button>
           </div>
@@ -323,7 +353,6 @@
         stories: "Histories Hawaasaa",
         storiesHint: "Cuqaasii ilaali, like godhi, ykn dhaggeeffadhu",
         placeholder: "Yaada kee hawaasaaf qoodi...",
-        ttsNote: "Sagaleen afaan filatameen ni dubbifama.",
         publish: "Maxxansi",
         voiceBtn: "🎙️ Sagaleen Barreessi",
         voiceListening: "⏹️ Dhaggeeffachaa jira...",
@@ -343,7 +372,6 @@
         stories: "Community Stories",
         storiesHint: "Tap to view, like, or listen",
         placeholder: "Share your thoughts with the community...",
-        ttsNote: "Text can be read aloud in the selected language.",
         publish: "Publish",
         voiceBtn: "🎙️ Voice to Text",
         voiceListening: "⏹️ Listening...",
@@ -363,7 +391,6 @@
         stories: "የማህበረሰብ ታሪኮች",
         storiesHint: "ይመልከቱ፣ ላይክ ያድርጉ ወይም ያዳምጡ",
         placeholder: "ሀሳብዎን ለማህበረሰቡ ያጋሩ...",
-        ttsNote: "ጽሁፍ በተመረጠው ቋንቋ በድምጽ ይነበባል።",
         publish: "ለጥፍ",
         voiceBtn: "🎙️ በድምጽ ይጻፉ",
         voiceListening: "⏹️ በማዳመጥ ላይ...",
@@ -380,6 +407,9 @@
     };
 
     let lang = "om";
+    let draftMedia = null; // { type: "image" | "video", url: string }
+    let amharicFallbackNotified = false;
+
     const stories = [
       { id: "me", name: "History Koo", initials: "+", isAdd: true, text: "History haaraa kee dabali." },
       { id: "c", name: "Caaltuu Tolo...", initials: "C", text: "Nagaa hawaasa SM Social! Guyyaa gaarii." },
@@ -391,7 +421,8 @@
         id: 1,
         author: "SM Official",
         sourceLang: "en",
-        text: "Welcome to SM Social! Followers who prefer Afaan Oromoo or Amharic can translate this post in one click.",
+        text: "Welcome to SM Social! You can now share photos, videos, voice posts, and translate into OM or AM.",
+        media: null,
         likes: 12,
         comments: ["Great feature!"],
         translatedText: "",
@@ -401,12 +432,33 @@
     ];
 
     function speak(text, speakLang) {
-      if (!("speechSynthesis" in window)) return;
+      if (!("speechSynthesis" in window)) {
+        alert("Browser kun sagalee (TTS) hin deegaru.");
+        return;
+      }
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
       const activeLang = speakLang || lang;
-      u.lang = activeLang === "am" ? "am-ET" : activeLang === "en" ? "en-US" : "om-ET";
+      const u = new SpeechSynthesisUtterance(text);
+      const voices = window.speechSynthesis.getVoices();
+      const targetCode = activeLang === "am" ? "am" : activeLang === "en" ? "en" : "om";
+
+      let chosen = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(targetCode));
+      if (!chosen && activeLang === "am") {
+        chosen = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) || voices[0] || null;
+        u.lang = chosen ? chosen.lang : "en-US";
+        if (!amharicFallbackNotified) {
+          amharicFallbackNotified = true;
+          alert("PC/Browser kana irratti sagaleen Amaariffaa (am-ET) hin argamne. Sagalee biraatiin dubbifamaa jira.");
+        }
+      } else {
+        u.lang = chosen ? chosen.lang : (activeLang === "en" ? "en-US" : "om-ET");
+      }
+      if (chosen) u.voice = chosen;
       window.speechSynthesis.speak(u);
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
 
     async function translateText(text, sourceLang, targetLang) {
@@ -422,6 +474,47 @@
       return `[${targetLang.toUpperCase()}] ${text}`;
     }
 
+    function renderDraftMedia() {
+      const box = document.getElementById("media-preview");
+      const label = document.getElementById("media-preview-label");
+      const body = document.getElementById("media-preview-body");
+      if (!draftMedia) {
+        box.classList.add("hidden");
+        body.innerHTML = "";
+        return;
+      }
+      box.classList.remove("hidden");
+      label.textContent = draftMedia.type === "video" ? "🎥 Viidiyoo filatame" : "🖼️ Suuraa filatame";
+      body.innerHTML = draftMedia.type === "video"
+        ? `<video src="${draftMedia.url}" controls></video>`
+        : `<img src="${draftMedia.url}" alt="Preview" />`;
+    }
+
+    const imageInput = document.getElementById("image-file");
+    const videoInput = document.getElementById("video-file");
+    document.getElementById("pick-image-btn").onclick = () => imageInput.click();
+    document.getElementById("pick-video-btn").onclick = () => videoInput.click();
+    document.getElementById("clear-media-btn").onclick = () => {
+      draftMedia = null;
+      imageInput.value = "";
+      videoInput.value = "";
+      renderDraftMedia();
+    };
+
+    imageInput.onchange = () => {
+      const file = imageInput.files?.[0];
+      if (!file) return;
+      draftMedia = { type: "image", url: URL.createObjectURL(file) };
+      renderDraftMedia();
+    };
+
+    videoInput.onchange = () => {
+      const file = videoInput.files?.[0];
+      if (!file) return;
+      draftMedia = { type: "video", url: URL.createObjectURL(file) };
+      renderDraftMedia();
+    };
+
     function applyLang() {
       const t = I18N[lang];
       document.getElementById("t-subtitle").textContent = t.subtitle;
@@ -429,7 +522,6 @@
       document.getElementById("t-stories").textContent = t.stories;
       document.getElementById("t-stories-hint").textContent = t.storiesHint;
       document.getElementById("post-input").placeholder = t.placeholder;
-      document.getElementById("t-tts-note").textContent = t.ttsNote;
       document.getElementById("publish-btn").textContent = t.publish;
       const vBtn = document.getElementById("voice-btn");
       if (vBtn && !vBtn.disabled) vBtn.textContent = t.voiceBtn;
@@ -483,16 +575,24 @@
         const displayedText = hasTranslation && p.showTranslated ? p.translatedText : p.text;
         const displayedLang = hasTranslation && p.showTranslated ? p.translatedLang : p.sourceLang;
 
-        const card = document.createElement("div");
-        card.className = "card";
-        const commentsHtml = p.comments.map(c => `<div class="comment-item">• ${c}</div>`).join("");
+        const mediaHtml = p.media
+          ? `<div class="post-media">${
+              p.media.type === "video"
+                ? `<video src="${p.media.url}" controls></video>`
+                : `<img src="${p.media.url}" alt="Post media" />`
+            }</div>`
+          : "";
+
         const toggleBtnHtml = hasTranslation
           ? `<button type="button" class="btn" data-toggle-tr="${p.id}">${p.showTranslated ? t.showOriginal : t.showTranslated}</button>`
           : "";
         const translatedBoxHtml = hasTranslation
           ? `<div class="translated-box" id="tr-${p.id}"><strong>🌐 ${p.translatedLang.toUpperCase()} (${p.sourceLang.toUpperCase()} → ${p.translatedLang.toUpperCase()}):</strong> ${p.translatedText}</div>`
           : `<div class="translated-box hidden" id="tr-${p.id}"></div>`;
+        const commentsHtml = p.comments.map(c => `<div class="comment-item">• ${c}</div>`).join("");
 
+        const card = document.createElement("div");
+        card.className = "card";
         card.innerHTML = `
           <div class="post-meta">
             <div>
@@ -502,6 +602,7 @@
             <span class="pill">Verified</span>
           </div>
           <p style="margin:6px 0 0;">${displayedText}</p>
+          ${mediaHtml}
           <div class="post-actions">
             <button type="button" class="btn" data-like="${p.id}">👍 ${t.like} (${p.likes})</button>
             <button type="button" class="btn" data-tts="${p.id}" data-speak-lang="${displayedLang}">🔊 ${t.listen}</button>
@@ -629,12 +730,14 @@
       const input = document.getElementById("post-input");
       const srcSelect = document.getElementById("post-source-lang");
       const text = input.value.trim();
-      if (!text) return;
+      if (!text && !draftMedia) return;
+
       posts.unshift({
         id: Date.now(),
         author: session?.target || "Member",
         sourceLang: srcSelect ? srcSelect.value : lang,
         text,
+        media: draftMedia,
         likes: 0,
         comments: [],
         translatedText: "",
@@ -642,6 +745,10 @@
         showTranslated: false
       });
       input.value = "";
+      draftMedia = null;
+      imageInput.value = "";
+      videoInput.value = "";
+      renderDraftMedia();
       renderPosts();
     };
 
