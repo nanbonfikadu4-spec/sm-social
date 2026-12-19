@@ -83,7 +83,7 @@
     }
     .seg button.active { background: var(--primary); color: #fff; }
 
-    .btn {
+    .btn, select.btn {
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
@@ -178,10 +178,14 @@
       margin-bottom: 10px;
     }
 
-    .post-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .post-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
     .pill {
       font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
       background: var(--ok-bg); color: var(--ok-text);
+    }
+    .lang-pill {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
     }
     .post-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
 
@@ -258,6 +262,11 @@
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
               <button type="button" class="btn" id="voice-btn">🎙️ Sagaleen Barreessi</button>
+              <select class="btn" id="post-source-lang" aria-label="Post language">
+                <option value="en">Post Lang: EN</option>
+                <option value="om">Post Lang: OM</option>
+                <option value="am">Post Lang: AM</option>
+              </select>
               <span class="muted" id="t-tts-note">Sagaleen afaan filatameen ni dubbifama.</span>
             </div>
             <button type="button" class="btn btn-primary" id="publish-btn">Maxxansi</button>
@@ -323,7 +332,10 @@
         like: "Like",
         listen: "Dhaggeeffadhu",
         commentBtn: "Yaada Kenni",
-        commentPh: "Yaada kee barreessi..."
+        commentPh: "Yaada kee barreessi...",
+        translateLabel: "🌐 Hiiki gara...",
+        showOriginal: "📄 Original",
+        showTranslated: "🌐 Hiikkaa"
       },
       en: {
         subtitle: "Modern Community • AI & Voice",
@@ -340,7 +352,10 @@
         like: "Like",
         listen: "Listen",
         commentBtn: "Comment",
-        commentPh: "Write a comment..."
+        commentPh: "Write a comment...",
+        translateLabel: "🌐 Translate to...",
+        showOriginal: "📄 Original",
+        showTranslated: "🌐 Translated"
       },
       am: {
         subtitle: "ዘመናዊ ማህበረሰብ • AI እና ድምጽ",
@@ -357,7 +372,10 @@
         like: "ላይክ",
         listen: "አዳምጥ",
         commentBtn: "አስተያየት",
-        commentPh: "አስተያየት ይጻፉ..."
+        commentPh: "አስተያየት ይጻፉ...",
+        translateLabel: "🌐 ወደ... ተርጉም",
+        showOriginal: "📄 ዋናው",
+        showTranslated: "🌐 ትርጉም"
       }
     };
 
@@ -372,31 +390,30 @@
       {
         id: 1,
         author: "SM Official",
-        text: "Baga gara SM Social nagaan dhuftan! Yaada keessan qoodaa, wal-dhaggeeffadhaa.",
+        sourceLang: "en",
+        text: "Welcome to SM Social! Followers who prefer Afaan Oromoo or Amharic can translate this post in one click.",
         likes: 12,
-        comments: ["Baay'ee gaarii dha!"],
+        comments: ["Great feature!"],
         translatedText: "",
-        translatedLang: ""
+        translatedLang: "",
+        showTranslated: false
       }
     ];
 
-    function speak(text) {
+    function speak(text, speakLang) {
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = lang === "am" ? "am-ET" : lang === "en" ? "en-US" : "om-ET";
+      const activeLang = speakLang || lang;
+      u.lang = activeLang === "am" ? "am-ET" : activeLang === "en" ? "en-US" : "om-ET";
       window.speechSynthesis.speak(u);
     }
 
-    async function translateText(text, targetLang) {
-      const pairMap = {
-        om: "en|om",
-        en: "om|en",
-        am: "en|am"
-      };
-      const langpair = pairMap[targetLang] || "en|om";
+    async function translateText(text, sourceLang, targetLang) {
+      if (sourceLang === targetLang) return text;
+      const pair = `${sourceLang}|${targetLang}`;
       try {
-        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(langpair)}`;
+        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(pair)}`;
         const res = await fetch(url);
         const data = await res.json();
         const out = data?.responseData?.translatedText;
@@ -450,7 +467,7 @@
             }
           } else {
             alert(`${st.name}: ${st.text}`);
-            speak(st.text);
+            speak(st.text, lang);
           }
         };
         row.appendChild(div);
@@ -462,30 +479,41 @@
       const list = document.getElementById("posts-list");
       list.innerHTML = "";
       posts.forEach(p => {
+        const hasTranslation = Boolean(p.translatedText);
+        const displayedText = hasTranslation && p.showTranslated ? p.translatedText : p.text;
+        const displayedLang = hasTranslation && p.showTranslated ? p.translatedLang : p.sourceLang;
+
         const card = document.createElement("div");
         card.className = "card";
         const commentsHtml = p.comments.map(c => `<div class="comment-item">• ${c}</div>`).join("");
-        const translatedHtml = p.translatedText
-          ? `<div class="translated-box" id="tr-${p.id}"><strong>🌐 ${p.translatedLang.toUpperCase()}:</strong> ${p.translatedText}</div>`
+        const toggleBtnHtml = hasTranslation
+          ? `<button type="button" class="btn" data-toggle-tr="${p.id}">${p.showTranslated ? t.showOriginal : t.showTranslated}</button>`
+          : "";
+        const translatedBoxHtml = hasTranslation
+          ? `<div class="translated-box" id="tr-${p.id}"><strong>🌐 ${p.translatedLang.toUpperCase()} (${p.sourceLang.toUpperCase()} → ${p.translatedLang.toUpperCase()}):</strong> ${p.translatedText}</div>`
           : `<div class="translated-box hidden" id="tr-${p.id}"></div>`;
 
         card.innerHTML = `
           <div class="post-meta">
-            <strong>${p.author}</strong>
+            <div>
+              <strong>${p.author}</strong>
+              <span class="lang-pill">${(p.sourceLang || "en").toUpperCase()}</span>
+            </div>
             <span class="pill">Verified</span>
           </div>
-          <p style="margin:6px 0 0;">${p.text}</p>
+          <p style="margin:6px 0 0;">${displayedText}</p>
           <div class="post-actions">
             <button type="button" class="btn" data-like="${p.id}">👍 ${t.like} (${p.likes})</button>
-            <button type="button" class="btn" data-tts="${p.id}">🔊 ${t.listen}</button>
+            <button type="button" class="btn" data-tts="${p.id}" data-speak-lang="${displayedLang}">🔊 ${t.listen}</button>
             <select class="btn" data-translate-lang="${p.id}" aria-label="Translate">
-              <option value="">🌐 Hiiki...</option>
+              <option value="">${t.translateLabel}</option>
               <option value="om" ${p.translatedLang === "om" ? "selected" : ""}>Afaan Oromoo (OM)</option>
-              <option value="en" ${p.translatedLang === "en" ? "selected" : ""}>English (EN)</option>
               <option value="am" ${p.translatedLang === "am" ? "selected" : ""}>አማርኛ (AM)</option>
+              <option value="en" ${p.translatedLang === "en" ? "selected" : ""}>English (EN)</option>
             </select>
+            ${toggleBtnHtml}
           </div>
-          ${translatedHtml}
+          ${translatedBoxHtml}
           <div class="comments">
             ${commentsHtml}
             <div style="display:flex;gap:8px;margin-top:8px;">
@@ -507,7 +535,18 @@
       list.querySelectorAll("[data-tts]").forEach(b => {
         b.onclick = () => {
           const post = posts.find(x => x.id === Number(b.dataset.tts));
-          if (post) speak(post.translatedText || post.text);
+          if (!post) return;
+          const textToSpeak = post.translatedText && post.showTranslated ? post.translatedText : post.text;
+          speak(textToSpeak, b.dataset.speakLang);
+        };
+      });
+
+      list.querySelectorAll("[data-toggle-tr]").forEach(b => {
+        b.onclick = () => {
+          const post = posts.find(x => x.id === Number(b.dataset.toggleTr));
+          if (!post) return;
+          post.showTranslated = !post.showTranslated;
+          renderPosts();
         };
       });
 
@@ -522,15 +561,17 @@
           if (!target) {
             post.translatedText = "";
             post.translatedLang = "";
+            post.showTranslated = false;
             renderPosts();
             return;
           }
 
           outEl.classList.remove("hidden");
           outEl.textContent = "⏳ Hiikamaa jira...";
-          const translated = await translateText(post.text, target);
+          const translated = await translateText(post.text, post.sourceLang || "en", target);
           post.translatedText = translated;
           post.translatedLang = target;
+          post.showTranslated = true;
           renderPosts();
         };
       });
@@ -548,7 +589,6 @@
       });
     }
 
-    // Sagalee gara Barreeffamaatti (SpeechRecognition)
     const voiceBtn = document.getElementById("voice-btn");
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 
@@ -562,7 +602,8 @@
         rec.maxAlternatives = 1;
 
         voiceBtn.addEventListener("click", () => {
-          rec.lang = lang === "am" ? "am-ET" : lang === "en" ? "en-US" : "om-ET";
+          const srcLang = document.getElementById("post-source-lang")?.value || lang;
+          rec.lang = srcLang === "am" ? "am-ET" : srcLang === "en" ? "en-US" : "om-ET";
           voiceBtn.textContent = I18N[lang].voiceListening;
           rec.start();
         });
@@ -586,16 +627,19 @@
 
     document.getElementById("publish-btn").onclick = () => {
       const input = document.getElementById("post-input");
+      const srcSelect = document.getElementById("post-source-lang");
       const text = input.value.trim();
       if (!text) return;
       posts.unshift({
         id: Date.now(),
         author: session?.target || "Member",
+        sourceLang: srcSelect ? srcSelect.value : lang,
         text,
         likes: 0,
         comments: [],
         translatedText: "",
-        translatedLang: ""
+        translatedLang: "",
+        showTranslated: false
       });
       input.value = "";
       renderPosts();
