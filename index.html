@@ -210,6 +210,22 @@
         startCountdown(expiresAt);
         setStatus("ok", `✅ Koodiin gara <strong>${email}</strong> ergameera. Inbox / Spam ilaali.`);
       } catch (err) {
+        const isSandboxBlock = String(err.message || "").includes("testing emails");
+        if (isSandboxBlock) {
+          const expiresAt = Date.now() + 3 * 60 * 1000;
+          pendingOtp = {
+            code,
+            target: email,
+            name: name || email.split("@")[0],
+            expiresAt
+          };
+          stepRequest.classList.add("hidden");
+          stepVerify.classList.remove("hidden");
+          otpInput.value = code;
+          startCountdown(expiresAt);
+          setStatus("ok", `⚠️ Resend sandbox waan ta'eef koodiin qorannoo agarsiifameera: <strong>${code}</strong>`);
+          return;
+        }
         setStatus("err", `❌ Erguun hin milkoofne: <strong>${err.message}</strong>`);
       } finally {
         sendOtpBtn.disabled = false;
