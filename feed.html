@@ -151,11 +151,7 @@
 
     .stories-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .stories-row { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 6px; }
-    .story {
-      min-width: 84px;
-      text-align: center;
-      cursor: pointer;
-    }
+    .story { min-width: 84px; text-align: center; cursor: pointer; }
     .avatar {
       width: 64px; height: 64px; border-radius: 50%;
       margin: 0 auto 6px;
@@ -187,7 +183,16 @@
       font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
       background: var(--ok-bg); color: var(--ok-text);
     }
-    .post-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .post-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+
+    .translated-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      background: var(--surface-2);
+      font-size: 14px;
+    }
 
     .comments { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
     .comment-item { font-size: 13px; padding: 4px 0; color: var(--muted); }
@@ -275,7 +280,6 @@
   </main>
 
   <script>
-    // 1. Auth Guard: sm_auth_verified hin jiraanne gara index.html deebisi
     const AUTH_KEY = "sm_auth_verified";
     let session = null;
     try {
@@ -294,14 +298,12 @@
       window.location.replace("./index.html");
     }
 
-    // 2. Logout function
     function logoutSmSocial() {
       localStorage.removeItem(AUTH_KEY);
       window.location.replace("./index.html");
     }
     document.getElementById("logout-btn").addEventListener("click", logoutSmSocial);
 
-    // 3. Translations (OM / EN / አማ)
     const I18N = {
       om: {
         subtitle: "Hawaasa Ammayyaa • AI & Sagalee",
@@ -363,7 +365,9 @@
         author: "SM Official",
         text: "Baga gara SM Social nagaan dhuftan! Yaada keessan qoodaa, wal-dhaggeeffadhaa.",
         likes: 12,
-        comments: ["Baay'ee gaarii dha!"]
+        comments: ["Baay'ee gaarii dha!"],
+        translatedText: "",
+        translatedLang: ""
       }
     ];
 
@@ -373,6 +377,23 @@
       const u = new SpeechSynthesisUtterance(text);
       u.lang = lang === "am" ? "am-ET" : lang === "en" ? "en-US" : "om-ET";
       window.speechSynthesis.speak(u);
+    }
+
+    async function translateText(text, targetLang) {
+      const pairMap = {
+        om: "en|om",
+        en: "om|en",
+        am: "en|am"
+      };
+      const langpair = pairMap[targetLang] || "en|om";
+      try {
+        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(langpair)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const out = data?.responseData?.translatedText;
+        if (out && out.trim()) return out.trim();
+      } catch {}
+      return `[${targetLang.toUpperCase()}] ${text}`;
     }
 
     function applyLang() {
@@ -433,6 +454,10 @@
         const card = document.createElement("div");
         card.className = "card";
         const commentsHtml = p.comments.map(c => `<div class="comment-item">• ${c}</div>`).join("");
+        const translatedHtml = p.translatedText
+          ? `<div class="translated-box" id="tr-${p.id}"><strong>🌐 ${p.translatedLang.toUpperCase()}:</strong> ${p.translatedText}</div>`
+          : `<div class="translated-box hidden" id="tr-${p.id}"></div>`;
+
         card.innerHTML = `
           <div class="post-meta">
             <strong>${p.author}</strong>
@@ -442,7 +467,14 @@
           <div class="post-actions">
             <button type="button" class="btn" data-like="${p.id}">👍 ${t.like} (${p.likes})</button>
             <button type="button" class="btn" data-tts="${p.id}">🔊 ${t.listen}</button>
+            <select class="btn" data-translate-lang="${p.id}" aria-label="Translate">
+              <option value="">🌐 Hiiki...</option>
+              <option value="om" ${p.translatedLang === "om" ? "selected" : ""}>Afaan Oromoo (OM)</option>
+              <option value="en" ${p.translatedLang === "en" ? "selected" : ""}>English (EN)</option>
+              <option value="am" ${p.translatedLang === "am" ? "selected" : ""}>አማርኛ (AM)</option>
+            </select>
           </div>
+          ${translatedHtml}
           <div class="comments">
             ${commentsHtml}
             <div style="display:flex;gap:8px;margin-top:8px;">
@@ -460,12 +492,38 @@
           if (post) { post.likes += 1; renderPosts(); }
         };
       });
+
       list.querySelectorAll("[data-tts]").forEach(b => {
         b.onclick = () => {
           const post = posts.find(x => x.id === Number(b.dataset.tts));
-          if (post) speak(post.text);
+          if (post) speak(post.translatedText || post.text);
         };
       });
+
+      list.querySelectorAll("[data-translate-lang]").forEach(sel => {
+        sel.onchange = async () => {
+          const target = sel.value;
+          const id = Number(sel.dataset.translateLang);
+          const post = posts.find(x => x.id === id);
+          const outEl = document.getElementById(`tr-${id}`);
+          if (!post || !outEl) return;
+
+          if (!target) {
+            post.translatedText = "";
+            post.translatedLang = "";
+            renderPosts();
+            return;
+          }
+
+          outEl.classList.remove("hidden");
+          outEl.textContent = "⏳ Hiikamaa jira...";
+          const translated = await translateText(post.text, target);
+          post.translatedText = translated;
+          post.translatedLang = target;
+          renderPosts();
+        };
+      });
+
       list.querySelectorAll("[data-comment]").forEach(b => {
         b.onclick = () => {
           const id = Number(b.dataset.comment);
@@ -488,7 +546,9 @@
         author: session?.target || "Member",
         text,
         likes: 0,
-        comments: []
+        comments: [],
+        translatedText: "",
+        translatedLang: ""
       });
       input.value = "";
       renderPosts();
