@@ -83,6 +83,29 @@
     .status.err { display: block; background: var(--err-bg); color: var(--err-text); }
     .hidden { display: none; }
     .meta { font-size: 12px; color: var(--muted); margin-top: -6px; margin-bottom: 12px; }
+
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-weight: 700;
+    }
+    .post-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      background: #f8fafc;
+    }
   </style>
 </head>
 <body>
@@ -93,52 +116,84 @@
     </div>
     <p class="subtitle">Nageenyaaf koodii mirkaneessaa (daqiiqaa 3) fayyadama.</p>
 
-    <div class="tabs" role="tablist">
-      <button id="tab-sms" class="tab-btn active" type="button">📱 Lakkoofsa Bilbilaa (SMS)</button>
-      <button id="tab-email" class="tab-btn" type="button">✉️ Email</button>
-    </div>
-
-    <div id="auth-status-box" class="status" aria-live="polite"></div>
-
-    <div id="step-request">
-      <div id="phone-group">
-        <label for="phone-input">Lakkoofsa Bilbilaa</label>
-        <input id="phone-input" type="tel" value="+251917156128" placeholder="+251917156128" />
+    <div id="auth-panel">
+      <div class="tabs" role="tablist">
+        <button id="tab-sms" class="tab-btn active" type="button">📱 Lakkoofsa Bilbilaa (SMS)</button>
+        <button id="tab-email" class="tab-btn" type="button">✉️ Email</button>
       </div>
 
-      <div id="email-group" class="hidden">
-        <label for="email-input">Teessoo Email</label>
-        <input id="email-input" type="email" value="nanbonfikadu4@gmail.com" placeholder="name@example.com" />
+      <div id="auth-status-box" class="status" aria-live="polite"></div>
+
+      <div id="step-request">
+        <div id="phone-group">
+          <label for="phone-input">Lakkoofsa Bilbilaa</label>
+          <input id="phone-input" type="tel" value="+251917156128" placeholder="+251917156128" />
+        </div>
+
+        <div id="email-group" class="hidden">
+          <label for="email-input">Teessoo Email</label>
+          <input id="email-input" type="email" value="nanbonfikadu4@gmail.com" placeholder="name@example.com" />
+        </div>
+
+        <button id="send-otp-btn" class="btn btn-primary" type="button">
+          📩 Koodii Mirkaneessaa (Dijitii 6) Ergi
+        </button>
       </div>
 
-      <button id="send-otp-btn" class="btn btn-primary" type="button">
-        📩 Koodii Mirkaneessaa (Dijitii 6) Ergi
-      </button>
+      <div id="step-verify" class="hidden">
+        <label for="otp-input">Koodii Dijitii 6 Galchi</label>
+        <input id="otp-input" type="text" inputmode="numeric" maxlength="6" placeholder="123456" />
+        <div id="otp-timer" class="meta"></div>
+
+        <button id="verify-otp-btn" class="btn btn-primary" type="button">
+          ✅ Mirkaneessi & Seeni
+        </button>
+        <button id="back-btn" class="btn btn-secondary" type="button">
+          ⬅️ Duubatti Deebi'i
+        </button>
+      </div>
     </div>
 
-    <div id="step-verify" class="hidden">
-      <label for="otp-input">Koodii Dijitii 6 Galchi</label>
-      <input id="otp-input" type="text" inputmode="numeric" maxlength="6" placeholder="123456" />
-      <div id="otp-timer" class="meta"></div>
+    <!-- Fuula keessa SM Social erga OTP mirkanaa'ee booda -->
+    <section id="sm-app-panel" class="hidden" aria-live="polite">
+      <div class="app-header">
+        <div>
+          <h2 style="margin:0 0 4px;font-size:18px;">SM Social Feed</h2>
+          <div id="verified-user-meta" class="meta" style="margin:0;"></div>
+        </div>
+        <span class="badge">Mirkanaa'e</span>
+      </div>
 
-      <button id="verify-otp-btn" class="btn btn-primary" type="button">
-        ✅ Mirkaneessi & Seeni
+      <div class="post-box">
+        <strong>Nagaan dhuftan gara SM Social!</strong>
+        <p style="margin:8px 0 0;color:var(--muted);font-size:14px;">
+          Herregni kee mirkanaa'eera. Fuula addaa (fkn <code>feed.html</code>) yoo qabaatte,
+          <code>REDIRECT_AFTER_LOGIN_URL</code> keessatti teessoo isaa galchuun kallattiin achi geessuu dandeessa.
+        </p>
+      </div>
+
+      <button id="logout-btn" class="btn btn-secondary" type="button">
+        🚪 Ba'i (Logout)
       </button>
-      <button id="back-btn" class="btn btn-secondary" type="button">
-        ⬅️ Duubatti Deebi'i
-      </button>
-    </div>
+    </section>
   </main>
 
   <script>
     const SMS_WORKER_URL = "https://fragrant-king-fb88.nanbonfikadu4.workers.dev/send-otp";
     const EMAIL_WORKER_URL = "https://fragrant-king-fb88.nanbonfikadu4.workers.dev/send-email-otp";
+    // Yoo fuula biraa (fkn "./feed.html") qabaatte maqaa isaa asitti galchi; yoo hin qabaanne "" dhiisi
+    const REDIRECT_AFTER_LOGIN_URL = "";
     const OTP_TTL_MS = 3 * 60 * 1000;
-    const ALLOW_DEV_OTP_LOG = false; // Yeroo qorannoo qofa true godhi
+    const AUTH_STORAGE_KEY = "sm_auth_verified";
 
     let channel = "sms";
     let pendingOtp = null;
     let countdownInterval = null;
+
+    const authPanel = document.getElementById("auth-panel");
+    const appPanel = document.getElementById("sm-app-panel");
+    const verifiedMetaEl = document.getElementById("verified-user-meta");
+    const logoutBtn = document.getElementById("logout-btn");
 
     const tabSms = document.getElementById("tab-sms");
     const tabEmail = document.getElementById("tab-email");
@@ -203,6 +258,29 @@
       tabEmail.classList.toggle("active", channel === "email");
       phoneGroup.classList.toggle("hidden", channel !== "sms");
       emailGroup.classList.toggle("hidden", channel !== "email");
+    }
+
+    function showAppSession(session) {
+      if (REDIRECT_AFTER_LOGIN_URL) {
+        window.location.replace(REDIRECT_AFTER_LOGIN_URL);
+        return;
+      }
+      authPanel.classList.add("hidden");
+      appPanel.classList.remove("hidden");
+      verifiedMetaEl.textContent = `${session.channel.toUpperCase()}: ${session.target}`;
+    }
+
+    function checkExistingSession() {
+      try {
+        const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+        if (!raw) return;
+        const session = JSON.parse(raw);
+        if (session && session.target && session.verifiedAt) {
+          showAppSession(session);
+        }
+      } catch {
+        localStorage.removeItem(AUTH_STORAGE_KEY);
+      }
     }
 
     async function sendPhoneOtpViaWorker(phoneVal, code) {
@@ -278,7 +356,6 @@
 
       try {
         await sendEmailOtpViaWorker(emailVal, code);
-        if (ALLOW_DEV_OTP_LOG) console.log("[DEV EMAIL OTP]", emailVal, code);
         pendingOtp = { channel: "email", target: emailVal, code, expiresAt };
         stepRequest.classList.add("hidden");
         stepVerify.classList.remove("hidden");
@@ -290,7 +367,7 @@
         pendingOtp = null;
         setStatus(
           "err",
-          `❌ Email OTP hin ergamne: <strong>${err.message}</strong>. Cloudflare Worker irratti <code>/send-email-otp</code> hin hojjetu ykn hin qophoofne.`
+          `❌ Email OTP hin ergamne: <strong>${err.message}</strong>. Cloudflare Worker irratti <code>/send-email-otp</code> mirkaneeffadhu.`
         );
       } finally {
         sendBtn.disabled = false;
@@ -313,12 +390,14 @@
       }
 
       clearInterval(countdownInterval);
-      localStorage.setItem("sm_auth_verified", JSON.stringify({
+      const session = {
         channel: pendingOtp.channel,
         target: pendingOtp.target,
         verifiedAt: Date.now()
-      }));
-      setStatus("ok", `🎉 Mirkanaa'eera! Nagaan dhuftan gara <strong>SM Social</strong>.`);
+      };
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(session));
+      pendingOtp = null;
+      showAppSession(session);
     }
 
     tabSms.addEventListener("click", () => switchChannel("sms"));
@@ -331,6 +410,17 @@
       stepRequest.classList.remove("hidden");
       clearStatus();
     });
+    logoutBtn.addEventListener("click", () => {
+      localStorage.removeItem(AUTH_STORAGE_KEY);
+      appPanel.classList.add("hidden");
+      authPanel.classList.remove("hidden");
+      stepVerify.classList.add("hidden");
+      stepRequest.classList.remove("hidden");
+      otpInput.value = "";
+      clearStatus();
+    });
+
+    checkExistingSession();
   </script>
 </body>
 </html>
