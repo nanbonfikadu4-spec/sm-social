@@ -3,2625 +3,395 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SM — Social Media</title>
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#2563eb" />
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <title>SM Social — Mirkaneessa OTP</title>
   <style>
     :root {
-      --bg: #f4f6fb;
-      --surface: #ffffff;
-      --surface-2: #eef2f9;
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --primary: #1d6ef5;
+      --primary-hover: #1558c8;
       --text: #0f172a;
-      --muted: #52607a;
-      --border: #dce3f0;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --accent: #0ea5e9;
-      --danger: #e11d48;
-      --success: #059669;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-      --radius: 16px;
-    }
-
-    body.dark {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #273549;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --accent: #38bdf8;
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --muted: #475569;
+      --border: #cbd5e1;
+      --ok-bg: #ecfdf5;
+      --ok-text: #065f46;
+      --err-bg: #fef2f2;
+      --err-text: #991b1b;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
     }
 
     body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
       background: var(--bg);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       color: var(--text);
-      line-height: 1.5;
-      transition: background 0.25s ease, color 0.25s ease;
     }
 
-    /* Auth / Login Screen */
-    .auth-overlay {
-      position: fixed;
-      inset: 0;
-      background: var(--bg);
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      overflow-y: auto;
-    }
-
-    .auth-overlay.hidden {
-      display: none;
-    }
-
-    .auth-card {
+    .card {
       width: 100%;
-      max-width: 455px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: var(--surface-2);
-      padding: 4px;
-      border-radius: 12px;
-      margin: 14px 0;
-    }
-
-    .auth-tabs button {
-      border: none;
-      background: transparent;
-      padding: 8px;
-      border-radius: 9px;
-    }
-
-    .auth-tabs button.active {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .channel-choice-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .channel-choice-row button.active {
-      border-color: var(--primary);
-      background: rgba(37, 99, 235, 0.12);
-      color: var(--primary);
-    }
-
-    .otp-hint {
-      background: rgba(14, 165, 233, 0.14);
-      border: 1px dashed var(--accent);
-      color: var(--text);
-      padding: 10px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      margin-bottom: 12px;
-      line-height: 1.45;
-    }
-
-    .otp-timer-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      margin-bottom: 10px;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .otp-timer-bar.expired {
-      border-color: var(--danger);
-      color: var(--danger);
-    }
-
-    /* Top Bar */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(10px);
-    }
-
-    .topbar {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      max-width: 440px;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.25rem;
-      letter-spacing: 0.4px;
+      gap: 12px;
+      margin-bottom: 6px;
     }
 
-    .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--primary);
       color: #fff;
+      font-weight: 800;
       display: grid;
       place-items: center;
-      font-weight: 900;
-      flex-shrink: 0;
+      font-size: 16px;
     }
 
-    .top-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+    h1 {
+      margin: 0;
+      font-size: 20px;
     }
 
-    .lang-group {
-      display: inline-flex;
-      background: var(--surface-2);
-      padding: 3px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    .lang-btn {
-      border: none;
-      background: transparent;
+    .subtitle {
+      margin: 0 0 20px;
       color: var(--muted);
-      padding: 5px 10px;
+      font-size: 14px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #eef2f7;
+      padding: 5px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      padding: 10px;
       border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    .lang-btn.active {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    button {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 11px;
       font-weight: 600;
-      font-size: 0.9rem;
       cursor: pointer;
-      transition: all 0.18s ease;
+      color: var(--muted);
     }
 
-    button:hover {
-      border-color: var(--primary);
-    }
-
-    button.primary {
+    .tab-btn.active {
       background: var(--primary);
-      border-color: var(--primary);
       color: #fff;
     }
 
-    button.primary:hover {
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px 14px;
+      border: 0;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
       background: var(--primary-hover);
     }
 
-    button.speaking {
-      background: var(--danger);
-      border-color: var(--danger);
-      color: #fff;
-      animation: pulse 1.2s infinite;
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
     }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.72; }
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
-    /* Navigation Tabs */
-    .nav-bar {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 16px 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      overflow-x: auto;
-    }
-
-    .nav-tab {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      padding: 8px 14px;
-      border-radius: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .nav-tab.active {
-      background: var(--surface-2);
-      color: var(--primary);
-      border-color: var(--border);
-    }
-
-    .badge {
-      background: var(--danger);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 999px;
-    }
-
-    /* More Menu */
-    .more-menu-wrap {
-      position: relative;
-      display: inline-block;
-    }
-
-    .more-dropdown {
+    .status {
       display: none;
-      position: absolute;
-      right: 0;
-      top: 44px;
-      min-width: 220px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: var(--shadow);
-      padding: 6px;
-      z-index: 55;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .more-dropdown.open {
-      display: flex;
-    }
-
-    .more-dropdown button {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: none;
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-weight: 600;
-    }
-
-    .more-dropdown button:hover {
-      background: var(--surface-2);
-    }
-
-    /* Main Container */
-    main {
-      max-width: 1180px;
-      margin: 18px auto 48px;
-      padding: 0 16px;
-    }
-
-    .page {
-      display: none;
-    }
-
-    .page.active {
-      display: block;
-    }
-
-    .grid-layout {
-      display: grid;
-      grid-template-columns: 1.65fr 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 860px) {
-      .grid-layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-    }
-
-    .ai-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: linear-gradient(120deg, rgba(37, 99, 235, 0.12), rgba(14, 165, 233, 0.12));
-      border: 1px solid rgba(37, 99, 235, 0.25);
-      border-radius: 14px;
       padding: 12px 14px;
-      margin-bottom: 16px;
-      font-size: 0.92rem;
-    }
-
-    /* Histories Tray */
-    .histories-tray {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-    }
-
-    .story-item {
-      min-width: 82px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .story-ring {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      padding: 3px;
-      background: linear-gradient(135deg, #2563eb, #0ea5e9, #ec4899);
-      display: grid;
-      place-items: center;
-    }
-
-    .story-ring.seen {
-      background: var(--border);
-    }
-
-    .story-ring.add-ring {
-      background: var(--surface-2);
-      border: 2px dashed var(--primary);
-    }
-
-    .story-avatar {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: var(--surface);
-      color: var(--text);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 1.05rem;
-      overflow: hidden;
-    }
-
-    .story-name {
-      font-size: 0.78rem;
-      font-weight: 600;
-      max-width: 82px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Composer & Forms */
-    textarea, input[type="text"], input[type="email"], input[type="password"], input[type="tel"], select {
-      width: 100%;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.95rem;
-      outline: none;
-    }
-
-    textarea:focus, input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus, input[type="tel"]:focus, select:focus {
-      border-color: var(--primary);
-    }
-
-    textarea {
-      min-height: 82px;
-      resize: vertical;
-    }
-
-    .composer-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
-
-    .left-tools {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* Posts */
-    .post-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .author-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 0.84rem;
-    }
-
-    .post-body {
-      margin: 10px 0;
-      font-size: 0.98rem;
-      white-space: pre-line;
-    }
-
-    .post-img {
-      width: 100%;
-      max-height: 360px;
-      object-fit: cover;
-      border-radius: 12px;
-      margin-top: 8px;
-      border: 1px solid var(--border);
-    }
-
-    .post-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-    }
-
-    .comments-box {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .comment-item {
-      background: var(--surface-2);
-      padding: 8px 11px;
       border-radius: 10px;
-      margin-bottom: 7px;
-      font-size: 0.88rem;
+      font-size: 14px;
+      line-height: 1.45;
+      margin-bottom: 14px;
     }
 
-    .comment-form {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    /* Friends, Video, Notifications */
-    .friend-row, .notif-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 12px;
-      background: var(--surface-2);
-      border-radius: 12px;
-      margin-bottom: 10px;
-    }
-
-    .video-card-box {
-      background: #0f172a;
-      color: #fff;
-      border-radius: 14px;
-      padding: 36px 20px;
-      text-align: center;
-      margin: 10px 0;
-      font-size: 1.05rem;
-    }
-
-    /* Chat */
-    .chat-layout {
-      display: grid;
-      grid-template-columns: 270px 1fr;
-      gap: 16px;
-      min-height: 460px;
-    }
-
-    @media (max-width: 720px) {
-      .chat-layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .contact-item {
-      padding: 10px 12px;
-      border-radius: 12px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-      border: 1px solid transparent;
-    }
-
-    .contact-item.active {
-      background: var(--surface-2);
-      border-color: var(--primary);
-    }
-
-    .chat-messages {
-      max-height: 330px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 8px 0;
-    }
-
-    .msg {
-      max-width: 78%;
-      padding: 10px 13px;
-      border-radius: 14px;
-      font-size: 0.92rem;
-    }
-
-    .msg.me {
-      align-self: flex-end;
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .msg.them {
-      align-self: flex-start;
-      background: var(--surface-2);
-      color: var(--text);
-    }
-
-    .msg-meta {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 4px;
-      font-size: 0.75rem;
-      opacity: 0.85;
-    }
-
-    /* Profile & Settings */
-    .cover-banner {
-      height: 130px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #2563eb, #0ea5e9, #10b981);
-      margin-bottom: -42px;
-      position: relative;
-    }
-
-    .profile-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 0 12px;
-    }
-
-    .profile-avatar {
-      width: 84px;
-      height: 84px;
-      border-radius: 50%;
-      border: 4px solid var(--surface);
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 1.8rem;
-      font-weight: 800;
-      overflow: hidden;
-    }
-
-    .profile-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .stats-row {
-      display: flex;
-      gap: 18px;
-      margin-top: 14px;
-      flex-wrap: wrap;
-    }
-
-    .stat-box {
-      background: var(--surface-2);
-      padding: 10px 14px;
-      border-radius: 12px;
-      min-width: 110px;
-    }
-
-    .setting-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .setting-row:last-child {
-      border-bottom: none;
-    }
-
-    /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.72);
-      display: none;
-      place-items: center;
-      z-index: 60;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: grid;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 490px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-    }
-
-    .story-progress {
-      height: 4px;
-      background: var(--surface-2);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 12px;
-    }
-
-    .story-progress > div {
-      height: 100%;
-      width: 0%;
-      background: var(--primary);
-      transition: width 0.1s linear;
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-group label {
+    .status.ok {
       display: block;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 5px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
     }
 
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--text);
-      color: var(--bg);
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      z-index: 120;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: all 0.2s ease;
-      pointer-events: none;
+    .status.err {
+      display: block;
+      background: var(--err-bg);
+      color: var(--err-text);
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
+    .hidden {
+      display: none;
+    }
+
+    .meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: -6px;
+      margin-bottom: 12px;
     }
   </style>
 </head>
 <body>
-  <!-- AUTH SCREEN: EMAIL OR PHONE CHOICE + 6-DIGIT CODE (3-MIN EXPIRY) -->
-  <div class="auth-overlay" id="auth-overlay">
-    <div class="auth-card">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-        <div class="brand-badge">SM</div>
-        <div>
-          <h2 style="font-size:1.25rem;">SM Social — Seensa</h2>
-          <div class="muted" style="font-size:0.8rem;">Email ykn Phone Number • Koodiin Daqiiqaa 3 Keessatti Expire Ta'a</div>
-        </div>
+  <main class="card">
+    <div class="brand">
+      <div class="logo">SM</div>
+      <h1>SM Social — Mirkaneessa</h1>
+    </div>
+    <p class="subtitle">Nageenyaaf koodii mirkaneessaa SMS (daqiiqaa 3) fayyadama.</p>
+
+    <div class="tabs" role="tablist">
+      <button id="tab-sms" class="tab-btn active" type="button">📱 Lakkoofsa Bilbilaa (SMS)</button>
+      <button id="tab-email" class="tab-btn" type="button">✉️ Email</button>
+    </div>
+
+    <div id="auth-status-box" class="status" aria-live="polite"></div>
+
+    <!-- Step 1: Request OTP -->
+    <div id="step-request">
+      <div id="phone-group">
+        <label for="phone-input">Lakkoofsa Bilbilaa</label>
+        <input id="phone-input" type="tel" value="+251917156128" placeholder="+251917156128" />
       </div>
 
-      <div class="auth-tabs">
-        <button id="auth-tab-register" class="active" onclick="switchAuthTab('register')">📝 Galmaa'i (Register)</button>
-        <button id="auth-tab-login" onclick="switchAuthTab('login')">🔑 Seeni (Login)</button>
+      <div id="email-group" class="hidden">
+        <label for="email-input">Teessoo Email</label>
+        <input id="email-input" type="email" placeholder="name@example.com" />
       </div>
 
-      <div class="form-group" id="auth-name-group">
-        <label>Maqaa Guutuu</label>
-        <input type="text" id="auth-name-input" placeholder="Fkn: Tola Fikadu" />
-      </div>
-
-      <div class="form-group">
-        <label>Karaa Koodiin Mirkaneessaa Itti Ergamu Filadhu</label>
-        <div class="channel-choice-row">
-          <button type="button" id="channel-email-btn" class="active" onclick="setVerificationChannel('email')">📧 Email</button>
-          <button type="button" id="channel-phone-btn" onclick="setVerificationChannel('phone')">📱 Phone Number</button>
-        </div>
-      </div>
-
-      <div class="form-group" id="auth-email-group">
-        <label>Teessoo Email</label>
-        <input type="email" id="auth-email-input" placeholder="maqaa@gmail.com" />
-      </div>
-
-      <div class="form-group" id="auth-phone-group" style="display:none;">
-        <label>Lakkoofsa Bilbilaa (+251...)</label>
-        <input type="tel" id="auth-phone-input" placeholder="+2519..." />
-      </div>
-
-      <div class="form-group">
-        <label>Jecha Darbii (Password — yoo xiqqaate 6)</label>
-        <input type="password" id="auth-password-input" placeholder="••••••••" />
-      </div>
-
-      <button type="button" style="width:100%;margin-bottom:10px;" onclick="sendVerificationCode()" id="btn-send-otp">
+      <button id="send-otp-btn" class="btn btn-primary" type="button">
         📩 Koodii Mirkaneessaa (Dijitii 6) Ergi
       </button>
+    </div>
 
-      <div class="otp-timer-bar" id="otp-timer-bar" style="display:none;">
-        <span>⏳ Yeroo Koodiin Hojjetu (Daqiiqaa 3):</span>
-        <span id="otp-countdown-text">03:00</span>
-      </div>
+    <!-- Step 2: Confirm OTP -->
+    <div id="step-verify" class="hidden">
+      <label for="otp-input">Koodii Dijitii 6 Galchi</label>
+      <input id="otp-input" type="text" inputmode="numeric" maxlength="6" placeholder="123456" />
+      <div id="otp-timer" class="meta"></div>
 
-      <div class="otp-hint" id="auth-status-box">
-        <strong>Email</strong> ykn <strong>Phone Number</strong> filadhuutii <strong>Koodii Mirkaneessaa (Dijitii 6) Ergi</strong> cuqaasi. Koodiin ergame <strong>daqiiqaa 3</strong> qofaaf hojjeta.
-      </div>
-
-      <div class="form-group" id="auth-otp-group" style="display:none;">
-        <label>Verification Code (Koodii Dijitii 6 Galchi)</label>
-        <input type="text" id="auth-otp-input" maxlength="6" placeholder="123456" style="text-align:center;font-size:1.2rem;letter-spacing:5px;font-weight:800;" />
-      </div>
-
-      <button class="primary" style="width:100%;" onclick="verifyOtpAndCompleteAuth()" id="auth-submit-btn">
-        ✅ Koodii Mirkaneessi & Seeni
+      <button id="verify-otp-btn" class="btn btn-primary" type="button">
+        ✅ Mirkaneessi & Seeni
+      </button>
+      <button id="back-btn" class="btn btn-secondary" type="button">
+        ⬅️ Duubatti Deebi'i
       </button>
     </div>
-  </div>
-
-  <header>
-    <div class="topbar">
-      <div class="brand">
-        <div class="brand-badge">SM</div>
-        <div>
-          <div>SM Social</div>
-          <div class="muted" id="t-tagline" style="font-size:0.75rem;font-weight:600;">Hawaasa Ammayyaa • AI & Sagalee</div>
-        </div>
-      </div>
-
-      <div class="top-controls">
-        <div class="lang-group" aria-label="Language Switcher">
-          <button class="lang-btn active" data-lang="om" onclick="setLanguage('om')">OM</button>
-          <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
-          <button class="lang-btn" data-lang="am" onclick="setLanguage('am')">አማ</button>
-        </div>
-        <button id="theme-btn" onclick="toggleTheme()">🌙 Dark</button>
-      </div>
-    </div>
-
-    <nav class="nav-bar">
-      <button class="nav-tab active" data-page="feed" onclick="switchPage('feed')" id="nav-feed">🏠 Fuula Duraa</button>
-      <button class="nav-tab" data-page="friends" onclick="switchPage('friends')" id="nav-friends">👥 Hiriyoota</button>
-      <button class="nav-tab" data-page="video" onclick="switchPage('video')" id="nav-video">🎥 Viidiyoo</button>
-      <button class="nav-tab" data-page="live" onclick="switchPage('live')" id="nav-live">📡 Live</button>
-      <button class="nav-tab" data-page="chat" onclick="switchPage('chat')" id="nav-chat">💬 Ergaa</button>
-      <button class="nav-tab" data-page="notifications" onclick="switchPage('notifications')" id="nav-notif">🔔 Beeksisa <span class="badge" id="notif-badge">2</span></button>
-      <button class="nav-tab" data-page="profile" onclick="switchPage('profile')" id="nav-profile">👤 Piroofayilii</button>
-      <button class="nav-tab" data-page="settings" onclick="switchPage('settings')" id="nav-settings">⚙️ Qindaa'ina</button>
-      <button class="nav-tab" onclick="openSearchModal()" id="nav-search" title="Barbaadi">🔍</button>
-      <div class="more-menu-wrap">
-        <button class="nav-tab" onclick="toggleMoreMenu()" id="nav-more" title="Dabalata">⋮</button>
-        <div class="more-dropdown" id="more-dropdown">
-          <button onclick="switchPage('saved'); toggleMoreMenu()">🔖 Kan Olka'ame (Saved)</button>
-          <button onclick="toggleTheme(); toggleMoreMenu()">🌙 Bifa Jijjiiri</button>
-          <button onclick="showToast('Gargaarsi qophiidha!'); toggleMoreMenu()">❓ Gargaarsa</button>
-          <button onclick="logoutSM(); toggleMoreMenu()" style="color:var(--danger);">🚪 Ba'i (Log Out)</button>
-        </div>
-      </div>
-    </nav>
-  </header>
-
-  <main>
-    <!-- PAGE 1: FEED -->
-    <section class="page active" id="page-feed">
-      <div class="ai-banner">
-        <span id="ai-status-text">✨ AI Hiiki & Sagalee (Text-to-Speech) qophiidha • Afaan: Afaan Oromoo</span>
-        <span class="muted" id="speech-rate-badge">1.0x</span>
-      </div>
-
-      <!-- Histories Tray -->
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <strong id="t-histories-title">Histories Hawaasaa</strong>
-          <span class="muted" id="t-histories-hint">Cuqaasii ilaali, like godhi, ykn dhaggeeffadhu</span>
-        </div>
-        <div class="histories-tray" id="histories-tray"></div>
-      </div>
-
-      <div class="grid-layout">
-        <div>
-          <!-- Post Composer -->
-          <div class="card">
-            <textarea id="post-input" placeholder="Yaada kee hawaasaaf qoodi..."></textarea>
-            <div id="post-img-preview-wrap" style="display:none;margin-top:8px;">
-              <img id="post-img-preview" class="post-img" alt="Preview" />
-            </div>
-            <div class="composer-actions">
-              <div class="left-tools">
-                <label style="cursor:pointer;">
-                  <input type="file" id="post-img-input" accept="image/*" style="display:none;" onchange="handlePostImage(event)" />
-                  <span style="display:inline-block;background:var(--surface-2);border:1px solid var(--border);padding:8px 12px;border-radius:11px;font-weight:600;font-size:0.88rem;" id="t-add-photo">🖼️ Suuraa</span>
-                </label>
-                <button type="button" onclick="simulateVoiceToText()" id="t-voice-input">🎙️ AI Sagalee</button>
-              </div>
-              <button type="button" class="primary" onclick="createPost()" id="t-publish">Maxxansi</button>
-            </div>
-          </div>
-
-          <!-- Posts Feed -->
-          <div id="posts-list"></div>
-        </div>
-
-        <!-- Side Panel -->
-        <div>
-          <div class="card">
-            <h3 style="margin-bottom:8px;">Maaltu SM Adda Godha?</h3>
-            <p class="muted">
-              Afaan filatameen barreeffama gara sagaleetti (TTS) jijjiiruun namoota dubbisuu hin dandeenye gargaara, hiikkaa AI, Live, call, fi chat nageenya qabu dhiyeessa.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 2: FRIENDS -->
-    <section class="page" id="page-friends">
-      <div class="card">
-        <h2 style="margin-bottom:10px;">👥 Hiriyoota & Yaada Hiriyummaa (Add Friend)</h2>
-        <div id="friends-list"></div>
-      </div>
-    </section>
-
-    <!-- PAGE 3: VIDEO -->
-    <section class="page" id="page-video">
-      <div class="card">
-        <h2 style="margin-bottom:10px;">🎥 Viidiyoowwan Hawaasaa (SM Video)</h2>
-        <div class="card" style="margin-bottom:12px;">
-          <strong>Bonaa Gemechu</strong> <span class="muted">• Daqiiqaa 15 dura</span>
-          <div class="video-card-box">▶️ Viidiyoo: Akkaataa teeknooloojii AI Afaan Oromootti itti fayyadaman</div>
-          <div class="post-actions">
-            <button onclick="showToast('Viidiyoon jaallatameera!')">👍 Like (42)</button>
-            <button onclick="showToast('Viidiyoon qoodameera!')">↗️ Share</button>
-          </div>
-        </div>
-        <div class="card">
-          <strong>Caaltuu Tolosa</strong> <span class="muted">• Sa'aatii 2 dura</span>
-          <div class="video-card-box">▶️ Viidiyoo: Odeeffannoo hawaasaa fi barnoota gabaabaa</div>
-          <div class="post-actions">
-            <button onclick="showToast('Viidiyoon jaallatameera!')">👍 Like (65)</button>
-            <button onclick="showToast('Viidiyoon qoodameera!')">↗️ Share</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 4: LIVE -->
-    <section class="page" id="page-live">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
-          <div>
-            <h2>📡 SM Live (Tamsaasa Kallattii)</h2>
-            <div class="muted">Hawaasa waliin kallattiin wal qunnami, mari'adhu, fi yaada qoodi</div>
-          </div>
-          <button class="primary" onclick="toggleLiveStream()" id="btn-go-live">🔴 Start Live</button>
-        </div>
-
-        <div class="video-card-box" id="live-stage">
-          <div style="display:inline-block;background:#e11d48;color:#fff;padding:4px 10px;border-radius:999px;font-size:0.78rem;font-weight:800;margin-bottom:10px;">● LIVE NOW</div>
-          <div id="live-host-title" style="font-size:1.15rem;font-weight:700;">Caaltuu Tolosa — Marii Teeknooloojii & Hawaasaa</div>
-          <div class="muted" style="color:#cbd5e1;margin-top:6px;" id="live-viewers-count">👁️ 128 namoota ilaalaa jiran</div>
-        </div>
-
-        <div class="post-actions">
-          <button onclick="sendLiveReaction('❤️')" id="live-like-btn">❤️ 54</button>
-          <button onclick="showToast('Live link koppii ta\'eera!')">🔗 Share Live</button>
-        </div>
-
-        <div class="comments-box">
-          <strong style="display:block;margin-bottom:8px;">💬 Yaada Live</strong>
-          <div id="live-comments-list">
-            <div class="comment-item"><strong>Bonaa:</strong> Tamsaasa baay'ee gaarii dha, itti fufaa!</div>
-            <div class="comment-item"><strong>Lelisee:</strong> Akkam bultan hawaasa SM!</div>
-          </div>
-          <div class="comment-form">
-            <input type="text" id="live-comment-input" placeholder="Yaada live irratti barreessi..." onkeydown="if(event.key==='Enter') addLiveComment()" />
-            <button class="primary" onclick="addLiveComment()">Ergi</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 5: CHAT -->
-    <section class="page" id="page-chat">
-      <div class="card">
-        <div class="chat-layout">
-          <div style="border-right:1px solid var(--border);padding-right:12px;">
-            <strong style="display:block;margin-bottom:10px;">Haasaa Dhuunfaa</strong>
-            <div id="contacts-list"></div>
-          </div>
-          <div style="display:flex;flex-direction:column;justify-content:space-between;">
-            <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--border);">
-                <div>
-                  <strong id="chat-active-name">Caaltuu Tolosa</strong>
-                  <div class="muted">🔒 End-to-End Protected • Sagalee ni dubbisa</div>
-                </div>
-                <div style="display:flex;gap:8px;">
-                  <button onclick="startCall('voice')" id="btn-voice-call">📞 Voice Call</button>
-                  <button class="primary" onclick="startCall('video')" id="btn-video-call">📹 Video Call</button>
-                </div>
-              </div>
-              <div class="chat-messages" id="chat-messages"></div>
-            </div>
-            <div style="display:flex;gap:8px;margin-top:10px;">
-              <input type="text" id="chat-input" placeholder="Ergaa barreessi..." onkeydown="if(event.key==='Enter') sendChatMessage()" />
-              <button class="primary" onclick="sendChatMessage()" id="t-send">Ergi</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 6: NOTIFICATIONS -->
-    <section class="page" id="page-notifications">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <h2>🔔 Beeksisa (Notifications)</h2>
-          <button onclick="markAllNotifsRead()">Hunda Dubbisi</button>
-        </div>
-        <div id="notifications-list"></div>
-      </div>
-    </section>
-
-    <!-- PAGE 7: PROFILE -->
-    <section class="page" id="page-profile">
-      <div class="card">
-        <div class="cover-banner" id="profile-cover"></div>
-        <div class="profile-top">
-          <div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;">
-            <div class="profile-avatar" id="profile-avatar-el">N</div>
-            <div style="padding-top:46px;">
-              <h2 id="profile-name-el">Nanbon Fayyisaa</h2>
-              <div class="muted" id="profile-handle-el">@nanbon_sm • Adama, Ethiopia</div>
-            </div>
-          </div>
-          <div style="display:flex;gap:8px;margin-top:10px;">
-            <button onclick="openEditProfileModal()" id="t-edit-profile">✏️ Piroofayilii Gulaali</button>
-            <button onclick="switchPage('settings')" id="t-go-settings">⚙️ Qindaa'ina</button>
-          </div>
-        </div>
-
-        <p id="profile-bio-el" style="margin-top:14px;">Hawaasa keenyaaf appilikeeshinii salphaa, ammayyaa fi hunda hammataa ijaaraa jira.</p>
-
-        <div class="stats-row">
-          <div class="stat-box">
-            <strong id="stat-posts">0</strong>
-            <div class="muted">Maxxansawwan</div>
-          </div>
-          <div class="stat-box">
-            <strong id="stat-stories">0</strong>
-            <div class="muted">Histories</div>
-          </div>
-          <div class="stat-box">
-            <strong>248</strong>
-            <div class="muted">Hordoftoota</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div style="display:flex;gap:8px;margin-bottom:14px;">
-          <button id="subtab-posts" class="primary" onclick="setProfileSubtab('posts')">Maxxansawwan Koo</button>
-          <button id="subtab-stories" onclick="setProfileSubtab('stories')">Histories Koo</button>
-        </div>
-        <div id="profile-content-list"></div>
-      </div>
-    </section>
-
-    <!-- PAGE 8: SETTINGS -->
-    <section class="page" id="page-settings">
-      <div class="card">
-        <h2 style="margin-bottom:6px;">Qindaa'ina Appilikeeshinii (Settings)</h2>
-        <p class="muted">Afaan, sagalee dubbisuu, bifa, nageenya fi beeksisa ofii keetiif qindeessi.</p>
-
-        <div class="setting-row">
-          <div>
-            <strong>Afaan Appilikeeshinii & AI</strong>
-            <div class="muted">Afaan hiikkaa fi sagalee dubbisuu filadhu</div>
-          </div>
-          <select id="settings-lang-select" style="width:auto;" onchange="setLanguage(this.value)">
-            <option value="om">Afaan Oromoo (OM)</option>
-            <option value="en">English (EN)</option>
-            <option value="am">አማርኛ (አማ)</option>
-          </select>
-        </div>
-
-        <div class="setting-row">
-          <div>
-            <strong>Saffisa Sagalee Dubbisuu (Read-Aloud Speed)</strong>
-            <div class="muted">Namoota dubbisuu hin dandeenyeef saffisa mijataa filadhu</div>
-          </div>
-          <select id="settings-speed-select" style="width:auto;" onchange="updateSpeechRate(this.value)">
-            <option value="0.8">0.8x (Suuta)</option>
-            <option value="1" selected>1.0x (Idilee)</option>
-            <option value="1.25">1.25x (Ariifataa)</option>
-          </select>
-        </div>
-
-        <div class="setting-row">
-          <div>
-            <strong>Bifa Dukkanaa (Dark Mode)</strong>
-            <div class="muted">Ijaaf mijataa fi battery qusata</div>
-          </div>
-          <button onclick="toggleTheme()">Jijjiiri</button>
-        </div>
-
-        <div class="setting-row">
-          <div>
-            <strong>Data Saver Mode</strong>
-            <div class="muted">Data interneetii qusachuuf gargaara</div>
-          </div>
-          <input type="checkbox" id="setting-datasaver" onchange="toggleSetting('dataSaver', this.checked)" />
-        </div>
-
-        <div class="setting-row">
-          <div>
-            <strong>Piroofayilii Dhuunfaa (Private Account)</strong>
-            <div class="muted">Maxxansa kee namoota hordofan qofaaf daangessi</div>
-          </div>
-          <input type="checkbox" id="setting-private" onchange="toggleSetting('privateAccount', this.checked)" />
-        </div>
-
-        <div class="setting-row">
-          <div>
-            <strong>Beeksisa Ergaa & Like</strong>
-            <div class="muted">Yeroo ergaan ykn like dhufu beeksisa argadhu</div>
-          </div>
-          <input type="checkbox" id="setting-notif" checked onchange="toggleSetting('notifications', this.checked)" />
-        </div>
-
-        <div class="setting-row">
-          <div>
-            <strong>Deebii Jalqabaa (Reset Demo Data)</strong>
-            <div class="muted">Odeeffannoo browser keessa jiru haaromsi</div>
-          </div>
-          <button onclick="resetDemoData()" style="border-color:var(--danger);color:var(--danger);">Haaromsi</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 9: SAVED -->
-    <section class="page" id="page-saved">
-      <div class="card">
-        <h2 style="margin-bottom:8px;">🔖 Kan Olka'ame (Saved Posts)</h2>
-        <p class="muted">Maxxansawwan yeroo biraa ilaaluuf olkaa'atte asitti mul'atu.</p>
-      </div>
-    </section>
   </main>
 
-  <!-- ADD HISTORY MODAL -->
-  <div class="modal-backdrop" id="add-story-modal">
-    <div class="modal-card">
-      <h3 style="margin-bottom:10px;">History Haaraa Dabaladhu</h3>
-      <div class="form-group">
-        <label>Barreeffama History</label>
-        <textarea id="story-text-input" placeholder="Yaada gabaabaa har'aa barreessi..."></textarea>
-      </div>
-      <div class="form-group">
-        <label>Suuraa History (Filannoo)</label>
-        <input type="file" id="story-img-input" accept="image/*" />
-      </div>
-      <div style="display:flex;justify-content:flex-end;gap:8px;">
-        <button onclick="closeModal('add-story-modal')">Dhiisi</button>
-        <button class="primary" onclick="createStory()">Maxxansi</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- VIEW HISTORY MODAL -->
-  <div class="modal-backdrop" id="view-story-modal">
-    <div class="modal-card">
-      <div class="story-progress"><div id="story-progress-bar"></div></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <div class="avatar" id="viewer-story-avatar">A</div>
-          <div>
-            <strong id="viewer-story-author">Author</strong>
-            <div class="muted" id="viewer-story-time" style="font-size:0.75rem;">Amma</div>
-          </div>
-        </div>
-        <button onclick="closeStoryViewer()">✕</button>
-      </div>
-
-      <p id="viewer-story-text" style="font-size:1.05rem;margin-bottom:10px;"></p>
-      <img id="viewer-story-img" class="post-img" style="display:none;margin-bottom:12px;" alt="Story" />
-
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-        <button onclick="likeCurrentStory()" id="viewer-story-like-btn">❤️ 0</button>
-        <button onclick="listenCurrentStory()" id="viewer-story-listen-btn">🔊 Dhaggeeffadhu</button>
-        <button onclick="toggleStoryPause()" id="viewer-story-pause-btn">⏸️ Dhaabi</button>
-        <button onclick="prevStory()">◀</button>
-        <button onclick="nextStory()">▶</button>
-      </div>
-
-      <div style="display:flex;gap:8px;">
-        <input type="text" id="story-reply-input" placeholder="History kanaaf deebii ergi..." />
-        <button class="primary" onclick="replyToStory()">Ergi</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- EDIT PROFILE MODAL -->
-  <div class="modal-backdrop" id="edit-profile-modal">
-    <div class="modal-card">
-      <h3 style="margin-bottom:12px;">Piroofayilii Gulaali</h3>
-      <div class="form-group">
-        <label>Maqaa Guutuu</label>
-        <input type="text" id="edit-name-input" />
-      </div>
-      <div class="form-group">
-        <label>Username</label>
-        <input type="text" id="edit-handle-input" />
-      </div>
-      <div class="form-group">
-        <label>Ibsa Gabaabaa (Bio)</label>
-        <textarea id="edit-bio-input" style="min-height:68px;"></textarea>
-      </div>
-      <div class="form-group">
-        <label>Suuraa Piroofayilii (Filannoo)</label>
-        <input type="file" id="edit-avatar-input" accept="image/*" />
-      </div>
-      <div style="display:flex;justify-content:flex-end;gap:8px;">
-        <button onclick="closeModal('edit-profile-modal')">Dhiisi</button>
-        <button class="primary" onclick="saveProfileChanges()">Kuusi</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- SEARCH MODAL -->
-  <div class="modal-backdrop" id="search-modal">
-    <div class="modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h3>🔍 Barbaadi (Search SM)</h3>
-        <button onclick="closeModal('search-modal')">✕</button>
-      </div>
-      <input type="text" id="global-search-input" placeholder="Maqaa namaa ykn barreeffama barbaadi..." oninput="runGlobalSearch(this.value)" />
-      <div id="search-results" style="margin-top:12px;max-height:240px;overflow-y:auto;"></div>
-    </div>
-  </div>
-
-  <!-- VOICE / VIDEO CALL MODAL -->
-  <div class="modal-backdrop" id="call-modal">
-    <div class="modal-card" style="text-align:center;">
-      <div class="muted" id="call-type-label">📞 Voice Call</div>
-      <h3 id="call-target-name" style="margin:8px 0 4px;">Caaltuu Tolosa</h3>
-      <div class="muted" id="call-timer" style="margin-bottom:16px;">Wal-qunnamaa jira... (00:00)</div>
-
-      <div class="video-card-box" id="call-visual-box" style="margin-bottom:16px;">
-        <div id="call-avatar-circle" style="width:76px;height:76px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:1.8rem;font-weight:800;margin:0 auto 10px;">C</div>
-        <div id="call-status-note">Bilbilli sagalee / viidiyoo hojjechaa jira</div>
-      </div>
-
-      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-        <button onclick="toggleCallMute()" id="btn-call-mute">🎙️ Mute</button>
-        <button onclick="toggleCallCam()" id="btn-call-cam" style="display:none;">📷 Cam Off</button>
-        <button onclick="endActiveCall()" style="background:var(--danger);border-color:var(--danger);color:#fff;">📵 Cufi (End)</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
-
   <script>
-    const I18N = {
-      om: {
-        tagline: "Hawaasa Ammayyaa • AI & Sagalee",
-        navFeed: "🏠 Fuula Duraa",
-        navFriends: "👥 Hiriyoota",
-        navVideo: "🎥 Viidiyoo",
-        navLive: "📡 Live",
-        navChat: "💬 Ergaa",
-        navNotif: "🔔 Beeksisa",
-        navProfile: "👤 Piroofayilii",
-        navSettings: "⚙️ Qindaa'ina",
-        langLabel: "Afaan Oromoo",
-        aiBanner: "✨ AI Hiiki & Sagalee (Text-to-Speech) qophiidha • Afaan:",
-        historiesTitle: "Histories Hawaasaa",
-        historiesHint: "Cuqaasii ilaali, like godhi, ykn dhaggeeffadhu",
-        addHistory: "History Koo",
-        postPlaceholder: "Yaada kee hawaasaaf qoodi...",
-        addPhoto: "🖼️ Suuraa",
-        voiceInput: "🎙️ AI Sagalee",
-        publish: "Maxxansi",
-        listen: "🔊 Dhaggeeffadhu",
-        stop: "⏹️ Dhaabi",
-        translate: "🌐 AI Hiiki",
-        commentBtn: "💬 Yaada",
-        commentPlaceholder: "Yaada kee barreessi...",
-        send: "Ergi",
-        chatPlaceholder: "Ergaa barreessi...",
-        editProfile: "✏️ Piroofayilii Gulaali",
-        goSettings: "⚙️ Qindaa'ina"
-      },
-      en: {
-        tagline: "Modern Community • AI & Voice",
-        navFeed: "🏠 Home Feed",
-        navFriends: "👥 Friends",
-        navVideo: "🎥 Video",
-        navLive: "📡 Live",
-        navChat: "💬 Messages",
-        navNotif: "🔔 Notifications",
-        navProfile: "👤 Profile",
-        navSettings: "⚙️ Settings",
-        langLabel: "English",
-        aiBanner: "✨ AI Translate & Read-Aloud (TTS) ready • Language:",
-        historiesTitle: "Community Histories",
-        historiesHint: "Tap to view, like, or listen aloud",
-        addHistory: "My History",
-        postPlaceholder: "Share your thoughts with the community...",
-        addPhoto: "🖼️ Photo",
-        voiceInput: "🎙️ AI Voice",
-        publish: "Publish",
-        listen: "🔊 Listen",
-        stop: "⏹️ Stop",
-        translate: "🌐 AI Translate",
-        commentBtn: "💬 Comment",
-        commentPlaceholder: "Write a comment...",
-        send: "Send",
-        chatPlaceholder: "Type a message...",
-        editProfile: "✏️ Edit Profile",
-        goSettings: "⚙️ Settings"
-      },
-      am: {
-        tagline: "ዘመናዊ ማህበረሰብ • AI እና ድምጽ",
-        navFeed: "🏠 መነሻ",
-        navFriends: "👥 ጓደኞች",
-        navVideo: "🎥 ቪዲዮ",
-        navLive: "📡 ላይቭ",
-        navChat: "💬 መልዕክት",
-        navNotif: "🔔 ማሳወቂያ",
-        navProfile: "👤 ፕሮፋይል",
-        navSettings: "⚙️ ቅንብር",
-        langLabel: "አማርኛ",
-        aiBanner: "✨ የAI ትርጉም እና ድምጽ ማንበብ ዝግጁ ነው • ቋንቋ:",
-        historiesTitle: "የማህበረሰብ ታሪኮች (Histories)",
-        historiesHint: "ይመልከቱ፣ ላይክ ያድርጉ ወይም በድምጽ ያዳምጡ",
-        addHistory: "ታሪኬ",
-        postPlaceholder: "ሀሳብዎን ለማህበረሰቡ ያካፍሉ...",
-        addPhoto: "🖼️ ፎቶ",
-        voiceInput: "🎙️ AI ድምጽ",
-        publish: "ለጥፍ",
-        listen: "🔊 አዳምጥ",
-        stop: "⏹️ አቁም",
-        translate: "🌐 AI ተርጉም",
-        commentBtn: "💬 አስተያየት",
-        commentPlaceholder: "አስተያየት ይጻፉ...",
-        send: "ላክ",
-        chatPlaceholder: "መልዕክት ይጻፉ...",
-        editProfile: "✏️ ፕሮፋይል አርም",
-        goSettings: "⚙️ ቅንብር"
-      }
-    };
-
-    const DEFAULT_STATE = {
-      lang: "om",
-      theme: "light",
-      speechRate: 1.0,
-      settings: {
-        dataSaver: false,
-        privateAccount: false,
-        notifications: true
-      },
-      profile: {
-        name: "Nanbon Fayyisaa",
-        handle: "@nanbon_sm • Adama, Ethiopia",
-        bio: "Hawaasa keenyaaf appilikeeshinii salphaa, ammayyaa fi hunda hammataa ijaaraa jira.",
-        avatarData: ""
-      },
-      profileSubtab: "posts",
-      posts: [
-        {
-          id: 1,
-          author: "Caaltuu Tolosa",
-          handle: "@caaltuu",
-          time: "Daqiiqaa 10 dura",
-          text: "Akkam bultan hawaasa SM! Appilikeeshiniin barreeffama sagaleedhaan nuuf dubbisu kun namoota dubbisuu hin dandeenyeef baay'ee gargaara.",
-          translated: "Hello SM community! This app that reads text aloud helps people who cannot read.",
-          showTranslated: false,
-          image: "",
-          likes: 18,
-          liked: false,
-          comments: ["Dhugaa keeti Caaltuu, hawaasa hundaaf mijataadha!"]
-        },
-        {
-          id: 2,
-          author: "Bonaa Gemechu",
-          handle: "@bonaa_tech",
-          time: "Sa'aatii 1 dura",
-          text: "Teeknooloojiin yeroo afaan keenyaafi fedhii hawaasa keenyaa giddugaleeffatu, namni hundi salphaatti wal qunnamuu danda'a.",
-          translated: "When technology centers our language and community needs, everyone can connect easily.",
-          showTranslated: false,
-          image: "",
-          likes: 27,
-          liked: false,
-          comments: []
-        }
-      ],
-      stories: [
-        {
-          id: 101,
-          author: "Caaltuu Tolosa",
-          text: "Ganama gaarii hawaasa SM! Har'a guyyaa gaarii haa ta'uuf.",
-          image: "",
-          time: "Amma",
-          likes: 9,
-          liked: false,
-          seen: false
-        },
-        {
-          id: 102,
-          author: "Bonaa Gemechu",
-          text: "Barreeffama sagaleedhaan dhaggeeffachuun salphaa fi ariifataadha.",
-          image: "",
-          time: "Daqiiqaa 25 dura",
-          likes: 14,
-          liked: false,
-          seen: false
-        }
-      ],
-      activeContactId: "c1",
-      contacts: [
-        { id: "c1", name: "Caaltuu Tolosa", status: "Online" },
-        { id: "c2", name: "Bonaa Gemechu", status: "Active recently" }
-      ],
-      chats: {
-        c1: [
-          { from: "them", text: "Akkam jirta? Appilikeeshiniin SM baay'ee bareedaadha!", time: "09:15" },
-          { from: "me", text: "Nagaa dha Caaltuu! Galatoomi, amma hawaasaaf qopheessaa jirra.", time: "09:16" }
-        ],
-        c2: [
-          { from: "them", text: "Amala sagalee (TTS) yaaleera, sirriitti hojjeta.", time: "10:02" }
-        ]
-      }
-    };
-
-    const demoFriends = [
-      { id: "f1", name: "Tolasaa Dirriba", mutual: "Hiriyoota waliinii 5", added: false },
-      { id: "f2", name: "Lelisee Aberaa", mutual: "Hiriyoota waliinii 12", added: false },
-      { id: "f3", name: "Dabalaa Bekele", mutual: "Hiriyoota waliinii 3", added: false }
-    ];
-
-    const demoNotifs = [
-      { id: "n1", text: "Caaltuu Tolosa maxxansa kee jaallatte (Like).", time: "Daqiiqaa 5 dura", read: false },
-      { id: "n2", text: "Bonaa Gemechu yaada (Comment) siif kenne.", time: "Daqiiqaa 20 dura", read: false }
-    ];
-
-    let state = loadState();
-    let pendingPostImage = "";
-    let storyIndex = 0;
-    let storyPaused = false;
-    let storyTimer = null;
-    let storyProgress = 0;
-    let activeSpeechId = null;
-
-    let isHostingLive = false;
-    let liveLikes = 54;
-    let callInterval = null;
-    let callSeconds = 0;
-    let callMuted = false;
-    let callCamOff = false;
-
-    /* AUTH & 3-MINUTE OTP STATE */
     const OTP_WORKER_URL = "https://fragrant-king-fb88.nanbonfikadu4.workers.dev/send-otp";
-    const OTP_LIFETIME_MS = 3 * 60 * 1000; // Daqiiqaa 3 (180 seconds)
-    let authTab = "register";
-    let verificationChannel = "email"; // "email" or "phone"
-    let activeOtpData = null; // { code, expiresAt, channel, target }
-    let otpCountdownInterval = null;
+    const OTP_TTL_MS = 3 * 60 * 1000;
 
-    /* EMAILJS CONFIG (Optional: fill your EmailJS keys to send real emails) */
-    const EMAILJS_CONFIG = {
-      publicKey: "YOUR_EMAILJS_PUBLIC_KEY",
-      serviceId: "YOUR_EMAILJS_SERVICE_ID",
-      templateId: "YOUR_EMAILJS_TEMPLATE_ID"
-    };
+    let channel = "sms";
+    let pendingOtp = null;
+    let countdownInterval = null;
 
-    /* FIREBASE CONFIG & CLOUD SYNC */
-    const firebaseConfig = {
-      apiKey: "AIzaSyBmzqJEp-ca1VZRRGP4ht3G7eirtMuHKqU",
-      authDomain: "sm-social-f19a7.firebaseapp.com",
-      projectId: "sm-social-f19a7",
-      storageBucket: "sm-social-f19a7.firebasestorage.app",
-      messagingSenderId: "656393957793",
-      appId: "1:656393957793:web:1378a3e8b704ab9798dbe0",
-      measurementId: "G-7PSX7GGFVW"
-    };
+    const tabSms = document.getElementById("tab-sms");
+    const tabEmail = document.getElementById("tab-email");
+    const phoneGroup = document.getElementById("phone-group");
+    const emailGroup = document.getElementById("email-group");
+    const phoneInput = document.getElementById("phone-input");
+    const emailInput = document.getElementById("email-input");
+    const otpInput = document.getElementById("otp-input");
+    const sendBtn = document.getElementById("send-otp-btn");
+    const verifyBtn = document.getElementById("verify-otp-btn");
+    const backBtn = document.getElementById("back-btn");
+    const stepRequest = document.getElementById("step-request");
+    const stepVerify = document.getElementById("step-verify");
+    const statusBox = document.getElementById("auth-status-box");
+    const timerEl = document.getElementById("otp-timer");
 
-    let db = null;
-    let auth = null;
-
-    function initFirebaseSM() {
-      if (typeof emailjs !== "undefined" && EMAILJS_CONFIG.publicKey !== "YOUR_EMAILJS_PUBLIC_KEY") {
-        try {
-          emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey });
-        } catch (e) {
-          console.warn("EmailJS init:", e);
-        }
-      }
-
-      if (typeof firebase === "undefined") return;
-      try {
-        if (!firebase.apps.length) {
-          firebase.initializeApp(firebaseConfig);
-        }
-        db = firebase.firestore();
-        auth = firebase.auth();
-
-        auth.onAuthStateChanged((user) => {
-          const overlay = document.getElementById("auth-overlay");
-          if (user) {
-            overlay.classList.add("hidden");
-            const savedName = localStorage.getItem("sm_pending_name");
-            const savedPhone = localStorage.getItem("sm_pending_phone");
-            if (savedName) {
-              state.profile.name = savedName;
-              localStorage.removeItem("sm_pending_name");
-            } else if (!state.profile.name || state.profile.name === "Nanbon Fayyisaa") {
-              state.profile.name = user.displayName || (user.email ? user.email.split("@")[0] : "Hiriyaa SM");
-            }
-            if (user.email) {
-              state.profile.handle = savedPhone ? `${user.email} • ${savedPhone}` : `${user.email} • SM`;
-            }
-            if (savedPhone) localStorage.removeItem("sm_pending_phone");
-            saveState();
-            renderProfile();
-          } else {
-            overlay.classList.remove("hidden");
-          }
-        });
-
-        db.collection("sm_posts").orderBy("createdAt", "desc").onSnapshot((snap) => {
-          const cloudPosts = [];
-          snap.forEach((doc) => cloudPosts.push(doc.data()));
-          if (cloudPosts.length > 0) {
-            state.posts = cloudPosts;
-            saveState();
-            renderPosts();
-            renderProfile();
-          }
-        }, (err) => {
-          console.warn("Firestore posts listener:", err.message);
-        });
-
-        db.collection("sm_stories").orderBy("createdAt", "desc").onSnapshot((snap) => {
-          const cloudStories = [];
-          snap.forEach((doc) => cloudStories.push(doc.data()));
-          if (cloudStories.length > 0) {
-            state.stories = cloudStories;
-            saveState();
-            renderHistories();
-            renderProfile();
-          }
-        }, (err) => {
-          console.warn("Firestore stories listener:", err.message);
-        });
-      } catch (err) {
-        console.warn("Firebase init error:", err);
-      }
+    function setStatus(type, html) {
+      statusBox.className = `status ${type}`;
+      statusBox.innerHTML = html;
     }
 
-    async function syncPostToCloud(postObj) {
-      if (!db || !postObj) return;
-      try {
-        await db.collection("sm_posts").doc(String(postObj.id)).set({
-          ...postObj,
-          createdAt: postObj.createdAt || Date.now()
-        });
-      } catch (err) {
-        console.warn("Firestore post sync:", err.message);
-      }
+    function clearStatus() {
+      statusBox.className = "status";
+      statusBox.innerHTML = "";
     }
 
-    async function syncStoryToCloud(storyObj) {
-      if (!db || !storyObj) return;
-      try {
-        await db.collection("sm_stories").doc(String(storyObj.id)).set({
-          ...storyObj,
-          createdAt: storyObj.createdAt || Date.now()
-        });
-      } catch (err) {
-        console.warn("Firestore story sync:", err.message);
-      }
+    function generateSixDigitOtp() {
+      const arr = new Uint32Array(1);
+      crypto.getRandomValues(arr);
+      return String(100000 + (arr[0] % 900000));
     }
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem("sm_app_state_v1");
-        if (!raw) return structuredClone(DEFAULT_STATE);
-        return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
-      } catch {
-        return structuredClone(DEFAULT_STATE);
-      }
+    function normalizePhone(raw) {
+      const cleaned = raw.trim().replace(/[\s-]/g, "");
+      if (cleaned.startsWith("+")) return cleaned;
+      if (cleaned.startsWith("0")) return "+251" + cleaned.slice(1);
+      return "+" + cleaned;
     }
 
-    function saveState() {
-      localStorage.setItem("sm_app_state_v1", JSON.stringify(state));
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
-    }
-
-    function getInitials(name) {
-      return (name || "S").trim().charAt(0).toUpperCase();
-    }
-
-    /* AUTH + EMAIL/PHONE CHOICE + 3-MINUTE EXPIRY */
-    function switchAuthTab(tab) {
-      authTab = tab;
-      resetOtpState();
-      document.getElementById("auth-tab-register").classList.toggle("active", tab === "register");
-      document.getElementById("auth-tab-login").classList.toggle("active", tab === "login");
-      document.getElementById("auth-name-group").style.display = tab === "register" ? "block" : "none";
-      document.getElementById("auth-status-box").innerHTML =
-        tab === "register"
-          ? "Maqaa, <strong>Email</strong> ykn <strong>Phone Number</strong>, fi Password galchii koodii daqiiqaa 3 hojjetu ergadhu."
-          : "<strong>Email</strong> ykn <strong>Phone Number</strong> fi Password galchii koodii daqiiqaa 3 hojjetu ergadhu.";
-    }
-
-    function setVerificationChannel(channel) {
-      verificationChannel = channel;
-      resetOtpState();
-      document.getElementById("channel-email-btn").classList.toggle("active", channel === "email");
-      document.getElementById("channel-phone-btn").classList.toggle("active", channel === "phone");
-      document.getElementById("auth-email-group").style.display = channel === "email" ? "block" : "none";
-      document.getElementById("auth-phone-group").style.display = channel === "phone" ? "block" : "none";
-    }
-
-    function resetOtpState() {
-      activeOtpData = null;
-      clearInterval(otpCountdownInterval);
-      document.getElementById("auth-otp-group").style.display = "none";
-      document.getElementById("otp-timer-bar").style.display = "none";
-      document.getElementById("otp-timer-bar").classList.remove("expired");
-      document.getElementById("auth-otp-input").value = "";
-    }
-
-    function startOtpCountdown() {
-      clearInterval(otpCountdownInterval);
-      const bar = document.getElementById("otp-timer-bar");
-      const textEl = document.getElementById("otp-countdown-text");
-      bar.style.display = "flex";
-      bar.classList.remove("expired");
-
-      const tick = () => {
-        if (!activeOtpData) return;
-        const remainingMs = activeOtpData.expiresAt - Date.now();
-        if (remainingMs <= 0) {
-          clearInterval(otpCountdownInterval);
-          textEl.textContent = "00:00 (EXPIRED)";
-          bar.classList.add("expired");
-          document.getElementById("auth-status-box").innerHTML =
-            "⌛ <strong>Koodiin daqiiqaa 3 booda expire ta'eera!</strong> Mirkaneessuuf koodii haaraa ergadhu.";
+    function startCountdown(expiresAt) {
+      clearInterval(countdownInterval);
+      const update = () => {
+        const leftMs = expiresAt - Date.now();
+        if (leftMs <= 0) {
+          clearInterval(countdownInterval);
+          timerEl.textContent = "Koodiin yeroon isaa xumurameera. Irra deebi'ii ergadhu.";
           return;
         }
-        const totalSec = Math.ceil(remainingMs / 1000);
-        const mins = String(Math.floor(totalSec / 60)).padStart(2, "0");
-        const secs = String(totalSec % 60).padStart(2, "0");
-        textEl.textContent = `${mins}:${secs}`;
+        const sec = Math.ceil(leftMs / 1000);
+        const mins = Math.floor(sec / 60);
+        const rem = String(sec % 60).padStart(2, "0");
+        timerEl.textContent = `Yeroo hafaa: ${mins}:${rem}`;
       };
-
-      tick();
-      otpCountdownInterval = setInterval(tick, 500);
+      update();
+      countdownInterval = setInterval(update, 1000);
     }
 
-    async function sendVerificationCode() {
-      const nameVal = document.getElementById("auth-name-input").value.trim();
-      const emailVal = document.getElementById("auth-email-input").value.trim();
-      const phoneVal = document.getElementById("auth-phone-input").value.trim();
-      const passVal = document.getElementById("auth-password-input").value;
+    function switchChannel(nextChannel) {
+      channel = nextChannel;
+      clearStatus();
+      tabSms.classList.toggle("active", channel === "sms");
+      tabEmail.classList.toggle("active", channel === "email");
+      phoneGroup.classList.toggle("hidden", channel !== "sms");
+      emailGroup.classList.toggle("hidden", channel !== "email");
+    }
 
-      if (authTab === "register" && !nameVal) {
-        showToast("Mee maqaa guutuu kee galchi.");
-        return;
+    async function sendPhoneOtpViaWorker(phoneVal, code) {
+      const res = await fetch(OTP_WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone: phoneVal, otp: code })
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || data.message || `HTTP ${res.status}`);
       }
+      return data;
+    }
 
-      if (verificationChannel === "email") {
-        if (!emailVal || !emailVal.includes("@")) {
-          showToast("Mee teessoo email sirrii galchi.");
+    async function handleSendOtp() {
+      clearStatus();
+      const code = generateSixDigitOtp();
+      const expiresAt = Date.now() + OTP_TTL_MS;
+
+      if (channel === "sms") {
+        const phoneVal = normalizePhone(phoneInput.value);
+        if (!/^\+\d{9,15}$/.test(phoneVal)) {
+          setStatus("err", "Lakkoofsa bilbilaa sirrii galchi (fkn: +251917156128).");
           return;
         }
-      } else {
-        if (!phoneVal.startsWith("+") || phoneVal.length < 10) {
-          showToast("Lakkoofsa bilbilaa koodii biyyattiin jalqabu (fkn +2519...) galchi.");
-          return;
-        }
-        if (!emailVal || !emailVal.includes("@")) {
-          showToast("Herrega Firebase Auth waliin galmeessuuf teessoo emailis galchi.");
-          return;
-        }
-      }
 
-      if (!passVal || passVal.length < 6) {
-        showToast("Jechi darbii yoo xiqqaate arfii/lakkoofsa 6 haa ta'u.");
-        return;
-      }
+        sendBtn.disabled = true;
+        setStatus("ok", `⏳ SMS gara <strong>${phoneVal}</strong> ergamaa jira...`);
 
-      if (nameVal) localStorage.setItem("sm_pending_name", nameVal);
-      if (phoneVal) localStorage.setItem("sm_pending_phone", phoneVal);
-
-      const code = String(Math.floor(100000 + Math.random() * 900000));
-      const targetLabel = verificationChannel === "email" ? emailVal : phoneVal;
-
-      activeOtpData = {
-        code,
-        expiresAt: Date.now() + OTP_LIFETIME_MS,
-        channel: verificationChannel,
-        target: targetLabel
-      };
-
-      document.getElementById("auth-otp-group").style.display = "block";
-      document.getElementById("auth-otp-input").value = "";
-      document.getElementById("auth-otp-input").focus();
-      startOtpCountdown();
-
-      if (verificationChannel === "email") {
-        const emailJsConfigured =
-          typeof emailjs !== "undefined" &&
-          EMAILJS_CONFIG.publicKey !== "YOUR_EMAILJS_PUBLIC_KEY" &&
-          EMAILJS_CONFIG.serviceId !== "YOUR_EMAILJS_SERVICE_ID" &&
-          EMAILJS_CONFIG.templateId !== "YOUR_EMAILJS_TEMPLATE_ID";
-
-        if (emailJsConfigured) {
-          try {
-            await emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, {
-              to_email: emailVal,
-              otp_code: code,
-              user_name: nameVal || emailVal.split("@")[0]
-            });
-            document.getElementById("auth-status-box").innerHTML =
-              `✅ Koodiin 6-digit gara email <strong>${emailVal}</strong> ergameera! <strong>Daqiiqaa 3</strong> keessatti galchi.`;
-            showToast("Koodiin gara email keetii ergameera (daqiiqaa 3 hojjeta).");
-          } catch (err) {
-            document.getElementById("auth-status-box").innerHTML =
-              `⚠️ EmailJS erguu hin dandeenye. Koodii yaalii (<strong>daqiiqaa 3</strong> hojjeta): <strong style="font-size:1.05rem;">${code}</strong>`;
-          }
-        } else {
-          document.getElementById("auth-status-box").innerHTML =
-            `📧 Koodiin Email (<strong>${emailVal}</strong>) — <strong>daqiiqaa 3</strong> keessatti expire ta'a:<br>Koodii 6-Digit: <strong style="font-size:1.1rem;letter-spacing:2px;">${code}</strong>`;
-          showToast("Koodiin Email uumameera (daqiiqaa 3 hojjeta).");
-        }
-      } else {
-        document.getElementById("auth-status-box").innerHTML =
-          `⏳ Koodiin SMS gara <strong>${phoneVal}</strong> ergamaa jira...`;
         try {
-          const res = await fetch(OTP_WORKER_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ phone: phoneVal, otp: code })
-          });
-          const data = await res.json();
-          if (data.provider === "africastalking") {
-            document.getElementById("auth-status-box").innerHTML =
-              `✅ Koodiin SMS gara bilbila <strong>${phoneVal}</strong> ergameera! <strong>Daqiiqaa 3</strong> keessatti galchi.`;
-            showToast("SMS ergameera (daqiiqaa 3 hojjeta).");
-          } else {
-            document.getElementById("auth-status-box").innerHTML =
-              `🛠️ Worker hojjechaa jira, garuu <strong>AT_USERNAME</strong> fi <strong>AT_API_KEY</strong> hin qindaa'in.<br>Koodii yaalii (<strong>daqiiqaa 3</strong> hojjeta): <strong style="font-size:1.1rem;letter-spacing:2px;">${code}</strong>`;
-            showToast("Worker ready; AT_USERNAME & AT_API_KEY galchi.");
-          }
+          await sendPhoneOtpViaWorker(phoneVal, code);
+          pendingOtp = { channel: "sms", target: phoneVal, code, expiresAt };
+          stepRequest.classList.add("hidden");
+          stepVerify.classList.remove("hidden");
+          otpInput.value = "";
+          otpInput.focus();
+          startCountdown(expiresAt);
+          setStatus("ok", `✅ SMS gara <strong>${phoneVal}</strong> ergameera. <strong>Daqiiqaa 3</strong> keessatti galchi.`);
         } catch (err) {
-          document.getElementById("auth-status-box").innerHTML =
-            `⚠️ Worker qunnamuu hin dandeenye (${err.message}).<br>Koodii yaalii (<strong>daqiiqaa 3</strong> hojjeta): <strong>${code}</strong>`;
+          // Demo fallback hin jiru: dogoggora SMS qofa agarsiisi
+          pendingOtp = null;
+          setStatus(
+            "err",
+            `❌ SMS erguu hin dandeenye: <strong>${err.message}</strong>. Cloudflare Worker (<code>fragrant-king-fb88</code>) fi herrega Africa's Talking mirkaneeffadhu.`
+          );
+        } finally {
+          sendBtn.disabled = false;
         }
-      }
-    }
-
-    async function verifyOtpAndCompleteAuth() {
-      const enteredOtp = document.getElementById("auth-otp-input").value.trim();
-      const emailVal = document.getElementById("auth-email-input").value.trim();
-      const passVal = document.getElementById("auth-password-input").value;
-      const nameVal = document.getElementById("auth-name-input").value.trim();
-
-      if (!activeOtpData) {
-        showToast("Dura 'Koodii Mirkaneessaa (Dijitii 6) Ergi' cuqaasi.");
         return;
       }
 
-      if (Date.now() > activeOtpData.expiresAt) {
-        resetOtpState();
-        document.getElementById("auth-otp-group").style.display = "block";
-        document.getElementById("otp-timer-bar").style.display = "flex";
-        document.getElementById("otp-timer-bar").classList.add("expired");
-        document.getElementById("otp-countdown-text").textContent = "00:00 (EXPIRED)";
-        showToast("⌛ Koodiin daqiiqaa 3 booda expire ta'eera! Koodii haaraa ergadhu.");
+      const emailVal = emailInput.value.trim();
+      if (!emailVal || !emailVal.includes("@")) {
+        setStatus("err", "Teessoo email sirrii galchi.");
         return;
       }
 
-      if (!enteredOtp || enteredOtp !== activeOtpData.code) {
-        showToast("❌ Koodiin dijitii 6 sirrii miti!");
+      pendingOtp = { channel: "email", target: emailVal, code, expiresAt };
+      stepRequest.classList.add("hidden");
+      stepVerify.classList.remove("hidden");
+      otpInput.value = "";
+      otpInput.focus();
+      startCountdown(expiresAt);
+      setStatus("ok", `✉️ Koodiin gara <strong>${emailVal}</strong> ergameera (daqiiqaa 3).`);
+    }
+
+    function handleVerifyOtp() {
+      clearStatus();
+      if (!pendingOtp) {
+        setStatus("err", "Dura koodii mirkaneessaa ergadhu.");
+        return;
+      }
+      if (Date.now() > pendingOtp.expiresAt) {
+        setStatus("err", "Koodiin yeroon isaa xumurameera. Duubatti deebi'iitii irra deebi'i.");
+        return;
+      }
+      if (otpInput.value.trim() !== pendingOtp.code) {
+        setStatus("err", "Koodiin galchite sirrii miti.");
         return;
       }
 
-      if (!auth) {
-        showToast("Firebase Auth qophii miti; fuula haaromsi.");
-        return;
-      }
-
-      try {
-        if (authTab === "register") {
-          const cred = await auth.createUserWithEmailAndPassword(emailVal, passVal);
-          if (nameVal && cred.user) {
-            await cred.user.updateProfile({ displayName: nameVal });
-          }
-          resetOtpState();
-          showToast("✅ Koodiin mirkanaa'eera! Herregni uumamee seenameera.");
-        } else {
-          await auth.signInWithEmailAndPassword(emailVal, passVal);
-          resetOtpState();
-          showToast("✅ Koodiin mirkanaa'eera! Baga nagaan dhufte.");
-        }
-      } catch (err) {
-        showToast("❌ " + err.message);
-      }
+      clearInterval(countdownInterval);
+      setStatus("ok", `🎉 Mirkanaa'eera! Nagaan dhuftan gara <strong>SM Social</strong>.`);
     }
 
-    async function logoutSM() {
-      try {
-        if (auth) {
-          await auth.signOut();
-        }
-        resetOtpState();
-        document.getElementById("auth-overlay").classList.remove("hidden");
-        showToast("Milkaa'inaan baateerta.");
-      } catch (err) {
-        showToast("Ba'uu irratti rakkoon uumame: " + err.message);
-      }
-    }
-
-    function setLanguage(lang) {
-      state.lang = lang;
-      saveState();
-      document.querySelectorAll(".lang-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
-      });
-      const sel = document.getElementById("settings-lang-select");
-      if (sel) sel.value = lang;
-      applyTranslations();
-      renderAll();
-    }
-
-    function applyTranslations() {
-      const t = I18N[state.lang] || I18N.om;
-      document.getElementById("t-tagline").textContent = t.tagline;
-      document.getElementById("nav-feed").textContent = t.navFeed;
-      document.getElementById("nav-friends").textContent = t.navFriends;
-      document.getElementById("nav-video").textContent = t.navVideo;
-      document.getElementById("nav-live").textContent = t.navLive;
-      document.getElementById("nav-chat").textContent = t.navChat;
-      document.getElementById("nav-profile").textContent = t.navProfile;
-      document.getElementById("nav-settings").textContent = t.navSettings;
-
-      const unread = demoNotifs.filter(n => !n.read).length;
-      document.getElementById("nav-notif").innerHTML = `${t.navNotif} <span class="badge" id="notif-badge" style="display:${unread > 0 ? "inline-block" : "none"};">${unread}</span>`;
-
-      document.getElementById("ai-status-text").textContent = `${t.aiBanner} ${t.langLabel}`;
-      document.getElementById("speech-rate-badge").textContent = `${state.speechRate}x`;
-      document.getElementById("t-histories-title").textContent = t.historiesTitle;
-      document.getElementById("t-histories-hint").textContent = t.historiesHint;
-      document.getElementById("post-input").placeholder = t.postPlaceholder;
-      document.getElementById("t-add-photo").textContent = t.addPhoto;
-      document.getElementById("t-voice-input").textContent = t.voiceInput;
-      document.getElementById("t-publish").textContent = t.publish;
-      document.getElementById("t-send").textContent = t.send;
-      document.getElementById("chat-input").placeholder = t.chatPlaceholder;
-      document.getElementById("t-edit-profile").textContent = t.editProfile;
-      document.getElementById("t-go-settings").textContent = t.goSettings;
-    }
-
-    function toggleTheme() {
-      state.theme = state.theme === "dark" ? "light" : "dark";
-      saveState();
-      applyTheme();
-    }
-
-    function applyTheme() {
-      document.body.classList.toggle("dark", state.theme === "dark");
-      document.getElementById("theme-btn").textContent = state.theme === "dark" ? "☀️ Light" : "🌙 Dark";
-    }
-
-    function updateSpeechRate(val) {
-      state.speechRate = parseFloat(val) || 1.0;
-      saveState();
-      applyTranslations();
-      showToast(`Sagalee: ${state.speechRate}x`);
-    }
-
-    function toggleSetting(key, val) {
-      state.settings[key] = val;
-      saveState();
-      showToast("Qindaa'inni kuufameera.");
-    }
-
-    function switchPage(page) {
-      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-      document.getElementById(`page-${page}`).classList.add("active");
-      document.querySelectorAll(".nav-tab").forEach(tab => {
-        tab.classList.toggle("active", tab.dataset.page === page);
-      });
-      if (page === "profile") renderProfile();
-      if (page === "chat") renderChat();
-      if (page === "friends") renderFriends();
-      if (page === "notifications") renderNotifs();
-    }
-
-    function openModal(id) {
-      document.getElementById(id).classList.add("open");
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
-
-    /* TEXT TO SPEECH */
-    function stopSpeech() {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
-      activeSpeechId = null;
-      renderPosts();
-    }
-
-    function toggleSpeakText(id, text) {
-      if (!("speechSynthesis" in window)) {
-        showToast("Browser keessan sagalee hin deeggaru.");
-        return;
-      }
-      if (activeSpeechId === id) {
-        stopSpeech();
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = state.lang === "en" ? "en-US" : (state.lang === "am" ? "am-ET" : "om-ET");
-      utter.rate = state.speechRate || 1.0;
-      activeSpeechId = id;
-      renderPosts();
-      utter.onend = () => {
-        activeSpeechId = null;
-        renderPosts();
-      };
-      utter.onerror = () => {
-        activeSpeechId = null;
-        renderPosts();
-      };
-      window.speechSynthesis.speak(utter);
-    }
-
-    /* HISTORIES */
-    function renderHistories() {
-      const t = I18N[state.lang] || I18N.om;
-      const tray = document.getElementById("histories-tray");
-      tray.innerHTML = "";
-
-      const addEl = document.createElement("div");
-      addEl.className = "story-item";
-      addEl.innerHTML = `
-        <div class="story-ring add-ring">
-          <div class="story-avatar">+</div>
-        </div>
-        <div class="story-name">${t.addHistory}</div>
-      `;
-      addEl.onclick = () => openModal("add-story-modal");
-      tray.appendChild(addEl);
-
-      state.stories.forEach((st, idx) => {
-        const item = document.createElement("div");
-        item.className = "story-item";
-        item.innerHTML = `
-          <div class="story-ring ${st.seen ? "seen" : ""}">
-            <div class="story-avatar">${getInitials(st.author)}</div>
-          </div>
-          <div class="story-name">${st.author}</div>
-        `;
-        item.onclick = () => openStoryViewer(idx);
-        tray.appendChild(item);
-      });
-    }
-
-    function createStory() {
-      const txt = document.getElementById("story-text-input").value.trim();
-      const file = document.getElementById("story-img-input").files[0];
-      if (!txt && !file) {
-        showToast("Barreeffama ykn suuraa galchi.");
-        return;
-      }
-
-      const finish = (imgData = "") => {
-        const newStory = {
-          id: Date.now(),
-          createdAt: Date.now(),
-          author: state.profile.name,
-          text: txt || "History suuraa",
-          image: imgData,
-          time: "Amma",
-          likes: 0,
-          liked: false,
-          seen: true
-        };
-        state.stories.unshift(newStory);
-        saveState();
-        syncStoryToCloud(newStory);
-        document.getElementById("story-text-input").value = "";
-        document.getElementById("story-img-input").value = "";
-        closeModal("add-story-modal");
-        renderHistories();
-        renderProfile();
-        showToast("History maxxanfameera!");
-      };
-
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = () => finish(reader.result);
-        reader.readAsDataURL(file);
-      } else {
-        finish("");
-      }
-    }
-
-    function openStoryViewer(idx) {
-      storyIndex = idx;
-      storyPaused = false;
-      openModal("view-story-modal");
-      showCurrentStory();
-    }
-
-    function closeStoryViewer() {
-      clearInterval(storyTimer);
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      closeModal("view-story-modal");
-    }
-
-    function showCurrentStory() {
-      const st = state.stories[storyIndex];
-      if (!st) return;
-      st.seen = true;
-      saveState();
-      renderHistories();
-
-      document.getElementById("viewer-story-avatar").textContent = getInitials(st.author);
-      document.getElementById("viewer-story-author").textContent = st.author;
-      document.getElementById("viewer-story-time").textContent = st.time;
-      document.getElementById("viewer-story-text").textContent = st.text;
-      document.getElementById("viewer-story-like-btn").textContent = `${st.liked ? "❤️" : "🤍"} ${st.likes}`;
-
-      const img = document.getElementById("viewer-story-img");
-      if (st.image) {
-        img.src = st.image;
-        img.style.display = "block";
-      } else {
-        img.style.display = "none";
-      }
-
-      storyProgress = 0;
-      clearInterval(storyTimer);
-      storyTimer = setInterval(() => {
-        if (!storyPaused) {
-          storyProgress += 2;
-          document.getElementById("story-progress-bar").style.width = `${storyProgress}%`;
-          if (storyProgress >= 100) {
-            nextStory();
-          }
-        }
-      }, 100);
-    }
-
-    function likeCurrentStory() {
-      const st = state.stories[storyIndex];
-      if (!st) return;
-      st.liked = !st.liked;
-      st.likes += st.liked ? 1 : -1;
-      saveState();
-      syncStoryToCloud(st);
-      showCurrentStory();
-    }
-
-    function listenCurrentStory() {
-      const st = state.stories[storyIndex];
-      if (!st || !("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(st.text);
-      utter.lang = state.lang === "en" ? "en-US" : (state.lang === "am" ? "am-ET" : "om-ET");
-      utter.rate = state.speechRate || 1.0;
-      window.speechSynthesis.speak(utter);
-    }
-
-    function toggleStoryPause() {
-      storyPaused = !storyPaused;
-      document.getElementById("viewer-story-pause-btn").textContent = storyPaused ? "▶️ Itti Fufi" : "⏸️ Dhaabi";
-    }
-
-    function prevStory() {
-      storyIndex = (storyIndex - 1 + state.stories.length) % state.stories.length;
-      showCurrentStory();
-    }
-
-    function nextStory() {
-      if (storyIndex + 1 < state.stories.length) {
-        storyIndex++;
-        showCurrentStory();
-      } else {
-        closeStoryViewer();
-      }
-    }
-
-    function replyToStory() {
-      const inp = document.getElementById("story-reply-input");
-      const val = inp.value.trim();
-      if (!val) return;
-      const st = state.stories[storyIndex];
-      const targetId = state.activeContactId || "c1";
-      state.chats[targetId] = state.chats[targetId] || [];
-      state.chats[targetId].push({
-        from: "me",
-        text: `[History: ${st ? st.author : ""}] ${val}`,
-        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-      });
-      saveState();
-      inp.value = "";
-      closeStoryViewer();
-      switchPage("chat");
-      showToast("Deebiin gara Ergaa ergameera.");
-    }
-
-    /* POSTS */
-    function handlePostImage(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        pendingPostImage = reader.result;
-        document.getElementById("post-img-preview").src = pendingPostImage;
-        document.getElementById("post-img-preview-wrap").style.display = "block";
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function simulateVoiceToText() {
-      const sample = state.lang === "en"
-        ? "Sharing a quick voice-to-text note on SM Social!"
-        : (state.lang === "am"
-          ? "በSM መድረክ በድምጽ የተቀዳ አጭር ሀሳብ ተጋርተናል።"
-          : "Yaada sagaleedhaan waraabame gara barreeffamaatti jijjiirame hawaasa SM waliin qooda jira!");
-      const area = document.getElementById("post-input");
-      area.value = area.value ? `${area.value} ${sample}` : sample;
-      showToast("AI Sagalee barreeffamatti jijjiireera.");
-    }
-
-    function createPost() {
-      const txt = document.getElementById("post-input").value.trim();
-      if (!txt && !pendingPostImage) {
-        showToast("Mee dura yaada barreessi ykn suuraa filadhu.");
-        return;
-      }
-      const newPost = {
-        id: Date.now(),
-        createdAt: Date.now(),
-        author: state.profile.name,
-        handle: state.profile.handle.split("•")[0].trim(),
-        time: "Amma",
-        text: txt || "Suuraa",
-        translated: txt ? `[AI Hiikkaa] ${txt}` : "Image post",
-        showTranslated: false,
-        image: pendingPostImage,
-        likes: 0,
-        liked: false,
-        comments: []
-      };
-      state.posts.unshift(newPost);
-      saveState();
-      syncPostToCloud(newPost);
-      document.getElementById("post-input").value = "";
-      document.getElementById("post-img-input").value = "";
-      pendingPostImage = "";
-      document.getElementById("post-img-preview-wrap").style.display = "none";
-      renderPosts();
-      renderProfile();
-      showToast("Maxxansi maxxanfameera!");
-    }
-
-    function toggleLikePost(id) {
-      const p = state.posts.find(x => x.id === id);
-      if (!p) return;
-      p.liked = !p.liked;
-      p.likes += p.liked ? 1 : -1;
-      saveState();
-      syncPostToCloud(p);
-      renderPosts();
-    }
-
-    function toggleTranslatePost(id) {
-      const p = state.posts.find(x => x.id === id);
-      if (!p) return;
-      p.showTranslated = !p.showTranslated;
-      saveState();
-      renderPosts();
-    }
-
-    function addComment(id, inputEl) {
-      const text = inputEl.value.trim();
-      if (!text) return;
-      const p = state.posts.find(x => x.id === id);
-      if (!p) return;
-      p.comments.push(text);
-      saveState();
-      syncPostToCloud(p);
-      inputEl.value = "";
-      renderPosts();
-    }
-
-    function renderPosts() {
-      const t = I18N[state.lang] || I18N.om;
-      const list = document.getElementById("posts-list");
-      list.innerHTML = "";
-
-      state.posts.forEach(p => {
-        const displayText = p.showTranslated ? (p.translated || p.text) : p.text;
-        const isSpeaking = activeSpeechId === `post-${p.id}`;
-
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="post-header">
-            <div class="author-wrap">
-              <div class="avatar">${getInitials(p.author)}</div>
-              <div>
-                <strong>${p.author}</strong>
-                <div class="muted">${p.handle} • ${p.time}</div>
-              </div>
-            </div>
-          </div>
-          <div class="post-body">${displayText}</div>
-          ${p.image ? `<img class="post-img" src="${p.image}" alt="Post image" />` : ""}
-          <div class="post-actions">
-            <button onclick="toggleLikePost(${p.id})">${p.liked ? "❤️" : "👍"} ${p.likes}</button>
-            <button class="${isSpeaking ? "speaking" : ""}" onclick="toggleSpeakText('post-${p.id}', ${JSON.stringify(displayText)})">${isSpeaking ? t.stop : t.listen}</button>
-            <button onclick="toggleTranslatePost(${p.id})">${t.translate}</button>
-          </div>
-          <div class="comments-box">
-            ${p.comments.map(c => `<div class="comment-item">${c}</div>`).join("")}
-            <div class="comment-form">
-              <input type="text" placeholder="${t.commentPlaceholder}" onkeydown="if(event.key==='Enter') addComment(${p.id}, this)" />
-              <button onclick="addComment(${p.id}, this.previousElementSibling)">${t.commentBtn}</button>
-            </div>
-          </div>
-        `;
-        list.appendChild(card);
-      });
-    }
-
-    /* FRIENDS, NOTIFICATIONS, SEARCH & MORE MENU */
-    function renderFriends() {
-      const el = document.getElementById("friends-list");
-      if (!el) return;
-      el.innerHTML = demoFriends.map(f => `
-        <div class="friend-row">
-          <div>
-            <strong>${f.name}</strong>
-            <div class="muted">${f.mutual}</div>
-          </div>
-          <button class="${f.added ? "" : "primary"}" onclick="toggleAddFriend('${f.id}')">
-            ${f.added ? "✓ Ergameera" : "➕ Add Friend"}
-          </button>
-        </div>
-      `).join("");
-    }
-
-    function toggleAddFriend(id) {
-      const f = demoFriends.find(x => x.id === id);
-      if (!f) return;
-      f.added = !f.added;
-      renderFriends();
-      showToast(f.added ? `Gaaffiin hiriyummaa ${f.name}f ergameera!` : "Gaaffiin haqameera.");
-    }
-
-    function renderNotifs() {
-      const el = document.getElementById("notifications-list");
-      const badge = document.getElementById("notif-badge");
-      if (!el) return;
-      const unread = demoNotifs.filter(n => !n.read).length;
-      if (badge) {
-        badge.textContent = unread;
-        badge.style.display = unread > 0 ? "inline-block" : "none";
-      }
-      el.innerHTML = demoNotifs.map(n => `
-        <div class="notif-row" style="border-left:4px solid ${n.read ? "transparent" : "var(--primary)"};">
-          <div>
-            <div>${n.text}</div>
-            <div class="muted" style="font-size:0.78rem;">${n.time}</div>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function markAllNotifsRead() {
-      demoNotifs.forEach(n => n.read = true);
-      renderNotifs();
-      applyTranslations();
-      showToast("Beeksisa hundi dubbifameera.");
-    }
-
-    function openSearchModal() {
-      openModal("search-modal");
-      document.getElementById("global-search-input").value = "";
-      runGlobalSearch("");
-    }
-
-    function runGlobalSearch(query) {
-      const res = document.getElementById("search-results");
-      const q = query.trim().toLowerCase();
-      if (!q) {
-        res.innerHTML = `<p class="muted">Waan barbaaddu barreessi...</p>`;
-        return;
-      }
-      const matchedPosts = state.posts.filter(p =>
-        p.text.toLowerCase().includes(q) || p.author.toLowerCase().includes(q)
-      );
-      res.innerHTML = matchedPosts.length
-        ? matchedPosts.map(p => `<div class="comment-item"><strong>${p.author}:</strong> ${p.text}</div>`).join("")
-        : `<p class="muted">Homtuu hin argamne.</p>`;
-    }
-
-    function toggleMoreMenu() {
-      document.getElementById("more-dropdown").classList.toggle("open");
-    }
-
-    /* LIVE STREAM, VOICE CALL & VIDEO CALL */
-    function toggleLiveStream() {
-      isHostingLive = !isHostingLive;
-      const btn = document.getElementById("btn-go-live");
-      const title = document.getElementById("live-host-title");
-      const viewers = document.getElementById("live-viewers-count");
-
-      if (isHostingLive) {
-        btn.textContent = "⏹️ Stop Live";
-        btn.classList.remove("primary");
-        title.textContent = `${state.profile.name} — Tamsaasa Kallattii Jalqabeera`;
-        viewers.textContent = "👁️ 1 namni ilaalaa jira (Ati jalqabde)";
-        showToast("Live tamsaasa jalqabameera!");
-      } else {
-        btn.textContent = "🔴 Start Live";
-        btn.classList.add("primary");
-        title.textContent = "Caaltuu Tolosa — Marii Teeknooloojii & Hawaasaa";
-        viewers.textContent = "👁️ 128 namoota ilaalaa jiran";
-        showToast("Live tamsaasa dhaabameera.");
-      }
-    }
-
-    function sendLiveReaction(emoji) {
-      liveLikes++;
-      document.getElementById("live-like-btn").textContent = `${emoji} ${liveLikes}`;
-      showToast(`${emoji} Live irratti ergameera!`);
-    }
-
-    function addLiveComment() {
-      const inp = document.getElementById("live-comment-input");
-      const txt = inp.value.trim();
-      if (!txt) return;
-      const list = document.getElementById("live-comments-list");
-      const div = document.createElement("div");
-      div.className = "comment-item";
-      div.innerHTML = `<strong>${state.profile.name}:</strong> ${txt}`;
-      list.appendChild(div);
-      list.scrollTop = list.scrollHeight;
-      inp.value = "";
-    }
-
-    function startCall(mode) {
-      const active = state.contacts.find(c => c.id === state.activeContactId) || state.contacts[0];
-      const targetName = active ? active.name : "Hiriyaa SM";
-      callSeconds = 0;
-      callMuted = false;
-      callCamOff = false;
-
-      document.getElementById("call-type-label").textContent = mode === "video" ? "📹 Video Call" : "📞 Voice Call";
-      document.getElementById("call-target-name").textContent = targetName;
-      document.getElementById("call-avatar-circle").textContent = getInitials(targetName);
-      document.getElementById("call-status-note").textContent = mode === "video"
-        ? "Kaameeraa fi sagaleen viidiyoo qophiidha"
-        : "Sagaleedhaan haasa'aa jirtu";
-      document.getElementById("btn-call-cam").style.display = mode === "video" ? "inline-block" : "none";
-      document.getElementById("btn-call-mute").textContent = "🎙️ Mute";
-      document.getElementById("btn-call-cam").textContent = "📷 Cam Off";
-      document.getElementById("call-timer").textContent = "Wal-qunnamaa jira... (00:00)";
-
-      openModal("call-modal");
-      clearInterval(callInterval);
-      callInterval = setInterval(() => {
-        callSeconds++;
-        const mins = String(Math.floor(callSeconds / 60)).padStart(2, "0");
-        const secs = String(callSeconds % 60).padStart(2, "0");
-        document.getElementById("call-timer").textContent = `Haasa'aa jira • ${mins}:${secs}`;
-      }, 1000);
-    }
-
-    function toggleCallMute() {
-      callMuted = !callMuted;
-      document.getElementById("btn-call-mute").textContent = callMuted ? "🔇 Unmute" : "🎙️ Mute";
-      showToast(callMuted ? "Maayikiroofoniin cufameera." : "Maayikiroofoniin banameera.");
-    }
-
-    function toggleCallCam() {
-      callCamOff = !callCamOff;
-      document.getElementById("btn-call-cam").textContent = callCamOff ? "📷 Cam On" : "📷 Cam Off";
-      document.getElementById("call-status-note").textContent = callCamOff
-        ? "Kaameeraan dhaabameera (Audio only)"
-        : "Kaameeraa fi sagaleen viidiyoo qophiidha";
-    }
-
-    function endActiveCall() {
-      clearInterval(callInterval);
-      closeModal("call-modal");
-      showToast("Bilbilli xumurameera.");
-    }
-
-    /* CHAT */
-    function renderChat() {
-      const cList = document.getElementById("contacts-list");
-      cList.innerHTML = "";
-      state.contacts.forEach(c => {
-        const div = document.createElement("div");
-        div.className = `contact-item ${state.activeContactId === c.id ? "active" : ""}`;
-        div.innerHTML = `<div><strong>${c.name}</strong><div class="muted" style="font-size:0.78rem;">${c.status}</div></div>`;
-        div.onclick = () => {
-          state.activeContactId = c.id;
-          saveState();
-          renderChat();
-        };
-        cList.appendChild(div);
-      });
-
-      const active = state.contacts.find(c => c.id === state.activeContactId) || state.contacts[0];
-      if (active) document.getElementById("chat-active-name").textContent = active.name;
-
-      const msgBox = document.getElementById("chat-messages");
-      const msgs = state.chats[state.activeContactId] || [];
-      msgBox.innerHTML = msgs.map((m, i) => `
-        <div class="msg ${m.from === "me" ? "me" : "them"}">
-          <div>${m.text}</div>
-          <div class="msg-meta">
-            <span>${m.time}</span>
-            ${m.from !== "me" ? `<button style="padding:2px 7px;font-size:0.75rem;" onclick="toggleSpeakText('chat-${i}', ${JSON.stringify(m.text)})">🔊</button>` : ""}
-          </div>
-        </div>
-      `).join("");
-      msgBox.scrollTop = msgBox.scrollHeight;
-    }
-
-    function sendChatMessage() {
-      const inp = document.getElementById("chat-input");
-      const text = inp.value.trim();
-      if (!text) return;
-      const cid = state.activeContactId || "c1";
-      state.chats[cid] = state.chats[cid] || [];
-      const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      state.chats[cid].push({ from: "me", text, time: now });
-      saveState();
-      inp.value = "";
-      renderChat();
-
-      setTimeout(() => {
-        state.chats[cid].push({
-          from: "them",
-          text: "Ergaa kee argeera, galatoomi!",
-          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-        });
-        saveState();
-        renderChat();
-      }, 650);
-    }
-
-    /* PROFILE & SETTINGS */
-    function renderProfile() {
-      document.getElementById("profile-name-el").textContent = state.profile.name;
-      document.getElementById("profile-handle-el").textContent = state.profile.handle;
-      document.getElementById("profile-bio-el").textContent = state.profile.bio;
-
-      const av = document.getElementById("profile-avatar-el");
-      if (state.profile.avatarData) {
-        av.innerHTML = `<img src="${state.profile.avatarData}" alt="Avatar" />`;
-      } else {
-        av.textContent = getInitials(state.profile.name);
-      }
-
-      const myPosts = state.posts.filter(p => p.author === state.profile.name);
-      const myStories = state.stories.filter(s => s.author === state.profile.name);
-      document.getElementById("stat-posts").textContent = myPosts.length;
-      document.getElementById("stat-stories").textContent = myStories.length;
-
-      document.getElementById("subtab-posts").className = state.profileSubtab === "posts" ? "primary" : "";
-      document.getElementById("subtab-stories").className = state.profileSubtab === "stories" ? "primary" : "";
-
-      const list = document.getElementById("profile-content-list");
-      if (state.profileSubtab === "posts") {
-        list.innerHTML = myPosts.length
-          ? myPosts.map(p => `<div class="comment-item"><strong>${p.time}:</strong> ${p.text}</div>`).join("")
-          : `<p class="muted">Maxxansa koo jalqabaa fuula duraa irratti uumi.</p>`;
-      } else {
-        list.innerHTML = myStories.length
-          ? myStories.map(s => `<div class="comment-item"><strong>${s.time}:</strong> ${s.text} (❤️ ${s.likes})</div>`).join("")
-          : `<p class="muted">History koo jalqabaa fuula duraa irratti dabaladhu.</p>`;
-      }
-    }
-
-    function setProfileSubtab(sub) {
-      state.profileSubtab = sub;
-      saveState();
-      renderProfile();
-    }
-
-    function openEditProfileModal() {
-      document.getElementById("edit-name-input").value = state.profile.name;
-      document.getElementById("edit-handle-input").value = state.profile.handle;
-      document.getElementById("edit-bio-input").value = state.profile.bio;
-      openModal("edit-profile-modal");
-    }
-
-    function saveProfileChanges() {
-      const name = document.getElementById("edit-name-input").value.trim();
-      const handle = document.getElementById("edit-handle-input").value.trim();
-      const bio = document.getElementById("edit-bio-input").value.trim();
-      const file = document.getElementById("edit-avatar-input").files[0];
-
-      const applySave = (avatarUrl = "") => {
-        if (name) state.profile.name = name;
-        if (handle) state.profile.handle = handle;
-        state.profile.bio = bio;
-        if (avatarUrl) state.profile.avatarData = avatarUrl;
-        saveState();
-        closeModal("edit-profile-modal");
-        renderProfile();
-        renderPosts();
-        renderHistories();
-        showToast("Piroofayiliin haaromfameera!");
-      };
-
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = () => applySave(reader.result);
-        reader.readAsDataURL(file);
-      } else {
-        applySave(state.profile.avatarData || "");
-      }
-    }
-
-    function resetDemoData() {
-      localStorage.removeItem("sm_app_state_v1");
-      state = structuredClone(DEFAULT_STATE);
-      applyTheme();
-      setLanguage(state.lang);
-      showToast("Odeeffannoon jalqabaa deebi'eera.");
-    }
-
-    function renderAll() {
-      renderHistories();
-      renderPosts();
-      renderChat();
-      renderProfile();
-      renderFriends();
-      renderNotifs();
-      document.getElementById("setting-datasaver").checked = !!state.settings.dataSaver;
-      document.getElementById("setting-private").checked = !!state.settings.privateAccount;
-      document.getElementById("setting-notif").checked = state.settings.notifications !== false;
-    }
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./service-worker.js")
-          .then(() => console.log("SM Service Worker registered"))
-          .catch((err) => console.log("SW error:", err));
-      });
-    }
-
-    applyTheme();
-    applyTranslations();
-    renderAll();
-    initFirebaseSM();
+    tabSms.addEventListener("click", () => switchChannel("sms"));
+    tabEmail.addEventListener("click", () => switchChannel("email"));
+    sendBtn.addEventListener("click", handleSendOtp);
+    verifyBtn.addEventListener("click", handleVerifyOtp);
+    backBtn.addEventListener("click", () => {
+      clearInterval(countdownInterval);
+      stepVerify.classList.add("hidden");
+      stepRequest.classList.remove("hidden");
+      clearStatus();
+    });
   </script>
 </body>
 </html>
