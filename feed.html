@@ -3,789 +3,533 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SM Social — Hawaasa Ammayyaa</title>
+  <title>SM Social — Feed Hawaasaa</title>
   <style>
     :root {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
-      --primary: #1d6ef5;
-      --primary-hover: #1558c8;
-      --danger: #dc2626;
-      --ok-bg: #dcfce7;
-      --ok-text: #166534;
-    }
-
-    body.dark {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #1e293b;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --border: #334155;
       --primary: #3b82f6;
       --primary-hover: #2563eb;
-      --ok-bg: #064e3b;
-      --ok-text: #a7f3d0;
+      --border: #334155;
+      --ok: #22c55e;
+      --err: #ef4444;
     }
-
-    *, *::before, *::after { box-sizing: border-box; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      min-height: 100vh;
     }
-
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: var(--surface);
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 12px 18px;
-    }
-
-    .topbar {
-      max-width: 1120px;
-      margin: 0 auto;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
-
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .logo {
-      width: 40px; height: 40px; border-radius: 10px;
-      background: var(--primary); color: #fff; font-weight: 800;
-      display: grid; place-items: center; font-size: 16px;
-    }
-    .brand-title { font-size: 18px; font-weight: 800; margin: 0; }
-    .brand-sub { font-size: 12px; color: var(--muted); }
-
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .seg {
-      display: inline-flex;
-      background: var(--surface-2);
+    .brand { font-weight: 800; font-size: 19px; letter-spacing: 0.2px; }
+    .user-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+    .pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px;
-      gap: 2px;
+      color: var(--text);
     }
-    .seg button {
-      border: 0; background: transparent; color: var(--text);
-      padding: 6px 10px; border-radius: 7px; font-weight: 700; cursor: pointer;
-    }
-    .seg button.active { background: var(--primary); color: #fff; }
-
-    .btn, select.btn {
+    button {
       border: 1px solid var(--border);
-      background: var(--surface-2);
+      background: var(--card);
       color: var(--text);
       padding: 8px 12px;
-      border-radius: 10px;
-      font-weight: 700;
-      cursor: pointer;
+      border-radius: 9px;
       font-size: 13px;
-    }
-    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-danger { background: transparent; color: var(--danger); border-color: var(--danger); }
-
-    .nav-wrap {
-      max-width: 1120px;
-      margin: 10px auto 0;
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-    .nav-tab {
-      white-space: nowrap;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
     }
-    .nav-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
+    button:hover:not(:disabled) { border-color: var(--primary); }
+    button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    button.primary:hover:not(:disabled) { background: var(--primary-hover); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
     main {
-      max-width: 1120px;
-      margin: 18px auto;
-      padding: 0 18px 40px;
-      display: grid;
-      grid-template-columns: 1.7fr 1fr;
-      gap: 18px;
+      max-width: 720px;
+      margin: 22px auto;
+      padding: 0 14px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
-    @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
-
     .card {
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
-      margin-bottom: 16px;
     }
-
-    .banner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
-      font-size: 13px;
-    }
-
-    .stories-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .stories-row { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 6px; }
-    .story { min-width: 84px; text-align: center; cursor: pointer; }
-    .avatar {
-      width: 64px; height: 64px; border-radius: 50%;
-      margin: 0 auto 6px;
-      display: grid; place-items: center;
-      font-weight: 800; font-size: 20px; color: #fff;
-      border: 3px solid var(--primary);
-      background: linear-gradient(135deg, #1d6ef5, #7c3aed);
-    }
-    .avatar.add {
-      background: var(--surface-2);
-      color: var(--primary);
-      border-style: dashed;
-    }
-    .story-name { font-size: 12px; font-weight: 600; }
-
-    textarea, input[type="text"] {
+    textarea, input[type="text"], input[type="url"], select {
       width: 100%;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
+      background: var(--card-2);
       color: var(--text);
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
       font-size: 14px;
-      margin-bottom: 10px;
+      outline: none;
     }
-
-    .media-preview {
+    textarea { min-height: 92px; resize: vertical; margin-bottom: 10px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    .row > * { flex: 1 1 180px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .left-actions, .right-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .post-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+    .author { font-weight: 700; font-size: 15px; }
+    .time { font-size: 12px; color: var(--muted); }
+    .post-text { white-space: pre-wrap; line-height: 1.5; margin: 6px 0 10px; font-size: 15px; }
+    .translated-box {
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
       margin-bottom: 10px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      background: var(--surface-2);
+      font-size: 14px;
+      color: #dbeafe;
     }
-    .media-preview img, .media-preview video,
-    .post-media img, .post-media video {
+    .media img, .media video {
       width: 100%;
-      max-height: 420px;
+      max-height: 440px;
       object-fit: cover;
       border-radius: 10px;
-      display: block;
-      margin-top: 8px;
+      margin-bottom: 10px;
+      background: #000;
     }
-
-    .post-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-    .pill {
-      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
-      background: var(--ok-bg); color: var(--ok-text);
-    }
-    .lang-pill {
-      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
-      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
-    }
-    .post-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
-
-    .translated-box {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px dashed var(--border);
-      background: var(--surface-2);
-      font-size: 14px;
-    }
-
-    .comments { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
-    .comment-item { font-size: 13px; padding: 4px 0; color: var(--muted); }
-    .hidden { display: none; }
-    .muted { color: var(--muted); font-size: 13px; }
+    .post-bar { display: flex; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 10px; margin-top: 8px; }
+    .comments { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .comment { background: var(--card-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+    .comment-form { display: flex; gap: 8px; margin-top: 8px; }
+    .status { font-size: 13px; padding: 9px 12px; border-radius: 9px; display: none; }
+    .status.ok { display: block; background: rgba(34,197,94,0.15); color: #86efac; border: 1px solid rgba(34,197,94,0.3); }
+    .status.err { display: block; background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
+    .hidden-file { display: none; }
   </style>
 </head>
 <body>
   <header>
-    <div class="topbar">
-      <div class="brand">
-        <div class="logo">SM</div>
-        <div>
-          <h1 class="brand-title">SM Social</h1>
-          <div class="brand-sub" id="t-subtitle">Hawaasa Ammayyaa • AI & Sagalee</div>
-        </div>
-      </div>
-
-      <div class="controls">
-        <div class="seg" aria-label="Language">
-          <button type="button" data-lang="om" class="active">OM</button>
-          <button type="button" data-lang="en">EN</button>
-          <button type="button" data-lang="am">አማ</button>
-        </div>
-        <button type="button" class="btn" id="theme-btn">🌙 Dark</button>
-        <button type="button" class="btn btn-danger" id="logout-btn">🚪 Logout</button>
-      </div>
+    <div class="brand">SM Social</div>
+    <div class="user-bar">
+      <span class="pill" id="userBadge">Seenaa jira...</span>
+      <label for="targetLang" class="hidden-file">Afaan Hiikkaa</label>
+      <select id="targetLang" style="width:auto;padding:6px 10px;font-size:13px;">
+        <option value="om">Afaan Oromoo (om)</option>
+        <option value="en">English (en)</option>
+        <option value="am">Amharic (am)</option>
+        <option value="ar">Arabic (ar)</option>
+        <option value="fr">French (fr)</option>
+        <option value="sw">Swahili (sw)</option>
+      </select>
+      <button id="refreshBtn">Haaromsi</button>
+      <button id="logoutBtn">Ba'i</button>
     </div>
-
-    <nav class="nav-wrap" id="nav-tabs">
-      <button type="button" class="nav-tab active" data-tab="feed">🏠 Fuula Duraa</button>
-      <button type="button" class="nav-tab" data-tab="friends">👥 Hiriyoota</button>
-      <button type="button" class="nav-tab" data-tab="videos">🎥 Viidiyoo</button>
-      <button type="button" class="nav-tab" data-tab="live">📡 Live</button>
-      <button type="button" class="nav-tab" data-tab="messages">💬 Ergaa</button>
-      <button type="button" class="nav-tab" data-tab="alerts">🔔 Beeksisa <span class="pill">2</span></button>
-      <button type="button" class="nav-tab" data-tab="profile">👤 Piroofayilii</button>
-      <button type="button" class="nav-tab" data-tab="settings">⚙️ Qindaa'ina</button>
-    </nav>
   </header>
 
   <main>
-    <section>
-      <div class="banner">
+    <section class="card">
+      <div class="row">
         <div>
-          <strong id="t-ai-banner">✨ AI Hiiki & Sagalee (Text-to-Speech) qophiidha</strong>
-          <span class="muted" id="session-badge"></span>
+          <label for="sourceLang" style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px;">Afaan Postii</label>
+          <select id="sourceLang">
+            <option value="om">Afaan Oromoo</option>
+            <option value="en" selected>English</option>
+            <option value="am">Amharic</option>
+            <option value="ar">Arabic</option>
+            <option value="fr">French</option>
+          </select>
         </div>
-        <span class="pill" id="t-verified-pill">Approved</span>
-      </div>
-
-      <div class="card">
-        <div class="stories-head">
-          <strong id="t-stories">Histories Hawaasaa</strong>
-          <span class="muted" id="t-stories-hint">Cuqaasii ilaali, like godhi, ykn dhaggeeffadhu</span>
+        <div>
+          <label for="mediaUrlInput" style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px;">Suuraa / Viidiyoo URL (Filannoo)</label>
+          <input id="mediaUrlInput" type="url" placeholder="https://example.com/photo.jpg" />
         </div>
-        <div class="stories-row" id="stories-row"></div>
       </div>
 
-      <div id="tab-feed">
-        <div class="card">
-          <textarea id="post-input" rows="3" placeholder="Yaada kee hawaasaaf qoodi..."></textarea>
+      <textarea id="postText" placeholder="Maaltu yaada kee keessa jira? (Yookaan sagalee waraabi)"></textarea>
 
-          <input type="file" id="image-file" accept="image/*" class="hidden" />
-          <input type="file" id="video-file" accept="video/*" class="hidden" />
-
-          <div id="media-preview" class="media-preview hidden">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-              <strong id="media-preview-label">Media</strong>
-              <button type="button" class="btn btn-danger" id="clear-media-btn">✕ Haqi</button>
-            </div>
-            <div id="media-preview-body"></div>
-          </div>
-
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-              <button type="button" class="btn" id="pick-image-btn">🖼️ Suuraa</button>
-              <button type="button" class="btn" id="pick-video-btn">🎥 Viidiyoo</button>
-              <button type="button" class="btn" id="voice-btn">🎙️ Sagaleen Barreessi</button>
-              <select class="btn" id="post-source-lang" aria-label="Post language">
-                <option value="en">Post Lang: EN</option>
-                <option value="om">Post Lang: OM</option>
-                <option value="am">Post Lang: AM</option>
-              </select>
-            </div>
-            <button type="button" class="btn btn-primary" id="publish-btn">Maxxansi</button>
-          </div>
+      <div class="actions">
+        <div class="left-actions">
+          <button type="button" id="sttBtn">🎙️ Sagalee → Barreeffama</button>
+          <button type="button" id="pickFileBtn">📎 Faayilii Filadhu</button>
+          <input id="mediaFileInput" type="file" accept="image/*,video/*" class="hidden-file" />
+          <span id="fileInfo" style="font-size:12px;color:var(--muted);"></span>
         </div>
-        <div id="posts-list"></div>
+        <div class="right-actions">
+          <button type="button" class="primary" id="publishBtn">Maxxansi</button>
+        </div>
       </div>
 
-      <div id="tab-other" class="card hidden">
-        <h2 id="other-title" style="margin-top:0;"></h2>
-        <p class="muted" id="other-body"></p>
-      </div>
+      <div id="composerStatus" class="status" style="margin-top:10px;"></div>
     </section>
 
-    <aside>
-      <div class="card">
-        <h3 id="t-diff-title" style="margin-top:0;">Maaltu SM Adda Godha?</h3>
-        <p class="muted" id="t-diff-body">
-          Afaan filatameen (OM / EN / አማ) barreeffama gara sagaleetti (TTS) ni jijjiira, akkasumas OTP mirkaneessaan herrega kee eega.
-        </p>
-      </div>
-    </aside>
+    <div id="feedStatus" class="status"></div>
+    <section id="postsContainer" style="display:flex;flex-direction:column;gap:14px;"></section>
   </main>
 
   <script>
-    const AUTH_KEY = "sm_auth_verified";
+    const API_BASE = "https://fragrant-king-fb88.nanbonfikadu4.workers.dev";
+    const AUTH_STORAGE_KEY = "sm_auth_verified";
+    const PROFILE_STORAGE_KEY = "sm_user_profile";
+
     let session = null;
     try {
-      const raw = localStorage.getItem(AUTH_KEY);
-      if (!raw) {
-        window.location.replace("./index.html");
-      } else {
-        session = JSON.parse(raw);
-        if (!session || !session.target || !session.verifiedAt) {
-          localStorage.removeItem(AUTH_KEY);
-          window.location.replace("./index.html");
+      session = JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY) || "null");
+    } catch {}
+
+    if (!session || !session.token || !session.target) {
+      window.location.replace("./index.html");
+    }
+
+    const userBadge = document.getElementById("userBadge");
+    const targetLangSelect = document.getElementById("targetLang");
+    const sourceLangSelect = document.getElementById("sourceLang");
+    const mediaUrlInput = document.getElementById("mediaUrlInput");
+    const postText = document.getElementById("postText");
+    const sttBtn = document.getElementById("sttBtn");
+    const pickFileBtn = document.getElementById("pickFileBtn");
+    const mediaFileInput = document.getElementById("mediaFileInput");
+    const fileInfo = document.getElementById("fileInfo");
+    const publishBtn = document.getElementById("publishBtn");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const composerStatus = document.getElementById("composerStatus");
+    const feedStatus = document.getElementById("feedStatus");
+    const postsContainer = document.getElementById("postsContainer");
+
+    userBadge.textContent = `${session.name || session.target.split("@")[0]} (${session.target})`;
+
+    let posts = [];
+    let selectedMedia = null;
+
+    function showStatus(el, type, msg) {
+      el.className = `status ${type}`;
+      el.textContent = msg;
+    }
+
+    function hideStatus(el) {
+      el.className = "status";
+      el.textContent = "";
+    }
+
+    function formatTime(ts) {
+      if (!ts) return "";
+      try {
+        return new Date(Number(ts)).toLocaleString();
+      } catch {
+        return "";
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function loadSharedPosts() {
+      hideStatus(feedStatus);
+      try {
+        const res = await fetch(`${API_BASE}/posts`);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || `HTTP ${res.status}`);
         }
+
+        posts = (data.posts || []).map(p => ({
+          id: p.id,
+          author: p.author_name || p.author_email,
+          sourceLang: p.source_lang || "en",
+          text: p.text || "",
+          media: p.media_url ? { type: p.media_type || "image", url: p.media_url } : null,
+          likes: Number(p.likes || 0),
+          createdAt: p.created_at,
+          comments: (p.comments || []).map(c => `${c.author_name}: ${c.text}`),
+          translatedText: "",
+          translatedLang: "",
+          showTranslated: false
+        }));
+        renderPosts();
+      } catch (err) {
+        showStatus(feedStatus, "err", `Feed fe'uu hin dandeenye: ${err.message}`);
       }
-    } catch {
-      localStorage.removeItem(AUTH_KEY);
-      window.location.replace("./index.html");
     }
 
-    function logoutSmSocial() {
-      localStorage.removeItem(AUTH_KEY);
-      window.location.replace("./index.html");
+    async function publishSharedPost(text, sourceLang, media) {
+      const res = await fetch(`${API_BASE}/posts`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${session.token}`
+        },
+        body: JSON.stringify({
+          text,
+          sourceLang,
+          mediaUrl: media?.url || null,
+          mediaType: media?.type || null
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 401) {
+        localStorage.removeItem(AUTH_STORAGE_KEY);
+        window.location.replace("./index.html");
+        return;
+      }
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || "Post hin maxxanfamne");
+      }
+      await loadSharedPosts();
     }
-    document.getElementById("logout-btn").addEventListener("click", logoutSmSocial);
 
-    const I18N = {
-      om: {
-        subtitle: "Hawaasa Ammayyaa • AI & Sagalee",
-        aiBanner: "✨ AI Hiiki & Sagalee (Text-to-Speech) qophiidha • Afaan: Afaan Oromoo",
-        stories: "Histories Hawaasaa",
-        storiesHint: "Cuqaasii ilaali, like godhi, ykn dhaggeeffadhu",
-        placeholder: "Yaada kee hawaasaaf qoodi...",
-        publish: "Maxxansi",
-        voiceBtn: "🎙️ Sagaleen Barreessi",
-        voiceListening: "⏹️ Dhaggeeffachaa jira...",
-        diffTitle: "Maaltu SM Adda Godha?",
-        diffBody: "Afaan filatameen barreeffama gara sagaleetti (TTS) ni jijjiira, akkasumas OTP mirkaneessaan herrega kee eega.",
-        like: "Like",
-        listen: "Dhaggeeffadhu",
-        commentBtn: "Yaada Kenni",
-        commentPh: "Yaada kee barreessi...",
-        translateLabel: "🌐 Hiiki gara...",
-        showOriginal: "📄 Original",
-        showTranslated: "🌐 Hiikkaa"
-      },
-      en: {
-        subtitle: "Modern Community • AI & Voice",
-        aiBanner: "✨ AI Translation & Voice (Text-to-Speech) ready • Language: English",
-        stories: "Community Stories",
-        storiesHint: "Tap to view, like, or listen",
-        placeholder: "Share your thoughts with the community...",
-        publish: "Publish",
-        voiceBtn: "🎙️ Voice to Text",
-        voiceListening: "⏹️ Listening...",
-        diffTitle: "What Makes SM Different?",
-        diffBody: "Converts text to speech (TTS) in your chosen language and protects accounts with OTP verification.",
-        like: "Like",
-        listen: "Listen",
-        commentBtn: "Comment",
-        commentPh: "Write a comment...",
-        translateLabel: "🌐 Translate to...",
-        showOriginal: "📄 Original",
-        showTranslated: "🌐 Translated"
-      },
-      am: {
-        subtitle: "ዘመናዊ ማህበረሰብ • AI እና ድምጽ",
-        aiBanner: "✨ የAI ትርጉም እና ድምጽ (TTS) ዝግጁ ነው • ቋንቋ፡ አማርኛ",
-        stories: "የማህበረሰብ ታሪኮች",
-        storiesHint: "ይመልከቱ፣ ላይክ ያድርጉ ወይም ያዳምጡ",
-        placeholder: "ሀሳብዎን ለማህበረሰቡ ያጋሩ...",
-        publish: "ለጥፍ",
-        voiceBtn: "🎙️ በድምጽ ይጻፉ",
-        voiceListening: "⏹️ በማዳመጥ ላይ...",
-        diffTitle: "SMን ልዩ የሚያደርገው ምንድን ነው?",
-        diffBody: "ጽሁፍን በተመረጠው ቋንቋ ወደ ድምጽ ይቀይራል፤ በOTP ማረጋገጫም መለያዎን ይጠብቃል።",
-        like: "ላይክ",
-        listen: "አዳምጥ",
-        commentBtn: "አስተያየት",
-        commentPh: "አስተያየት ይጻፉ...",
-        translateLabel: "🌐 ወደ... ተርጉም",
-        showOriginal: "📄 ዋናው",
-        showTranslated: "🌐 ትርጉም"
+    async function translateWithMyMemory(text, fromLang, toLang) {
+      if (!text.trim() || fromLang === toLang) return text;
+      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(fromLang)}|${encodeURIComponent(toLang)}`;
+      const res = await fetch(url);
+      const data = await res.json().catch(() => ({}));
+      const translated = data?.responseData?.translatedText;
+      if (!res.ok || !translated) {
+        throw new Error("Hiikkaan hin milkoofne");
       }
-    };
+      return translated;
+    }
 
-    let lang = "om";
-    let draftMedia = null; // { type: "image" | "video", url: string }
-    let amharicFallbackNotified = false;
-
-    const stories = [
-      { id: "me", name: "History Koo", initials: "+", isAdd: true, text: "History haaraa kee dabali." },
-      { id: "c", name: "Caaltuu Tolo...", initials: "C", text: "Nagaa hawaasa SM Social! Guyyaa gaarii." },
-      { id: "b", name: "Bonaa Geme...", initials: "B", text: "Mirkaneessi OTP hojjechaa jira." }
-    ];
-
-    let posts = [
-      {
-        id: 1,
-        author: "SM Official",
-        sourceLang: "en",
-        text: "Welcome to SM Social! You can now share photos, videos, voice posts, and translate into OM or AM.",
-        media: null,
-        likes: 12,
-        comments: ["Great feature!"],
-        translatedText: "",
-        translatedLang: "",
-        showTranslated: false
-      }
-    ];
-
-    function speak(text, speakLang) {
+    function speakText(text, lang) {
       if (!("speechSynthesis" in window)) {
-        alert("Browser kun sagalee (TTS) hin deegaru.");
+        showStatus(feedStatus, "err", "Browser kun TTS hin deeggaru.");
         return;
       }
       window.speechSynthesis.cancel();
-      const activeLang = speakLang || lang;
-      const u = new SpeechSynthesisUtterance(text);
-      const voices = window.speechSynthesis.getVoices();
-      const targetCode = activeLang === "am" ? "am" : activeLang === "en" ? "en" : "om";
-
-      let chosen = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(targetCode));
-      if (!chosen && activeLang === "am") {
-        chosen = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en")) || voices[0] || null;
-        u.lang = chosen ? chosen.lang : "en-US";
-        if (!amharicFallbackNotified) {
-          amharicFallbackNotified = true;
-          alert("PC/Browser kana irratti sagaleen Amaariffaa (am-ET) hin argamne. Sagalee biraatiin dubbifamaa jira.");
-        }
-      } else {
-        u.lang = chosen ? chosen.lang : (activeLang === "en" ? "en-US" : "om-ET");
-      }
-      if (chosen) u.voice = chosen;
-      window.speechSynthesis.speak(u);
-    }
-
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-    }
-
-    async function translateText(text, sourceLang, targetLang) {
-      if (sourceLang === targetLang) return text;
-      const pair = `${sourceLang}|${targetLang}`;
-      try {
-        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(pair)}`;
-        const res = await fetch(url);
-        const data = await res.json();
-        const out = data?.responseData?.translatedText;
-        if (out && out.trim()) return out.trim();
-      } catch {}
-      return `[${targetLang.toUpperCase()}] ${text}`;
-    }
-
-    function renderDraftMedia() {
-      const box = document.getElementById("media-preview");
-      const label = document.getElementById("media-preview-label");
-      const body = document.getElementById("media-preview-body");
-      if (!draftMedia) {
-        box.classList.add("hidden");
-        body.innerHTML = "";
-        return;
-      }
-      box.classList.remove("hidden");
-      label.textContent = draftMedia.type === "video" ? "🎥 Viidiyoo filatame" : "🖼️ Suuraa filatame";
-      body.innerHTML = draftMedia.type === "video"
-        ? `<video src="${draftMedia.url}" controls></video>`
-        : `<img src="${draftMedia.url}" alt="Preview" />`;
-    }
-
-    const imageInput = document.getElementById("image-file");
-    const videoInput = document.getElementById("video-file");
-    document.getElementById("pick-image-btn").onclick = () => imageInput.click();
-    document.getElementById("pick-video-btn").onclick = () => videoInput.click();
-    document.getElementById("clear-media-btn").onclick = () => {
-      draftMedia = null;
-      imageInput.value = "";
-      videoInput.value = "";
-      renderDraftMedia();
-    };
-
-    imageInput.onchange = () => {
-      const file = imageInput.files?.[0];
-      if (!file) return;
-      draftMedia = { type: "image", url: URL.createObjectURL(file) };
-      renderDraftMedia();
-    };
-
-    videoInput.onchange = () => {
-      const file = videoInput.files?.[0];
-      if (!file) return;
-      draftMedia = { type: "video", url: URL.createObjectURL(file) };
-      renderDraftMedia();
-    };
-
-    function applyLang() {
-      const t = I18N[lang];
-      document.getElementById("t-subtitle").textContent = t.subtitle;
-      document.getElementById("t-ai-banner").textContent = t.aiBanner;
-      document.getElementById("t-stories").textContent = t.stories;
-      document.getElementById("t-stories-hint").textContent = t.storiesHint;
-      document.getElementById("post-input").placeholder = t.placeholder;
-      document.getElementById("publish-btn").textContent = t.publish;
-      const vBtn = document.getElementById("voice-btn");
-      if (vBtn && !vBtn.disabled) vBtn.textContent = t.voiceBtn;
-      document.getElementById("t-diff-title").textContent = t.diffTitle;
-      document.getElementById("t-diff-body").textContent = t.diffBody;
-
-      document.querySelectorAll("[data-lang]").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
-      });
-      renderStories();
-      renderPosts();
-    }
-
-    function renderStories() {
-      const row = document.getElementById("stories-row");
-      row.innerHTML = "";
-      stories.forEach(st => {
-        const div = document.createElement("div");
-        div.className = "story";
-        div.innerHTML = `
-          <div class="avatar ${st.isAdd ? "add" : ""}">${st.initials}</div>
-          <div class="story-name">${st.name}</div>
-        `;
-        div.onclick = () => {
-          if (st.isAdd) {
-            const val = prompt(I18N[lang].placeholder);
-            if (val && val.trim()) {
-              stories.push({
-                id: Date.now(),
-                name: session?.target || "User",
-                initials: "U",
-                text: val.trim()
-              });
-              renderStories();
-            }
-          } else {
-            alert(`${st.name}: ${st.text}`);
-            speak(st.text, lang);
-          }
-        };
-        row.appendChild(div);
-      });
+      const utter = new SpeechSynthesisUtterance(text);
+      const langMap = { om: "om-ET", en: "en-US", am: "am-ET", ar: "ar-SA", fr: "fr-FR", sw: "sw-KE" };
+      utter.lang = langMap[lang] || lang || "en-US";
+      window.speechSynthesis.speak(utter);
     }
 
     function renderPosts() {
-      const t = I18N[lang];
-      const list = document.getElementById("posts-list");
-      list.innerHTML = "";
-      posts.forEach(p => {
-        const hasTranslation = Boolean(p.translatedText);
-        const displayedText = hasTranslation && p.showTranslated ? p.translatedText : p.text;
-        const displayedLang = hasTranslation && p.showTranslated ? p.translatedLang : p.sourceLang;
+      if (!posts.length) {
+        postsContainer.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">Postiin hin jiru. Kan jalqabaa maxxansi!</div>`;
+        return;
+      }
 
-        const mediaHtml = p.media
-          ? `<div class="post-media">${
+      postsContainer.innerHTML = posts.map(p => {
+        const mediaHtml = p.media && p.media.url
+          ? `<div class="media">${
               p.media.type === "video"
-                ? `<video src="${p.media.url}" controls></video>`
-                : `<img src="${p.media.url}" alt="Post media" />`
+                ? `<video controls src="${escapeHtml(p.media.url)}"></video>`
+                : `<img src="${escapeHtml(p.media.url)}" alt="Post media" loading="lazy" />`
             }</div>`
           : "";
 
-        const toggleBtnHtml = hasTranslation
-          ? `<button type="button" class="btn" data-toggle-tr="${p.id}">${p.showTranslated ? t.showOriginal : t.showTranslated}</button>`
+        const translatedHtml = p.showTranslated && p.translatedText
+          ? `<div class="translated-box"><strong>Hiikkaa (${escapeHtml(p.translatedLang)}):</strong> ${escapeHtml(p.translatedText)}</div>`
           : "";
-        const translatedBoxHtml = hasTranslation
-          ? `<div class="translated-box" id="tr-${p.id}"><strong>🌐 ${p.translatedLang.toUpperCase()} (${p.sourceLang.toUpperCase()} → ${p.translatedLang.toUpperCase()}):</strong> ${p.translatedText}</div>`
-          : `<div class="translated-box hidden" id="tr-${p.id}"></div>`;
-        const commentsHtml = p.comments.map(c => `<div class="comment-item">• ${c}</div>`).join("");
 
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="post-meta">
-            <div>
-              <strong>${p.author}</strong>
-              <span class="lang-pill">${(p.sourceLang || "en").toUpperCase()}</span>
+        const commentsHtml = (p.comments || []).map(c => `<div class="comment">${escapeHtml(c)}</div>`).join("");
+
+        return `
+          <article class="card" data-id="${p.id}">
+            <div class="post-meta">
+              <span class="author">${escapeHtml(p.author)}</span>
+              <span class="time">${escapeHtml(p.sourceLang)} • ${escapeHtml(formatTime(p.createdAt))}</span>
             </div>
-            <span class="pill">Verified</span>
-          </div>
-          <p style="margin:6px 0 0;">${displayedText}</p>
-          ${mediaHtml}
-          <div class="post-actions">
-            <button type="button" class="btn" data-like="${p.id}">👍 ${t.like} (${p.likes})</button>
-            <button type="button" class="btn" data-tts="${p.id}" data-speak-lang="${displayedLang}">🔊 ${t.listen}</button>
-            <select class="btn" data-translate-lang="${p.id}" aria-label="Translate">
-              <option value="">${t.translateLabel}</option>
-              <option value="om" ${p.translatedLang === "om" ? "selected" : ""}>Afaan Oromoo (OM)</option>
-              <option value="am" ${p.translatedLang === "am" ? "selected" : ""}>አማርኛ (AM)</option>
-              <option value="en" ${p.translatedLang === "en" ? "selected" : ""}>English (EN)</option>
-            </select>
-            ${toggleBtnHtml}
-          </div>
-          ${translatedBoxHtml}
-          <div class="comments">
-            ${commentsHtml}
-            <div style="display:flex;gap:8px;margin-top:8px;">
-              <input type="text" id="c-in-${p.id}" placeholder="${t.commentPh}" style="margin:0;" />
-              <button type="button" class="btn" data-comment="${p.id}">${t.commentBtn}</button>
+            ${p.text ? `<div class="post-text">${escapeHtml(p.text)}</div>` : ""}
+            ${translatedHtml}
+            ${mediaHtml}
+            <div class="post-bar">
+              <button type="button" class="like-btn">👍 Like (${p.likes})</button>
+              <button type="button" class="translate-btn">${p.showTranslated ? "Oriijinaala Agarsiisi" : "🌐 Hiiki"}</button>
+              <button type="button" class="tts-btn">🔊 Dubbisi</button>
             </div>
-          </div>
+            <div class="comments">${commentsHtml}</div>
+            <form class="comment-form">
+              <input type="text" placeholder="Yaada (comment) barreessi..." required />
+              <button type="submit">Ergi</button>
+            </form>
+          </article>
         `;
-        list.appendChild(card);
-      });
+      }).join("");
+    }
 
-      list.querySelectorAll("[data-like]").forEach(b => {
-        b.onclick = () => {
-          const post = posts.find(x => x.id === Number(b.dataset.like));
-          if (post) { post.likes += 1; renderPosts(); }
-        };
-      });
+    postsContainer.addEventListener("click", async (e) => {
+      const card = e.target.closest("article.card");
+      if (!card) return;
+      const postId = Number(card.dataset.id);
+      const post = posts.find(p => p.id === postId);
+      if (!post) return;
 
-      list.querySelectorAll("[data-tts]").forEach(b => {
-        b.onclick = () => {
-          const post = posts.find(x => x.id === Number(b.dataset.tts));
-          if (!post) return;
-          const textToSpeak = post.translatedText && post.showTranslated ? post.translatedText : post.text;
-          speak(textToSpeak, b.dataset.speakLang);
-        };
-      });
-
-      list.querySelectorAll("[data-toggle-tr]").forEach(b => {
-        b.onclick = () => {
-          const post = posts.find(x => x.id === Number(b.dataset.toggleTr));
-          if (!post) return;
-          post.showTranslated = !post.showTranslated;
-          renderPosts();
-        };
-      });
-
-      list.querySelectorAll("[data-translate-lang]").forEach(sel => {
-        sel.onchange = async () => {
-          const target = sel.value;
-          const id = Number(sel.dataset.translateLang);
-          const post = posts.find(x => x.id === id);
-          const outEl = document.getElementById(`tr-${id}`);
-          if (!post || !outEl) return;
-
-          if (!target) {
-            post.translatedText = "";
-            post.translatedLang = "";
-            post.showTranslated = false;
+      if (e.target.classList.contains("like-btn")) {
+        e.target.disabled = true;
+        try {
+          const res = await fetch(`${API_BASE}/posts/${postId}/like`, { method: "POST" });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.ok) {
+            post.likes = Number(data.likes ?? post.likes + 1);
             renderPosts();
-            return;
           }
+        } finally {
+          e.target.disabled = false;
+        }
+      }
 
-          outEl.classList.remove("hidden");
-          outEl.textContent = "⏳ Hiikamaa jira...";
-          const translated = await translateText(post.text, post.sourceLang || "en", target);
-          post.translatedText = translated;
-          post.translatedLang = target;
+      if (e.target.classList.contains("translate-btn")) {
+        if (post.showTranslated) {
+          post.showTranslated = false;
+          renderPosts();
+          return;
+        }
+        const targetLang = targetLangSelect.value;
+        e.target.disabled = true;
+        try {
+          post.translatedText = await translateWithMyMemory(post.text, post.sourceLang, targetLang);
+          post.translatedLang = targetLang;
           post.showTranslated = true;
           renderPosts();
-        };
-      });
-
-      list.querySelectorAll("[data-comment]").forEach(b => {
-        b.onclick = () => {
-          const id = Number(b.dataset.comment);
-          const input = document.getElementById(`c-in-${id}`);
-          const post = posts.find(x => x.id === id);
-          if (post && input && input.value.trim()) {
-            post.comments.push(input.value.trim());
-            renderPosts();
-          }
-        };
-      });
-    }
-
-    const voiceBtn = document.getElementById("voice-btn");
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-    if (voiceBtn) {
-      if (!SpeechRec) {
-        voiceBtn.disabled = true;
-        voiceBtn.title = "Browser kun sagalee hin deegaru (Chrome/Edge fayyadami)";
-      } else {
-        const rec = new SpeechRec();
-        rec.interimResults = false;
-        rec.maxAlternatives = 1;
-
-        voiceBtn.addEventListener("click", () => {
-          const srcLang = document.getElementById("post-source-lang")?.value || lang;
-          rec.lang = srcLang === "am" ? "am-ET" : srcLang === "en" ? "en-US" : "om-ET";
-          voiceBtn.textContent = I18N[lang].voiceListening;
-          rec.start();
-        });
-
-        rec.addEventListener("result", (e) => {
-          const spoken = e.results[0][0].transcript;
-          const input = document.getElementById("post-input");
-          input.value = (input.value ? input.value + " " : "") + spoken;
-        });
-
-        rec.addEventListener("end", () => {
-          voiceBtn.textContent = I18N[lang].voiceBtn;
-        });
-
-        rec.addEventListener("error", () => {
-          voiceBtn.textContent = I18N[lang].voiceBtn;
-          alert("Sagalee waraabuu hin dandeenye. Eyama maayikirofooni (Microphone) mirkaneeffadhu.");
-        });
-      }
-    }
-
-    document.getElementById("publish-btn").onclick = () => {
-      const input = document.getElementById("post-input");
-      const srcSelect = document.getElementById("post-source-lang");
-      const text = input.value.trim();
-      if (!text && !draftMedia) return;
-
-      posts.unshift({
-        id: Date.now(),
-        author: session?.target || "Member",
-        sourceLang: srcSelect ? srcSelect.value : lang,
-        text,
-        media: draftMedia,
-        likes: 0,
-        comments: [],
-        translatedText: "",
-        translatedLang: "",
-        showTranslated: false
-      });
-      input.value = "";
-      draftMedia = null;
-      imageInput.value = "";
-      videoInput.value = "";
-      renderDraftMedia();
-      renderPosts();
-    };
-
-    document.querySelectorAll("[data-lang]").forEach(btn => {
-      btn.onclick = () => { lang = btn.dataset.lang; applyLang(); };
-    });
-
-    document.getElementById("theme-btn").onclick = () => {
-      document.body.classList.toggle("dark");
-      const isDark = document.body.classList.contains("dark");
-      document.getElementById("theme-btn").textContent = isDark ? "☀️ Light" : "🌙 Dark";
-    };
-
-    document.querySelectorAll(".nav-tab").forEach(tab => {
-      tab.onclick = () => {
-        document.querySelectorAll(".nav-tab").forEach(x => x.classList.remove("active"));
-        tab.classList.add("active");
-        const key = tab.dataset.tab;
-        const feedEl = document.getElementById("tab-feed");
-        const otherEl = document.getElementById("tab-other");
-        if (key === "feed") {
-          feedEl.classList.remove("hidden");
-          otherEl.classList.add("hidden");
-        } else {
-          feedEl.classList.add("hidden");
-          otherEl.classList.remove("hidden");
-          document.getElementById("other-title").textContent = tab.textContent.trim();
-          document.getElementById("other-body").textContent =
-            `Herrega mirkanaa'e: ${session?.target || ""}. Kutaa kanaaf backend/API itti aanu dabaluu dandeessa.`;
+        } catch (err) {
+          showStatus(feedStatus, "err", err.message);
+        } finally {
+          e.target.disabled = false;
         }
-      };
+      }
+
+      if (e.target.classList.contains("tts-btn")) {
+        const textToSpeak = post.showTranslated && post.translatedText ? post.translatedText : post.text;
+        const langToSpeak = post.showTranslated && post.translatedLang ? post.translatedLang : post.sourceLang;
+        speakText(textToSpeak, langToSpeak);
+      }
     });
 
-    if (session?.target) {
-      document.getElementById("session-badge").textContent = ` • ${session.target}`;
+    postsContainer.addEventListener("submit", async (e) => {
+      if (!e.target.classList.contains("comment-form")) return;
+      e.preventDefault();
+      const card = e.target.closest("article.card");
+      const postId = Number(card.dataset.id);
+      const input = e.target.querySelector("input");
+      const text = input.value.trim();
+      if (!text) return;
+
+      input.disabled = true;
+      try {
+        const res = await fetch(`${API_BASE}/posts/${postId}/comments`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${session.token}`
+          },
+          body: JSON.stringify({ text })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || "Comment hin ergamne");
+        await loadSharedPosts();
+      } catch (err) {
+        showStatus(feedStatus, "err", err.message);
+      } finally {
+        input.disabled = false;
+      }
+    });
+
+    pickFileBtn.addEventListener("click", () => mediaFileInput.click());
+    mediaFileInput.addEventListener("change", () => {
+      const file = mediaFileInput.files?.[0];
+      if (!file) {
+        selectedMedia = null;
+        fileInfo.textContent = "";
+        return;
+      }
+      if (file.size > 1.5 * 1024 * 1024) {
+        showStatus(composerStatus, "err", "Faayiliin 1.5MB caalaa guddaa dha; URL fayyadami.");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        selectedMedia = {
+          type: file.type.startsWith("video/") ? "video" : "image",
+          url: reader.result
+        };
+        fileInfo.textContent = file.name;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    publishBtn.addEventListener("click", async () => {
+      hideStatus(composerStatus);
+      const text = postText.value.trim();
+      const manualUrl = mediaUrlInput.value.trim();
+      let media = selectedMedia;
+
+      if (manualUrl) {
+        const isVideo = /\.(mp4|webm|ogg)(\?|$)/i.test(manualUrl);
+        media = { type: isVideo ? "video" : "image", url: manualUrl };
+      }
+
+      if (!text && !media) {
+        showStatus(composerStatus, "err", "Barreeffama ykn suuraa/viidiyoo galchi.");
+        return;
+      }
+
+      publishBtn.disabled = true;
+      showStatus(composerStatus, "ok", "Maxxansaa jira...");
+      try {
+        await publishSharedPost(text, sourceLangSelect.value, media);
+        postText.value = "";
+        mediaUrlInput.value = "";
+        mediaFileInput.value = "";
+        selectedMedia = null;
+        fileInfo.textContent = "";
+        showStatus(composerStatus, "ok", "Maxxansameera!");
+      } catch (err) {
+        showStatus(composerStatus, "err", err.message);
+      } finally {
+        publishBtn.disabled = false;
+      }
+    });
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      sttBtn.disabled = true;
+      sttBtn.title = "Browser kun STT hin deeggaru";
+    } else {
+      sttBtn.addEventListener("click", () => {
+        const rec = new SpeechRecognition();
+        const langMap = { om: "om-ET", en: "en-US", am: "am-ET", ar: "ar-SA", fr: "fr-FR" };
+        rec.lang = langMap[sourceLangSelect.value] || "en-US";
+        sttBtn.disabled = true;
+        sttBtn.textContent = "🎙️ Dhaggeeffachaa jira...";
+        rec.onresult = (ev) => {
+          const transcript = ev.results?.[0]?.[0]?.transcript || "";
+          postText.value = (postText.value ? postText.value + " " : "") + transcript;
+        };
+        rec.onerror = (ev) => showStatus(composerStatus, "err", `STT error: ${ev.error}`);
+        rec.onend = () => {
+          sttBtn.disabled = false;
+          sttBtn.textContent = "🎙️ Sagalee → Barreeffama";
+        };
+        rec.start();
+      });
     }
-    applyLang();
+
+    refreshBtn.addEventListener("click", loadSharedPosts);
+    logoutBtn.addEventListener("click", () => {
+      localStorage.removeItem(AUTH_STORAGE_KEY);
+      localStorage.removeItem(PROFILE_STORAGE_KEY);
+      window.location.replace("./index.html");
+    });
+
+    loadSharedPosts();
   </script>
 </body>
 </html>
