@@ -256,7 +256,10 @@
         <div class="card">
           <textarea id="post-input" rows="3" placeholder="Yaada kee hawaasaaf qoodi..."></textarea>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span class="muted" id="t-tts-note">Sagaleen afaan filatameen ni dubbifama.</span>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button type="button" class="btn" id="voice-btn">🎙️ Sagaleen Barreessi</button>
+              <span class="muted" id="t-tts-note">Sagaleen afaan filatameen ni dubbifama.</span>
+            </div>
             <button type="button" class="btn btn-primary" id="publish-btn">Maxxansi</button>
           </div>
         </div>
@@ -313,6 +316,8 @@
         placeholder: "Yaada kee hawaasaaf qoodi...",
         ttsNote: "Sagaleen afaan filatameen ni dubbifama.",
         publish: "Maxxansi",
+        voiceBtn: "🎙️ Sagaleen Barreessi",
+        voiceListening: "⏹️ Dhaggeeffachaa jira...",
         diffTitle: "Maaltu SM Adda Godha?",
         diffBody: "Afaan filatameen barreeffama gara sagaleetti (TTS) ni jijjiira, akkasumas OTP mirkaneessaan herrega kee eega.",
         like: "Like",
@@ -328,6 +333,8 @@
         placeholder: "Share your thoughts with the community...",
         ttsNote: "Text can be read aloud in the selected language.",
         publish: "Publish",
+        voiceBtn: "🎙️ Voice to Text",
+        voiceListening: "⏹️ Listening...",
         diffTitle: "What Makes SM Different?",
         diffBody: "Converts text to speech (TTS) in your chosen language and protects accounts with OTP verification.",
         like: "Like",
@@ -343,6 +350,8 @@
         placeholder: "ሀሳብዎን ለማህበረሰቡ ያጋሩ...",
         ttsNote: "ጽሁፍ በተመረጠው ቋንቋ በድምጽ ይነበባል።",
         publish: "ለጥፍ",
+        voiceBtn: "🎙️ በድምጽ ይጻፉ",
+        voiceListening: "⏹️ በማዳመጥ ላይ...",
         diffTitle: "SMን ልዩ የሚያደርገው ምንድን ነው?",
         diffBody: "ጽሁፍን በተመረጠው ቋንቋ ወደ ድምጽ ይቀይራል፤ በOTP ማረጋገጫም መለያዎን ይጠብቃል።",
         like: "ላይክ",
@@ -405,6 +414,8 @@
       document.getElementById("post-input").placeholder = t.placeholder;
       document.getElementById("t-tts-note").textContent = t.ttsNote;
       document.getElementById("publish-btn").textContent = t.publish;
+      const vBtn = document.getElementById("voice-btn");
+      if (vBtn && !vBtn.disabled) vBtn.textContent = t.voiceBtn;
       document.getElementById("t-diff-title").textContent = t.diffTitle;
       document.getElementById("t-diff-body").textContent = t.diffBody;
 
@@ -535,6 +546,42 @@
           }
         };
       });
+    }
+
+    // Sagalee gara Barreeffamaatti (SpeechRecognition)
+    const voiceBtn = document.getElementById("voice-btn");
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (voiceBtn) {
+      if (!SpeechRec) {
+        voiceBtn.disabled = true;
+        voiceBtn.title = "Browser kun sagalee hin deegaru (Chrome/Edge fayyadami)";
+      } else {
+        const rec = new SpeechRec();
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+
+        voiceBtn.addEventListener("click", () => {
+          rec.lang = lang === "am" ? "am-ET" : lang === "en" ? "en-US" : "om-ET";
+          voiceBtn.textContent = I18N[lang].voiceListening;
+          rec.start();
+        });
+
+        rec.addEventListener("result", (e) => {
+          const spoken = e.results[0][0].transcript;
+          const input = document.getElementById("post-input");
+          input.value = (input.value ? input.value + " " : "") + spoken;
+        });
+
+        rec.addEventListener("end", () => {
+          voiceBtn.textContent = I18N[lang].voiceBtn;
+        });
+
+        rec.addEventListener("error", () => {
+          voiceBtn.textContent = I18N[lang].voiceBtn;
+          alert("Sagalee waraabuu hin dandeenye. Eyama maayikirofooni (Microphone) mirkaneeffadhu.");
+        });
+      }
     }
 
     document.getElementById("publish-btn").onclick = () => {
