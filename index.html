@@ -19,9 +19,7 @@
       --err-text: #991b1b;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -43,138 +41,48 @@
       box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 6px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
     .logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      font-size: 16px;
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--primary); color: #fff; font-weight: 800;
+      display: grid; place-items: center; font-size: 16px;
     }
-
-    h1 {
-      margin: 0;
-      font-size: 20px;
-    }
-
-    .subtitle {
-      margin: 0 0 20px;
-      color: var(--muted);
-      font-size: 14px;
-    }
+    h1 { margin: 0; font-size: 20px; }
+    .subtitle { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
 
     .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: #eef2f7;
-      padding: 5px;
-      border-radius: 10px;
-      margin-bottom: 18px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: #eef2f7; padding: 5px; border-radius: 10px; margin-bottom: 18px;
     }
-
     .tab-btn {
-      border: 0;
-      background: transparent;
-      padding: 10px;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--muted);
+      border: 0; background: transparent; padding: 10px;
+      border-radius: 8px; font-weight: 600; cursor: pointer; color: var(--muted);
     }
+    .tab-btn.active { background: var(--primary); color: #fff; }
 
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
     input {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 15px;
-      margin-bottom: 14px;
+      width: 100%; padding: 12px 14px; border: 1px solid var(--border);
+      border-radius: 10px; font-size: 15px; margin-bottom: 14px;
     }
 
     .btn {
-      width: 100%;
-      padding: 12px 14px;
-      border: 0;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 10px;
+      width: 100%; padding: 12px 14px; border: 0; border-radius: 10px;
+      font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 10px;
     }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--primary-hover);
-    }
-
-    .btn-secondary {
-      background: #e2e8f0;
-      color: var(--text);
-    }
-
-    .btn:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
 
     .status {
-      display: none;
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 14px;
-      line-height: 1.45;
-      margin-bottom: 14px;
+      display: none; padding: 12px 14px; border-radius: 10px;
+      font-size: 14px; line-height: 1.45; margin-bottom: 14px;
     }
-
-    .status.ok {
-      display: block;
-      background: var(--ok-bg);
-      color: var(--ok-text);
-    }
-
-    .status.err {
-      display: block;
-      background: var(--err-bg);
-      color: var(--err-text);
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    .meta {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: -6px;
-      margin-bottom: 12px;
-    }
+    .status.ok { display: block; background: var(--ok-bg); color: var(--ok-text); }
+    .status.err { display: block; background: var(--err-bg); color: var(--err-text); }
+    .hidden { display: none; }
+    .meta { font-size: 12px; color: var(--muted); margin-top: -6px; margin-bottom: 12px; }
   </style>
 </head>
 <body>
@@ -183,7 +91,7 @@
       <div class="logo">SM</div>
       <h1>SM Social — Mirkaneessa</h1>
     </div>
-    <p class="subtitle">Nageenyaaf koodii mirkaneessaa SMS (daqiiqaa 3) fayyadama.</p>
+    <p class="subtitle">Nageenyaaf koodii mirkaneessaa (daqiiqaa 3) fayyadama.</p>
 
     <div class="tabs" role="tablist">
       <button id="tab-sms" class="tab-btn active" type="button">📱 Lakkoofsa Bilbilaa (SMS)</button>
@@ -192,7 +100,6 @@
 
     <div id="auth-status-box" class="status" aria-live="polite"></div>
 
-    <!-- Step 1: Request OTP -->
     <div id="step-request">
       <div id="phone-group">
         <label for="phone-input">Lakkoofsa Bilbilaa</label>
@@ -201,7 +108,7 @@
 
       <div id="email-group" class="hidden">
         <label for="email-input">Teessoo Email</label>
-        <input id="email-input" type="email" placeholder="name@example.com" />
+        <input id="email-input" type="email" value="nanbonfikadu4@gmail.com" placeholder="name@example.com" />
       </div>
 
       <button id="send-otp-btn" class="btn btn-primary" type="button">
@@ -209,7 +116,6 @@
       </button>
     </div>
 
-    <!-- Step 2: Confirm OTP -->
     <div id="step-verify" class="hidden">
       <label for="otp-input">Koodii Dijitii 6 Galchi</label>
       <input id="otp-input" type="text" inputmode="numeric" maxlength="6" placeholder="123456" />
@@ -225,8 +131,10 @@
   </main>
 
   <script>
-    const OTP_WORKER_URL = "https://fragrant-king-fb88.nanbonfikadu4.workers.dev/send-otp";
+    const SMS_WORKER_URL = "https://fragrant-king-fb88.nanbonfikadu4.workers.dev/send-otp";
+    const EMAIL_WORKER_URL = "https://fragrant-king-fb88.nanbonfikadu4.workers.dev/send-email-otp";
     const OTP_TTL_MS = 3 * 60 * 1000;
+    const ALLOW_DEV_OTP_LOG = false; // Yeroo qorannoo qofa true godhi
 
     let channel = "sms";
     let pendingOtp = null;
@@ -298,12 +206,24 @@
     }
 
     async function sendPhoneOtpViaWorker(phoneVal, code) {
-      const res = await fetch(OTP_WORKER_URL, {
+      const res = await fetch(SMS_WORKER_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ phone: phoneVal, otp: code })
       });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || data.message || `HTTP ${res.status}`);
+      }
+      return data;
+    }
 
+    async function sendEmailOtpViaWorker(emailVal, code) {
+      const res = await fetch(EMAIL_WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: emailVal, otp: code })
+      });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) {
         throw new Error(data.error || data.message || `HTTP ${res.status}`);
@@ -336,7 +256,6 @@
           startCountdown(expiresAt);
           setStatus("ok", `✅ SMS gara <strong>${phoneVal}</strong> ergameera. <strong>Daqiiqaa 3</strong> keessatti galchi.`);
         } catch (err) {
-          // Demo fallback hin jiru: dogoggora SMS qofa agarsiisi
           pendingOtp = null;
           setStatus(
             "err",
@@ -354,13 +273,28 @@
         return;
       }
 
-      pendingOtp = { channel: "email", target: emailVal, code, expiresAt };
-      stepRequest.classList.add("hidden");
-      stepVerify.classList.remove("hidden");
-      otpInput.value = "";
-      otpInput.focus();
-      startCountdown(expiresAt);
-      setStatus("ok", `✉️ Koodiin gara <strong>${emailVal}</strong> ergameera (daqiiqaa 3).`);
+      sendBtn.disabled = true;
+      setStatus("ok", `⏳ Email gara <strong>${emailVal}</strong> ergamaa jira...`);
+
+      try {
+        await sendEmailOtpViaWorker(emailVal, code);
+        if (ALLOW_DEV_OTP_LOG) console.log("[DEV EMAIL OTP]", emailVal, code);
+        pendingOtp = { channel: "email", target: emailVal, code, expiresAt };
+        stepRequest.classList.add("hidden");
+        stepVerify.classList.remove("hidden");
+        otpInput.value = "";
+        otpInput.focus();
+        startCountdown(expiresAt);
+        setStatus("ok", `✉️ Koodiin gara <strong>${emailVal}</strong> ergameera (daqiiqaa 3).`);
+      } catch (err) {
+        pendingOtp = null;
+        setStatus(
+          "err",
+          `❌ Email OTP hin ergamne: <strong>${err.message}</strong>. Cloudflare Worker irratti <code>/send-email-otp</code> hin hojjetu ykn hin qophoofne.`
+        );
+      } finally {
+        sendBtn.disabled = false;
+      }
     }
 
     function handleVerifyOtp() {
@@ -379,6 +313,11 @@
       }
 
       clearInterval(countdownInterval);
+      localStorage.setItem("sm_auth_verified", JSON.stringify({
+        channel: pendingOtp.channel,
+        target: pendingOtp.target,
+        verifiedAt: Date.now()
+      }));
       setStatus("ok", `🎉 Mirkanaa'eera! Nagaan dhuftan gara <strong>SM Social</strong>.`);
     }
 
