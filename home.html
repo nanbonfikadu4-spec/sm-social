@@ -705,6 +705,7 @@
         mediaUrlPlaceholder: "Photo / Video URL (Optional)",
         selectFile: "📎 Select File",
         publish: "Maxxansi",
+        emptyFeed: "Maxxansi hin jiru. Kan jalqabaa maxxansi!",
         asideTitle: "Maaltu SM Adda Godha?",
         asideDesc: "Afaan filatameen barreeffama gara sagaleetti (TTS) jijjiiruun, OTP email dhugaa fi D1 database waliin hojjeta.",
         friendsDesc: "Hawaasa SM keessatti miseensota waliin wal-qunnamaa.",
@@ -717,6 +718,7 @@
         changePhoto: "📷 Suuraa Piroofayilii Jijjiiri",
         saveProfile: "💾 Piroofayilii Ol-kaa'i (Save)",
         pickStoryFile: "📎 File Filadhu",
+        saveStory: "Maxxansi",
         storyCaptionPh: "Yaada gabaabaa (Optional)"
       },
       en: {
@@ -739,6 +741,7 @@
         mediaUrlPlaceholder: "Photo / Video URL (Optional)",
         selectFile: "📎 Select File",
         publish: "Publish",
+        emptyFeed: "No posts yet. Be the first to post!",
         asideTitle: "What Makes SM Different?",
         asideDesc: "With text-to-speech (TTS) conversion in the selected language, OTP works with email and D1 database.",
         friendsDesc: "Connect with members in the SM community.",
@@ -751,6 +754,7 @@
         changePhoto: "📷 Change Profile Photo",
         saveProfile: "💾 Save Profile",
         pickStoryFile: "📎 Choose File",
+        saveStory: "Post Story",
         storyCaptionPh: "Short caption (Optional)"
       },
       am: {
@@ -773,6 +777,7 @@
         mediaUrlPlaceholder: "የፎቶ / ቪዲዮ አገናኝ (አማራጭ)",
         selectFile: "📎 ፋይል ምረጥ",
         publish: "ለጥፍ",
+        emptyFeed: "እስካሁን ልጥፍ የለም። የመጀመሪያውን ይለጥፉ!",
         asideTitle: "SM ምን ይለየዋል?",
         asideDesc: "በተመረጠው ቋንቋ ጽሑፍን ወደ ድምጽ (TTS) በመቀየር ከኢሜይል OTP እና ከD1 ዳታቤዝ ጋር ይሰራል።",
         friendsDesc: "በSM ማህበረሰብ ውስጥ ከአባላት ጋር ይገናኙ።",
@@ -785,6 +790,7 @@
         changePhoto: "📷 የመገለጫ ፎቶ ቀይር",
         saveProfile: "💾 መገለጫ አስቀምጥ",
         pickStoryFile: "📎 ፋይል ምረጥ",
+        saveStory: "ስቶሪ ልጠፍ",
         storyCaptionPh: "አጭር መግለጫ (አማራጭ)"
       }
     };
@@ -886,7 +892,11 @@
       document.getElementById("changePhotoLabel").textContent = d.changePhoto;
       document.getElementById("saveProfileBtn").textContent = d.saveProfile;
       document.getElementById("pickStoryFileBtn").textContent = d.pickStoryFile;
+      document.getElementById("saveStoryBtn").textContent = d.saveStory;
       document.getElementById("storyCaptionInput").placeholder = d.storyCaptionPh;
+
+      const emptyEl = document.getElementById("emptyFeedMsg");
+      if (emptyEl) emptyEl.textContent = d.emptyFeed;
 
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.dataset.i18n;
@@ -1242,7 +1252,7 @@
 
         const posts = data.posts || [];
         if (!posts.length) {
-          listEl.innerHTML = `<div class="card muted" style="text-align:center;">Maxxansi hin jiru. Kan jalqabaa maxxansi!</div>`;
+          listEl.innerHTML = `<div id="emptyFeedMsg" class="card muted" style="text-align:center;">${escapeHtml(I18N[currentLang].emptyFeed)}</div>`;
           return;
         }
 
