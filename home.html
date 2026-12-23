@@ -103,6 +103,30 @@
     .comment-form { display: flex; gap: 8px; margin-top: 8px; }
     .videos-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
     .videos-toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .msg-online-strip { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 10px; margin-bottom: 12px; }
+    .msg-person-chip { min-width: 96px; max-width: 112px; border: 1px solid var(--border); background: var(--surface-2); border-radius: 14px; padding: 10px 8px; text-align: center; cursor: pointer; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .msg-person-chip.active { border-color: var(--primary); background: rgba(37, 99, 235, 0.14); box-shadow: 0 0 0 2px var(--ring); }
+    .msg-avatar-wrap { position: relative; width: 44px; height: 44px; }
+    .msg-avatar-wrap .avatar { width: 44px; height: 44px; font-size: 15px; }
+    .msg-online-dot { position: absolute; right: 0; bottom: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--ok); border: 2px solid var(--surface); }
+    .msg-online-dot.offline { background: var(--muted); }
+    .msg-person-name { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
+    .msg-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 12px; }
+    @media (max-width: 720px) { .msg-layout { grid-template-columns: 1fr; } }
+    .msg-contacts { border: 1px solid var(--border); border-radius: 14px; background: var(--surface-2); padding: 8px; max-height: 440px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+    .msg-contact-btn { width: 100%; border: 1px solid transparent; background: transparent; color: var(--text); border-radius: 10px; padding: 8px 10px; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 13px; }
+    .msg-contact-btn.active { background: var(--surface); border-color: var(--primary); }
+    .msg-chat-panel { border: 1px solid var(--border); border-radius: 14px; background: var(--surface-2); display: flex; flex-direction: column; min-height: 440px; overflow: hidden; }
+    .msg-chat-head { padding: 10px 14px; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .msg-sec-pill { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(22, 163, 74, 0.14); color: var(--ok); border: 1px solid rgba(22, 163, 74, 0.35); }
+    .msg-thread { flex: 1; padding: 12px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; max-height: 310px; }
+    .msg-bubble { max-width: 78%; padding: 9px 12px; border-radius: 14px; font-size: 13px; line-height: 1.45; word-break: break-word; }
+    .msg-bubble.me { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 4px; }
+    .msg-bubble.them { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); color: var(--text); border-bottom-left-radius: 4px; }
+    .msg-meta { font-size: 10px; opacity: 0.78; margin-top: 4px; }
+    .msg-form { display: flex; gap: 8px; padding: 10px 12px; background: var(--surface); border-top: 1px solid var(--border); }
+    .msg-settings-drawer { border-top: 1px solid var(--border); background: var(--surface); padding: 12px 14px; display: none; flex-direction: column; gap: 8px; }
+    .msg-settings-drawer.open { display: flex; }
     .live-stage { background: linear-gradient(135deg, #0f172a, #1e293b); color: #f8fafc; border-radius: 16px; padding: 16px; border: 1px solid var(--border); margin-bottom: 14px; }
     .live-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
     .live-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
@@ -328,9 +352,66 @@
       </div>
 
       <div id="tab-messages" class="card hidden">
-        <h3 id="messagesHeading">Ergaa</h3>
-        <p class="muted" id="messagesDesc"></p>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+          <div>
+            <h3 style="margin:0;" id="messagesHeading">Ergaa</h3>
+            <p class="muted" style="margin:2px 0 0;" id="messagesDesc"></p>
+          </div>
+          <button type="button" class="btn sm" id="toggleMsgSettingsBtn">⚙️ <span id="msgSettingsBtnLabel">Message Settings</span></button>
+        </div>
+
+        <div class="muted" style="font-size:12px;font-weight:700;margin-bottom:4px;" id="onlinePeopleLabel">🟢 Online Now</div>
+        <div class="msg-online-strip" id="msgOnlineStrip"></div>
+
+        <div class="msg-layout">
+          <div class="msg-contacts" id="msgContactsList"></div>
+
+          <div class="msg-chat-panel">
+            <div class="msg-chat-head">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="avatar" id="msgActiveAvatar" style="width:34px;height:34px;font-size:13px;">C</div>
+                <div>
+                  <strong id="msgActiveName">Caaltuu Tolosaa</strong><br />
+                  <span class="muted" style="font-size:11px;" id="msgActiveStatus">● Online</span>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="msg-sec-pill" id="msgE2ePill">🔒 E2E Shield</span>
+                <button type="button" class="btn sm danger" id="msgBlockActiveBtn">Block</button>
+                <button type="button" class="btn sm" id="msgClearChatBtn">Clear</button>
+              </div>
+            </div>
+
+            <div class="msg-settings-drawer" id="msgSettingsDrawer">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:13px;" id="msgSecTitle">🛡️ Message Security &amp; Privacy</strong>
+                <button type="button" class="btn sm" id="closeMsgSettingsBtn">✕</button>
+              </div>
+              <div class="toggle-row"><span id="lblMsgE2e">End-to-End Shield Badge</span><input type="checkbox" id="msE2e" checked /></div>
+              <div class="toggle-row"><span id="lblMsgRead">Read Receipts (Seen)</span><input type="checkbox" id="msReadReceipts" checked /></div>
+              <div class="toggle-row"><span id="lblMsgTyping">Typing Indicator</span><input type="checkbox" id="msTyping" checked /></div>
+              <div class="toggle-row"><span id="lblMsgBlockCopy">Block Copy / Screenshot Watermark</span><input type="checkbox" id="msBlockCopy" /></div>
+              <div class="toggle-row">
+                <span id="lblMsgDisappear">Disappearing Messages</span>
+                <select id="msDisappear" style="width:auto;min-width:140px;padding:6px 8px;font-size:12px;">
+                  <option value="0">Off</option>
+                  <option value="30">30 sec (Demo)</option>
+                  <option value="3600">1 hour</option>
+                  <option value="86400">24 hours</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="msg-thread" id="msgThread"></div>
+
+            <form class="msg-form" id="msgSendForm">
+              <input type="text" id="msgInput" placeholder="Ergaa barreessi..." required />
+              <button type="submit" class="btn primary" id="msgSendBtn">Ergi</button>
+            </form>
+          </div>
+        </div>
       </div>
+
       <div id="tab-notifications" class="card hidden">
         <h3 id="notifHeading">Beeksisa</h3>
         <p class="muted" id="notifDesc"></p>
@@ -557,6 +638,8 @@
     const BLOCKED_STORAGE_KEY = "sm_blocked_users";
     const HIDDEN_POSTS_KEY = "sm_hidden_posts";
     const LIVE_STATE_KEY = "sm_live_room_v1";
+    const MSG_THREADS_KEY = "sm_msg_threads_v1";
+    const MSG_SETTINGS_KEY = "sm_msg_settings_v1";
     const THEME_STORAGE_KEY = "sm_theme";
     const LANG_STORAGE_KEY = "sm_lang";
 
@@ -576,12 +659,14 @@
         commentPh: "Yaada (comment) barreessi...", sendBtn: "Ergi", likeBtn: "Like", speakBtn: "Sagalee",
         repostBtn: "Repost", shareBtn: "Share", postVideoBtn: "➕ Viidiyoo Maxxansi",
         videoSearchPh: "Mata-duree ykn abbaa viidiyoo barbaadi...", allVideos: "Viidiyoo Hunda", myVideos: "Viidiyoo Kiyya",
+        onlinePeople: "🟢 Namoota Online Jiran", msgSettingsBtn: "Qindaa'ina Ergaa", msgInputPh: "Ergaa barreessi...",
+        msgEmpty: "Nama filadhuutii chat jalqabi.",
         asideTitle: "Maaltu SM Adda Godha?",
         asideDesc: "Afaan filatameen barreeffama gara sagaleetti (TTS) jijjiiruun, OTP email dhugaa fi D1 database waliin hojjeta.",
         friendsDesc: "Hawaasa SM keessatti miseensota waliin wal-qunnamaa.",
         videosDesc: "Viidiyoo namoonni maxxansan ofumaan asitti ni galu — ilaali, like, comment, repost fi share godhi.",
         liveDesc: "Tamsaasa kallattii (Live) yeroo ammaa hin jiru.",
-        messagesDesc: "Ergaa dhuunfaa hiriyoota kee wajjin jalqabi.",
+        messagesDesc: "Nama filadhuutii chat dhuunfaa jalqabi; eegumsa ergaa (security) ofii kee to'adhu.",
         notifDesc: "• Seensi email OTP keessan milkaa'eera.<br>• Baga gara SM dhuftan.",
         settingsDesc: "Odeeffannoo dhuunfaa, password, afaan, media, active status, bakka, account, postii fi block to'adhu.",
         profileHeading: "Piroofayilii, Odeeffannoo & Eegumsa",
@@ -606,12 +691,14 @@
         commentPh: "Write a comment...", sendBtn: "Send", likeBtn: "Like", speakBtn: "Listen",
         repostBtn: "Repost", shareBtn: "Share", postVideoBtn: "➕ Post Video",
         videoSearchPh: "Search video title or creator...", allVideos: "All Videos", myVideos: "My Videos",
+        onlinePeople: "🟢 Online Now", msgSettingsBtn: "Message Settings", msgInputPh: "Type a message...",
+        msgEmpty: "Select someone to start chatting.",
         asideTitle: "What Makes SM Different?",
         asideDesc: "With text-to-speech (TTS) conversion in the selected language, OTP works with email and D1 database.",
         friendsDesc: "Connect with members in the SM community.",
         videosDesc: "Videos posted by users automatically appear here — watch, like, comment, repost & share.",
         liveDesc: "No live broadcast is active right now.",
-        messagesDesc: "Start a private message with your friends.",
+        messagesDesc: "Pick anyone to chat with and configure your own message security.",
         notifDesc: "• Your email OTP sign-in succeeded.<br>• Welcome to SM.",
         settingsDesc: "Manage personal details, password, language, media, active status, location, accounts, posts & block.",
         profileHeading: "Profile, Info & Protection",
@@ -636,12 +723,14 @@
         commentPh: "አስተያየት ይጻፉ...", sendBtn: "ላክ", likeBtn: "ላይክ", speakBtn: "አድምጥ",
         repostBtn: "ድጋሚ ለጥፍ", shareBtn: "አጋራ", postVideoBtn: "➕ ቪዲዮ ለጥፍ",
         videoSearchPh: "የቪዲዮ ርዕስ ወይም ፈጣሪ ይፈልጉ...", allVideos: "ሁሉም ቪዲዮዎች", myVideos: "የኔ ቪዲዮዎች",
+        onlinePeople: "🟢 አሁን መስመር ላይ", msgSettingsBtn: "የመልዕክት ቅንብር", msgInputPh: "መልዕክት ይጻፉ...",
+        msgEmpty: "ቻት ለመጀመር ሰው ይምረጡ።",
         asideTitle: "SM ምን ይለየዋል?",
         asideDesc: "በተመረጠው ቋንቋ ጽሑፍን ወደ ድምጽ (TTS) በመቀየር ከኢሜይል OTP እና ከD1 ዳታቤዝ ጋር ይሰራል።",
         friendsDesc: "በSM ማህበረሰብ ውስጥ ከአባላት ጋር ይገናኙ።",
         videosDesc: "ሰዎች የሚለጥፉት ቪዲዮ በራስ-ሰር እዚህ ይገባል — ይመልከቱ፣ ላይክ፣ ኮመንት፣ ሪፖስት እና ሼር ያድርጉ።",
         liveDesc: "በአሁኑ ጊዜ የቀጥታ ስርጭት የለም።",
-        messagesDesc: "ከጓደኞችዎ ጋር የግል መልዕክት ይጀምሩ።",
+        messagesDesc: "የሚፈልጉትን ሰው መርጠው ቻት ያድርጉ እና የመልዕክት ደህንነት ያስተካክሉ።",
         notifDesc: "• የኢሜይል OTP መግቢያዎ ተሳክቷል።<br>• ወደ SM እንኳን ደህና መጡ።",
         settingsDesc: "የግል መረጃ፣ ፓስወርድ፣ ቋንቋ፣ ሚዲያ፣ አክቲቭ ስታተስ፣ አካባቢ፣ አካውንቶች፣ ልጥፎች እና ብሎክ ያስተዳድሩ።",
         profileHeading: "መገለጫ፣ መረጃ እና ጥበቃ",
@@ -801,6 +890,10 @@
       document.getElementById("filterMineVideosOpt").textContent = d.myVideos;
       document.getElementById("liveDesc").textContent = d.liveDesc;
       document.getElementById("messagesDesc").textContent = d.messagesDesc;
+      document.getElementById("onlinePeopleLabel").textContent = d.onlinePeople;
+      document.getElementById("msgSettingsBtnLabel").textContent = d.msgSettingsBtn;
+      document.getElementById("msgInput").placeholder = d.msgInputPh;
+      document.getElementById("msgSendBtn").textContent = d.sendBtn;
       document.getElementById("notifDesc").innerHTML = d.notifDesc;
       document.getElementById("settingsDesc").textContent = d.settingsDesc;
       document.getElementById("profileHeading").textContent = d.profileHeading;
@@ -837,6 +930,7 @@
       renderLiveRoom();
       renderPostsList();
       renderVideosTab();
+      renderMessagesTab();
     }
 
     document.querySelectorAll(".lang-btn").forEach((btn) => btn.addEventListener("click", () => applyLang(btn.dataset.lang)));
@@ -849,6 +943,7 @@
       if (tab === "settings") renderManagePosts();
       if (tab === "live") renderLiveRoom();
       if (tab === "videos") renderVideosTab();
+      if (tab === "messages") renderMessagesTab();
     }
 
     document.querySelectorAll(".tab-btn").forEach((btn) => {
@@ -891,6 +986,188 @@
     document.getElementById("menuExportBtn").addEventListener("click", () => { closeMoreMenu(); exportSettingsJson(); });
     document.getElementById("menuReloadBtn").addEventListener("click", () => { closeMoreMenu(); window.location.reload(); });
     document.getElementById("menuLogoutBtn").addEventListener("click", () => { closeMoreMenu(); doLogout(); });
+
+    // Messages (Horizontal Online Bar + Select & Chat + Per-Chat Security Settings)
+    const DEFAULT_CONTACTS = [
+      { id: "caaltuu@sm.local", name: "Caaltuu Tolosaa", online: true },
+      { id: "bonaa@sm.local", name: "Bonaa Gemechu", online: true },
+      { id: "lalise@sm.local", name: "Lalise Daba", online: true },
+      { id: "kenea@sm.local", name: "Kenea Tadesse", online: false },
+      { id: "merti@sm.local", name: "Merti Bekele", online: true }
+    ];
+
+    let msgThreads = readJson(MSG_THREADS_KEY, {
+      "caaltuu@sm.local": [
+        { from: "them", text: "Akkam jirta? SM haaraa baay'ee namaatti tola.", at: Date.now() - 120000, read: true }
+      ]
+    });
+    let msgSettings = Object.assign({
+      e2e: true, readReceipts: true, typing: true, blockCopy: false, disappearSec: 0
+    }, readJson(MSG_SETTINGS_KEY, {}));
+    let activeChatId = DEFAULT_CONTACTS[0].id;
+
+    function getChatContacts() {
+      const map = new Map();
+      DEFAULT_CONTACTS.forEach((c) => map.set(c.id, { ...c }));
+      savedAccounts.forEach((acc) => {
+        const key = (acc.email || acc.name).toLowerCase();
+        if (key && key !== (currentProfileData.email || "").toLowerCase()) {
+          map.set(key, { id: key, name: acc.name || acc.email, online: true });
+        }
+      });
+      latestPostsCache.forEach((p) => {
+        const key = (p.author_email || p.author_name || "").toLowerCase();
+        if (key && key !== (currentProfileData.email || "").toLowerCase() && !map.has(key)) {
+          map.set(key, { id: key, name: p.author_name || p.author_email, online: true });
+        }
+      });
+      return Array.from(map.values()).filter((c) => !blockedUsers.includes(c.id.toLowerCase()));
+    }
+
+    function saveMsgThreads() { localStorage.setItem(MSG_THREADS_KEY, JSON.stringify(msgThreads)); }
+    function saveMsgSettings() { localStorage.setItem(MSG_SETTINGS_KEY, JSON.stringify(msgSettings)); }
+
+    function renderMessagesTab() {
+      const d = I18N[currentLang] || I18N.om;
+      const contacts = getChatContacts();
+      if (contacts.length && !contacts.some((c) => c.id === activeChatId)) {
+        activeChatId = contacts[0].id;
+      }
+
+      const onlineStrip = document.getElementById("msgOnlineStrip");
+      const onlineContacts = contacts.filter((c) => c.online);
+      onlineStrip.innerHTML = onlineContacts.map((c) => {
+        const isActive = c.id === activeChatId;
+        const initial = escapeHtml((c.name || "U").trim().charAt(0).toUpperCase());
+        return `
+          <div class="msg-person-chip ${isActive ? "active" : ""}" data-chat-id="${escapeHtml(c.id)}">
+            <div class="msg-avatar-wrap">
+              <div class="avatar">${initial}</div>
+              <span class="msg-online-dot"></span>
+            </div>
+            <div class="msg-person-name">${escapeHtml(c.name)}</div>
+          </div>
+        `;
+      }).join("") || `<div class="muted">${escapeHtml(d.msgEmpty)}</div>`;
+
+      const contactsList = document.getElementById("msgContactsList");
+      contactsList.innerHTML = contacts.map((c) => {
+        const isActive = c.id === activeChatId;
+        const thread = msgThreads[c.id] || [];
+        const lastMsg = thread[thread.length - 1]?.text || "";
+        const initial = escapeHtml((c.name || "U").trim().charAt(0).toUpperCase());
+        return `
+          <button type="button" class="msg-contact-btn ${isActive ? "active" : ""}" data-chat-id="${escapeHtml(c.id)}">
+            <div class="msg-avatar-wrap" style="width:34px;height:34px;">
+              <div class="avatar" style="width:34px;height:34px;font-size:13px;">${initial}</div>
+              <span class="msg-online-dot ${c.online ? "" : "offline"}" style="width:10px;height:10px;"></span>
+            </div>
+            <div style="min-width:0;flex:1;">
+              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(c.name)}</div>
+              <div class="muted" style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(lastMsg || (c.online ? "Online" : "Offline"))}</div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      document.querySelectorAll("#tab-messages [data-chat-id]").forEach((el) => {
+        el.addEventListener("click", () => {
+          activeChatId = el.dataset.chatId;
+          renderMessagesTab();
+        });
+      });
+
+      const activeContact = contacts.find((c) => c.id === activeChatId) || { id: "", name: "User", online: true };
+      document.getElementById("msgActiveName").textContent = activeContact.name;
+      document.getElementById("msgActiveAvatar").textContent = (activeContact.name || "U").trim().charAt(0).toUpperCase();
+      document.getElementById("msgActiveStatus").textContent = activeContact.online ? d.online : d.offline;
+      document.getElementById("msgE2ePill").classList.toggle("hidden", !msgSettings.e2e);
+
+      document.getElementById("msE2e").checked = Boolean(msgSettings.e2e);
+      document.getElementById("msReadReceipts").checked = Boolean(msgSettings.readReceipts);
+      document.getElementById("msTyping").checked = Boolean(msgSettings.typing);
+      document.getElementById("msBlockCopy").checked = Boolean(msgSettings.blockCopy);
+      document.getElementById("msDisappear").value = String(msgSettings.disappearSec || 0);
+
+      const threadEl = document.getElementById("msgThread");
+      threadEl.classList.toggle("no-copy", Boolean(msgSettings.blockCopy));
+      const now = Date.now();
+      const rawMsgs = msgThreads[activeChatId] || [];
+      const validMsgs = rawMsgs.filter((m) => !m.expiresAt || m.expiresAt > now);
+      if (validMsgs.length !== rawMsgs.length) {
+        msgThreads[activeChatId] = validMsgs;
+        saveMsgThreads();
+      }
+
+      if (!validMsgs.length) {
+        threadEl.innerHTML = `<div class="muted" style="text-align:center;margin:auto;">${escapeHtml(d.msgEmpty)}</div>`;
+      } else {
+        threadEl.innerHTML = validMsgs.map((m) => {
+          const timeStr = new Date(m.at || now).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          const seenLabel = (m.from === "me" && msgSettings.readReceipts) ? " • ✓✓" : "";
+          return `
+            <div class="msg-bubble ${m.from === "me" ? "me" : "them"}">
+              <div>${escapeHtml(m.text)}</div>
+              <div class="msg-meta">${timeStr}${seenLabel}</div>
+            </div>
+          `;
+        }).join("");
+        threadEl.scrollTop = threadEl.scrollHeight;
+      }
+    }
+
+    document.getElementById("toggleMsgSettingsBtn").addEventListener("click", () => {
+      document.getElementById("msgSettingsDrawer").classList.toggle("open");
+    });
+    document.getElementById("closeMsgSettingsBtn").addEventListener("click", () => {
+      document.getElementById("msgSettingsDrawer").classList.remove("open");
+    });
+    ["msE2e", "msReadReceipts", "msTyping", "msBlockCopy"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", (e) => {
+        const keyMap = { msE2e: "e2e", msReadReceipts: "readReceipts", msTyping: "typing", msBlockCopy: "blockCopy" };
+        msgSettings[keyMap[id]] = e.target.checked;
+        saveMsgSettings();
+        renderMessagesTab();
+      });
+    });
+    document.getElementById("msDisappear").addEventListener("change", (e) => {
+      msgSettings.disappearSec = Number(e.target.value) || 0;
+      saveMsgSettings();
+    });
+    document.getElementById("msgBlockActiveBtn").addEventListener("click", () => {
+      if (!activeChatId) return;
+      const key = activeChatId.toLowerCase();
+      if (!blockedUsers.includes(key)) {
+        blockedUsers.push(key);
+        localStorage.setItem(BLOCKED_STORAGE_KEY, JSON.stringify(blockedUsers));
+        renderBlocked();
+        renderMessagesTab();
+        showStatus("ok", "🚫 Blocked from chat.");
+      }
+    });
+    document.getElementById("msgClearChatBtn").addEventListener("click", () => {
+      if (!activeChatId) return;
+      msgThreads[activeChatId] = [];
+      saveMsgThreads();
+      renderMessagesTab();
+    });
+    document.getElementById("msgSendForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("msgInput");
+      const text = input.value.trim();
+      if (!text || !activeChatId) return;
+      if (!msgThreads[activeChatId]) msgThreads[activeChatId] = [];
+      const ttl = Number(msgSettings.disappearSec) || 0;
+      msgThreads[activeChatId].push({
+        from: "me",
+        text,
+        at: Date.now(),
+        expiresAt: ttl > 0 ? Date.now() + ttl * 1000 : 0
+      });
+      saveMsgThreads();
+      input.value = "";
+      renderMessagesTab();
+    });
 
     // Live Room
     const roomParam = new URLSearchParams(window.location.search).get("room") || "sm-main-room";
@@ -1215,26 +1492,26 @@
       const box = document.getElementById("accountsList");
       box.innerHTML = savedAccounts.length ? savedAccounts.map((acc, i) => `<div class="list-row"><div><strong>${escapeHtml(acc.name)}</strong> (${escapeHtml(acc.email)})</div><div style="display:flex;gap:6px;"><button type="button" class="btn sm primary" data-switch="${i}">Switch</button><button type="button" class="btn sm danger" data-remove-acc="${i}">Remove</button></div></div>`).join("") : `<div class="muted" style="margin-top:8px;">No extra accounts.</div>`;
       box.querySelectorAll("[data-switch]").forEach((btn) => btn.addEventListener("click", () => { const acc = savedAccounts[Number(btn.dataset.switch)]; if (acc) { currentProfileData.name = acc.name; currentProfileData.email = acc.email; saveProfileStorage(); } }));
-      box.querySelectorAll("[data-remove-acc]").forEach((btn) => btn.addEventListener("click", () => { savedAccounts.splice(Number(btn.dataset.removeAcc), 1); localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(savedAccounts)); renderAccounts(); }));
+      box.querySelectorAll("[data-remove-acc]").forEach((btn) => btn.addEventListener("click", () => { savedAccounts.splice(Number(btn.dataset.removeAcc), 1); localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(savedAccounts)); renderAccounts(); renderMessagesTab(); }));
     }
     document.getElementById("addAccountForm").addEventListener("submit", (e) => {
       e.preventDefault();
       savedAccounts.push({ name: document.getElementById("accName").value.trim(), email: document.getElementById("accEmail").value.trim() });
       localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(savedAccounts));
       document.getElementById("accName").value = ""; document.getElementById("accEmail").value = "";
-      renderAccounts();
+      renderAccounts(); renderMessagesTab();
     });
 
     function renderBlocked() {
       const box = document.getElementById("blockedUsersList");
       box.innerHTML = blockedUsers.length ? blockedUsers.map((u, i) => `<div class="list-row"><span>${escapeHtml(u)}</span><button type="button" class="btn sm" data-unblock="${i}">Unblock</button></div>`).join("") : `<div class="muted" style="margin-top:8px;">No blocked users.</div>`;
-      box.querySelectorAll("[data-unblock]").forEach((btn) => btn.addEventListener("click", () => { blockedUsers.splice(Number(btn.dataset.unblock), 1); localStorage.setItem(BLOCKED_STORAGE_KEY, JSON.stringify(blockedUsers)); renderBlocked(); renderPostsList(); renderVideosTab(); }));
+      box.querySelectorAll("[data-unblock]").forEach((btn) => btn.addEventListener("click", () => { blockedUsers.splice(Number(btn.dataset.unblock), 1); localStorage.setItem(BLOCKED_STORAGE_KEY, JSON.stringify(blockedUsers)); renderBlocked(); renderPostsList(); renderVideosTab(); renderMessagesTab(); }));
     }
     document.getElementById("blockUserForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const val = document.getElementById("blockInput").value.trim().toLowerCase();
       if (val && !blockedUsers.includes(val)) { blockedUsers.push(val); localStorage.setItem(BLOCKED_STORAGE_KEY, JSON.stringify(blockedUsers)); }
-      document.getElementById("blockInput").value = ""; renderBlocked(); renderPostsList(); renderVideosTab();
+      document.getElementById("blockInput").value = ""; renderBlocked(); renderPostsList(); renderVideosTab(); renderMessagesTab();
     });
 
     function renderManagePosts() {
@@ -1254,13 +1531,13 @@
     document.getElementById("refreshManagePostsBtn").addEventListener("click", loadPosts);
     function exportSettingsJson() {
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([JSON.stringify({ profile: currentProfileData, settings: settingsData }, null, 2)], { type: "application/json" }));
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ profile: currentProfileData, settings: settingsData, msgSettings }, null, 2)], { type: "application/json" }));
       a.download = "sm-settings.json"; a.click();
     }
     document.getElementById("exportDataBtn").addEventListener("click", exportSettingsJson);
     document.getElementById("clearLocalSettingsBtn").addEventListener("click", () => {
       [SETTINGS_STORAGE_KEY, ACCOUNTS_STORAGE_KEY, BLOCKED_STORAGE_KEY, HIDDEN_POSTS_KEY].forEach((k) => localStorage.removeItem(k));
-      savedAccounts = []; blockedUsers = []; hiddenPosts = []; renderAccounts(); renderBlocked(); renderManagePosts(); renderPostsList(); renderVideosTab();
+      savedAccounts = []; blockedUsers = []; hiddenPosts = []; renderAccounts(); renderBlocked(); renderManagePosts(); renderPostsList(); renderVideosTab(); renderMessagesTab();
     });
 
     renderProfileUI(); renderAccounts(); renderBlocked(); applyLang(currentLang);
@@ -1448,7 +1725,7 @@
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
         latestPostsCache = data.posts || [];
-        renderPostsList(); renderVideosTab(); renderManagePosts();
+        renderPostsList(); renderVideosTab(); renderManagePosts(); renderMessagesTab();
         applyLang(currentLang);
       } catch (err) { showStatus("err", `Failed to load feed: ${err.message}`); }
     }
