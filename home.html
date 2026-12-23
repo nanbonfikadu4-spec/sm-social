@@ -96,11 +96,13 @@
     .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 800; display: grid; place-items: center; overflow: hidden; flex-shrink: 0; }
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
     .post-text { white-space: pre-wrap; line-height: 1.5; margin: 8px 0 12px; }
-    .post-media { width: 100%; max-height: 440px; object-fit: cover; border-radius: 12px; margin-bottom: 12px; border: 1px solid var(--border); }
+    .post-media { width: 100%; max-height: 440px; object-fit: cover; border-radius: 12px; margin-bottom: 12px; border: 1px solid var(--border); background: #000; }
     .post-actions { display: flex; gap: 8px; border-top: 1px solid var(--border); padding-top: 10px; flex-wrap: wrap; }
     .comments { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
     .comment-item { background: var(--surface-2); border-radius: 10px; padding: 8px 10px; font-size: 13px; }
     .comment-form { display: flex; gap: 8px; margin-top: 8px; }
+    .videos-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .videos-toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .live-stage { background: linear-gradient(135deg, #0f172a, #1e293b); color: #f8fafc; border-radius: 16px; padding: 16px; border: 1px solid var(--border); margin-bottom: 14px; }
     .live-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
     .live-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
@@ -170,7 +172,7 @@
     <nav class="nav-wrap" id="navTabs">
       <button class="tab-btn active" data-tab="feed" id="nav_feed">🏠 Fuula Duraa</button>
       <button class="tab-btn" data-tab="friends" id="nav_friends">👥 Hiriyoota</button>
-      <button class="tab-btn" data-tab="videos" id="nav_videos">🎬 Viidiyoo</button>
+      <button class="tab-btn" data-tab="videos" id="nav_videos">🎬 Viidiyoo <span class="badge" id="videoCountBadge">0</span></button>
       <button class="tab-btn" data-tab="live" id="nav_live">📡 Live</button>
       <button class="tab-btn" data-tab="messages" id="nav_messages">💬 Ergaa</button>
       <button class="tab-btn" data-tab="notifications" id="nav_notif">🔔 Beeksisa <span class="badge">2</span></button>
@@ -243,9 +245,25 @@
         <h3 id="friendsHeading">Hiriyoota</h3>
         <p class="muted" id="friendsDesc"></p>
       </div>
-      <div id="tab-videos" class="card hidden">
-        <h3 id="videosHeading">Viidiyoo</h3>
-        <p class="muted" id="videosDesc"></p>
+
+      <div id="tab-videos" class="hidden">
+        <div class="card">
+          <div class="videos-head">
+            <div>
+              <h3 style="margin:0;" id="videosHeading">Viidiyoo</h3>
+              <p class="muted" style="margin:4px 0 0;" id="videosDesc"></p>
+            </div>
+            <button type="button" class="btn primary sm" id="goUploadVideoBtn">➕ Post Video</button>
+          </div>
+          <div class="videos-toolbar">
+            <input id="videoSearchInput" type="text" placeholder="Search video title or creator..." style="flex:1;min-width:200px;" />
+            <select id="videoFilterSelect" style="width:auto;min-width:160px;">
+              <option value="all" id="filterAllVideosOpt">All Videos</option>
+              <option value="mine" id="filterMineVideosOpt">My Videos</option>
+            </select>
+          </div>
+        </div>
+        <div id="videosList"></div>
       </div>
 
       <div id="tab-live" class="card hidden">
@@ -554,11 +572,14 @@
         storiesHeading: "Hawaasa", storiesHint: "Cuqaasii ilaali, like godhi, ykn dhaggeeffadhu", myStory: "Kee",
         placeholder: "Yaada kee hawaasaaf qoodi...", mediaUrlPlaceholder: "Suuraa / Viidiyoo URL (Filannoo)",
         selectFile: "📎 Faayilii Filadhu", publish: "Maxxansi", emptyFeed: "Maxxansi hin jiru. Kan jalqabaa maxxansi!",
+        emptyVideos: "Viidiyoon maxxansame hin jiru. Fuula Duraa irratti viidiyoo maxxansaa!",
         commentPh: "Yaada (comment) barreessi...", sendBtn: "Ergi", likeBtn: "Like", speakBtn: "Sagalee",
+        repostBtn: "Repost", shareBtn: "Share", postVideoBtn: "➕ Viidiyoo Maxxansi",
+        videoSearchPh: "Mata-duree ykn abbaa viidiyoo barbaadi...", allVideos: "Viidiyoo Hunda", myVideos: "Viidiyoo Kiyya",
         asideTitle: "Maaltu SM Adda Godha?",
         asideDesc: "Afaan filatameen barreeffama gara sagaleetti (TTS) jijjiiruun, OTP email dhugaa fi D1 database waliin hojjeta.",
         friendsDesc: "Hawaasa SM keessatti miseensota waliin wal-qunnamaa.",
-        videosDesc: "Viidiyoo maxxansaman asitti ni mul'atu.",
+        videosDesc: "Viidiyoo namoonni maxxansan ofumaan asitti ni galu — ilaali, like, comment, repost fi share godhi.",
         liveDesc: "Tamsaasa kallattii (Live) yeroo ammaa hin jiru.",
         messagesDesc: "Ergaa dhuunfaa hiriyoota kee wajjin jalqabi.",
         notifDesc: "• Seensi email OTP keessan milkaa'eera.<br>• Baga gara SM dhuftan.",
@@ -581,11 +602,14 @@
         storiesHeading: "Community", storiesHint: "Tap to view, like, or listen", myStory: "Mine",
         placeholder: "What's on your mind?", mediaUrlPlaceholder: "Photo / Video URL (Optional)",
         selectFile: "📎 Select File", publish: "Publish", emptyFeed: "No posts yet. Be the first to post!",
+        emptyVideos: "No videos posted yet. Publish a video from Home!",
         commentPh: "Write a comment...", sendBtn: "Send", likeBtn: "Like", speakBtn: "Listen",
+        repostBtn: "Repost", shareBtn: "Share", postVideoBtn: "➕ Post Video",
+        videoSearchPh: "Search video title or creator...", allVideos: "All Videos", myVideos: "My Videos",
         asideTitle: "What Makes SM Different?",
         asideDesc: "With text-to-speech (TTS) conversion in the selected language, OTP works with email and D1 database.",
         friendsDesc: "Connect with members in the SM community.",
-        videosDesc: "Published videos will appear here.",
+        videosDesc: "Videos posted by users automatically appear here — watch, like, comment, repost & share.",
         liveDesc: "No live broadcast is active right now.",
         messagesDesc: "Start a private message with your friends.",
         notifDesc: "• Your email OTP sign-in succeeded.<br>• Welcome to SM.",
@@ -608,11 +632,14 @@
         storiesHeading: "ማህበረሰብ", storiesHint: "ለማየት፣ ላይክ ለማድረግ ወይም ለማዳመጥ ይጫኑ", myStory: "የኔ",
         placeholder: "ምን እያሰቡ ነው?", mediaUrlPlaceholder: "የፎቶ / ቪዲዮ አገናኝ (አማራጭ)",
         selectFile: "📎 ፋይል ምረጥ", publish: "ለጥፍ", emptyFeed: "እስካሁን ልጥፍ የለም። የመጀመሪያውን ይለጥፉ!",
+        emptyVideos: "እስካሁን ቪዲዮ አልተለጠፈም። ከመነሻ ቪዲዮ ይለጥፉ!",
         commentPh: "አስተያየት ይጻፉ...", sendBtn: "ላክ", likeBtn: "ላይክ", speakBtn: "አድምጥ",
+        repostBtn: "ድጋሚ ለጥፍ", shareBtn: "አጋራ", postVideoBtn: "➕ ቪዲዮ ለጥፍ",
+        videoSearchPh: "የቪዲዮ ርዕስ ወይም ፈጣሪ ይፈልጉ...", allVideos: "ሁሉም ቪዲዮዎች", myVideos: "የኔ ቪዲዮዎች",
         asideTitle: "SM ምን ይለየዋል?",
         asideDesc: "በተመረጠው ቋንቋ ጽሑፍን ወደ ድምጽ (TTS) በመቀየር ከኢሜይል OTP እና ከD1 ዳታቤዝ ጋር ይሰራል።",
         friendsDesc: "በSM ማህበረሰብ ውስጥ ከአባላት ጋር ይገናኙ።",
-        videosDesc: "የተለጠፉ ቪዲዮዎች እዚህ ይታያሉ።",
+        videosDesc: "ሰዎች የሚለጥፉት ቪዲዮ በራስ-ሰር እዚህ ይገባል — ይመልከቱ፣ ላይክ፣ ኮመንት፣ ሪፖስት እና ሼር ያድርጉ።",
         liveDesc: "በአሁኑ ጊዜ የቀጥታ ስርጭት የለም።",
         messagesDesc: "ከጓደኞችዎ ጋር የግል መልዕክት ይጀምሩ።",
         notifDesc: "• የኢሜይል OTP መግቢያዎ ተሳክቷል።<br>• ወደ SM እንኳን ደህና መጡ።",
@@ -696,7 +723,7 @@
       }
       if (profBtn) {
         profBtn.textContent = `👤 ${d.tab_profile}`;
-        profBtn.onclick = () => document.querySelector('.tab-btn[data-tab="profile"]')?.click();
+        profBtn.onclick = () => switchTab("profile");
       }
     }
 
@@ -718,12 +745,12 @@
     function setNavButtonLabel(id, icon, text) {
       const btn = document.getElementById(id);
       if (!btn) return;
-      const badge = btn.querySelector(".badge");
+      const badges = Array.from(btn.querySelectorAll(".badge"));
       btn.textContent = `${icon} ${text}`;
-      if (badge) {
+      badges.forEach((b) => {
         btn.appendChild(document.createTextNode(" "));
-        btn.appendChild(badge);
-      }
+        btn.appendChild(b);
+      });
     }
 
     function applyLang(lang) {
@@ -768,6 +795,10 @@
       document.getElementById("asideDesc").textContent = d.asideDesc;
       document.getElementById("friendsDesc").textContent = d.friendsDesc;
       document.getElementById("videosDesc").textContent = d.videosDesc;
+      document.getElementById("goUploadVideoBtn").textContent = d.postVideoBtn;
+      document.getElementById("videoSearchInput").placeholder = d.videoSearchPh;
+      document.getElementById("filterAllVideosOpt").textContent = d.allVideos;
+      document.getElementById("filterMineVideosOpt").textContent = d.myVideos;
       document.getElementById("liveDesc").textContent = d.liveDesc;
       document.getElementById("messagesDesc").textContent = d.messagesDesc;
       document.getElementById("notifDesc").innerHTML = d.notifDesc;
@@ -805,6 +836,7 @@
       renderStories();
       renderLiveRoom();
       renderPostsList();
+      renderVideosTab();
     }
 
     document.querySelectorAll(".lang-btn").forEach((btn) => btn.addEventListener("click", () => applyLang(btn.dataset.lang)));
@@ -816,6 +848,7 @@
       });
       if (tab === "settings") renderManagePosts();
       if (tab === "live") renderLiveRoom();
+      if (tab === "videos") renderVideosTab();
     }
 
     document.querySelectorAll(".tab-btn").forEach((btn) => {
@@ -1096,14 +1129,14 @@
       `;
     }
 
-    function saveProfileStorage() { localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(currentProfileData)); renderProfileUI(); applyPostProtection(); renderPostsList(); renderLiveRoom(); }
+    function saveProfileStorage() { localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(currentProfileData)); renderProfileUI(); applyPostProtection(); renderPostsList(); renderVideosTab(); renderLiveRoom(); }
     function saveSettingsStorage() { localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settingsData)); renderActiveStatus(); }
 
     function applyPostProtection() {
       const blockCopy = !currentProfileData.allowCopy || currentProfileData.protectScreenshot;
       const blockDownload = !currentProfileData.allowDownload || currentProfileData.protectScreenshot;
       const watermarkText = `© ${currentProfileData.name || "SM"}`;
-      document.querySelectorAll("#postsList article").forEach((card) => {
+      document.querySelectorAll("#postsList article, #videosList article").forEach((card) => {
         const textEl = card.querySelector(".post-text");
         if (textEl) textEl.classList.toggle("no-copy", blockCopy);
         card.querySelectorAll(".post-media").forEach((media) => {
@@ -1195,13 +1228,13 @@
     function renderBlocked() {
       const box = document.getElementById("blockedUsersList");
       box.innerHTML = blockedUsers.length ? blockedUsers.map((u, i) => `<div class="list-row"><span>${escapeHtml(u)}</span><button type="button" class="btn sm" data-unblock="${i}">Unblock</button></div>`).join("") : `<div class="muted" style="margin-top:8px;">No blocked users.</div>`;
-      box.querySelectorAll("[data-unblock]").forEach((btn) => btn.addEventListener("click", () => { blockedUsers.splice(Number(btn.dataset.unblock), 1); localStorage.setItem(BLOCKED_STORAGE_KEY, JSON.stringify(blockedUsers)); renderBlocked(); renderPostsList(); }));
+      box.querySelectorAll("[data-unblock]").forEach((btn) => btn.addEventListener("click", () => { blockedUsers.splice(Number(btn.dataset.unblock), 1); localStorage.setItem(BLOCKED_STORAGE_KEY, JSON.stringify(blockedUsers)); renderBlocked(); renderPostsList(); renderVideosTab(); }));
     }
     document.getElementById("blockUserForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const val = document.getElementById("blockInput").value.trim().toLowerCase();
       if (val && !blockedUsers.includes(val)) { blockedUsers.push(val); localStorage.setItem(BLOCKED_STORAGE_KEY, JSON.stringify(blockedUsers)); }
-      document.getElementById("blockInput").value = ""; renderBlocked(); renderPostsList();
+      document.getElementById("blockInput").value = ""; renderBlocked(); renderPostsList(); renderVideosTab();
     });
 
     function renderManagePosts() {
@@ -1210,7 +1243,7 @@
       box.querySelectorAll("[data-toggle-hide]").forEach((btn) => btn.addEventListener("click", () => {
         const id = String(btn.dataset.toggleHide);
         hiddenPosts = hiddenPosts.includes(id) ? hiddenPosts.filter((x) => x !== id) : [...hiddenPosts, id];
-        localStorage.setItem(HIDDEN_POSTS_KEY, JSON.stringify(hiddenPosts)); renderManagePosts(); renderPostsList();
+        localStorage.setItem(HIDDEN_POSTS_KEY, JSON.stringify(hiddenPosts)); renderManagePosts(); renderPostsList(); renderVideosTab();
       }));
       box.querySelectorAll("[data-del-post]").forEach((btn) => btn.addEventListener("click", async () => {
         const id = btn.dataset.delPost;
@@ -1227,7 +1260,7 @@
     document.getElementById("exportDataBtn").addEventListener("click", exportSettingsJson);
     document.getElementById("clearLocalSettingsBtn").addEventListener("click", () => {
       [SETTINGS_STORAGE_KEY, ACCOUNTS_STORAGE_KEY, BLOCKED_STORAGE_KEY, HIDDEN_POSTS_KEY].forEach((k) => localStorage.removeItem(k));
-      savedAccounts = []; blockedUsers = []; hiddenPosts = []; renderAccounts(); renderBlocked(); renderManagePosts(); renderPostsList();
+      savedAccounts = []; blockedUsers = []; hiddenPosts = []; renderAccounts(); renderBlocked(); renderManagePosts(); renderPostsList(); renderVideosTab();
     });
 
     renderProfileUI(); renderAccounts(); renderBlocked(); applyLang(currentLang);
@@ -1251,38 +1284,162 @@
       reader.readAsDataURL(file);
     });
 
+    document.getElementById("goUploadVideoBtn").addEventListener("click", () => {
+      switchTab("feed");
+      document.getElementById("mediaUrlInput")?.focus();
+    });
+
+    function isVideoPost(p) {
+      const mType = String(p.media_type || "").toLowerCase();
+      const mUrl = String(p.media_url || "").toLowerCase();
+      return mType.startsWith("video/") || /\.(mp4|webm|ogg|mov|m4v)(\?|$|#)/i.test(mUrl) || mUrl.startsWith("data:video/");
+    }
+
+    async function handleRepost(post) {
+      const prefix = currentLang === "am" ? "ድጋሚ የተለጠፈ" : currentLang === "en" ? "Reposted" : "Repost godhame";
+      const repostText = `${prefix} (${post.author_name || post.author_email || "User"})${post.text ? `: ${post.text}` : ""}`;
+      const res = await fetch(`${API_BASE}/posts`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${session.token}` },
+        body: JSON.stringify({
+          text: repostText,
+          sourceLang: post.source_lang || currentLang,
+          mediaUrl: post.media_url || null,
+          mediaType: post.media_type || null
+        })
+      });
+      if (res.ok) {
+        showStatus("ok", "🔁 Reposted.");
+        loadPosts();
+      }
+    }
+
+    async function handleSharePost(post) {
+      const shareUrl = `${window.location.origin}${window.location.pathname}?post=${encodeURIComponent(post.id)}`;
+      const title = `SM — ${post.author_name || post.author_email || "Video"}`;
+      if (navigator.share) {
+        try { await navigator.share({ title, text: post.text || "", url: shareUrl }); return; } catch {}
+      }
+      try { await navigator.clipboard.writeText(shareUrl); showStatus("ok", "🔗 Link copied."); } catch {}
+    }
+
+    function buildPostArticleHtml(p, isVideoTab) {
+      const d = I18N[currentLang] || I18N.om;
+      const authorLabel = p.author_name || p.author_email || "User";
+      const isOwnPost = currentProfileData.email && p.author_email === currentProfileData.email;
+      const avatarHtml = (isOwnPost && currentProfileData.avatar) ? `<img src="${escapeHtml(currentProfileData.avatar)}" alt="avatar" />` : escapeHtml(authorLabel.trim().charAt(0).toUpperCase());
+      const mediaHtml = p.media_url
+        ? (isVideoPost(p)
+            ? `<video class="post-media" controls preload="metadata" src="${escapeHtml(p.media_url)}"></video>`
+            : `<img class="post-media" src="${escapeHtml(p.media_url)}" alt="post media" />`)
+        : "";
+      const commentsHtml = (p.comments || []).map((c) => `<div class="comment-item"><strong>${escapeHtml(c.author_name || c.author_email || "User")}:</strong> ${escapeHtml(c.text)}</div>`).join("");
+      return `
+        <article class="card" data-post-id="${p.id}">
+          <div class="post-head">
+            <div class="author-wrap">
+              <div class="avatar">${avatarHtml}</div>
+              <div>
+                <strong>${escapeHtml(isOwnPost ? (currentProfileData.name || authorLabel) : authorLabel)}</strong><br />
+                <span class="muted">${new Date(Number(p.created_at) || Date.now()).toLocaleString()}</span>
+              </div>
+            </div>
+            <span class="muted">${isVideoTab ? "🎬" : escapeHtml(p.source_lang || "om")}</span>
+          </div>
+          <div class="post-text">${escapeHtml(p.text || "")}</div>
+          ${mediaHtml}
+          <div class="post-actions">
+            <button type="button" class="btn like-btn" data-id="${p.id}">👍 ${d.likeBtn} (${p.likes || 0})</button>
+            <button type="button" class="btn speak-btn" data-text="${escapeHtml(p.text || "")}">🔊 ${d.speakBtn}</button>
+            <button type="button" class="btn repost-btn" data-id="${p.id}">🔁 ${d.repostBtn}</button>
+            <button type="button" class="btn share-btn" data-id="${p.id}">🔗 ${d.shareBtn}</button>
+          </div>
+          <div class="comments">
+            ${commentsHtml}
+            <form class="comment-form" data-id="${p.id}">
+              <input type="text" placeholder="${escapeHtml(d.commentPh)}" required />
+              <button type="submit" class="btn primary">${escapeHtml(d.sendBtn)}</button>
+            </form>
+          </div>
+        </article>
+      `;
+    }
+
+    function bindArticleActions(container) {
+      container.querySelectorAll(".like-btn").forEach((btn) => btn.addEventListener("click", async () => {
+        if ((await fetch(`${API_BASE}/posts/${btn.dataset.id}/like`, { method: "POST" })).ok) loadPosts();
+      }));
+      container.querySelectorAll(".speak-btn").forEach((btn) => btn.addEventListener("click", () => {
+        if ("speechSynthesis" in window) { window.speechSynthesis.cancel(); window.speechSynthesis.speak(new SpeechSynthesisUtterance(btn.dataset.text || "")); }
+      }));
+      container.querySelectorAll(".repost-btn").forEach((btn) => btn.addEventListener("click", async () => {
+        const p = latestPostsCache.find((item) => String(item.id) === String(btn.dataset.id));
+        if (p) await handleRepost(p);
+      }));
+      container.querySelectorAll(".share-btn").forEach((btn) => btn.addEventListener("click", async () => {
+        const p = latestPostsCache.find((item) => String(item.id) === String(btn.dataset.id));
+        if (p) await handleSharePost(p);
+      }));
+      container.querySelectorAll(".comment-form").forEach((form) => form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const input = form.querySelector("input");
+        const r = await fetch(`${API_BASE}/posts/${form.dataset.id}/comments`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${session.token}` },
+          body: JSON.stringify({ text: input.value.trim() })
+        });
+        if (r.ok) { input.value = ""; loadPosts(); }
+      }));
+    }
+
+    function getVisiblePosts() {
+      return latestPostsCache.filter((p) =>
+        !hiddenPosts.includes(String(p.id)) &&
+        !blockedUsers.some((b) => String(p.author_email || p.author_name || "").toLowerCase().includes(b))
+      );
+    }
+
     function renderPostsList() {
       const d = I18N[currentLang] || I18N.om;
       const listEl = document.getElementById("postsList");
-      const filtered = latestPostsCache.filter((p) => !hiddenPosts.includes(String(p.id)) && !blockedUsers.some((b) => String(p.author_email || p.author_name || "").toLowerCase().includes(b)));
+      const filtered = getVisiblePosts();
       if (!filtered.length) { listEl.innerHTML = `<div id="emptyFeedMsg" class="card muted" style="text-align:center;">${escapeHtml(d.emptyFeed)}</div>`; return; }
 
-      listEl.innerHTML = filtered.map((p) => {
-        const authorLabel = p.author_name || p.author_email || "User";
-        const isOwnPost = currentProfileData.email && p.author_email === currentProfileData.email;
-        const avatarHtml = (isOwnPost && currentProfileData.avatar) ? `<img src="${escapeHtml(currentProfileData.avatar)}" alt="avatar" />` : escapeHtml(authorLabel.trim().charAt(0).toUpperCase());
-        const mediaHtml = p.media_url ? (String(p.media_type || "").startsWith("video/") ? `<video class="post-media" controls src="${escapeHtml(p.media_url)}"></video>` : `<img class="post-media" src="${escapeHtml(p.media_url)}" alt="post media" />`) : "";
-        const commentsHtml = (p.comments || []).map((c) => `<div class="comment-item"><strong>${escapeHtml(c.author_name || c.author_email || "User")}:</strong> ${escapeHtml(c.text)}</div>`).join("");
-        return `
-          <article class="card" data-post-id="${p.id}">
-            <div class="post-head"><div class="author-wrap"><div class="avatar">${avatarHtml}</div><div><strong>${escapeHtml(isOwnPost ? (currentProfileData.name || authorLabel) : authorLabel)}</strong><br /><span class="muted">${new Date(Number(p.created_at) || Date.now()).toLocaleString()}</span></div></div><span class="muted">${escapeHtml(p.source_lang || "om")}</span></div>
-            <div class="post-text">${escapeHtml(p.text || "")}</div>${mediaHtml}
-            <div class="post-actions"><button type="button" class="btn like-btn" data-id="${p.id}">👍 ${d.likeBtn} (${p.likes || 0})</button><button type="button" class="btn speak-btn" data-text="${escapeHtml(p.text || "")}">🔊 ${d.speakBtn}</button></div>
-            <div class="comments">${commentsHtml}<form class="comment-form" data-id="${p.id}"><input type="text" placeholder="${escapeHtml(d.commentPh)}" required /><button type="submit" class="btn primary">${escapeHtml(d.sendBtn)}</button></form></div>
-          </article>
-        `;
-      }).join("");
-
-      listEl.querySelectorAll(".like-btn").forEach((btn) => btn.addEventListener("click", async () => { if ((await fetch(`${API_BASE}/posts/${btn.dataset.id}/like`, { method: "POST" })).ok) loadPosts(); }));
-      listEl.querySelectorAll(".speak-btn").forEach((btn) => btn.addEventListener("click", () => { if ("speechSynthesis" in window) { window.speechSynthesis.cancel(); window.speechSynthesis.speak(new SpeechSynthesisUtterance(btn.dataset.text || "")); } }));
-      listEl.querySelectorAll(".comment-form").forEach((form) => form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const input = form.querySelector("input");
-        const r = await fetch(`${API_BASE}/posts/${form.dataset.id}/comments`, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${session.token}` }, body: JSON.stringify({ text: input.value.trim() }) });
-        if (r.ok) { input.value = ""; loadPosts(); }
-      }));
+      listEl.innerHTML = filtered.map((p) => buildPostArticleHtml(p, false)).join("");
+      bindArticleActions(listEl);
       applyPostProtection();
     }
+
+    function renderVideosTab() {
+      const d = I18N[currentLang] || I18N.om;
+      const videosEl = document.getElementById("videosList");
+      const allVideos = getVisiblePosts().filter(isVideoPost);
+
+      const badgeEl = document.getElementById("videoCountBadge");
+      if (badgeEl) badgeEl.textContent = String(allVideos.length);
+
+      const query = (document.getElementById("videoSearchInput")?.value || "").trim().toLowerCase();
+      const filterMode = document.getElementById("videoFilterSelect")?.value || "all";
+
+      const filtered = allVideos.filter((p) => {
+        if (filterMode === "mine" && currentProfileData.email && p.author_email !== currentProfileData.email) return false;
+        if (!query) return true;
+        const hay = `${p.text || ""} ${p.author_name || ""} ${p.author_email || ""}`.toLowerCase();
+        return hay.includes(query);
+      });
+
+      if (!filtered.length) {
+        videosEl.innerHTML = `<div class="card muted" style="text-align:center;">${escapeHtml(d.emptyVideos)}</div>`;
+        return;
+      }
+
+      videosEl.innerHTML = filtered.map((p) => buildPostArticleHtml(p, true)).join("");
+      bindArticleActions(videosEl);
+      applyPostProtection();
+    }
+
+    document.getElementById("videoSearchInput").addEventListener("input", renderVideosTab);
+    document.getElementById("videoFilterSelect").addEventListener("change", renderVideosTab);
 
     async function loadPosts() {
       clearStatus();
@@ -1291,7 +1448,7 @@
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
         latestPostsCache = data.posts || [];
-        renderPostsList(); renderManagePosts();
+        renderPostsList(); renderVideosTab(); renderManagePosts();
         applyLang(currentLang);
       } catch (err) { showStatus("err", `Failed to load feed: ${err.message}`); }
     }
@@ -1303,7 +1460,7 @@
       const typedUrl = document.getElementById("mediaUrlInput").value.trim();
       let mediaUrl = null, mediaType = null;
       if (uploadedMedia && !typedUrl.startsWith("http")) { mediaUrl = uploadedMedia.url; mediaType = uploadedMedia.type; }
-      else if (typedUrl) { mediaUrl = typedUrl; mediaType = /\.(mp4|webm|ogg)(\?|$)/i.test(typedUrl) ? "video/mp4" : "image/jpeg"; }
+      else if (typedUrl) { mediaUrl = typedUrl; mediaType = /\.(mp4|webm|ogg|mov|m4v)(\?|$)/i.test(typedUrl) ? "video/mp4" : "image/jpeg"; }
       if (!text && !mediaUrl) return;
       const res = await fetch(`${API_BASE}/posts`, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${session.token}` }, body: JSON.stringify({ text, sourceLang, mediaUrl, mediaType }) });
       if (res.ok) { document.getElementById("postTextInput").value = ""; document.getElementById("mediaUrlInput").value = ""; uploadedMedia = null; loadPosts(); }
