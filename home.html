@@ -141,14 +141,14 @@
     </div>
 
     <nav class="nav-wrap" id="navTabs">
-      <button class="tab-btn active" data-tab="feed">🏠 <span data-i18n="tab_feed">Fuula Duraa</span></button>
-      <button class="tab-btn" data-tab="friends">👥 <span data-i18n="tab_friends">Hiriyoota</span></button>
-      <button class="tab-btn" data-tab="videos">🎬 <span data-i18n="tab_videos">Viidiyoo</span></button>
-      <button class="tab-btn" data-tab="live">📡 <span data-i18n="tab_live">Live</span></button>
-      <button class="tab-btn" data-tab="messages">💬 <span data-i18n="tab_messages">Ergaa</span></button>
-      <button class="tab-btn" data-tab="notifications">🔔 <span data-i18n="tab_notif">Beeksisa</span> <span class="badge">2</span></button>
-      <button class="tab-btn" data-tab="profile">👤 <span data-i18n="tab_profile">Piroofayilii</span></button>
-      <button class="tab-btn" data-tab="settings">⚙️ <span data-i18n="tab_settings">Qindaa'ina</span></button>
+      <button class="tab-btn active" data-tab="feed" id="nav_feed">🏠 Fuula Duraa</button>
+      <button class="tab-btn" data-tab="friends" id="nav_friends">👥 Hiriyoota</button>
+      <button class="tab-btn" data-tab="videos" id="nav_videos">🎬 Viidiyoo</button>
+      <button class="tab-btn" data-tab="live" id="nav_live">📡 Live</button>
+      <button class="tab-btn" data-tab="messages" id="nav_messages">💬 Ergaa</button>
+      <button class="tab-btn" data-tab="notifications" id="nav_notif">🔔 Beeksisa <span class="badge">2</span></button>
+      <button class="tab-btn" data-tab="profile" id="nav_profile">👤 Piroofayilii</button>
+      <button class="tab-btn" data-tab="settings" id="nav_settings">⚙️ Qindaa'ina</button>
     </nav>
   </header>
 
@@ -199,12 +199,12 @@
       </div>
 
       <div id="tab-friends" class="card hidden">
-        <h3 data-i18n="tab_friends">Hiriyoota</h3>
-        <p class="muted" id="friendsDesc">Hawaasa SM keessatti miseensota waliin wal-qunnamaa.</p>
+        <h3 id="friendsHeading">Hiriyoota</h3>
+        <p class="muted" id="friendsDesc"></p>
       </div>
       <div id="tab-videos" class="card hidden">
-        <h3 data-i18n="tab_videos">Viidiyoo</h3>
-        <p class="muted" id="videosDesc">Viidiyoo maxxansaman asitti ni mul'atu.</p>
+        <h3 id="videosHeading">Viidiyoo</h3>
+        <p class="muted" id="videosDesc"></p>
       </div>
 
       <div id="tab-live" class="card hidden">
@@ -269,12 +269,12 @@
       </div>
 
       <div id="tab-messages" class="card hidden">
-        <h3 data-i18n="tab_messages">Ergaa</h3>
-        <p class="muted" id="messagesDesc">Ergaa dhuunfaa hiriyoota kee wajjin jalqabi.</p>
+        <h3 id="messagesHeading">Ergaa</h3>
+        <p class="muted" id="messagesDesc"></p>
       </div>
       <div id="tab-notifications" class="card hidden">
-        <h3 data-i18n="tab_notif">Beeksisa</h3>
-        <p class="muted" id="notifDesc">• Seensi email OTP keessan milkaa'eera.<br>• Baga gara SM dhuftan.</p>
+        <h3 id="notifHeading">Beeksisa</h3>
+        <p class="muted" id="notifDesc"></p>
       </div>
 
       <div id="tab-profile" class="card hidden">
@@ -299,14 +299,11 @@
             <div><label class="field-label" for="pfName">Full Name</label><input id="pfName" type="text" /></div>
             <div><label class="field-label" for="pfUsername">Username</label><input id="pfUsername" type="text" /></div>
           </div>
-
           <div><label class="field-label" for="pfBio">Bio</label><textarea id="pfBio" style="min-height:78px;"></textarea></div>
-
           <div class="grid-2">
             <div><label class="field-label" for="pfLocation">Location</label><input id="pfLocation" type="text" /></div>
             <div><label class="field-label" for="pfWork">Work / Study</label><input id="pfWork" type="text" /></div>
           </div>
-
           <div class="grid-2">
             <div><label class="field-label" for="pfPhone">Phone</label><input id="pfPhone" type="text" /></div>
             <div><label class="field-label" for="pfWebsite">Website</label><input id="pfWebsite" type="text" /></div>
@@ -342,7 +339,7 @@
       </div>
 
       <div id="tab-settings" class="card hidden">
-        <h3 style="margin-top:0;" data-i18n="tab_settings">Qindaa'ina</h3>
+        <h3 style="margin-top:0;" id="settingsHeading">Qindaa'ina</h3>
         <p class="muted" id="settingsDesc"></p>
 
         <div class="settings-section">
@@ -650,6 +647,17 @@
       if (subtitleEl) subtitleEl.textContent = currentProfileData.name || "Miseensa";
     }
 
+    function setNavButtonLabel(id, icon, text) {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      const badge = btn.querySelector(".badge");
+      btn.textContent = `${icon} ${text}`;
+      if (badge) {
+        btn.appendChild(document.createTextNode(" "));
+        btn.appendChild(badge);
+      }
+    }
+
     function applyLang(lang) {
       currentLang = I18N[lang] ? lang : "om";
       localStorage.setItem(LANG_STORAGE_KEY, currentLang);
@@ -657,6 +665,21 @@
       document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === currentLang));
 
       const d = I18N[currentLang];
+      setNavButtonLabel("nav_feed", "🏠", d.tab_feed);
+      setNavButtonLabel("nav_friends", "👥", d.tab_friends);
+      setNavButtonLabel("nav_videos", "🎬", d.tab_videos);
+      setNavButtonLabel("nav_live", "📡", d.tab_live);
+      setNavButtonLabel("nav_messages", "💬", d.tab_messages);
+      setNavButtonLabel("nav_notif", "🔔", d.tab_notif);
+      setNavButtonLabel("nav_profile", "👤", d.tab_profile);
+      setNavButtonLabel("nav_settings", "⚙️", d.tab_settings);
+
+      document.getElementById("friendsHeading").textContent = d.tab_friends;
+      document.getElementById("videosHeading").textContent = d.tab_videos;
+      document.getElementById("messagesHeading").textContent = d.tab_messages;
+      document.getElementById("notifHeading").textContent = d.tab_notif;
+      document.getElementById("settingsHeading").textContent = d.tab_settings;
+
       document.getElementById("activeLangLabel").textContent = d.langLabel;
       document.getElementById("bannerTitle").textContent = d.bannerTitle;
       document.getElementById("logoutBtn").textContent = d.logout;
@@ -700,11 +723,6 @@
 
       const emptyEl = document.getElementById("emptyFeedMsg");
       if (emptyEl) emptyEl.textContent = d.emptyFeed;
-
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.dataset.i18n;
-        if (d[key]) el.textContent = d[key];
-      });
 
       renderActiveStatus();
       updateHeaderSubtitle();
@@ -1163,6 +1181,7 @@
         if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
         latestPostsCache = data.posts || [];
         renderPostsList(); renderManagePosts();
+        applyLang(currentLang);
       } catch (err) { showStatus("err", `Failed to load feed: ${err.message}`); }
     }
 
