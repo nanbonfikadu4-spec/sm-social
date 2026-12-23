@@ -30,498 +30,87 @@
       --ring: rgba(59, 130, 246, 0.25);
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-    }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 18px;
-    }
-    .top-bar {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
+    header { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 18px; }
+    .top-bar { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, #2563eb, #0ea5e9);
-      color: #fff;
-      font-weight: 900;
-      display: grid;
-      place-items: center;
-      font-size: 16px;
-      letter-spacing: 0.5px;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
-    }
+    .logo { width: 42px; height: 42px; border-radius: 13px; background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff; font-weight: 900; display: grid; place-items: center; font-size: 16px; letter-spacing: 0.5px; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25); }
     .brand-title { font-weight: 900; font-size: 20px; line-height: 1.05; letter-spacing: 0.3px; }
-
-    /* Custom standalone badge design for the logged-in user's name */
-    .viewer-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      margin-top: 5px;
-      padding: 3px 11px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(37, 99, 235, 0.14), rgba(14, 165, 233, 0.14));
-      border: 1px solid rgba(37, 99, 235, 0.35);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-    }
-    .viewer-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--ok);
-      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.22);
-    }
-    .viewer-dot.offline {
-      background: var(--muted);
-      box-shadow: none;
-    }
-
+    .viewer-badge { display: inline-flex; align-items: center; gap: 7px; margin-top: 5px; padding: 3px 11px; border-radius: 999px; background: linear-gradient(90deg, rgba(37, 99, 235, 0.14), rgba(14, 165, 233, 0.14)); border: 1px solid rgba(37, 99, 235, 0.35); color: var(--text); font-size: 12px; font-weight: 700; letter-spacing: 0.2px; }
+    .viewer-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.22); }
+    .viewer-dot.offline { background: var(--muted); box-shadow: none; }
     .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .lang-group {
-      display: inline-flex;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      background: var(--surface-2);
-    }
-    .lang-btn {
-      border: none;
-      background: transparent;
-      color: var(--text);
-      padding: 7px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .lang-group { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface-2); }
+    .lang-btn { border: none; background: transparent; color: var(--text); padding: 7px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .lang-btn.active { background: var(--primary); color: #fff; }
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
     .btn:hover { border-color: var(--primary); }
     .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
     .btn.primary:hover { background: var(--primary-hover); }
     .btn.danger { color: var(--danger); }
     .btn.sm { padding: 5px 9px; font-size: 12px; border-radius: 8px; }
-
-    .nav-wrap {
-      max-width: 1120px;
-      margin: 10px auto 0;
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-    .tab-btn {
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      padding: 8px 13px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .tab-btn.active {
-      background: rgba(37, 99, 235, 0.12);
-      color: var(--primary);
-      border-color: rgba(37, 99, 235, 0.25);
-    }
-    .badge {
-      background: #ef4444;
-      color: #fff;
-      font-size: 11px;
-      padding: 1px 6px;
-      border-radius: 999px;
-    }
-
-    main {
-      max-width: 1120px;
-      margin: 18px auto;
-      padding: 0 18px 48px;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 310px;
-      gap: 18px;
-    }
+    .nav-wrap { max-width: 1120px; margin: 10px auto 0; display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .tab-btn { border: 1px solid transparent; background: transparent; color: var(--muted); padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+    .tab-btn.active { background: rgba(37, 99, 235, 0.12); color: var(--primary); border-color: rgba(37, 99, 235, 0.25); }
+    .badge { background: #ef4444; color: #fff; font-size: 11px; padding: 1px 6px; border-radius: 999px; }
+    main { max-width: 1120px; margin: 18px auto; padding: 0 18px 48px; display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 18px; }
     @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-    .banner {
-      background: rgba(37, 99, 235, 0.1);
-      border: 1px solid rgba(37, 99, 235, 0.25);
-      border-radius: 14px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      flex-wrap: wrap;
-    }
-
-    .stories-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 12px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 16px; }
+    .banner { background: rgba(37, 99, 235, 0.1); border: 1px solid rgba(37, 99, 235, 0.25); border-radius: 14px; padding: 12px 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; flex-wrap: wrap; }
+    .stories-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
     .stories-row { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 4px; }
     .story-item { min-width: 86px; text-align: center; cursor: pointer; }
-    .story-ring {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 6px;
-      border-radius: 50%;
-      padding: 3px;
-      background: linear-gradient(135deg, #2563eb, #ec4899, #f59e0b);
-      display: grid;
-      place-items: center;
-    }
+    .story-ring { width: 64px; height: 64px; margin: 0 auto 6px; border-radius: 50%; padding: 3px; background: linear-gradient(135deg, #2563eb, #ec4899, #f59e0b); display: grid; place-items: center; }
     .story-ring.add { background: transparent; border: 2px dashed var(--border); }
-    .story-avatar {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: var(--surface-2);
-      color: var(--text);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 18px;
-      border: 2px solid var(--surface);
-      overflow: hidden;
-    }
-    .story-avatar img, .story-avatar video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .story-name {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Story Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 60;
-      padding: 16px;
-    }
+    .story-avatar { width: 100%; height: 100%; border-radius: 50%; background: var(--surface-2); color: var(--text); display: grid; place-items: center; font-weight: 800; font-size: 18px; border: 2px solid var(--surface); overflow: hidden; }
+    .story-avatar img, .story-avatar video { width: 100%; height: 100%; object-fit: cover; }
+    .story-name { font-size: 12px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72); display: none; align-items: center; justify-content: center; z-index: 60; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-    .modal-card {
-      width: 100%;
-      max-width: 480px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-    }
-    .story-preview-box {
-      margin-top: 12px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      max-height: 280px;
-      display: grid;
-      place-items: center;
-    }
-    .story-preview-box img, .story-preview-box video {
-      width: 100%;
-      max-height: 280px;
-      object-fit: cover;
-    }
-
-    textarea, input[type="text"], input[type="password"], input[type="email"], select {
-      width: 100%;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 11px 12px;
-      font-size: 14px;
-      outline: none;
-    }
-    textarea:focus, input:focus, select:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--ring);
-    }
+    .modal-card { width: 100%; max-width: 480px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    .story-preview-box { margin-top: 12px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--surface-2); max-height: 280px; display: grid; place-items: center; }
+    .story-preview-box img, .story-preview-box video { width: 100%; max-height: 280px; object-fit: cover; }
+    textarea, input[type="text"], input[type="password"], input[type="email"], select { width: 100%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 12px; padding: 11px 12px; font-size: 14px; outline: none; }
+    textarea:focus, input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--ring); }
     textarea { min-height: 92px; resize: vertical; }
-    .composer-grid {
-      display: grid;
-      grid-template-columns: 180px 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
+    .composer-grid { display: grid; grid-template-columns: 180px 1fr; gap: 10px; margin-bottom: 10px; }
     @media (max-width: 600px) { .composer-grid { grid-template-columns: 1fr; } }
-    .composer-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
-
-    .post-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
+    .composer-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .post-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
     .author-wrap { display: flex; align-items: center; gap: 10px; }
-    .avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 800; display: grid; place-items: center; overflow: hidden; flex-shrink: 0; }
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
     .post-text { white-space: pre-wrap; line-height: 1.5; margin: 8px 0 12px; }
-    .post-media {
-      width: 100%;
-      max-height: 440px;
-      object-fit: cover;
-      border-radius: 12px;
-      margin-bottom: 12px;
-      border: 1px solid var(--border);
-    }
-    .post-actions {
-      display: flex;
-      gap: 8px;
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-      flex-wrap: wrap;
-    }
-    .comments {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .comment-item {
-      background: var(--surface-2);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 13px;
-    }
+    .post-media { width: 100%; max-height: 440px; object-fit: cover; border-radius: 12px; margin-bottom: 12px; border: 1px solid var(--border); }
+    .post-actions { display: flex; gap: 8px; border-top: 1px solid var(--border); padding-top: 10px; flex-wrap: wrap; }
+    .comments { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+    .comment-item { background: var(--surface-2); border-radius: 10px; padding: 8px 10px; font-size: 13px; }
     .comment-form { display: flex; gap: 8px; margin-top: 8px; }
-
-    /* Live Room Styles */
-    .live-stage {
-      background: linear-gradient(135deg, #0f172a, #1e293b);
-      color: #f8fafc;
-      border-radius: 16px;
-      padding: 16px;
-      border: 1px solid var(--border);
-      margin-bottom: 14px;
-    }
-    .live-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      background: rgba(239, 68, 68, 0.2);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.45);
-    }
-    .live-pill.idle {
-      background: rgba(148, 163, 184, 0.18);
-      color: #cbd5e1;
-      border-color: rgba(148, 163, 184, 0.35);
-    }
-    .guest-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
-    }
-    .guest-slot {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .guest-slot.host {
-      border-color: rgba(59, 130, 246, 0.75);
-      background: rgba(37, 99, 235, 0.18);
-    }
-    .game-box {
-      margin-top: 12px;
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px dashed rgba(148, 163, 184, 0.45);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    /* Profile & Protection styles */
+    .live-stage { background: linear-gradient(135deg, #0f172a, #1e293b); color: #f8fafc; border-radius: 16px; padding: 16px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .live-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .live-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
+    .live-pill.idle { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; border-color: rgba(148, 163, 184, 0.35); }
+    .guest-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-top: 10px; }
+    .guest-slot { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .guest-slot.host { border-color: rgba(59, 130, 246, 0.75); background: rgba(37, 99, 235, 0.18); }
+    .game-box { margin-top: 12px; background: rgba(15, 23, 42, 0.65); border: 1px dashed rgba(148, 163, 184, 0.45); border-radius: 12px; padding: 12px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
     .field-label { display: block; margin-bottom: 5px; font-size: 12px; color: var(--muted); font-weight: 600; }
-    .profile-meta-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 14px;
-      font-size: 13px;
-      line-height: 1.6;
-    }
+    .profile-meta-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 14px; font-size: 13px; line-height: 1.6; }
     .no-copy { user-select: none; -webkit-user-select: none; }
     .protected-media { pointer-events: none; user-select: none; }
     .watermark-wrap { position: relative; }
-    .watermark-wrap::after {
-      content: attr(data-wm);
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      font-weight: 800;
-      color: rgba(255, 255, 255, 0.28);
-      transform: rotate(-20deg);
-      pointer-events: none;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
-    }
-
-    /* Settings sections */
-    .settings-section {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
+    .watermark-wrap::after { content: attr(data-wm); position: absolute; inset: 0; display: grid; place-items: center; font-size: 20px; font-weight: 800; color: rgba(255, 255, 255, 0.28); transform: rotate(-20deg); pointer-events: none; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5); }
+    .settings-section { border: 1px solid var(--border); background: var(--surface-2); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
     .settings-section h4 { margin: 0 0 10px; font-size: 15px; }
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-    }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
     .toggle-row:last-child { border-bottom: none; }
-    .list-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      border-radius: 10px;
-      margin-top: 8px;
-      font-size: 13px;
-    }
-
-    .user-pill {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      margin-bottom: 12px;
-      font-size: 13px;
-    }
-    .status-msg {
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 13px;
-      margin-bottom: 12px;
-      display: none;
-    }
-    .status-msg.err {
-      display: block;
-      background: rgba(220, 38, 38, 0.12);
-      color: #fca5a5;
-      border: 1px solid rgba(220, 38, 38, 0.3);
-    }
-    .status-msg.ok {
-      display: block;
-      background: rgba(22, 163, 74, 0.12);
-      color: #86efac;
-      border: 1px solid rgba(22, 163, 74, 0.3);
-    }
+    .list-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 9px 11px; border: 1px solid var(--border); background: var(--surface); border-radius: 10px; margin-top: 8px; font-size: 13px; }
+    .user-pill { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); margin-bottom: 12px; font-size: 13px; }
+    .status-msg { padding: 10px 12px; border-radius: 12px; font-size: 13px; margin-bottom: 12px; display: none; }
+    .status-msg.err { display: block; background: rgba(220, 38, 38, 0.12); color: #fca5a5; border: 1px solid rgba(220, 38, 38, 0.3); }
+    .status-msg.ok { display: block; background: rgba(22, 163, 74, 0.12); color: #86efac; border: 1px solid rgba(22, 163, 74, 0.3); }
     .muted { color: var(--muted); font-size: 13px; }
     .hidden { display: none; }
   </style>
@@ -574,7 +163,6 @@
 
       <div id="statusBox" class="status-msg"></div>
 
-      <!-- FEED TAB -->
       <div id="tab-feed">
         <div class="card">
           <div class="stories-head">
@@ -610,7 +198,6 @@
         <div id="postsList"></div>
       </div>
 
-      <!-- SECONDARY TABS -->
       <div id="tab-friends" class="card hidden">
         <h3 data-i18n="tab_friends">Hiriyoota</h3>
         <p class="muted" id="friendsDesc">Hawaasa SM keessatti miseensota waliin wal-qunnamaa.</p>
@@ -620,10 +207,9 @@
         <p class="muted" id="videosDesc">Viidiyoo maxxansaman asitti ni mul'atu.</p>
       </div>
 
-      <!-- LIVE TAB -->
       <div id="tab-live" class="card hidden">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
-          <h3 style="margin:0;">📡 SM Live Studio</h3>
+          <h3 style="margin:0;" id="liveStudioTitle">📡 SM Live Studio</h3>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn primary" id="modeGroupBtn">👥 Group Live</button>
             <button type="button" class="btn" id="modeGameBtn">🎮 Game Live</button>
@@ -643,10 +229,9 @@
           </div>
 
           <div class="muted" style="color:#cbd5e1;font-size:12px;margin-bottom:8px;">
-            Invite Link: <span id="liveInviteLink" style="color:#93c5fd;font-weight:700;"></span>
+            <span id="inviteLinkLabel">Invite Link</span>: <span id="liveInviteLink" style="color:#93c5fd;font-weight:700;"></span>
           </div>
 
-          <!-- Game Live Mini Panel -->
           <div id="gameLivePanel" class="game-box hidden">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
               <strong>🎮 Live Number Guess Game</strong>
@@ -663,25 +248,22 @@
             </div>
           </div>
 
-          <!-- Guest Stage Box -->
-          <h4 style="margin:14px 0 6px;">🎙️ Guest Box (Host &amp; Active Guests)</h4>
+          <h4 style="margin:14px 0 6px;" id="guestBoxHeading">🎙️ Guest Box (Host &amp; Active Guests)</h4>
           <div class="guest-grid" id="activeGuestsGrid"></div>
         </div>
 
-        <!-- Send Guest Request Box -->
         <div class="card" style="background:var(--surface-2);margin-bottom:12px;">
-          <h4 style="margin:0 0 8px;">🙋 Send Guest Request</h4>
+          <h4 style="margin:0 0 8px;" id="sendGuestReqHeading">🙋 Send Guest Request</h4>
           <form id="guestRequestForm" style="display:flex;gap:8px;flex-wrap:wrap;">
             <input id="guestReqName" type="text" placeholder="Your name (e.g. Caaltuu)" style="flex:1;min-width:170px;" />
             <input id="guestReqNote" type="text" placeholder="Topic / Game note (optional)" style="flex:1.4;min-width:190px;" />
-            <button type="submit" class="btn primary">Request Guest</button>
+            <button type="submit" class="btn primary" id="requestGuestBtn">Request Guest</button>
           </form>
         </div>
 
-        <!-- Pending Guest Requests (Host Approve / Reject) -->
         <div class="card" style="background:var(--surface-2);margin-bottom:0;">
-          <h4 style="margin:0 0 6px;">📋 Guest Requests (Host Controls)</h4>
-          <div class="muted" style="margin-bottom:8px;">Host can approve guests into the box or remove unwanted guests anytime.</div>
+          <h4 style="margin:0 0 6px;" id="guestReqListHeading">📋 Guest Requests (Host Controls)</h4>
+          <div class="muted" style="margin-bottom:8px;" id="guestReqHint">Host can approve guests into the box or remove unwanted guests anytime.</div>
           <div id="guestRequestsList"></div>
         </div>
       </div>
@@ -695,7 +277,6 @@
         <p class="muted" id="notifDesc">• Seensi email OTP keessan milkaa'eera.<br>• Baga gara SM dhuftan.</p>
       </div>
 
-      <!-- PROFILE TAB -->
       <div id="tab-profile" class="card hidden">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
           <h3 style="margin:0;" id="profileHeading">Piroofayilii, Odeeffannoo &amp; Eegumsa</h3>
@@ -715,144 +296,81 @@
           </div>
 
           <div class="grid-2">
-            <div>
-              <label class="field-label" for="pfName">Maqaa Guutuu</label>
-              <input id="pfName" type="text" placeholder="Maqaa kee" />
-            </div>
-            <div>
-              <label class="field-label" for="pfUsername">Username</label>
-              <input id="pfUsername" type="text" placeholder="@nabon" />
-            </div>
+            <div><label class="field-label" for="pfName">Full Name</label><input id="pfName" type="text" /></div>
+            <div><label class="field-label" for="pfUsername">Username</label><input id="pfUsername" type="text" /></div>
           </div>
 
-          <div>
-            <label class="field-label" for="pfBio">Waa'ee Koo (Bio / Odeeffannoo Dabalataa)</label>
-            <textarea id="pfBio" placeholder="Waa'ee kee, hojii, fedhii kee barreessi..." style="min-height:78px;"></textarea>
+          <div><label class="field-label" for="pfBio">Bio</label><textarea id="pfBio" style="min-height:78px;"></textarea></div>
+
+          <div class="grid-2">
+            <div><label class="field-label" for="pfLocation">Location</label><input id="pfLocation" type="text" /></div>
+            <div><label class="field-label" for="pfWork">Work / Study</label><input id="pfWork" type="text" /></div>
           </div>
 
           <div class="grid-2">
-            <div>
-              <label class="field-label" for="pfLocation">Bakka Jireenyaa</label>
-              <input id="pfLocation" type="text" placeholder="Fkn: Adaamaa, Itoophiyaa" />
-            </div>
-            <div>
-              <label class="field-label" for="pfWork">Hojii / Barnoota</label>
-              <input id="pfWork" type="text" placeholder="Fkn: Engineer / Student" />
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div>
-              <label class="field-label" for="pfPhone">Lakkoofsa Bilbilaa (Optional)</label>
-              <input id="pfPhone" type="text" placeholder="+251..." />
-            </div>
-            <div>
-              <label class="field-label" for="pfWebsite">Website / Link</label>
-              <input id="pfWebsite" type="text" placeholder="https://..." />
-            </div>
+            <div><label class="field-label" for="pfPhone">Phone</label><input id="pfPhone" type="text" /></div>
+            <div><label class="field-label" for="pfWebsite">Website</label><input id="pfWebsite" type="text" /></div>
           </div>
 
           <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
-
-          <h4 style="margin:0;">🔒 Heyyama Ilaaluu &amp; Eegumsa Postii</h4>
+          <h4 style="margin:0;">🔒 Visibility &amp; Post Protection</h4>
 
           <div>
-            <label class="field-label" for="pfVisibility">Piroofayilii koo eenyu haa ilaalu?</label>
+            <label class="field-label" for="pfVisibility">Who can see my profile?</label>
             <select id="pfVisibility">
-              <option value="public">🌍 Namni hundi (Public)</option>
-              <option value="friends">👥 Namoota ani filadhe / Hiriyoota qofa (Selected)</option>
-              <option value="private">🔒 Ana qofa (Only Me)</option>
+              <option value="public">Public</option>
+              <option value="friends">Selected Only</option>
+              <option value="private">Only Me</option>
             </select>
           </div>
 
           <div id="selectedViewersWrap" class="hidden">
-            <label class="field-label" for="pfAllowedViewers">Email ykn maqaa namoota heyyemte</label>
-            <input id="pfAllowedViewers" type="text" placeholder="fkn: caaltuu@gmail.com, bonaa@gmail.com" />
+            <label class="field-label" for="pfAllowedViewers">Allowed emails/names</label>
+            <input id="pfAllowedViewers" type="text" />
           </div>
 
           <div style="display:grid;gap:8px;background:var(--surface-2);border:1px solid var(--border);padding:12px;border-radius:12px;">
-            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
-              <input id="pfAllowCopy" type="checkbox" checked />
-              <span>Namoonni barreeffama postii koo <strong>Copy</strong> gochuu haa danda'an</span>
-            </label>
-            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
-              <input id="pfAllowDownload" type="checkbox" checked />
-              <span>Namoonni suuraa/viidiyoo postii koo <strong>Download</strong> gochuu haa danda'an</span>
-            </label>
-            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
-              <input id="pfProtectScreenshot" type="checkbox" />
-              <span><strong>Screenshot &amp; Save Protection</strong> (Right-click, selection &amp; watermark ugguruu)</span>
-            </label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;"><input id="pfAllowCopy" type="checkbox" checked /><span>Allow Copy</span></label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;"><input id="pfAllowDownload" type="checkbox" checked /><span>Allow Download</span></label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;"><input id="pfProtectScreenshot" type="checkbox" /><span>Screenshot &amp; Watermark Protection</span></label>
           </div>
 
           <div style="display:flex;justify-content:flex-end;gap:8px;">
-            <button type="submit" class="btn primary" id="saveProfileBtn">💾 Piroofayilii Ol-kaa'i (Save)</button>
+            <button type="submit" class="btn primary" id="saveProfileBtn">💾 Save Profile</button>
           </div>
         </form>
       </div>
 
-      <!-- COMPREHENSIVE SETTINGS TAB -->
       <div id="tab-settings" class="card hidden">
         <h3 style="margin-top:0;" data-i18n="tab_settings">Qindaa'ina</h3>
-        <p class="muted" id="settingsDesc">Personal details, password, language, media, active status, location, accounts, posts &amp; block to'adhu.</p>
+        <p class="muted" id="settingsDesc"></p>
 
         <div class="settings-section">
           <h4>👤 Personal Details &amp; Edit Name</h4>
           <form id="settingsPersonalForm" style="display:grid;gap:10px;">
             <div class="grid-2">
-              <div>
-                <label class="field-label" for="setName">Edit Name (Maqaa)</label>
-                <input id="setName" type="text" placeholder="Maqaa kee" />
-              </div>
-              <div>
-                <label class="field-label" for="setUsername">Username</label>
-                <input id="setUsername" type="text" placeholder="@username" />
-              </div>
+              <div><label class="field-label" for="setName">Edit Name</label><input id="setName" type="text" /></div>
+              <div><label class="field-label" for="setUsername">Username</label><input id="setUsername" type="text" /></div>
             </div>
             <div class="grid-2">
-              <div>
-                <label class="field-label" for="setEmail">Email</label>
-                <input id="setEmail" type="email" placeholder="name@example.com" />
-              </div>
-              <div>
-                <label class="field-label" for="setPhone">Phone</label>
-                <input id="setPhone" type="text" placeholder="+251..." />
-              </div>
+              <div><label class="field-label" for="setEmail">Email</label><input id="setEmail" type="email" /></div>
+              <div><label class="field-label" for="setPhone">Phone</label><input id="setPhone" type="text" /></div>
             </div>
-            <div>
-              <label class="field-label" for="setBio">Bio</label>
-              <input id="setBio" type="text" placeholder="Waa'ee kee gabaabsii..." />
-            </div>
-            <div style="display:flex;justify-content:flex-end;">
-              <button type="submit" class="btn primary">💾 Save Personal Details</button>
-            </div>
+            <div><label class="field-label" for="setBio">Bio</label><input id="setBio" type="text" /></div>
+            <div style="display:flex;justify-content:flex-end;"><button type="submit" class="btn primary">💾 Save Personal Details</button></div>
           </form>
         </div>
 
         <div class="settings-section">
           <h4>🔐 Password &amp; Security</h4>
-          <div class="toggle-row">
-            <span>Email OTP / 2-Step Verification</span>
-            <input id="setOtp2fa" type="checkbox" checked />
-          </div>
-          <div class="toggle-row">
-            <span>Login Alerts</span>
-            <input id="setLoginAlerts" type="checkbox" checked />
-          </div>
+          <div class="toggle-row"><span>Email OTP / 2-Step Verification</span><input id="setOtp2fa" type="checkbox" checked /></div>
+          <div class="toggle-row"><span>Login Alerts</span><input id="setLoginAlerts" type="checkbox" checked /></div>
           <form id="changePasswordForm" style="display:grid;gap:10px;margin-top:10px;">
             <div class="grid-2">
-              <div>
-                <label class="field-label" for="curPass">Current Password</label>
-                <input id="curPass" type="password" placeholder="••••••••" />
-              </div>
-              <div>
-                <label class="field-label" for="newPass">Change Password (New)</label>
-                <input id="newPass" type="password" placeholder="At least 6 chars" />
-              </div>
+              <div><label class="field-label" for="curPass">Current Password</label><input id="curPass" type="password" /></div>
+              <div><label class="field-label" for="newPass">Change Password (New)</label><input id="newPass" type="password" /></div>
             </div>
-            <div style="display:flex;justify-content:flex-end;gap:8px;">
-              <button type="submit" class="btn primary">🔑 Change Password</button>
-            </div>
+            <div style="display:flex;justify-content:flex-end;"><button type="submit" class="btn primary">🔑 Change Password</button></div>
           </form>
         </div>
 
@@ -879,32 +397,17 @@
 
         <div class="settings-section">
           <h4>🎬 Media Settings</h4>
-          <div class="toggle-row">
-            <span>Auto-play videos in feed</span>
-            <input id="setAutoplay" type="checkbox" />
-          </div>
-          <div class="toggle-row">
-            <span>Data Saver (compress uploads &amp; reduce previews)</span>
-            <input id="setDataSaver" type="checkbox" />
-          </div>
-          <div class="toggle-row">
-            <span>Default Watermark on Protected Media</span>
-            <input id="setMediaWatermark" type="checkbox" />
-          </div>
+          <div class="toggle-row"><span>Auto-play videos in feed</span><input id="setAutoplay" type="checkbox" /></div>
+          <div class="toggle-row"><span>Data Saver</span><input id="setDataSaver" type="checkbox" /></div>
+          <div class="toggle-row"><span>Default Watermark</span><input id="setMediaWatermark" type="checkbox" /></div>
         </div>
 
         <div class="settings-section">
           <h4>📍 Active Status &amp; Location</h4>
-          <div class="toggle-row">
-            <span>Show Active Status (Online)</span>
-            <input id="setActiveStatus" type="checkbox" checked />
-          </div>
-          <div class="toggle-row">
-            <span>Share Location</span>
-            <input id="setShareLocation" type="checkbox" checked />
-          </div>
+          <div class="toggle-row"><span>Show Active Status</span><input id="setActiveStatus" type="checkbox" checked /></div>
+          <div class="toggle-row"><span>Share Location</span><input id="setShareLocation" type="checkbox" checked /></div>
           <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
-            <input id="setLocationText" type="text" placeholder="Adama, Ethiopia" style="flex:1;min-width:200px;" />
+            <input id="setLocationText" type="text" style="flex:1;min-width:200px;" />
             <button type="button" class="btn" id="detectLocBtn">📡 Detect GPS</button>
           </div>
         </div>
@@ -916,9 +419,7 @@
               <input id="accName" type="text" placeholder="Account Name" required />
               <input id="accEmail" type="email" placeholder="account@email.com" required />
             </div>
-            <div style="display:flex;justify-content:flex-end;">
-              <button type="submit" class="btn primary">+ Add Account</button>
-            </div>
+            <div style="display:flex;justify-content:flex-end;"><button type="submit" class="btn primary">+ Add Account</button></div>
           </form>
           <div id="accountsList"></div>
         </div>
@@ -935,7 +436,7 @@
         <div class="settings-section">
           <h4>🚫 Block &amp; Unblock</h4>
           <form id="blockUserForm" style="display:flex;gap:8px;flex-wrap:wrap;">
-            <input id="blockInput" type="text" placeholder="Email or username to block" style="flex:1;min-width:200px;" required />
+            <input id="blockInput" type="text" placeholder="Email or username" style="flex:1;min-width:200px;" required />
             <button type="submit" class="btn danger">Block</button>
           </form>
           <div id="blockedUsersList"></div>
@@ -944,8 +445,7 @@
         <div class="settings-section">
           <h4>📜 Privacy Policy</h4>
           <p class="muted" style="margin:0 0 10px;line-height:1.55;">
-            SM uses Cloudflare Workers &amp; D1 for posts/comments, and browser storage for profile preferences,
-            blocked users, and account switching. Respect user visibility and media protection settings.
+            SM uses Cloudflare Workers &amp; D1 for posts/comments, and browser storage for preferences.
           </p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn sm" id="exportDataBtn">⬇️ Export Settings JSON</button>
@@ -967,15 +467,12 @@
           </div>
           <span style="color:var(--ok);font-weight:700;font-size:12px;" id="onlineLabel">● Online</span>
         </div>
-        <h4 style="margin:0 0 8px;" id="asideTitle">Maaltu SM Adda Godha?</h4>
-        <p class="muted" style="margin:0;line-height:1.5;" id="asideDesc">
-          Afaan filatameen barreeffama gara sagaleetti (TTS) jijjiiruun, OTP email dhugaa fi D1 database waliin hojjeta.
-        </p>
+        <h4 style="margin:0 0 8px;" id="asideTitle"></h4>
+        <p class="muted" style="margin:0;line-height:1.5;" id="asideDesc"></p>
       </div>
     </aside>
   </main>
 
-  <!-- STORY UPLOAD / VIEW MODAL -->
   <div class="modal-backdrop" id="storyModal">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -984,13 +481,11 @@
       </div>
       <div id="storyModalBody"></div>
       <form id="storyUploadForm" class="hidden" style="display:grid;gap:10px;margin-top:10px;">
-        <input id="storyCaptionInput" type="text" placeholder="Yaada gabaabaa (Optional)" />
-        <div class="story-preview-box" id="storyPreviewBox">
-          <span class="muted">Suuraa ykn viidiyoo filatame asitti mul'ata</span>
-        </div>
+        <input id="storyCaptionInput" type="text" placeholder="Short caption (Optional)" />
+        <div class="story-preview-box" id="storyPreviewBox"></div>
         <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn" id="pickStoryFileBtn">📎 File Filadhu</button>
-          <button type="submit" class="btn primary" id="saveStoryBtn">Maxxansi</button>
+          <button type="button" class="btn" id="pickStoryFileBtn">📎 Choose File</button>
+          <button type="submit" class="btn primary" id="saveStoryBtn">Post Story</button>
         </div>
       </form>
     </div>
@@ -1013,25 +508,14 @@
       om: {
         langLabel: "Afaan: Afaan Oromoo",
         bannerTitle: "AI Hiiki & Sagalee (Text-to-Speech) qophiidha",
-        logout: "Ba'i",
-        online: "● Online",
-        offline: "○ Offline",
-        tab_feed: "Fuula Duraa",
-        tab_friends: "Hiriyoota",
-        tab_videos: "Viidiyoo",
-        tab_live: "Live",
-        tab_messages: "Ergaa",
-        tab_notif: "Beeksisa",
-        tab_profile: "Piroofayilii",
-        tab_settings: "Qindaa'ina",
-        storiesHeading: "Hawaasa",
-        storiesHint: "Cuqaasii ilaali, like godhi, ykn dhaggeeffadhu",
-        myStory: "Kee",
-        placeholder: "Yaada kee hawaasaaf qoodi...",
-        mediaUrlPlaceholder: "Photo / Video URL (Optional)",
-        selectFile: "📎 Select File",
-        publish: "Maxxansi",
-        emptyFeed: "Maxxansi hin jiru. Kan jalqabaa maxxansi!",
+        logout: "Ba'i", online: "● Online", offline: "○ Offline",
+        tab_feed: "Fuula Duraa", tab_friends: "Hiriyoota", tab_videos: "Viidiyoo", tab_live: "Live",
+        tab_messages: "Ergaa", tab_notif: "Beeksisa", tab_profile: "Piroofayilii", tab_settings: "Qindaa'ina",
+        lang_om: "Afaan Oromoo", lang_en: "Ingiliffa", lang_am: "Amaariffa",
+        storiesHeading: "Hawaasa", storiesHint: "Cuqaasii ilaali, like godhi, ykn dhaggeeffadhu", myStory: "Kee",
+        placeholder: "Yaada kee hawaasaaf qoodi...", mediaUrlPlaceholder: "Suuraa / Viidiyoo URL (Filannoo)",
+        selectFile: "📎 Faayilii Filadhu", publish: "Maxxansi", emptyFeed: "Maxxansi hin jiru. Kan jalqabaa maxxansi!",
+        commentPh: "Yaada (comment) barreessi...", sendBtn: "Ergi", likeBtn: "Like", speakBtn: "Sagalee",
         asideTitle: "Maaltu SM Adda Godha?",
         asideDesc: "Afaan filatameen barreeffama gara sagaleetti (TTS) jijjiiruun, OTP email dhugaa fi D1 database waliin hojjeta.",
         friendsDesc: "Hawaasa SM keessatti miseensota waliin wal-qunnamaa.",
@@ -1039,36 +523,25 @@
         liveDesc: "Tamsaasa kallattii (Live) yeroo ammaa hin jiru.",
         messagesDesc: "Ergaa dhuunfaa hiriyoota kee wajjin jalqabi.",
         notifDesc: "• Seensi email OTP keessan milkaa'eera.<br>• Baga gara SM dhuftan.",
-        settingsDesc: "Personal details, password, language, media, active status, location, accounts, posts & block to'adhu.",
+        settingsDesc: "Odeeffannoo dhuunfaa, password, afaan, media, active status, bakka, account, postii fi block to'adhu.",
         profileHeading: "Piroofayilii, Odeeffannoo & Eegumsa",
-        changePhoto: "📷 Suuraa Piroofayilii Jijjiiri",
-        saveProfile: "💾 Piroofayilii Ol-kaa'i (Save)",
-        pickStoryFile: "📎 File Filadhu",
-        saveStory: "Maxxansi",
-        storyCaptionPh: "Yaada gabaabaa (Optional)"
+        changePhoto: "📷 Suuraa Piroofayilii Jijjiiri", saveProfile: "💾 Piroofayilii Ol-kaa'i",
+        pickStoryFile: "📎 Faayilii Filadhu", saveStory: "Maxxansi", storyCaptionPh: "Yaada gabaabaa (Filannoo)",
+        groupLive: "Group Live", gameLive: "Game Live", startLive: "▶ Live Jalqabi", stopLive: "■ Live Dhaabi",
+        shareInvite: "🔗 Qoodi & Afeeri", inviteLinkLabel: "Liinkii Afeerraa", guestBoxHeading: "🎙️ Saanduqa Guest",
+        sendGuestReqHeading: "🙋 Gaaffii Guest Ergi", requestGuestBtn: "Guest Gaafadhu", guestReqListHeading: "📋 Gaaffilee Guest"
       },
       en: {
         langLabel: "Language: English",
         bannerTitle: "AI Translate & Voice (Text-to-Speech) ready",
-        logout: "Logout",
-        online: "● Online",
-        offline: "○ Offline",
-        tab_feed: "Home",
-        tab_friends: "Friends",
-        tab_videos: "Videos",
-        tab_live: "Live",
-        tab_messages: "Messages",
-        tab_notif: "Notifications",
-        tab_profile: "Profile",
-        tab_settings: "Settings",
-        storiesHeading: "Community",
-        storiesHint: "Tap to view, like, or listen",
-        myStory: "Mine",
-        placeholder: "What's on your mind?",
-        mediaUrlPlaceholder: "Photo / Video URL (Optional)",
-        selectFile: "📎 Select File",
-        publish: "Publish",
-        emptyFeed: "No posts yet. Be the first to post!",
+        logout: "Logout", online: "● Online", offline: "○ Offline",
+        tab_feed: "Home", tab_friends: "Friends", tab_videos: "Videos", tab_live: "Live",
+        tab_messages: "Messages", tab_notif: "Notifications", tab_profile: "Profile", tab_settings: "Settings",
+        lang_om: "Afaan Oromoo", lang_en: "English", lang_am: "Amharic",
+        storiesHeading: "Community", storiesHint: "Tap to view, like, or listen", myStory: "Mine",
+        placeholder: "What's on your mind?", mediaUrlPlaceholder: "Photo / Video URL (Optional)",
+        selectFile: "📎 Select File", publish: "Publish", emptyFeed: "No posts yet. Be the first to post!",
+        commentPh: "Write a comment...", sendBtn: "Send", likeBtn: "Like", speakBtn: "Listen",
         asideTitle: "What Makes SM Different?",
         asideDesc: "With text-to-speech (TTS) conversion in the selected language, OTP works with email and D1 database.",
         friendsDesc: "Connect with members in the SM community.",
@@ -1078,34 +551,23 @@
         notifDesc: "• Your email OTP sign-in succeeded.<br>• Welcome to SM.",
         settingsDesc: "Manage personal details, password, language, media, active status, location, accounts, posts & block.",
         profileHeading: "Profile, Info & Protection",
-        changePhoto: "📷 Change Profile Photo",
-        saveProfile: "💾 Save Profile",
-        pickStoryFile: "📎 Choose File",
-        saveStory: "Post Story",
-        storyCaptionPh: "Short caption (Optional)"
+        changePhoto: "📷 Change Profile Photo", saveProfile: "💾 Save Profile",
+        pickStoryFile: "📎 Choose File", saveStory: "Post Story", storyCaptionPh: "Short caption (Optional)",
+        groupLive: "Group Live", gameLive: "Game Live", startLive: "▶ Start Live", stopLive: "■ Stop Live",
+        shareInvite: "🔗 Share & Invite", inviteLinkLabel: "Invite Link", guestBoxHeading: "🎙️ Guest Box",
+        sendGuestReqHeading: "🙋 Send Guest Request", requestGuestBtn: "Request Guest", guestReqListHeading: "📋 Guest Requests"
       },
       am: {
         langLabel: "ቋንቋ: አማርኛ",
         bannerTitle: "AI ትርጉም እና ድምጽ (Text-to-Speech) ዝግጁ ነው",
-        logout: "ውጣ",
-        online: "● መስመር ላይ",
-        offline: "○ ከመስመር ውጭ",
-        tab_feed: "መነሻ",
-        tab_friends: "ጓደኞች",
-        tab_videos: "ቪዲዮ",
-        tab_live: "ቀጥታ",
-        tab_messages: "መልዕክት",
-        tab_notif: "ማሳወቂያ",
-        tab_profile: "መገለጫ",
-        tab_settings: "ቅንብር",
-        storiesHeading: "ማህበረሰብ",
-        storiesHint: "ለማየት፣ ላይክ ለማድረግ ወይም ለማዳመጥ ይጫኑ",
-        myStory: "የኔ",
-        placeholder: "ምን እያሰቡ ነው?",
-        mediaUrlPlaceholder: "የፎቶ / ቪዲዮ አገናኝ (አማራጭ)",
-        selectFile: "📎 ፋይል ምረጥ",
-        publish: "ለጥፍ",
-        emptyFeed: "እስካሁን ልጥፍ የለም። የመጀመሪያውን ይለጥፉ!",
+        logout: "ውጣ", online: "● መስመር ላይ", offline: "○ ከመስመር ውጭ",
+        tab_feed: "መነሻ", tab_friends: "ጓደኞች", tab_videos: "ቪዲዮ", tab_live: "ቀጥታ",
+        tab_messages: "መልዕክት", tab_notif: "ማሳወቂያ", tab_profile: "መገለጫ", tab_settings: "ቅንብር",
+        lang_om: "ኦሮምኛ", lang_en: "እንግሊዝኛ", lang_am: "አማርኛ",
+        storiesHeading: "ማህበረሰብ", storiesHint: "ለማየት፣ ላይክ ለማድረግ ወይም ለማዳመጥ ይጫኑ", myStory: "የኔ",
+        placeholder: "ምን እያሰቡ ነው?", mediaUrlPlaceholder: "የፎቶ / ቪዲዮ አገናኝ (አማራጭ)",
+        selectFile: "📎 ፋይል ምረጥ", publish: "ለጥፍ", emptyFeed: "እስካሁን ልጥፍ የለም። የመጀመሪያውን ይለጥፉ!",
+        commentPh: "አስተያየት ይጻፉ...", sendBtn: "ላክ", likeBtn: "ላይክ", speakBtn: "አድምጥ",
         asideTitle: "SM ምን ይለየዋል?",
         asideDesc: "በተመረጠው ቋንቋ ጽሑፍን ወደ ድምጽ (TTS) በመቀየር ከኢሜይል OTP እና ከD1 ዳታቤዝ ጋር ይሰራል።",
         friendsDesc: "በSM ማህበረሰብ ውስጥ ከአባላት ጋር ይገናኙ።",
@@ -1115,28 +577,21 @@
         notifDesc: "• የኢሜይል OTP መግቢያዎ ተሳክቷል።<br>• ወደ SM እንኳን ደህና መጡ።",
         settingsDesc: "የግል መረጃ፣ ፓስወርድ፣ ቋንቋ፣ ሚዲያ፣ አክቲቭ ስታተስ፣ አካባቢ፣ አካውንቶች፣ ልጥፎች እና ብሎክ ያስተዳድሩ።",
         profileHeading: "መገለጫ፣ መረጃ እና ጥበቃ",
-        changePhoto: "📷 የመገለጫ ፎቶ ቀይር",
-        saveProfile: "💾 መገለጫ አስቀምጥ",
-        pickStoryFile: "📎 ፋይል ምረጥ",
-        saveStory: "ስቶሪ ልጠፍ",
-        storyCaptionPh: "አጭር መግለጫ (አማራጭ)"
+        changePhoto: "📷 የመገለጫ ፎቶ ቀይር", saveProfile: "💾 መገለጫ አስቀምጥ",
+        pickStoryFile: "📎 ፋይል ምረጥ", saveStory: "ስቶሪ ልጠፍ", storyCaptionPh: "አጭር መግለጫ (አማራጭ)",
+        groupLive: "የቡድን ቀጥታ", gameLive: "የጨዋታ ቀጥታ", startLive: "▶ ቀጥታ ጀምር", stopLive: "■ ቀጥታ አቁም",
+        shareInvite: "🔗 አጋራ እና ጋብዝ", inviteLinkLabel: "የግብዣ አገናኝ", guestBoxHeading: "🎙️ የእንግዳ ሳጥን",
+        sendGuestReqHeading: "🙋 የእንግዳ ጥያቄ ላክ", requestGuestBtn: "እንግዳ ጠይቅ", guestReqListHeading: "📋 የእንግዳ ጥያቄዎች"
       }
     };
 
     let session = null;
     try { session = JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY) || "null"); } catch {}
-    if (!session || !session.token) {
-      window.location.replace("./index.html");
-    }
+    if (!session || !session.token) window.location.replace("./index.html");
 
     function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
-
     function readJson(key, fallback) {
       try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); } catch { return fallback; }
     }
@@ -1146,29 +601,17 @@
       return {
         name: saved.name || session?.name || (session?.target || "User").split("@")[0],
         email: saved.email || session?.target || "",
-        username: saved.username || "",
-        bio: saved.bio || "",
-        location: saved.location || "Adama, Ethiopia",
-        work: saved.work || "",
-        phone: saved.phone || "",
-        website: saved.website || "",
-        avatar: saved.avatar || "",
-        visibility: saved.visibility || "public",
-        allowedViewers: saved.allowedViewers || "",
-        allowCopy: saved.allowCopy !== false,
-        allowDownload: saved.allowDownload !== false,
+        username: saved.username || "", bio: saved.bio || "", location: saved.location || "Adama, Ethiopia",
+        work: saved.work || "", phone: saved.phone || "", website: saved.website || "", avatar: saved.avatar || "",
+        visibility: saved.visibility || "public", allowedViewers: saved.allowedViewers || "",
+        allowCopy: saved.allowCopy !== false, allowDownload: saved.allowDownload !== false,
         protectScreenshot: Boolean(saved.protectScreenshot)
       };
     })();
 
     let settingsData = Object.assign({
-      otp2fa: true,
-      loginAlerts: true,
-      passwordHashSet: false,
-      autoplay: false,
-      dataSaver: false,
-      activeStatus: true,
-      shareLocation: true
+      otp2fa: true, loginAlerts: true, passwordHashSet: false, autoplay: false,
+      dataSaver: false, activeStatus: true, shareLocation: true
     }, readJson(SETTINGS_STORAGE_KEY, {}));
 
     let savedAccounts = readJson(ACCOUNTS_STORAGE_KEY, []);
@@ -1177,16 +620,9 @@
     let latestPostsCache = [];
 
     const statusBox = document.getElementById("statusBox");
-    function showStatus(type, msg) {
-      statusBox.className = `status-msg ${type}`;
-      statusBox.textContent = msg;
-    }
-    function clearStatus() {
-      statusBox.className = "status-msg";
-      statusBox.textContent = "";
-    }
+    function showStatus(type, msg) { statusBox.className = `status-msg ${type}`; statusBox.textContent = msg; }
+    function clearStatus() { statusBox.className = "status-msg"; statusBox.textContent = ""; }
 
-    // Theme
     const themeBtn = document.getElementById("themeBtn");
     function applyTheme(mode) {
       const isDark = mode === "dark";
@@ -1197,19 +633,14 @@
       if (sel) sel.value = isDark ? "dark" : "light";
     }
     applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || "light");
-    themeBtn.addEventListener("click", () => {
-      applyTheme(document.body.classList.contains("dark") ? "light" : "dark");
-    });
+    themeBtn.addEventListener("click", () => applyTheme(document.body.classList.contains("dark") ? "light" : "dark"));
 
     function renderActiveStatus() {
       const isOnline = Boolean(settingsData.activeStatus);
       const onlineEl = document.getElementById("onlineLabel");
       const dotEl = document.getElementById("headerStatusDot");
       const d = I18N[currentLang] || I18N.om;
-      if (onlineEl) {
-        onlineEl.textContent = isOnline ? d.online : d.offline;
-        onlineEl.style.color = isOnline ? "var(--ok)" : "var(--muted)";
-      }
+      if (onlineEl) { onlineEl.textContent = isOnline ? d.online : d.offline; onlineEl.style.color = isOnline ? "var(--ok)" : "var(--muted)"; }
       if (dotEl) dotEl.classList.toggle("offline", !isOnline);
     }
 
@@ -1223,10 +654,7 @@
       currentLang = I18N[lang] ? lang : "om";
       localStorage.setItem(LANG_STORAGE_KEY, currentLang);
       document.documentElement.lang = currentLang;
-
-      document.querySelectorAll(".lang-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.lang === currentLang);
-      });
+      document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === currentLang));
 
       const d = I18N[currentLang];
       document.getElementById("activeLangLabel").textContent = d.langLabel;
@@ -1253,6 +681,20 @@
       document.getElementById("saveStoryBtn").textContent = d.saveStory;
       document.getElementById("storyCaptionInput").placeholder = d.storyCaptionPh;
 
+      document.getElementById("inviteLinkLabel").textContent = d.inviteLinkLabel;
+      document.getElementById("guestBoxHeading").textContent = d.guestBoxHeading;
+      document.getElementById("sendGuestReqHeading").textContent = d.sendGuestReqHeading;
+      document.getElementById("requestGuestBtn").textContent = d.requestGuestBtn;
+      document.getElementById("guestReqListHeading").textContent = d.guestReqListHeading;
+      document.getElementById("shareLiveBtn").textContent = d.shareInvite;
+
+      const postLangSel = document.getElementById("postLang");
+      if (postLangSel && postLangSel.options.length >= 3) {
+        postLangSel.options[0].text = d.lang_om;
+        postLangSel.options[1].text = d.lang_en;
+        postLangSel.options[2].text = d.lang_am;
+      }
+
       const langSel = document.getElementById("setLangSelect");
       if (langSel) langSel.value = currentLang;
 
@@ -1267,13 +709,12 @@
       renderActiveStatus();
       updateHeaderSubtitle();
       renderStories();
+      renderLiveRoom();
+      renderPostsList();
     }
 
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
-      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
-    });
+    document.querySelectorAll(".lang-btn").forEach((btn) => btn.addEventListener("click", () => applyLang(btn.dataset.lang)));
 
-    // Tabs
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const tab = btn.dataset.tab;
@@ -1286,56 +727,38 @@
       });
     });
 
-    // Logout
     document.getElementById("logoutBtn").addEventListener("click", () => {
       localStorage.removeItem(AUTH_STORAGE_KEY);
       window.location.replace("./index.html");
     });
 
-    // Live Room (Group Live, Game Live, Guest Box, Share, Host Kick)
+    // Live Room
     const roomParam = new URLSearchParams(window.location.search).get("room") || "sm-main-room";
-    let liveState = Object.assign({
-      mode: "group",
-      isLive: false,
-      secretNumber: 2,
-      score: 0,
-      guests: [],
-      requests: []
-    }, readJson(LIVE_STATE_KEY, {}));
+    let liveState = Object.assign({ mode: "group", isLive: false, secretNumber: 2, score: 0, guests: [], requests: [] }, readJson(LIVE_STATE_KEY, {}));
 
-    function saveLiveState() {
-      localStorage.setItem(LIVE_STATE_KEY, JSON.stringify(liveState));
-      renderLiveRoom();
-    }
-
-    function getInviteUrl() {
-      const u = new URL(window.location.href);
-      u.searchParams.set("room", roomParam);
-      return u.toString();
-    }
+    function saveLiveState() { localStorage.setItem(LIVE_STATE_KEY, JSON.stringify(liveState)); renderLiveRoom(); }
+    function getInviteUrl() { const u = new URL(window.location.href); u.searchParams.set("room", roomParam); return u.toString(); }
 
     function renderLiveRoom() {
+      const d = I18N[currentLang] || I18N.om;
       const isGroup = liveState.mode === "group";
+      document.getElementById("modeGroupBtn").textContent = `👥 ${d.groupLive}`;
+      document.getElementById("modeGameBtn").textContent = `🎮 ${d.gameLive}`;
       document.getElementById("modeGroupBtn").classList.toggle("primary", isGroup);
       document.getElementById("modeGameBtn").classList.toggle("primary", !isGroup);
-      document.getElementById("liveModeTitle").textContent = isGroup ? "Group Live" : "Game Live";
+      document.getElementById("liveModeTitle").textContent = isGroup ? d.groupLive : d.gameLive;
       document.getElementById("gameLivePanel").classList.toggle("hidden", isGroup);
 
       const pill = document.getElementById("liveStatusPill");
       pill.textContent = liveState.isLive ? "● LIVE" : "● OFFLINE";
       pill.classList.toggle("idle", !liveState.isLive);
-      document.getElementById("toggleLiveBtn").textContent = liveState.isLive ? "■ Stop Live" : "▶ Start Live";
+      document.getElementById("toggleLiveBtn").textContent = liveState.isLive ? d.stopLive : d.startLive;
       document.getElementById("liveInviteLink").textContent = getInviteUrl();
       document.getElementById("gameScoreBadge").textContent = `Score: ${liveState.score}`;
 
       const hostName = currentProfileData.name || "Host";
       const grid = document.getElementById("activeGuestsGrid");
-      const hostCard = `
-        <div class="guest-slot host">
-          <div><strong>👑 ${escapeHtml(hostName)}</strong></div>
-          <div class="muted" style="color:#bfdbfe;font-size:12px;">Host (Abbaa Mana)</div>
-        </div>
-      `;
+      const hostCard = `<div class="guest-slot host"><div><strong>👑 ${escapeHtml(hostName)}</strong></div><div class="muted" style="color:#bfdbfe;font-size:12px;">Host</div></div>`;
       const guestCards = (liveState.guests || []).map((g, idx) => `
         <div class="guest-slot">
           <div><strong>🎙️ ${escapeHtml(g.name)}</strong></div>
@@ -1348,24 +771,17 @@
       `).join("");
       grid.innerHTML = hostCard + guestCards;
 
-      grid.querySelectorAll("[data-mute-guest]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const g = liveState.guests[Number(btn.dataset.muteGuest)];
-          if (!g) return;
-          g.muted = !g.muted;
-          saveLiveState();
-        });
-      });
-
-      grid.querySelectorAll("[data-kick-guest]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.dataset.kickGuest);
-          const removed = liveState.guests[idx];
-          liveState.guests.splice(idx, 1);
-          saveLiveState();
-          if (removed) showStatus("ok", `🚫 ${removed.name} removed from guest box.`);
-        });
-      });
+      grid.querySelectorAll("[data-mute-guest]").forEach((btn) => btn.addEventListener("click", () => {
+        const g = liveState.guests[Number(btn.dataset.muteGuest)];
+        if (g) { g.muted = !g.muted; saveLiveState(); }
+      }));
+      grid.querySelectorAll("[data-kick-guest]").forEach((btn) => btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.kickGuest);
+        const removed = liveState.guests[idx];
+        liveState.guests.splice(idx, 1);
+        saveLiveState();
+        if (removed) showStatus("ok", `🚫 ${removed.name} removed.`);
+      }));
 
       const reqList = document.getElementById("guestRequestsList");
       if (!liveState.requests || !liveState.requests.length) {
@@ -1373,127 +789,71 @@
       } else {
         reqList.innerHTML = liveState.requests.map((r, idx) => `
           <div class="list-row">
-            <div>
-              <strong>${escapeHtml(r.name)}</strong>
-              ${r.note ? `<span class="muted"> — ${escapeHtml(r.note)}</span>` : ""}
-            </div>
+            <div><strong>${escapeHtml(r.name)}</strong>${r.note ? ` <span class="muted">— ${escapeHtml(r.note)}</span>` : ""}</div>
             <div style="display:flex;gap:6px;">
               <button type="button" class="btn sm primary" data-approve-req="${idx}">Approve</button>
               <button type="button" class="btn sm danger" data-reject-req="${idx}">Reject</button>
             </div>
           </div>
         `).join("");
-
-        reqList.querySelectorAll("[data-approve-req]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const idx = Number(btn.dataset.approveReq);
-            const r = liveState.requests[idx];
-            if (!r) return;
-            liveState.guests.push({ name: r.name, note: r.note, muted: false });
-            liveState.requests.splice(idx, 1);
-            saveLiveState();
-            showStatus("ok", `✅ ${r.name} joined the guest box.`);
-          });
-        });
-
-        reqList.querySelectorAll("[data-reject-req]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const idx = Number(btn.dataset.rejectReq);
-            liveState.requests.splice(idx, 1);
-            saveLiveState();
-            showStatus("ok", "Guest request rejected.");
-          });
-        });
+        reqList.querySelectorAll("[data-approve-req]").forEach((btn) => btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.approveReq);
+          const r = liveState.requests[idx];
+          if (!r) return;
+          liveState.guests.push({ name: r.name, note: r.note, muted: false });
+          liveState.requests.splice(idx, 1);
+          saveLiveState();
+        }));
+        reqList.querySelectorAll("[data-reject-req]").forEach((btn) => btn.addEventListener("click", () => {
+          liveState.requests.splice(Number(btn.dataset.rejectReq), 1);
+          saveLiveState();
+        }));
       }
     }
 
     document.getElementById("modeGroupBtn").addEventListener("click", () => { liveState.mode = "group"; saveLiveState(); });
     document.getElementById("modeGameBtn").addEventListener("click", () => { liveState.mode = "game"; saveLiveState(); });
-    document.getElementById("toggleLiveBtn").addEventListener("click", () => {
-      liveState.isLive = !liveState.isLive;
-      saveLiveState();
-    });
+    document.getElementById("toggleLiveBtn").addEventListener("click", () => { liveState.isLive = !liveState.isLive; saveLiveState(); });
     document.getElementById("shareLiveBtn").addEventListener("click", async () => {
       const url = getInviteUrl();
-      if (navigator.share) {
-        try { await navigator.share({ title: "SM Live", url }); return; } catch {}
-      }
-      try {
-        await navigator.clipboard.writeText(url);
-        showStatus("ok", "🔗 Live invite link copied!");
-      } catch {
-        showStatus("ok", `Invite link: ${url}`);
-      }
+      if (navigator.share) { try { await navigator.share({ title: "SM Live", url }); return; } catch {} }
+      try { await navigator.clipboard.writeText(url); showStatus("ok", "🔗 Link copied."); } catch {}
     });
     document.getElementById("guestRequestForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const name = document.getElementById("guestReqName").value.trim() || "Guest";
       const note = document.getElementById("guestReqNote").value.trim();
       liveState.requests.push({ name, note, at: Date.now() });
-      document.getElementById("guestReqName").value = "";
-      document.getElementById("guestReqNote").value = "";
-      saveLiveState();
-      showStatus("ok", `🙋 Guest request sent for ${name}.`);
-    });
-    document.querySelectorAll("#gameLivePanel [data-pick]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const pick = Number(btn.dataset.pick);
-        if (pick === liveState.secretNumber) {
-          liveState.score += 10;
-          liveState.secretNumber = ((liveState.secretNumber) % 3) + 1;
-          showStatus("ok", "🎉 Correct pick! +10 points.");
-        } else {
-          liveState.secretNumber = ((liveState.secretNumber) % 3) + 1;
-          showStatus("err", "Try again! New round started.");
-        }
-        saveLiveState();
-      });
-    });
-    document.getElementById("resetGameBtn").addEventListener("click", () => {
-      liveState.score = 0;
-      liveState.secretNumber = 2;
+      document.getElementById("guestReqName").value = ""; document.getElementById("guestReqNote").value = "";
       saveLiveState();
     });
+    document.querySelectorAll("#gameLivePanel [data-pick]").forEach((btn) => btn.addEventListener("click", () => {
+      const pick = Number(btn.dataset.pick);
+      if (pick === liveState.secretNumber) { liveState.score += 10; showStatus("ok", "🎉 +10"); }
+      liveState.secretNumber = (liveState.secretNumber % 3) + 1;
+      saveLiveState();
+    }));
+    document.getElementById("resetGameBtn").addEventListener("click", () => { liveState.score = 0; liveState.secretNumber = 2; saveLiveState(); });
 
-    // Stories with file upload
+    // Stories
     let userStories = readJson(STORIES_STORAGE_KEY, []);
     const storiesRow = document.getElementById("storiesRow");
     const storyFileInput = document.getElementById("storyFileInput");
     const storyModal = document.getElementById("storyModal");
-    const storyModalTitle = document.getElementById("storyModalTitle");
-    const storyModalBody = document.getElementById("storyModalBody");
     const storyUploadForm = document.getElementById("storyUploadForm");
     const storyPreviewBox = document.getElementById("storyPreviewBox");
     let pendingStoryMedia = null;
 
     function renderStories() {
       const d = I18N[currentLang];
-      const ownHtml = `
-        <div class="story-item" id="addStoryBtn">
-          <div class="story-ring add"><div class="story-avatar">+</div></div>
-          <div class="story-name">${escapeHtml(d.myStory)}</div>
-        </div>
-      `;
+      const ownHtml = `<div class="story-item" id="addStoryBtn"><div class="story-ring add"><div class="story-avatar">+</div></div><div class="story-name">${escapeHtml(d.myStory)}</div></div>`;
       const uploadedHtml = userStories.map((st, idx) => {
-        const mediaThumb = st.type && st.type.startsWith("video/")
-          ? `<video src="${escapeHtml(st.dataUrl)}" muted></video>`
-          : `<img src="${escapeHtml(st.dataUrl)}" alt="story" />`;
-        return `
-          <div class="story-item" data-story-idx="${idx}">
-            <div class="story-ring"><div class="story-avatar">${mediaThumb}</div></div>
-            <div class="story-name">${escapeHtml(st.author || currentProfileData.name || d.myStory)}</div>
-          </div>
-        `;
+        const thumb = st.type && st.type.startsWith("video/") ? `<video src="${escapeHtml(st.dataUrl)}" muted></video>` : `<img src="${escapeHtml(st.dataUrl)}" alt="story" />`;
+        return `<div class="story-item" data-story-idx="${idx}"><div class="story-ring"><div class="story-avatar">${thumb}</div></div><div class="story-name">${escapeHtml(st.author || currentProfileData.name || d.myStory)}</div></div>`;
       }).join("");
       const defaultsHtml = `
-        <div class="story-item" data-sample="Caaltuu Tolosaa: Guyyaa gaarii hawaasa SM!">
-          <div class="story-ring"><div class="story-avatar">C</div></div>
-          <div class="story-name">Caaltuu Tolosaa</div>
-        </div>
-        <div class="story-item" data-sample="Bonaa Gemechu: Pirojektiin keenya xumuramaa jira.">
-          <div class="story-ring"><div class="story-avatar">B</div></div>
-          <div class="story-name">Bonaa Gemechu</div>
-        </div>
+        <div class="story-item" data-sample="Caaltuu Tolosaa"><div class="story-ring"><div class="story-avatar">C</div></div><div class="story-name">Caaltuu Tolosaa</div></div>
+        <div class="story-item" data-sample="Bonaa Gemechu"><div class="story-ring"><div class="story-avatar">B</div></div><div class="story-name">Bonaa Gemechu</div></div>
       `;
       storiesRow.innerHTML = ownHtml + uploadedHtml + defaultsHtml;
 
@@ -1501,40 +861,30 @@
         pendingStoryMedia = null;
         document.getElementById("storyCaptionInput").value = "";
         storyPreviewBox.innerHTML = `<span class="muted">${escapeHtml(d.pickStoryFile)}</span>`;
-        storyModalTitle.textContent = d.myStory;
-        storyModalBody.innerHTML = "";
+        document.getElementById("storyModalTitle").textContent = d.myStory;
+        document.getElementById("storyModalBody").innerHTML = "";
         storyUploadForm.classList.remove("hidden");
         storyModal.classList.add("open");
         storyFileInput.click();
       });
 
-      storiesRow.querySelectorAll("[data-story-idx]").forEach((el) => {
-        el.addEventListener("click", () => {
-          const st = userStories[Number(el.dataset.storyIdx)];
-          if (!st) return;
-          storyUploadForm.classList.add("hidden");
-          storyModalTitle.textContent = st.author || currentProfileData.name;
-          const mediaEl = st.type && st.type.startsWith("video/")
-            ? `<video src="${escapeHtml(st.dataUrl)}" controls autoplay style="width:100%;max-height:360px;border-radius:12px;"></video>`
-            : `<img src="${escapeHtml(st.dataUrl)}" alt="story" style="width:100%;max-height:360px;object-fit:cover;border-radius:12px;" />`;
-          storyModalBody.innerHTML = `${mediaEl}${st.caption ? `<p style="margin-top:10px;">${escapeHtml(st.caption)}</p>` : ""}`;
-          storyModal.classList.add("open");
-        });
-      });
+      storiesRow.querySelectorAll("[data-story-idx]").forEach((el) => el.addEventListener("click", () => {
+        const st = userStories[Number(el.dataset.storyIdx)];
+        if (!st) return;
+        storyUploadForm.classList.add("hidden");
+        document.getElementById("storyModalTitle").textContent = st.author || currentProfileData.name;
+        const mediaEl = st.type && st.type.startsWith("video/") ? `<video src="${escapeHtml(st.dataUrl)}" controls autoplay style="width:100%;max-height:360px;border-radius:12px;"></video>` : `<img src="${escapeHtml(st.dataUrl)}" alt="story" style="width:100%;max-height:360px;object-fit:cover;border-radius:12px;" />`;
+        document.getElementById("storyModalBody").innerHTML = `${mediaEl}${st.caption ? `<p style="margin-top:10px;">${escapeHtml(st.caption)}</p>` : ""}`;
+        storyModal.classList.add("open");
+      }));
 
-      storiesRow.querySelectorAll("[data-sample]").forEach((el) => {
-        el.addEventListener("click", () => {
-          const text = el.dataset.sample;
-          storyUploadForm.classList.add("hidden");
-          storyModalTitle.textContent = "SM";
-          storyModalBody.innerHTML = `<p style="font-size:15px;line-height:1.5;">${escapeHtml(text)}</p>`;
-          storyModal.classList.add("open");
-          if ("speechSynthesis" in window) {
-            window.speechSynthesis.cancel();
-            window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
-          }
-        });
-      });
+      storiesRow.querySelectorAll("[data-sample]").forEach((el) => el.addEventListener("click", () => {
+        const text = el.dataset.sample;
+        storyUploadForm.classList.add("hidden");
+        document.getElementById("storyModalTitle").textContent = "SM";
+        document.getElementById("storyModalBody").innerHTML = `<p style="font-size:15px;">${escapeHtml(text)}</p>`;
+        storyModal.classList.add("open");
+      }));
     }
 
     document.getElementById("pickStoryFileBtn").addEventListener("click", () => storyFileInput.click());
@@ -1543,14 +893,11 @@
 
     storyFileInput.addEventListener("change", (e) => {
       const file = e.target.files?.[0];
-      if (!file) return;
-      if (file.size > 2 * 1024 * 1024) { showStatus("err", "Story file 2MB gadi haa ta'u."); return; }
+      if (!file || file.size > 2 * 1024 * 1024) return;
       const reader = new FileReader();
       reader.onload = () => {
         pendingStoryMedia = { dataUrl: reader.result, type: file.type };
-        storyPreviewBox.innerHTML = file.type.startsWith("video/")
-          ? `<video src="${reader.result}" controls muted></video>`
-          : `<img src="${reader.result}" alt="preview" />`;
+        storyPreviewBox.innerHTML = file.type.startsWith("video/") ? `<video src="${reader.result}" controls muted></video>` : `<img src="${reader.result}" alt="preview" />`;
       };
       reader.readAsDataURL(file);
     });
@@ -1558,31 +905,17 @@
     storyUploadForm.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!pendingStoryMedia) { storyFileInput.click(); return; }
-      userStories.unshift({
-        author: currentProfileData.name || "Miseensa",
-        caption: document.getElementById("storyCaptionInput").value.trim(),
-        dataUrl: pendingStoryMedia.dataUrl,
-        type: pendingStoryMedia.type,
-        createdAt: Date.now()
-      });
+      userStories.unshift({ author: currentProfileData.name || "Miseensa", caption: document.getElementById("storyCaptionInput").value.trim(), dataUrl: pendingStoryMedia.dataUrl, type: pendingStoryMedia.type, createdAt: Date.now() });
       userStories = userStories.slice(0, 10);
-      try { localStorage.setItem(STORIES_STORAGE_KEY, JSON.stringify(userStories)); } catch {
-        showStatus("err", "Storage guuteera."); return;
-      }
+      localStorage.setItem(STORIES_STORAGE_KEY, JSON.stringify(userStories));
       storyModal.classList.remove("open");
       renderStories();
-      showStatus("ok", "✅ Story ol-kaa'ameera.");
     });
 
-    // Profile & Settings Sync
+    // Profile & Settings
     const pfForm = document.getElementById("profileForm");
     const pfPhotoInput = document.getElementById("profilePhotoInput");
-    const pfAvatarPreview = document.getElementById("profileAvatarPreview");
-    const asideAvatar = document.getElementById("asideAvatar");
     const pfVisibility = document.getElementById("pfVisibility");
-    const selectedViewersWrap = document.getElementById("selectedViewersWrap");
-    const profilePrivacyBadge = document.getElementById("profilePrivacyBadge");
-    const profileSummaryCard = document.getElementById("profileSummaryCard");
 
     function setAvatarElement(el, name, avatar) {
       if (avatar) el.innerHTML = `<img src="${escapeHtml(avatar)}" alt="avatar" />`;
@@ -1602,15 +935,13 @@
       document.getElementById("pfAllowCopy").checked = currentProfileData.allowCopy;
       document.getElementById("pfAllowDownload").checked = currentProfileData.allowDownload;
       document.getElementById("pfProtectScreenshot").checked = currentProfileData.protectScreenshot;
-      selectedViewersWrap.classList.toggle("hidden", currentProfileData.visibility !== "friends");
+      document.getElementById("selectedViewersWrap").classList.toggle("hidden", currentProfileData.visibility !== "friends");
 
-      const visLabel =
-        currentProfileData.visibility === "public" ? "Public" :
-        currentProfileData.visibility === "friends" ? "Selected Only" : "Only Me";
-      profilePrivacyBadge.textContent = visLabel;
+      const visLabel = currentProfileData.visibility === "public" ? "Public" : currentProfileData.visibility === "friends" ? "Selected Only" : "Only Me";
+      document.getElementById("profilePrivacyBadge").textContent = visLabel;
 
-      setAvatarElement(pfAvatarPreview, currentProfileData.name, currentProfileData.avatar);
-      setAvatarElement(asideAvatar, currentProfileData.name, currentProfileData.avatar);
+      setAvatarElement(document.getElementById("profileAvatarPreview"), currentProfileData.name, currentProfileData.avatar);
+      setAvatarElement(document.getElementById("asideAvatar"), currentProfileData.name, currentProfileData.avatar);
       document.getElementById("userNameLabel").textContent = currentProfileData.name || "Miseensa";
       document.getElementById("userEmailLabel").textContent = currentProfileData.email || "";
       updateHeaderSubtitle();
@@ -1630,79 +961,40 @@
       document.getElementById("setShareLocation").checked = Boolean(settingsData.shareLocation);
 
       const locDisplay = settingsData.shareLocation ? (currentProfileData.location || "-") : "Hidden";
-      profileSummaryCard.innerHTML = `
-        <div><strong>Maqaa:</strong> ${escapeHtml(currentProfileData.name || "-")} ${currentProfileData.username ? `(${escapeHtml(currentProfileData.username)})` : ""}</div>
+      document.getElementById("profileSummaryCard").innerHTML = `
+        <div><strong>Name:</strong> ${escapeHtml(currentProfileData.name || "-")}</div>
         <div><strong>Email:</strong> ${escapeHtml(currentProfileData.email || "-")}</div>
-        ${currentProfileData.bio ? `<div><strong>Bio:</strong> ${escapeHtml(currentProfileData.bio)}</div>` : ""}
-        <div><strong>Bakka (Location):</strong> ${escapeHtml(locDisplay)}</div>
-        ${currentProfileData.work ? `<div><strong>Hojii/Barnoota:</strong> ${escapeHtml(currentProfileData.work)}</div>` : ""}
-        ${currentProfileData.phone ? `<div><strong>Bilbila:</strong> ${escapeHtml(currentProfileData.phone)}</div>` : ""}
-        <div><strong>Heyyama:</strong> ${escapeHtml(visLabel)} • <strong>Copy:</strong> ${currentProfileData.allowCopy ? "Eeyyee" : "Dhorkaa"} • <strong>Download:</strong> ${currentProfileData.allowDownload ? "Eeyyee" : "Dhorkaa"}</div>
+        <div><strong>Location:</strong> ${escapeHtml(locDisplay)}</div>
       `;
     }
 
-    function saveProfileStorage() {
-      localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(currentProfileData));
-      renderProfileUI();
-      applyPostProtection();
-      renderPostsList();
-      renderLiveRoom();
-    }
-
-    function saveSettingsStorage() {
-      localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settingsData));
-      renderActiveStatus();
-    }
+    function saveProfileStorage() { localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(currentProfileData)); renderProfileUI(); applyPostProtection(); renderPostsList(); renderLiveRoom(); }
+    function saveSettingsStorage() { localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settingsData)); renderActiveStatus(); }
 
     function applyPostProtection() {
       const blockCopy = !currentProfileData.allowCopy || currentProfileData.protectScreenshot;
       const blockDownload = !currentProfileData.allowDownload || currentProfileData.protectScreenshot;
       const watermarkText = `© ${currentProfileData.name || "SM"}`;
-
       document.querySelectorAll("#postsList article").forEach((card) => {
         const textEl = card.querySelector(".post-text");
         if (textEl) textEl.classList.toggle("no-copy", blockCopy);
-        const mediaList = card.querySelectorAll(".post-media");
-        mediaList.forEach((media) => {
+        card.querySelectorAll(".post-media").forEach((media) => {
           media.classList.toggle("protected-media", blockDownload);
-          if (media.tagName === "VIDEO") {
-            media.controlsList = blockDownload ? "nodownload" : "";
-            media.autoplay = Boolean(settingsData.autoplay);
-          }
+          if (media.tagName === "VIDEO") { media.controlsList = blockDownload ? "nodownload" : ""; media.autoplay = Boolean(settingsData.autoplay); }
         });
-        if (currentProfileData.protectScreenshot && mediaList.length) {
-          card.classList.add("watermark-wrap");
-          card.setAttribute("data-wm", watermarkText);
-        } else {
-          card.classList.remove("watermark-wrap");
-          card.removeAttribute("data-wm");
-        }
+        if (currentProfileData.protectScreenshot && card.querySelectorAll(".post-media").length) { card.classList.add("watermark-wrap"); card.setAttribute("data-wm", watermarkText); }
+        else { card.classList.remove("watermark-wrap"); card.removeAttribute("data-wm"); }
       });
     }
 
-    document.addEventListener("contextmenu", (e) => {
-      if ((!currentProfileData.allowDownload || currentProfileData.protectScreenshot) && e.target.closest("#postsList")) e.preventDefault();
-    });
-    document.addEventListener("copy", (e) => {
-      if ((!currentProfileData.allowCopy || currentProfileData.protectScreenshot) && e.target.closest("#postsList")) {
-        e.preventDefault();
-        showStatus("err", "🔒 Abbaan postii kanaa Copy uggureera.");
-      }
-    });
-
-    pfVisibility.addEventListener("change", () => {
-      selectedViewersWrap.classList.toggle("hidden", pfVisibility.value !== "friends");
-    });
-
+    pfVisibility.addEventListener("change", () => document.getElementById("selectedViewersWrap").classList.toggle("hidden", pfVisibility.value !== "friends"));
     pfPhotoInput.addEventListener("change", (e) => {
       const file = e.target.files?.[0];
-      if (!file) return;
-      if (file.size > 1.5 * 1024 * 1024) { showStatus("err", "Suuraan 1.5MB gadi haa ta'u."); return; }
+      if (!file || file.size > 1.5 * 1024 * 1024) return;
       const reader = new FileReader();
       reader.onload = () => { currentProfileData.avatar = reader.result; saveProfileStorage(); };
       reader.readAsDataURL(file);
     });
-
     pfForm.addEventListener("submit", (e) => {
       e.preventDefault();
       currentProfileData = {
@@ -1720,11 +1012,9 @@
         allowDownload: document.getElementById("pfAllowDownload").checked,
         protectScreenshot: document.getElementById("pfProtectScreenshot").checked
       };
-      saveProfileStorage();
-      showStatus("ok", "✅ Piroofayiliin ol-kaa'ameera.");
+      saveProfileStorage(); showStatus("ok", "✅ Saved.");
     });
 
-    // Settings handlers
     document.getElementById("settingsPersonalForm").addEventListener("submit", (e) => {
       e.preventDefault();
       currentProfileData.name = document.getElementById("setName").value.trim() || currentProfileData.name;
@@ -1732,19 +1022,15 @@
       currentProfileData.email = document.getElementById("setEmail").value.trim() || currentProfileData.email;
       currentProfileData.phone = document.getElementById("setPhone").value.trim();
       currentProfileData.bio = document.getElementById("setBio").value.trim();
-      saveProfileStorage();
-      showStatus("ok", "✅ Personal details & name updated.");
+      saveProfileStorage(); showStatus("ok", "✅ Saved.");
     });
 
     document.getElementById("changePasswordForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const np = document.getElementById("newPass").value;
-      if (!np || np.length < 6) { showStatus("err", "New password must be at least 6 characters."); return; }
-      settingsData.passwordHashSet = true;
-      saveSettingsStorage();
-      document.getElementById("curPass").value = "";
-      document.getElementById("newPass").value = "";
-      showStatus("ok", "✅ Password preference updated locally.");
+      if (document.getElementById("newPass").value.length < 6) { showStatus("err", "Min 6 chars."); return; }
+      settingsData.passwordHashSet = true; saveSettingsStorage();
+      document.getElementById("curPass").value = ""; document.getElementById("newPass").value = "";
+      showStatus("ok", "✅ Password updated.");
     });
 
     document.getElementById("setOtp2fa").addEventListener("change", (e) => { settingsData.otp2fa = e.target.checked; saveSettingsStorage(); });
@@ -1753,293 +1039,119 @@
     document.getElementById("setThemeSelect").addEventListener("change", (e) => applyTheme(e.target.value));
     document.getElementById("setAutoplay").addEventListener("change", (e) => { settingsData.autoplay = e.target.checked; saveSettingsStorage(); applyPostProtection(); });
     document.getElementById("setDataSaver").addEventListener("change", (e) => { settingsData.dataSaver = e.target.checked; saveSettingsStorage(); });
-    document.getElementById("setMediaWatermark").addEventListener("change", (e) => {
-      currentProfileData.protectScreenshot = e.target.checked;
-      saveProfileStorage();
-    });
+    document.getElementById("setMediaWatermark").addEventListener("change", (e) => { currentProfileData.protectScreenshot = e.target.checked; saveProfileStorage(); });
     document.getElementById("setActiveStatus").addEventListener("change", (e) => { settingsData.activeStatus = e.target.checked; saveSettingsStorage(); });
     document.getElementById("setShareLocation").addEventListener("change", (e) => { settingsData.shareLocation = e.target.checked; saveSettingsStorage(); renderProfileUI(); });
-    document.getElementById("setLocationText").addEventListener("change", (e) => {
-      currentProfileData.location = e.target.value.trim();
-      saveProfileStorage();
-    });
+    document.getElementById("setLocationText").addEventListener("change", (e) => { currentProfileData.location = e.target.value.trim(); saveProfileStorage(); });
     document.getElementById("detectLocBtn").addEventListener("click", () => {
-      if (!navigator.geolocation) { showStatus("err", "Geolocation not supported."); return; }
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const coords = `${pos.coords.latitude.toFixed(3)}, ${pos.coords.longitude.toFixed(3)}`;
-          currentProfileData.location = coords;
-          saveProfileStorage();
-          showStatus("ok", `📍 Location updated: ${coords}`);
-        },
-        () => showStatus("err", "Could not detect GPS location.")
-      );
+      navigator.geolocation?.getCurrentPosition((pos) => {
+        currentProfileData.location = `${pos.coords.latitude.toFixed(3)}, ${pos.coords.longitude.toFixed(3)}`;
+        saveProfileStorage();
+      });
     });
 
     function renderAccounts() {
       const box = document.getElementById("accountsList");
-      if (!savedAccounts.length) { box.innerHTML = `<div class="muted" style="margin-top:8px;">No extra accounts saved.</div>`; return; }
-      box.innerHTML = savedAccounts.map((acc, i) => `
-        <div class="list-row">
-          <div><strong>${escapeHtml(acc.name)}</strong> <span class="muted">(${escapeHtml(acc.email)})</span></div>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="btn sm primary" data-switch="${i}">Switch</button>
-            <button type="button" class="btn sm danger" data-remove-acc="${i}">Remove</button>
-          </div>
-        </div>
-      `).join("");
-      box.querySelectorAll("[data-switch]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const acc = savedAccounts[Number(btn.dataset.switch)];
-          if (!acc) return;
-          currentProfileData.name = acc.name;
-          currentProfileData.email = acc.email;
-          saveProfileStorage();
-          showStatus("ok", `Switched to ${acc.name}`);
-        });
-      });
-      box.querySelectorAll("[data-remove-acc]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          savedAccounts.splice(Number(btn.dataset.removeAcc), 1);
-          localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(savedAccounts));
-          renderAccounts();
-        });
-      });
+      box.innerHTML = savedAccounts.length ? savedAccounts.map((acc, i) => `<div class="list-row"><div><strong>${escapeHtml(acc.name)}</strong> (${escapeHtml(acc.email)})</div><div style="display:flex;gap:6px;"><button type="button" class="btn sm primary" data-switch="${i}">Switch</button><button type="button" class="btn sm danger" data-remove-acc="${i}">Remove</button></div></div>`).join("") : `<div class="muted" style="margin-top:8px;">No extra accounts.</div>`;
+      box.querySelectorAll("[data-switch]").forEach((btn) => btn.addEventListener("click", () => { const acc = savedAccounts[Number(btn.dataset.switch)]; if (acc) { currentProfileData.name = acc.name; currentProfileData.email = acc.email; saveProfileStorage(); } }));
+      box.querySelectorAll("[data-remove-acc]").forEach((btn) => btn.addEventListener("click", () => { savedAccounts.splice(Number(btn.dataset.removeAcc), 1); localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(savedAccounts)); renderAccounts(); }));
     }
     document.getElementById("addAccountForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = document.getElementById("accName").value.trim();
-      const email = document.getElementById("accEmail").value.trim();
-      savedAccounts.push({ name, email });
+      savedAccounts.push({ name: document.getElementById("accName").value.trim(), email: document.getElementById("accEmail").value.trim() });
       localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(savedAccounts));
-      document.getElementById("accName").value = "";
-      document.getElementById("accEmail").value = "";
+      document.getElementById("accName").value = ""; document.getElementById("accEmail").value = "";
       renderAccounts();
-      showStatus("ok", "✅ Account added.");
     });
 
     function renderBlocked() {
       const box = document.getElementById("blockedUsersList");
-      if (!blockedUsers.length) { box.innerHTML = `<div class="muted" style="margin-top:8px;">No blocked users.</div>`; return; }
-      box.innerHTML = blockedUsers.map((u, i) => `
-        <div class="list-row">
-          <span>${escapeHtml(u)}</span>
-          <button type="button" class="btn sm" data-unblock="${i}">Unblock</button>
-        </div>
-      `).join("");
-      box.querySelectorAll("[data-unblock]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          blockedUsers.splice(Number(btn.dataset.unblock), 1);
-          localStorage.setItem(BLOCKED_STORAGE_KEY, JSON.stringify(blockedUsers));
-          renderBlocked();
-          renderPostsList();
-        });
-      });
+      box.innerHTML = blockedUsers.length ? blockedUsers.map((u, i) => `<div class="list-row"><span>${escapeHtml(u)}</span><button type="button" class="btn sm" data-unblock="${i}">Unblock</button></div>`).join("") : `<div class="muted" style="margin-top:8px;">No blocked users.</div>`;
+      box.querySelectorAll("[data-unblock]").forEach((btn) => btn.addEventListener("click", () => { blockedUsers.splice(Number(btn.dataset.unblock), 1); localStorage.setItem(BLOCKED_STORAGE_KEY, JSON.stringify(blockedUsers)); renderBlocked(); renderPostsList(); }));
     }
     document.getElementById("blockUserForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const val = document.getElementById("blockInput").value.trim().toLowerCase();
-      if (val && !blockedUsers.includes(val)) {
-        blockedUsers.push(val);
-        localStorage.setItem(BLOCKED_STORAGE_KEY, JSON.stringify(blockedUsers));
-      }
-      document.getElementById("blockInput").value = "";
-      renderBlocked();
-      renderPostsList();
-      showStatus("ok", "🚫 User blocked.");
+      if (val && !blockedUsers.includes(val)) { blockedUsers.push(val); localStorage.setItem(BLOCKED_STORAGE_KEY, JSON.stringify(blockedUsers)); }
+      document.getElementById("blockInput").value = ""; renderBlocked(); renderPostsList();
     });
 
     function renderManagePosts() {
       const box = document.getElementById("managePostsList");
-      if (!latestPostsCache.length) { box.innerHTML = `<div class="muted" style="margin-top:8px;">No posts loaded yet.</div>`; return; }
-      box.innerHTML = latestPostsCache.slice(0, 15).map((p) => {
-        const isHidden = hiddenPosts.includes(String(p.id));
-        return `
-          <div class="list-row">
-            <div style="max-width:65%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
-              <strong>#${p.id}</strong> ${escapeHtml(p.text || p.media_url || "(media)")}
-            </div>
-            <div style="display:flex;gap:6px;">
-              <button type="button" class="btn sm" data-toggle-hide="${p.id}">${isHidden ? "Unhide" : "Hide"}</button>
-              <button type="button" class="btn sm danger" data-del-post="${p.id}">Delete</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-      box.querySelectorAll("[data-toggle-hide]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const id = String(btn.dataset.toggleHide);
-          if (hiddenPosts.includes(id)) hiddenPosts = hiddenPosts.filter((x) => x !== id);
-          else hiddenPosts.push(id);
-          localStorage.setItem(HIDDEN_POSTS_KEY, JSON.stringify(hiddenPosts));
-          renderManagePosts();
-          renderPostsList();
-        });
-      });
-      box.querySelectorAll("[data-del-post]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const id = btn.dataset.delPost;
-          const r = await fetch(`${API_BASE}/posts/${id}`, {
-            method: "DELETE",
-            headers: { "Authorization": `Bearer ${session.token}` }
-          });
-          if (r.ok) { showStatus("ok", `🗑️ Post #${id} deleted.`); loadPosts(); }
-          else {
-            hiddenPosts.push(String(id));
-            localStorage.setItem(HIDDEN_POSTS_KEY, JSON.stringify(hiddenPosts));
-            renderManagePosts();
-            renderPostsList();
-            showStatus("ok", `Post #${id} hidden locally.`);
-          }
-        });
-      });
+      box.innerHTML = latestPostsCache.length ? latestPostsCache.slice(0, 15).map((p) => `<div class="list-row"><div><strong>#${p.id}</strong> ${escapeHtml(p.text || p.media_url || "(media)")}</div><div style="display:flex;gap:6px;"><button type="button" class="btn sm" data-toggle-hide="${p.id}">${hiddenPosts.includes(String(p.id)) ? "Unhide" : "Hide"}</button><button type="button" class="btn sm danger" data-del-post="${p.id}">Delete</button></div></div>`).join("") : `<div class="muted" style="margin-top:8px;">No posts.</div>`;
+      box.querySelectorAll("[data-toggle-hide]").forEach((btn) => btn.addEventListener("click", () => {
+        const id = String(btn.dataset.toggleHide);
+        hiddenPosts = hiddenPosts.includes(id) ? hiddenPosts.filter((x) => x !== id) : [...hiddenPosts, id];
+        localStorage.setItem(HIDDEN_POSTS_KEY, JSON.stringify(hiddenPosts)); renderManagePosts(); renderPostsList();
+      }));
+      box.querySelectorAll("[data-del-post]").forEach((btn) => btn.addEventListener("click", async () => {
+        const id = btn.dataset.delPost;
+        const r = await fetch(`${API_BASE}/posts/${id}`, { method: "DELETE", headers: { "Authorization": `Bearer ${session.token}` } });
+        if (r.ok) loadPosts();
+      }));
     }
     document.getElementById("refreshManagePostsBtn").addEventListener("click", loadPosts);
-
     document.getElementById("exportDataBtn").addEventListener("click", () => {
-      const payload = { profile: { ...currentProfileData, avatar: "(omitted)" }, settings: settingsData, accounts: savedAccounts, blockedUsers };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "sm-settings.json";
-      a.click();
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ profile: currentProfileData, settings: settingsData }, null, 2)], { type: "application/json" }));
+      a.download = "sm-settings.json"; a.click();
     });
     document.getElementById("clearLocalSettingsBtn").addEventListener("click", () => {
       [SETTINGS_STORAGE_KEY, ACCOUNTS_STORAGE_KEY, BLOCKED_STORAGE_KEY, HIDDEN_POSTS_KEY].forEach((k) => localStorage.removeItem(k));
-      savedAccounts = []; blockedUsers = []; hiddenPosts = [];
-      renderAccounts(); renderBlocked(); renderManagePosts(); renderPostsList();
-      showStatus("ok", "Local settings reset.");
+      savedAccounts = []; blockedUsers = []; hiddenPosts = []; renderAccounts(); renderBlocked(); renderManagePosts(); renderPostsList();
     });
 
-    renderProfileUI();
-    renderAccounts();
-    renderBlocked();
-    renderLiveRoom();
-    applyLang(currentLang);
+    renderProfileUI(); renderAccounts(); renderBlocked(); applyLang(currentLang);
 
-    // Voice -> Text
+    // Voice & Post Upload
     document.getElementById("voiceBtn").addEventListener("click", () => {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) { showStatus("err", "Browser kun sagalee gara barreeffamaatti jijjiiruu hin deeggaru."); return; }
+      if (!SR) return;
       const rec = new SR();
       rec.lang = currentLang === "am" ? "am-ET" : currentLang === "en" ? "en-US" : "om-ET";
-      rec.onresult = (e) => {
-        const transcript = e.results?.[0]?.[0]?.transcript || "";
-        const ta = document.getElementById("postTextInput");
-        ta.value = (ta.value ? ta.value + " " : "") + transcript;
-      };
+      rec.onresult = (e) => { const ta = document.getElementById("postTextInput"); ta.value = (ta.value ? ta.value + " " : "") + (e.results?.[0]?.[0]?.transcript || ""); };
       rec.start();
     });
 
-    // Post File -> Data URL
     let uploadedMedia = null;
     document.getElementById("mediaFileInput").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
-      if (!file) return;
-      const limit = settingsData.dataSaver ? 700 * 1024 : 1.5 * 1024 * 1024;
-      if (file.size > limit) { showStatus("err", "Faayiliin guddaa dha ykn Data Saver cufaa."); return; }
+      if (!file || file.size > (settingsData.dataSaver ? 700 * 1024 : 1.5 * 1024 * 1024)) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        uploadedMedia = { url: reader.result, type: file.type };
-        document.getElementById("mediaUrlInput").value = file.name;
-        showStatus("ok", `📎 Faayiliin filatameera: ${file.name}`);
-      };
+      reader.onload = () => { uploadedMedia = { url: reader.result, type: file.type }; document.getElementById("mediaUrlInput").value = file.name; };
       reader.readAsDataURL(file);
     });
 
     function renderPostsList() {
+      const d = I18N[currentLang] || I18N.om;
       const listEl = document.getElementById("postsList");
-      const filtered = latestPostsCache.filter((p) => {
-        if (hiddenPosts.includes(String(p.id))) return false;
-        const authorKey = String(p.author_email || p.author_name || "").toLowerCase();
-        return !blockedUsers.some((b) => authorKey.includes(b));
-      });
-
-      if (!filtered.length) {
-        listEl.innerHTML = `<div id="emptyFeedMsg" class="card muted" style="text-align:center;">${escapeHtml(I18N[currentLang].emptyFeed)}</div>`;
-        return;
-      }
+      const filtered = latestPostsCache.filter((p) => !hiddenPosts.includes(String(p.id)) && !blockedUsers.some((b) => String(p.author_email || p.author_name || "").toLowerCase().includes(b)));
+      if (!filtered.length) { listEl.innerHTML = `<div id="emptyFeedMsg" class="card muted" style="text-align:center;">${escapeHtml(d.emptyFeed)}</div>`; return; }
 
       listEl.innerHTML = filtered.map((p) => {
         const authorLabel = p.author_name || p.author_email || "User";
-        const initial = authorLabel.trim().charAt(0).toUpperCase();
         const isOwnPost = currentProfileData.email && p.author_email === currentProfileData.email;
-        const avatarHtml = (isOwnPost && currentProfileData.avatar)
-          ? `<img src="${escapeHtml(currentProfileData.avatar)}" alt="avatar" />`
-          : escapeHtml(initial);
-
-        const mediaHtml = p.media_url
-          ? (String(p.media_type || "").startsWith("video/")
-              ? `<video class="post-media" controls ${settingsData.autoplay ? "autoplay muted" : ""} src="${escapeHtml(p.media_url)}"></video>`
-              : `<img class="post-media" src="${escapeHtml(p.media_url)}" alt="post media" />`)
-          : "";
-
-        const commentsHtml = (p.comments || []).map((c) => `
-          <div class="comment-item">
-            <strong>${escapeHtml(c.author_name || c.author_email || "User")}:</strong> ${escapeHtml(c.text)}
-          </div>
-        `).join("");
-
+        const avatarHtml = (isOwnPost && currentProfileData.avatar) ? `<img src="${escapeHtml(currentProfileData.avatar)}" alt="avatar" />` : escapeHtml(authorLabel.trim().charAt(0).toUpperCase());
+        const mediaHtml = p.media_url ? (String(p.media_type || "").startsWith("video/") ? `<video class="post-media" controls src="${escapeHtml(p.media_url)}"></video>` : `<img class="post-media" src="${escapeHtml(p.media_url)}" alt="post media" />`) : "";
+        const commentsHtml = (p.comments || []).map((c) => `<div class="comment-item"><strong>${escapeHtml(c.author_name || c.author_email || "User")}:</strong> ${escapeHtml(c.text)}</div>`).join("");
         return `
           <article class="card" data-post-id="${p.id}">
-            <div class="post-head">
-              <div class="author-wrap">
-                <div class="avatar">${avatarHtml}</div>
-                <div>
-                  <strong>${escapeHtml(isOwnPost ? (currentProfileData.name || authorLabel) : authorLabel)}</strong><br />
-                  <span class="muted">${new Date(Number(p.created_at) || Date.now()).toLocaleString()}</span>
-                </div>
-              </div>
-              <span class="muted">${escapeHtml(p.source_lang || "om")}</span>
-            </div>
-            <div class="post-text">${escapeHtml(p.text || "")}</div>
-            ${mediaHtml}
-            <div class="post-actions">
-              <button type="button" class="btn like-btn" data-id="${p.id}">👍 Like (${p.likes || 0})</button>
-              <button type="button" class="btn speak-btn" data-text="${escapeHtml(p.text || "")}">🔊 Sagalee</button>
-            </div>
-            <div class="comments">
-              ${commentsHtml}
-              <form class="comment-form" data-id="${p.id}">
-                <input type="text" placeholder="Yaada (comment) barreessi..." required />
-                <button type="submit" class="btn primary">Ergi</button>
-              </form>
-            </div>
+            <div class="post-head"><div class="author-wrap"><div class="avatar">${avatarHtml}</div><div><strong>${escapeHtml(isOwnPost ? (currentProfileData.name || authorLabel) : authorLabel)}</strong><br /><span class="muted">${new Date(Number(p.created_at) || Date.now()).toLocaleString()}</span></div></div><span class="muted">${escapeHtml(p.source_lang || "om")}</span></div>
+            <div class="post-text">${escapeHtml(p.text || "")}</div>${mediaHtml}
+            <div class="post-actions"><button type="button" class="btn like-btn" data-id="${p.id}">👍 ${d.likeBtn} (${p.likes || 0})</button><button type="button" class="btn speak-btn" data-text="${escapeHtml(p.text || "")}">🔊 ${d.speakBtn}</button></div>
+            <div class="comments">${commentsHtml}<form class="comment-form" data-id="${p.id}"><input type="text" placeholder="${escapeHtml(d.commentPh)}" required /><button type="submit" class="btn primary">${escapeHtml(d.sendBtn)}</button></form></div>
           </article>
         `;
       }).join("");
 
-      listEl.querySelectorAll(".like-btn").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const r = await fetch(`${API_BASE}/posts/${btn.dataset.id}/like`, { method: "POST" });
-          if (r.ok) loadPosts();
-        });
-      });
-      listEl.querySelectorAll(".speak-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          if (!("speechSynthesis" in window)) return;
-          window.speechSynthesis.cancel();
-          window.speechSynthesis.speak(new SpeechSynthesisUtterance(btn.dataset.text || ""));
-        });
-      });
-      listEl.querySelectorAll(".comment-form").forEach((form) => {
-        form.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const input = form.querySelector("input");
-          const text = input.value.trim();
-          if (!text) return;
-          const r = await fetch(`${API_BASE}/posts/${form.dataset.id}/comments`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "Authorization": `Bearer ${session.token}` },
-            body: JSON.stringify({ text })
-          });
-          const d = await r.json().catch(() => ({}));
-          if (!r.ok || !d.ok) { showStatus("err", d.error || "Comment erguun hin milkoofne."); return; }
-          input.value = "";
-          loadPosts();
-        });
-      });
-
+      listEl.querySelectorAll(".like-btn").forEach((btn) => btn.addEventListener("click", async () => { if ((await fetch(`${API_BASE}/posts/${btn.dataset.id}/like`, { method: "POST" })).ok) loadPosts(); }));
+      listEl.querySelectorAll(".speak-btn").forEach((btn) => btn.addEventListener("click", () => { if ("speechSynthesis" in window) { window.speechSynthesis.cancel(); window.speechSynthesis.speak(new SpeechSynthesisUtterance(btn.dataset.text || "")); } }));
+      listEl.querySelectorAll(".comment-form").forEach((form) => form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const input = form.querySelector("input");
+        const r = await fetch(`${API_BASE}/posts/${form.dataset.id}/comments`, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${session.token}` }, body: JSON.stringify({ text: input.value.trim() }) });
+        if (r.ok) { input.value = ""; loadPosts(); }
+      }));
       applyPostProtection();
     }
 
@@ -2050,51 +1162,21 @@
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
         latestPostsCache = data.posts || [];
-        renderPostsList();
-        renderManagePosts();
-      } catch (err) {
-        showStatus("err", `Failed to load feed: ${err.message}`);
-      }
+        renderPostsList(); renderManagePosts();
+      } catch (err) { showStatus("err", `Failed to load feed: ${err.message}`); }
     }
 
     document.getElementById("postForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      clearStatus();
+      e.preventDefault(); clearStatus();
       const text = document.getElementById("postTextInput").value.trim();
       const sourceLang = document.getElementById("postLang").value;
       const typedUrl = document.getElementById("mediaUrlInput").value.trim();
-
       let mediaUrl = null, mediaType = null;
-      if (uploadedMedia && !typedUrl.startsWith("http")) {
-        mediaUrl = uploadedMedia.url;
-        mediaType = uploadedMedia.type;
-      } else if (typedUrl) {
-        mediaUrl = typedUrl;
-        mediaType = /\.(mp4|webm|ogg)(\?|$)/i.test(typedUrl) ? "video/mp4" : "image/jpeg";
-      }
-
-      if (!text && !mediaUrl) { showStatus("err", "Maaloo yaada ykn suuraa/viidiyoo galchi."); return; }
-
-      const publishBtn = document.getElementById("publishBtn");
-      publishBtn.disabled = true;
-      try {
-        const res = await fetch(`${API_BASE}/posts`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${session.token}` },
-          body: JSON.stringify({ text, sourceLang, mediaUrl, mediaType })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
-        document.getElementById("postTextInput").value = "";
-        document.getElementById("mediaUrlInput").value = "";
-        uploadedMedia = null;
-        showStatus("ok", "✅ Maxxansi keessan milkaa'inaan maxxanfameera.");
-        loadPosts();
-      } catch (err) {
-        showStatus("err", `❌ Maxxansuu hin dandeenye: ${err.message}`);
-      } finally {
-        publishBtn.disabled = false;
-      }
+      if (uploadedMedia && !typedUrl.startsWith("http")) { mediaUrl = uploadedMedia.url; mediaType = uploadedMedia.type; }
+      else if (typedUrl) { mediaUrl = typedUrl; mediaType = /\.(mp4|webm|ogg)(\?|$)/i.test(typedUrl) ? "video/mp4" : "image/jpeg"; }
+      if (!text && !mediaUrl) return;
+      const res = await fetch(`${API_BASE}/posts`, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${session.token}` }, body: JSON.stringify({ text, sourceLang, mediaUrl, mediaType }) });
+      if (res.ok) { document.getElementById("postTextInput").value = ""; document.getElementById("mediaUrlInput").value = ""; uploadedMedia = null; loadPosts(); }
     });
 
     loadPosts();
