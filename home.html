@@ -91,6 +91,10 @@
       background: var(--ok);
       box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.22);
     }
+    .viewer-dot.offline {
+      background: var(--muted);
+      box-shadow: none;
+    }
 
     .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .lang-group {
@@ -127,6 +131,7 @@
     .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
     .btn.primary:hover { background: var(--primary-hover); }
     .btn.danger { color: var(--danger); }
+    .btn.sm { padding: 5px 9px; font-size: 12px; border-radius: 8px; }
 
     .nav-wrap {
       max-width: 1120px;
@@ -278,7 +283,7 @@
       object-fit: cover;
     }
 
-    textarea, input[type="text"], select {
+    textarea, input[type="text"], input[type="password"], input[type="email"], select {
       width: 100%;
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -288,7 +293,7 @@
       font-size: 14px;
       outline: none;
     }
-    textarea:focus, input[type="text"]:focus, select:focus {
+    textarea:focus, input:focus, select:focus {
       border-color: var(--primary);
       box-shadow: 0 0 0 3px var(--ring);
     }
@@ -392,6 +397,42 @@
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
     }
 
+    /* Settings sections */
+    .settings-section {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .settings-section h4 {
+      margin: 0 0 10px;
+      font-size: 15px;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .toggle-row:last-child { border-bottom: none; }
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
     .user-pill {
       display: flex;
       align-items: center;
@@ -435,7 +476,7 @@
         <div>
           <div class="brand-title">SM</div>
           <div class="viewer-badge">
-            <span class="viewer-dot"></span>
+            <span class="viewer-dot" id="headerStatusDot"></span>
             <span id="subtitleText">Miseensa</span>
           </div>
         </div>
@@ -554,48 +595,48 @@
 
           <div class="grid-2">
             <div>
-              <label class="field-label" for="pfName" id="lblName">Maqaa Guutuu</label>
+              <label class="field-label" for="pfName">Maqaa Guutuu</label>
               <input id="pfName" type="text" placeholder="Maqaa kee" />
             </div>
             <div>
-              <label class="field-label" for="pfUsername" id="lblUsername">Username</label>
+              <label class="field-label" for="pfUsername">Username</label>
               <input id="pfUsername" type="text" placeholder="@nabon" />
             </div>
           </div>
 
           <div>
-            <label class="field-label" for="pfBio" id="lblBio">Waa'ee Koo (Bio / Odeeffannoo Dabalataa)</label>
+            <label class="field-label" for="pfBio">Waa'ee Koo (Bio / Odeeffannoo Dabalataa)</label>
             <textarea id="pfBio" placeholder="Waa'ee kee, hojii, fedhii kee barreessi..." style="min-height:78px;"></textarea>
           </div>
 
           <div class="grid-2">
             <div>
-              <label class="field-label" for="pfLocation" id="lblLocation">Bakka Jireenyaa</label>
+              <label class="field-label" for="pfLocation">Bakka Jireenyaa</label>
               <input id="pfLocation" type="text" placeholder="Fkn: Adaamaa, Itoophiyaa" />
             </div>
             <div>
-              <label class="field-label" for="pfWork" id="lblWork">Hojii / Barnoota</label>
+              <label class="field-label" for="pfWork">Hojii / Barnoota</label>
               <input id="pfWork" type="text" placeholder="Fkn: Engineer / Student" />
             </div>
           </div>
 
           <div class="grid-2">
             <div>
-              <label class="field-label" for="pfPhone" id="lblPhone">Lakkoofsa Bilbilaa (Optional)</label>
+              <label class="field-label" for="pfPhone">Lakkoofsa Bilbilaa (Optional)</label>
               <input id="pfPhone" type="text" placeholder="+251..." />
             </div>
             <div>
-              <label class="field-label" for="pfWebsite" id="lblWebsite">Website / Link</label>
+              <label class="field-label" for="pfWebsite">Website / Link</label>
               <input id="pfWebsite" type="text" placeholder="https://..." />
             </div>
           </div>
 
           <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
 
-          <h4 style="margin:0;" id="privacyHeading">🔒 Heyyama Ilaaluu &amp; Eegumsa Postii</h4>
+          <h4 style="margin:0;">🔒 Heyyama Ilaaluu &amp; Eegumsa Postii</h4>
 
           <div>
-            <label class="field-label" for="pfVisibility" id="lblVisibility">Piroofayilii koo eenyu haa ilaalu?</label>
+            <label class="field-label" for="pfVisibility">Piroofayilii koo eenyu haa ilaalu?</label>
             <select id="pfVisibility">
               <option value="public">🌍 Namni hundi (Public)</option>
               <option value="friends">👥 Namoota ani filadhe / Hiriyoota qofa (Selected)</option>
@@ -611,15 +652,15 @@
           <div style="display:grid;gap:8px;background:var(--surface-2);border:1px solid var(--border);padding:12px;border-radius:12px;">
             <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
               <input id="pfAllowCopy" type="checkbox" checked />
-              <span id="lblAllowCopy">Namoonni barreeffama postii koo <strong>Copy</strong> gochuu haa danda'an</span>
+              <span>Namoonni barreeffama postii koo <strong>Copy</strong> gochuu haa danda'an</span>
             </label>
             <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
               <input id="pfAllowDownload" type="checkbox" checked />
-              <span id="lblAllowDownload">Namoonni suuraa/viidiyoo postii koo <strong>Download</strong> gochuu haa danda'an</span>
+              <span>Namoonni suuraa/viidiyoo postii koo <strong>Download</strong> gochuu haa danda'an</span>
             </label>
             <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
               <input id="pfProtectScreenshot" type="checkbox" />
-              <span id="lblProtectScreenshot"><strong>Screenshot &amp; Save Protection</strong> (Right-click, selection &amp; watermark ugguruu)</span>
+              <span><strong>Screenshot &amp; Save Protection</strong> (Right-click, selection &amp; watermark ugguruu)</span>
             </label>
           </div>
 
@@ -629,9 +670,176 @@
         </form>
       </div>
 
+      <!-- COMPREHENSIVE SETTINGS TAB -->
       <div id="tab-settings" class="card hidden">
-        <h3 data-i18n="tab_settings">Qindaa'ina</h3>
+        <h3 style="margin-top:0;" data-i18n="tab_settings">Qindaa'ina</h3>
         <p class="muted" id="settingsDesc">Afaan, bifa (Dark/Light), fi eegumsa herregaa asirraa to'adhu.</p>
+
+        <!-- 1. Personal Details & Edit Name -->
+        <div class="settings-section">
+          <h4>👤 Personal Details &amp; Edit Name</h4>
+          <form id="settingsPersonalForm" style="display:grid;gap:10px;">
+            <div class="grid-2">
+              <div>
+                <label class="field-label" for="setName">Edit Name (Maqaa)</label>
+                <input id="setName" type="text" placeholder="Maqaa kee" />
+              </div>
+              <div>
+                <label class="field-label" for="setUsername">Username</label>
+                <input id="setUsername" type="text" placeholder="@username" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label class="field-label" for="setEmail">Email</label>
+                <input id="setEmail" type="email" placeholder="name@example.com" />
+              </div>
+              <div>
+                <label class="field-label" for="setPhone">Phone</label>
+                <input id="setPhone" type="text" placeholder="+251..." />
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="setBio">Bio</label>
+              <input id="setBio" type="text" placeholder="Waa'ee kee gabaabsii..." />
+            </div>
+            <div style="display:flex;justify-content:flex-end;">
+              <button type="submit" class="btn primary">💾 Save Personal Details</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 2. Password & Security + Change Password -->
+        <div class="settings-section">
+          <h4>🔐 Password &amp; Security</h4>
+          <div class="toggle-row">
+            <span>Email OTP / 2-Step Verification</span>
+            <input id="setOtp2fa" type="checkbox" checked />
+          </div>
+          <div class="toggle-row">
+            <span>Login Alerts</span>
+            <input id="setLoginAlerts" type="checkbox" checked />
+          </div>
+          <form id="changePasswordForm" style="display:grid;gap:10px;margin-top:10px;">
+            <div class="grid-2">
+              <div>
+                <label class="field-label" for="curPass">Current Password</label>
+                <input id="curPass" type="password" placeholder="••••••••" />
+              </div>
+              <div>
+                <label class="field-label" for="newPass">Change Password (New)</label>
+                <input id="newPass" type="password" placeholder="At least 6 chars" />
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;">
+              <button type="submit" class="btn primary">🔑 Change Password</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 3. Language & Theme -->
+        <div class="settings-section">
+          <h4>🌐 Language &amp; Appearance</h4>
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="setLangSelect">Language</label>
+              <select id="setLangSelect">
+                <option value="om">Afaan Oromoo (OM)</option>
+                <option value="en">English (EN)</option>
+                <option value="am">አማርኛ (AM)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="setThemeSelect">Theme</label>
+              <select id="setThemeSelect">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Media -->
+        <div class="settings-section">
+          <h4>🎬 Media Settings</h4>
+          <div class="toggle-row">
+            <span>Auto-play videos in feed</span>
+            <input id="setAutoplay" type="checkbox" />
+          </div>
+          <div class="toggle-row">
+            <span>Data Saver (compress uploads &amp; reduce previews)</span>
+            <input id="setDataSaver" type="checkbox" />
+          </div>
+          <div class="toggle-row">
+            <span>Default Watermark on Protected Media</span>
+            <input id="setMediaWatermark" type="checkbox" />
+          </div>
+        </div>
+
+        <!-- 5. Active Status & Location -->
+        <div class="settings-section">
+          <h4>📍 Active Status &amp; Location</h4>
+          <div class="toggle-row">
+            <span>Show Active Status (Online)</span>
+            <input id="setActiveStatus" type="checkbox" checked />
+          </div>
+          <div class="toggle-row">
+            <span>Share Location</span>
+            <input id="setShareLocation" type="checkbox" checked />
+          </div>
+          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="setLocationText" type="text" placeholder="Adama, Ethiopia" style="flex:1;min-width:200px;" />
+            <button type="button" class="btn" id="detectLocBtn">📡 Detect GPS</button>
+          </div>
+        </div>
+
+        <!-- 6. Add Account -->
+        <div class="settings-section">
+          <h4>➕ Add Account</h4>
+          <form id="addAccountForm" style="display:grid;gap:8px;">
+            <div class="grid-2">
+              <input id="accName" type="text" placeholder="Account Name" required />
+              <input id="accEmail" type="email" placeholder="account@email.com" required />
+            </div>
+            <div style="display:flex;justify-content:flex-end;">
+              <button type="submit" class="btn primary">+ Add Account</button>
+            </div>
+          </form>
+          <div id="accountsList"></div>
+        </div>
+
+        <!-- 7. Manage Posts -->
+        <div class="settings-section">
+          <h4>🗂️ Manage Posts</h4>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="muted">D1 feed posts &amp; local hidden posts</span>
+            <button type="button" class="btn sm" id="refreshManagePostsBtn">↻ Refresh</button>
+          </div>
+          <div id="managePostsList"></div>
+        </div>
+
+        <!-- 8. Block & Unblock -->
+        <div class="settings-section">
+          <h4>🚫 Block &amp; Unblock</h4>
+          <form id="blockUserForm" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="blockInput" type="text" placeholder="Email or username to block" style="flex:1;min-width:200px;" required />
+            <button type="submit" class="btn danger">Block</button>
+          </form>
+          <div id="blockedUsersList"></div>
+        </div>
+
+        <!-- 9. Privacy Policy -->
+        <div class="settings-section">
+          <h4>📜 Privacy Policy</h4>
+          <p class="muted" style="margin:0 0 10px;line-height:1.55;">
+            SM uses Cloudflare Workers &amp; D1 for posts/comments, and browser storage for profile preferences,
+            blocked users, and account switching. Respect user visibility and media protection settings.
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn sm" id="exportDataBtn">⬇️ Export Settings JSON</button>
+            <button type="button" class="btn sm danger" id="clearLocalSettingsBtn">🗑️ Reset Local Data</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -681,6 +889,10 @@
     const AUTH_STORAGE_KEY = "sm_auth_verified";
     const PROFILE_STORAGE_KEY = "sm_user_profile";
     const STORIES_STORAGE_KEY = "sm_user_stories";
+    const SETTINGS_STORAGE_KEY = "sm_settings_v1";
+    const ACCOUNTS_STORAGE_KEY = "sm_saved_accounts";
+    const BLOCKED_STORAGE_KEY = "sm_blocked_users";
+    const HIDDEN_POSTS_KEY = "sm_hidden_posts";
     const THEME_STORAGE_KEY = "sm_theme";
     const LANG_STORAGE_KEY = "sm_lang";
 
@@ -690,6 +902,7 @@
         bannerTitle: "AI Hiiki & Sagalee (Text-to-Speech) qophiidha",
         logout: "Ba'i",
         online: "● Online",
+        offline: "○ Offline",
         tab_feed: "Fuula Duraa",
         tab_friends: "Hiriyoota",
         tab_videos: "Viidiyoo",
@@ -713,7 +926,7 @@
         liveDesc: "Tamsaasa kallattii (Live) yeroo ammaa hin jiru.",
         messagesDesc: "Ergaa dhuunfaa hiriyoota kee wajjin jalqabi.",
         notifDesc: "• Seensi email OTP keessan milkaa'eera.<br>• Baga gara SM dhuftan.",
-        settingsDesc: "Afaan, bifa (Dark/Light), fi eegumsa herregaa asirraa to'adhu.",
+        settingsDesc: "Personal details, password, language, media, active status, location, accounts, posts & block to'adhu.",
         profileHeading: "Piroofayilii, Odeeffannoo & Eegumsa",
         changePhoto: "📷 Suuraa Piroofayilii Jijjiiri",
         saveProfile: "💾 Piroofayilii Ol-kaa'i (Save)",
@@ -726,6 +939,7 @@
         bannerTitle: "AI Translate & Voice (Text-to-Speech) ready",
         logout: "Logout",
         online: "● Online",
+        offline: "○ Offline",
         tab_feed: "Home",
         tab_friends: "Friends",
         tab_videos: "Videos",
@@ -749,7 +963,7 @@
         liveDesc: "No live broadcast is active right now.",
         messagesDesc: "Start a private message with your friends.",
         notifDesc: "• Your email OTP sign-in succeeded.<br>• Welcome to SM.",
-        settingsDesc: "Manage language, theme (Dark/Light), and account security here.",
+        settingsDesc: "Manage personal details, password, language, media, active status, location, accounts, posts & block.",
         profileHeading: "Profile, Info & Protection",
         changePhoto: "📷 Change Profile Photo",
         saveProfile: "💾 Save Profile",
@@ -762,6 +976,7 @@
         bannerTitle: "AI ትርጉም እና ድምጽ (Text-to-Speech) ዝግጁ ነው",
         logout: "ውጣ",
         online: "● መስመር ላይ",
+        offline: "○ ከመስመር ውጭ",
         tab_feed: "መነሻ",
         tab_friends: "ጓደኞች",
         tab_videos: "ቪዲዮ",
@@ -785,7 +1000,7 @@
         liveDesc: "በአሁኑ ጊዜ የቀጥታ ስርጭት የለም።",
         messagesDesc: "ከጓደኞችዎ ጋር የግል መልዕክት ይጀምሩ።",
         notifDesc: "• የኢሜይል OTP መግቢያዎ ተሳክቷል።<br>• ወደ SM እንኳን ደህና መጡ።",
-        settingsDesc: "ቋንቋ፣ ገጽታ (Dark/Light) እና የመለያ ደህንነት እዚህ ያስተዳድሩ።",
+        settingsDesc: "የግል መረጃ፣ ፓስወርድ፣ ቋንቋ፣ ሚዲያ፣ አክቲቭ ስታተስ፣ አካባቢ፣ አካውንቶች፣ ልጥፎች እና ብሎክ ያስተዳድሩ።",
         profileHeading: "መገለጫ፣ መረጃ እና ጥበቃ",
         changePhoto: "📷 የመገለጫ ፎቶ ቀይር",
         saveProfile: "💾 መገለጫ አስቀምጥ",
@@ -809,15 +1024,18 @@
         .replace(/"/g, "&quot;");
     }
 
+    function readJson(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); } catch { return fallback; }
+    }
+
     let currentProfileData = (() => {
-      let saved = {};
-      try { saved = JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || "{}"); } catch {}
+      const saved = readJson(PROFILE_STORAGE_KEY, {});
       return {
         name: saved.name || session?.name || (session?.target || "User").split("@")[0],
         email: saved.email || session?.target || "",
         username: saved.username || "",
         bio: saved.bio || "",
-        location: saved.location || "",
+        location: saved.location || "Adama, Ethiopia",
         work: saved.work || "",
         phone: saved.phone || "",
         website: saved.website || "",
@@ -829,6 +1047,21 @@
         protectScreenshot: Boolean(saved.protectScreenshot)
       };
     })();
+
+    let settingsData = Object.assign({
+      otp2fa: true,
+      loginAlerts: true,
+      passwordHashSet: false,
+      autoplay: false,
+      dataSaver: false,
+      activeStatus: true,
+      shareLocation: true
+    }, readJson(SETTINGS_STORAGE_KEY, {}));
+
+    let savedAccounts = readJson(ACCOUNTS_STORAGE_KEY, []);
+    let blockedUsers = readJson(BLOCKED_STORAGE_KEY, []);
+    let hiddenPosts = readJson(HIDDEN_POSTS_KEY, []);
+    let latestPostsCache = [];
 
     const statusBox = document.getElementById("statusBox");
     function showStatus(type, msg) {
@@ -843,14 +1076,30 @@
     // Theme
     const themeBtn = document.getElementById("themeBtn");
     function applyTheme(mode) {
-      document.body.classList.toggle("dark", mode === "dark");
-      localStorage.setItem(THEME_STORAGE_KEY, mode);
-      themeBtn.textContent = mode === "dark" ? "☀️ Light" : "🌙 Dark";
+      const isDark = mode === "dark";
+      document.body.classList.toggle("dark", isDark);
+      localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
+      themeBtn.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+      const sel = document.getElementById("setThemeSelect");
+      if (sel) sel.value = isDark ? "dark" : "light";
     }
     applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || "light");
     themeBtn.addEventListener("click", () => {
       applyTheme(document.body.classList.contains("dark") ? "light" : "dark");
     });
+
+    // Active status UI
+    function renderActiveStatus() {
+      const isOnline = Boolean(settingsData.activeStatus);
+      const onlineEl = document.getElementById("onlineLabel");
+      const dotEl = document.getElementById("headerStatusDot");
+      const d = I18N[currentLang] || I18N.om;
+      if (onlineEl) {
+        onlineEl.textContent = isOnline ? d.online : d.offline;
+        onlineEl.style.color = isOnline ? "var(--ok)" : "var(--muted)";
+      }
+      if (dotEl) dotEl.classList.toggle("offline", !isOnline);
+    }
 
     // Language
     let currentLang = localStorage.getItem(LANG_STORAGE_KEY) || "om";
@@ -873,7 +1122,6 @@
       document.getElementById("activeLangLabel").textContent = d.langLabel;
       document.getElementById("bannerTitle").textContent = d.bannerTitle;
       document.getElementById("logoutBtn").textContent = d.logout;
-      document.getElementById("onlineLabel").textContent = d.online;
       document.getElementById("storiesHeading").textContent = d.storiesHeading;
       document.getElementById("storiesHint").textContent = d.storiesHint;
       document.getElementById("postTextInput").placeholder = d.placeholder;
@@ -895,6 +1143,9 @@
       document.getElementById("saveStoryBtn").textContent = d.saveStory;
       document.getElementById("storyCaptionInput").placeholder = d.storyCaptionPh;
 
+      const langSel = document.getElementById("setLangSelect");
+      if (langSel) langSel.value = currentLang;
+
       const emptyEl = document.getElementById("emptyFeedMsg");
       if (emptyEl) emptyEl.textContent = d.emptyFeed;
 
@@ -903,6 +1154,7 @@
         if (d[key]) el.textContent = d[key];
       });
 
+      renderActiveStatus();
       updateHeaderSubtitle();
       renderStories();
     }
@@ -919,6 +1171,7 @@
         ["feed", "friends", "videos", "live", "messages", "notifications", "profile", "settings"].forEach((t) => {
           document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
         });
+        if (tab === "settings") renderManagePosts();
       });
     });
 
@@ -929,9 +1182,7 @@
     });
 
     // Stories with file upload
-    let userStories = [];
-    try { userStories = JSON.parse(localStorage.getItem(STORIES_STORAGE_KEY) || "[]"); } catch {}
-
+    let userStories = readJson(STORIES_STORAGE_KEY, []);
     const storiesRow = document.getElementById("storiesRow");
     const storyFileInput = document.getElementById("storyFileInput");
     const storyModal = document.getElementById("storyModal");
@@ -949,7 +1200,6 @@
           <div class="story-name">${escapeHtml(d.myStory)}</div>
         </div>
       `;
-
       const uploadedHtml = userStories.map((st, idx) => {
         const mediaThumb = st.type && st.type.startsWith("video/")
           ? `<video src="${escapeHtml(st.dataUrl)}" muted></video>`
@@ -961,7 +1211,6 @@
           </div>
         `;
       }).join("");
-
       const defaultsHtml = `
         <div class="story-item" data-sample="Caaltuu Tolosaa: Guyyaa gaarii hawaasa SM!">
           <div class="story-ring"><div class="story-avatar">C</div></div>
@@ -972,7 +1221,6 @@
           <div class="story-name">Bonaa Gemechu</div>
         </div>
       `;
-
       storiesRow.innerHTML = ownHtml + uploadedHtml + defaultsHtml;
 
       document.getElementById("addStoryBtn").addEventListener("click", () => {
@@ -1017,17 +1265,12 @@
 
     document.getElementById("pickStoryFileBtn").addEventListener("click", () => storyFileInput.click());
     document.getElementById("closeStoryModal").addEventListener("click", () => storyModal.classList.remove("open"));
-    storyModal.addEventListener("click", (e) => {
-      if (e.target === storyModal) storyModal.classList.remove("open");
-    });
+    storyModal.addEventListener("click", (e) => { if (e.target === storyModal) storyModal.classList.remove("open"); });
 
     storyFileInput.addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      if (file.size > 2 * 1024 * 1024) {
-        showStatus("err", "Story file 2MB gadi haa ta'u.");
-        return;
-      }
+      if (file.size > 2 * 1024 * 1024) { showStatus("err", "Story file 2MB gadi haa ta'u."); return; }
       const reader = new FileReader();
       reader.onload = () => {
         pendingStoryMedia = { dataUrl: reader.result, type: file.type };
@@ -1040,10 +1283,7 @@
 
     storyUploadForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      if (!pendingStoryMedia) {
-        storyFileInput.click();
-        return;
-      }
+      if (!pendingStoryMedia) { storyFileInput.click(); return; }
       userStories.unshift({
         author: currentProfileData.name || "Miseensa",
         caption: document.getElementById("storyCaptionInput").value.trim(),
@@ -1052,18 +1292,15 @@
         createdAt: Date.now()
       });
       userStories = userStories.slice(0, 10);
-      try {
-        localStorage.setItem(STORIES_STORAGE_KEY, JSON.stringify(userStories));
-      } catch {
-        showStatus("err", "Storage guuteera; viidiyoo gabaabaa fayyadamaa.");
-        return;
+      try { localStorage.setItem(STORIES_STORAGE_KEY, JSON.stringify(userStories)); } catch {
+        showStatus("err", "Storage guuteera."); return;
       }
       storyModal.classList.remove("open");
       renderStories();
       showStatus("ok", "✅ Story ol-kaa'ameera.");
     });
 
-    // Profile rendering & saving
+    // Profile & Settings Sync
     const pfForm = document.getElementById("profileForm");
     const pfPhotoInput = document.getElementById("profilePhotoInput");
     const pfAvatarPreview = document.getElementById("profileAvatarPreview");
@@ -1074,11 +1311,8 @@
     const profileSummaryCard = document.getElementById("profileSummaryCard");
 
     function setAvatarElement(el, name, avatar) {
-      if (avatar) {
-        el.innerHTML = `<img src="${escapeHtml(avatar)}" alt="avatar" />`;
-      } else {
-        el.textContent = (name || "U").trim().charAt(0).toUpperCase() || "U";
-      }
+      if (avatar) el.innerHTML = `<img src="${escapeHtml(avatar)}" alt="avatar" />`;
+      else el.textContent = (name || "U").trim().charAt(0).toUpperCase() || "U";
     }
 
     function renderProfileUI() {
@@ -1094,7 +1328,6 @@
       document.getElementById("pfAllowCopy").checked = currentProfileData.allowCopy;
       document.getElementById("pfAllowDownload").checked = currentProfileData.allowDownload;
       document.getElementById("pfProtectScreenshot").checked = currentProfileData.protectScreenshot;
-
       selectedViewersWrap.classList.toggle("hidden", currentProfileData.visibility !== "friends");
 
       const visLabel =
@@ -1108,17 +1341,43 @@
       document.getElementById("userEmailLabel").textContent = currentProfileData.email || "";
       updateHeaderSubtitle();
 
+      // Sync Settings inputs
+      document.getElementById("setName").value = currentProfileData.name;
+      document.getElementById("setUsername").value = currentProfileData.username;
+      document.getElementById("setEmail").value = currentProfileData.email;
+      document.getElementById("setPhone").value = currentProfileData.phone;
+      document.getElementById("setBio").value = currentProfileData.bio;
+      document.getElementById("setLocationText").value = currentProfileData.location;
+      document.getElementById("setOtp2fa").checked = Boolean(settingsData.otp2fa);
+      document.getElementById("setLoginAlerts").checked = Boolean(settingsData.loginAlerts);
+      document.getElementById("setAutoplay").checked = Boolean(settingsData.autoplay);
+      document.getElementById("setDataSaver").checked = Boolean(settingsData.dataSaver);
+      document.getElementById("setMediaWatermark").checked = Boolean(currentProfileData.protectScreenshot);
+      document.getElementById("setActiveStatus").checked = Boolean(settingsData.activeStatus);
+      document.getElementById("setShareLocation").checked = Boolean(settingsData.shareLocation);
+
+      const locDisplay = settingsData.shareLocation ? (currentProfileData.location || "-") : "Hidden";
       profileSummaryCard.innerHTML = `
         <div><strong>Maqaa:</strong> ${escapeHtml(currentProfileData.name || "-")} ${currentProfileData.username ? `(${escapeHtml(currentProfileData.username)})` : ""}</div>
         <div><strong>Email:</strong> ${escapeHtml(currentProfileData.email || "-")}</div>
         ${currentProfileData.bio ? `<div><strong>Bio:</strong> ${escapeHtml(currentProfileData.bio)}</div>` : ""}
-        ${currentProfileData.location ? `<div><strong>Bakka:</strong> ${escapeHtml(currentProfileData.location)}</div>` : ""}
+        <div><strong>Bakka (Location):</strong> ${escapeHtml(locDisplay)}</div>
         ${currentProfileData.work ? `<div><strong>Hojii/Barnoota:</strong> ${escapeHtml(currentProfileData.work)}</div>` : ""}
         ${currentProfileData.phone ? `<div><strong>Bilbila:</strong> ${escapeHtml(currentProfileData.phone)}</div>` : ""}
-        ${currentProfileData.website ? `<div><strong>Website:</strong> ${escapeHtml(currentProfileData.website)}</div>` : ""}
-        <div><strong>Heyyama Ilaaluu:</strong> ${escapeHtml(visLabel)}${currentProfileData.visibility === "friends" && currentProfileData.allowedViewers ? ` (${escapeHtml(currentProfileData.allowedViewers)})` : ""}</div>
-        <div><strong>Eegumsa Postii:</strong> Copy: ${currentProfileData.allowCopy ? "Eeyyee" : "Dhorkaa"} • Download: ${currentProfileData.allowDownload ? "Eeyyee" : "Dhorkaa"} • Screenshot/Watermark: ${currentProfileData.protectScreenshot ? "Eegamaa" : "Cufaa"}</div>
+        <div><strong>Heyyama:</strong> ${escapeHtml(visLabel)} • <strong>Copy:</strong> ${currentProfileData.allowCopy ? "Eeyyee" : "Dhorkaa"} • <strong>Download:</strong> ${currentProfileData.allowDownload ? "Eeyyee" : "Dhorkaa"}</div>
       `;
+    }
+
+    function saveProfileStorage() {
+      localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(currentProfileData));
+      renderProfileUI();
+      applyPostProtection();
+      renderPostsList();
+    }
+
+    function saveSettingsStorage() {
+      localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settingsData));
+      renderActiveStatus();
     }
 
     function applyPostProtection() {
@@ -1129,15 +1388,14 @@
       document.querySelectorAll("#postsList article").forEach((card) => {
         const textEl = card.querySelector(".post-text");
         if (textEl) textEl.classList.toggle("no-copy", blockCopy);
-
         const mediaList = card.querySelectorAll(".post-media");
         mediaList.forEach((media) => {
           media.classList.toggle("protected-media", blockDownload);
           if (media.tagName === "VIDEO") {
             media.controlsList = blockDownload ? "nodownload" : "";
+            media.autoplay = Boolean(settingsData.autoplay);
           }
         });
-
         if (currentProfileData.protectScreenshot && mediaList.length) {
           card.classList.add("watermark-wrap");
           card.setAttribute("data-wm", watermarkText);
@@ -1149,11 +1407,8 @@
     }
 
     document.addEventListener("contextmenu", (e) => {
-      if ((!currentProfileData.allowDownload || currentProfileData.protectScreenshot) && e.target.closest("#postsList")) {
-        e.preventDefault();
-      }
+      if ((!currentProfileData.allowDownload || currentProfileData.protectScreenshot) && e.target.closest("#postsList")) e.preventDefault();
     });
-
     document.addEventListener("copy", (e) => {
       if ((!currentProfileData.allowCopy || currentProfileData.protectScreenshot) && e.target.closest("#postsList")) {
         e.preventDefault();
@@ -1168,15 +1423,9 @@
     pfPhotoInput.addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      if (file.size > 1.5 * 1024 * 1024) {
-        showStatus("err", "Suuraan 1.5MB gadi haa ta'u.");
-        return;
-      }
+      if (file.size > 1.5 * 1024 * 1024) { showStatus("err", "Suuraan 1.5MB gadi haa ta'u."); return; }
       const reader = new FileReader();
-      reader.onload = () => {
-        currentProfileData.avatar = reader.result;
-        renderProfileUI();
-      };
+      reader.onload = () => { currentProfileData.avatar = reader.result; saveProfileStorage(); };
       reader.readAsDataURL(file);
     });
 
@@ -1197,22 +1446,236 @@
         allowDownload: document.getElementById("pfAllowDownload").checked,
         protectScreenshot: document.getElementById("pfProtectScreenshot").checked
       };
-      localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(currentProfileData));
-      renderProfileUI();
-      applyPostProtection();
-      showStatus("ok", "✅ Piroofayiliin, heyyamni ilaaluu fi eegumsi postii ol-kaa'amaniiru.");
+      saveProfileStorage();
+      showStatus("ok", "✅ Piroofayiliin ol-kaa'ameera.");
+    });
+
+    // Settings Form Handlers
+    document.getElementById("settingsPersonalForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      currentProfileData.name = document.getElementById("setName").value.trim() || currentProfileData.name;
+      currentProfileData.username = document.getElementById("setUsername").value.trim();
+      currentProfileData.email = document.getElementById("setEmail").value.trim() || currentProfileData.email;
+      currentProfileData.phone = document.getElementById("setPhone").value.trim();
+      currentProfileData.bio = document.getElementById("setBio").value.trim();
+      saveProfileStorage();
+      showStatus("ok", "✅ Personal details & name updated.");
+    });
+
+    document.getElementById("changePasswordForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const np = document.getElementById("newPass").value;
+      if (!np || np.length < 6) {
+        showStatus("err", "New password must be at least 6 characters.");
+        return;
+      }
+      settingsData.passwordHashSet = true;
+      saveSettingsStorage();
+      document.getElementById("curPass").value = "";
+      document.getElementById("newPass").value = "";
+      showStatus("ok", "✅ Password preference updated locally.");
+    });
+
+    document.getElementById("setOtp2fa").addEventListener("change", (e) => { settingsData.otp2fa = e.target.checked; saveSettingsStorage(); });
+    document.getElementById("setLoginAlerts").addEventListener("change", (e) => { settingsData.loginAlerts = e.target.checked; saveSettingsStorage(); });
+    document.getElementById("setLangSelect").addEventListener("change", (e) => applyLang(e.target.value));
+    document.getElementById("setThemeSelect").addEventListener("change", (e) => applyTheme(e.target.value));
+    document.getElementById("setAutoplay").addEventListener("change", (e) => { settingsData.autoplay = e.target.checked; saveSettingsStorage(); applyPostProtection(); });
+    document.getElementById("setDataSaver").addEventListener("change", (e) => { settingsData.dataSaver = e.target.checked; saveSettingsStorage(); });
+    document.getElementById("setMediaWatermark").addEventListener("change", (e) => {
+      currentProfileData.protectScreenshot = e.target.checked;
+      saveProfileStorage();
+    });
+    document.getElementById("setActiveStatus").addEventListener("change", (e) => { settingsData.activeStatus = e.target.checked; saveSettingsStorage(); });
+    document.getElementById("setShareLocation").addEventListener("change", (e) => { settingsData.shareLocation = e.target.checked; saveSettingsStorage(); renderProfileUI(); });
+    document.getElementById("setLocationText").addEventListener("change", (e) => {
+      currentProfileData.location = e.target.value.trim();
+      saveProfileStorage();
+    });
+    document.getElementById("detectLocBtn").addEventListener("click", () => {
+      if (!navigator.geolocation) { showStatus("err", "Geolocation not supported."); return; }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const coords = `${pos.coords.latitude.toFixed(3)}, ${pos.coords.longitude.toFixed(3)}`;
+          currentProfileData.location = coords;
+          saveProfileStorage();
+          showStatus("ok", `📍 Location updated: ${coords}`);
+        },
+        () => showStatus("err", "Could not detect GPS location.")
+      );
+    });
+
+    // Accounts
+    function renderAccounts() {
+      const box = document.getElementById("accountsList");
+      if (!savedAccounts.length) {
+        box.innerHTML = `<div class="muted" style="margin-top:8px;">No extra accounts saved.</div>`;
+        return;
+      }
+      box.innerHTML = savedAccounts.map((acc, i) => `
+        <div class="list-row">
+          <div><strong>${escapeHtml(acc.name)}</strong> <span class="muted">(${escapeHtml(acc.email)})</span></div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn sm primary" data-switch="${i}">Switch</button>
+            <button type="button" class="btn sm danger" data-remove-acc="${i}">Remove</button>
+          </div>
+        </div>
+      `).join("");
+      box.querySelectorAll("[data-switch]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const acc = savedAccounts[Number(btn.dataset.switch)];
+          if (!acc) return;
+          currentProfileData.name = acc.name;
+          currentProfileData.email = acc.email;
+          saveProfileStorage();
+          showStatus("ok", `Switched to ${acc.name}`);
+        });
+      });
+      box.querySelectorAll("[data-remove-acc]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          savedAccounts.splice(Number(btn.dataset.removeAcc), 1);
+          localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(savedAccounts));
+          renderAccounts();
+        });
+      });
+    }
+    document.getElementById("addAccountForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("accName").value.trim();
+      const email = document.getElementById("accEmail").value.trim();
+      savedAccounts.push({ name, email });
+      localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(savedAccounts));
+      document.getElementById("accName").value = "";
+      document.getElementById("accEmail").value = "";
+      renderAccounts();
+      showStatus("ok", "✅ Account added.");
+    });
+
+    // Block & Unblock
+    function renderBlocked() {
+      const box = document.getElementById("blockedUsersList");
+      if (!blockedUsers.length) {
+        box.innerHTML = `<div class="muted" style="margin-top:8px;">No blocked users.</div>`;
+        return;
+      }
+      box.innerHTML = blockedUsers.map((u, i) => `
+        <div class="list-row">
+          <span>${escapeHtml(u)}</span>
+          <button type="button" class="btn sm" data-unblock="${i}">Unblock</button>
+        </div>
+      `).join("");
+      box.querySelectorAll("[data-unblock]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          blockedUsers.splice(Number(btn.dataset.unblock), 1);
+          localStorage.setItem(BLOCKED_STORAGE_KEY, JSON.stringify(blockedUsers));
+          renderBlocked();
+          renderPostsList();
+        });
+      });
+    }
+    document.getElementById("blockUserForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = document.getElementById("blockInput").value.trim().toLowerCase();
+      if (val && !blockedUsers.includes(val)) {
+        blockedUsers.push(val);
+        localStorage.setItem(BLOCKED_STORAGE_KEY, JSON.stringify(blockedUsers));
+      }
+      document.getElementById("blockInput").value = "";
+      renderBlocked();
+      renderPostsList();
+      showStatus("ok", "🚫 User blocked.");
+    });
+
+    // Manage Posts
+    function renderManagePosts() {
+      const box = document.getElementById("managePostsList");
+      if (!latestPostsCache.length) {
+        box.innerHTML = `<div class="muted" style="margin-top:8px;">No posts loaded yet.</div>`;
+        return;
+      }
+      box.innerHTML = latestPostsCache.slice(0, 15).map((p) => {
+        const isHidden = hiddenPosts.includes(String(p.id));
+        return `
+          <div class="list-row">
+            <div style="max-width:65%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+              <strong>#${p.id}</strong> ${escapeHtml(p.text || p.media_url || "(media)")}
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn sm" data-toggle-hide="${p.id}">${isHidden ? "Unhide" : "Hide"}</button>
+              <button type="button" class="btn sm danger" data-del-post="${p.id}">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      box.querySelectorAll("[data-toggle-hide]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = String(btn.dataset.toggleHide);
+          if (hiddenPosts.includes(id)) hiddenPosts = hiddenPosts.filter((x) => x !== id);
+          else hiddenPosts.push(id);
+          localStorage.setItem(HIDDEN_POSTS_KEY, JSON.stringify(hiddenPosts));
+          renderManagePosts();
+          renderPostsList();
+        });
+      });
+
+      box.querySelectorAll("[data-del-post]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.delPost;
+          const r = await fetch(`${API_BASE}/posts/${id}`, {
+            method: "DELETE",
+            headers: { "Authorization": `Bearer ${session.token}` }
+          });
+          if (r.ok) {
+            showStatus("ok", `🗑️ Post #${id} deleted.`);
+            loadPosts();
+          } else {
+            hiddenPosts.push(String(id));
+            localStorage.setItem(HIDDEN_POSTS_KEY, JSON.stringify(hiddenPosts));
+            renderManagePosts();
+            renderPostsList();
+            showStatus("ok", `Post #${id} hidden locally.`);
+          }
+        });
+      });
+    }
+    document.getElementById("refreshManagePostsBtn").addEventListener("click", loadPosts);
+
+    // Export / Reset Local Data
+    document.getElementById("exportDataBtn").addEventListener("click", () => {
+      const payload = {
+        profile: { ...currentProfileData, avatar: "(omitted)" },
+        settings: settingsData,
+        accounts: savedAccounts,
+        blockedUsers
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "sm-settings.json";
+      a.click();
+    });
+    document.getElementById("clearLocalSettingsBtn").addEventListener("click", () => {
+      [SETTINGS_STORAGE_KEY, ACCOUNTS_STORAGE_KEY, BLOCKED_STORAGE_KEY, HIDDEN_POSTS_KEY].forEach((k) => localStorage.removeItem(k));
+      savedAccounts = [];
+      blockedUsers = [];
+      hiddenPosts = [];
+      renderAccounts();
+      renderBlocked();
+      renderManagePosts();
+      renderPostsList();
+      showStatus("ok", "Local settings reset.");
     });
 
     renderProfileUI();
+    renderAccounts();
+    renderBlocked();
     applyLang(currentLang);
 
     // Voice -> Text
     document.getElementById("voiceBtn").addEventListener("click", () => {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        showStatus("err", "Browser kun sagalee gara barreeffamaatti jijjiiruu hin deeggaru.");
-        return;
-      }
+      if (!SR) { showStatus("err", "Browser kun sagalee gara barreeffamaatti jijjiiruu hin deeggaru."); return; }
       const rec = new SR();
       rec.lang = currentLang === "am" ? "am-ET" : currentLang === "en" ? "en-US" : "om-ET";
       rec.onresult = (e) => {
@@ -1220,7 +1683,6 @@
         const ta = document.getElementById("postTextInput");
         ta.value = (ta.value ? ta.value + " " : "") + transcript;
       };
-      rec.onerror = () => showStatus("err", "Sagalee waraabuun hin milkoofne.");
       rec.start();
     });
 
@@ -1229,10 +1691,8 @@
     document.getElementById("mediaFileInput").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      if (file.size > 1.5 * 1024 * 1024) {
-        showStatus("err", "Faayiliin 1.5MB gadi haa ta'u ykn URL fayyadamaa.");
-        return;
-      }
+      const limit = settingsData.dataSaver ? 700 * 1024 : 1.5 * 1024 * 1024;
+      if (file.size > limit) { showStatus("err", "Faayiliin guddaa dha ykn Data Saver cufaa."); return; }
       const reader = new FileReader();
       reader.onload = () => {
         uploadedMedia = { url: reader.result, type: file.type };
@@ -1242,110 +1702,111 @@
       reader.readAsDataURL(file);
     });
 
+    function renderPostsList() {
+      const listEl = document.getElementById("postsList");
+      const filtered = latestPostsCache.filter((p) => {
+        if (hiddenPosts.includes(String(p.id))) return false;
+        const authorKey = String(p.author_email || p.author_name || "").toLowerCase();
+        return !blockedUsers.some((b) => authorKey.includes(b));
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div id="emptyFeedMsg" class="card muted" style="text-align:center;">${escapeHtml(I18N[currentLang].emptyFeed)}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((p) => {
+        const authorLabel = p.author_name || p.author_email || "User";
+        const initial = authorLabel.trim().charAt(0).toUpperCase();
+        const isOwnPost = currentProfileData.email && p.author_email === currentProfileData.email;
+        const avatarHtml = (isOwnPost && currentProfileData.avatar)
+          ? `<img src="${escapeHtml(currentProfileData.avatar)}" alt="avatar" />`
+          : escapeHtml(initial);
+
+        const mediaHtml = p.media_url
+          ? (String(p.media_type || "").startsWith("video/")
+              ? `<video class="post-media" controls ${settingsData.autoplay ? "autoplay muted" : ""} src="${escapeHtml(p.media_url)}"></video>`
+              : `<img class="post-media" src="${escapeHtml(p.media_url)}" alt="post media" />`)
+          : "";
+
+        const commentsHtml = (p.comments || []).map((c) => `
+          <div class="comment-item">
+            <strong>${escapeHtml(c.author_name || c.author_email || "User")}:</strong> ${escapeHtml(c.text)}
+          </div>
+        `).join("");
+
+        return `
+          <article class="card" data-post-id="${p.id}">
+            <div class="post-head">
+              <div class="author-wrap">
+                <div class="avatar">${avatarHtml}</div>
+                <div>
+                  <strong>${escapeHtml(isOwnPost ? (currentProfileData.name || authorLabel) : authorLabel)}</strong><br />
+                  <span class="muted">${new Date(Number(p.created_at) || Date.now()).toLocaleString()}</span>
+                </div>
+              </div>
+              <span class="muted">${escapeHtml(p.source_lang || "om")}</span>
+            </div>
+            <div class="post-text">${escapeHtml(p.text || "")}</div>
+            ${mediaHtml}
+            <div class="post-actions">
+              <button type="button" class="btn like-btn" data-id="${p.id}">👍 Like (${p.likes || 0})</button>
+              <button type="button" class="btn speak-btn" data-text="${escapeHtml(p.text || "")}">🔊 Sagalee</button>
+            </div>
+            <div class="comments">
+              ${commentsHtml}
+              <form class="comment-form" data-id="${p.id}">
+                <input type="text" placeholder="Yaada (comment) barreessi..." required />
+                <button type="submit" class="btn primary">Ergi</button>
+              </form>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".like-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const r = await fetch(`${API_BASE}/posts/${btn.dataset.id}/like`, { method: "POST" });
+          if (r.ok) loadPosts();
+        });
+      });
+      listEl.querySelectorAll(".speak-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (!("speechSynthesis" in window)) return;
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.speak(new SpeechSynthesisUtterance(btn.dataset.text || ""));
+        });
+      });
+      listEl.querySelectorAll(".comment-form").forEach((form) => {
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const input = form.querySelector("input");
+          const text = input.value.trim();
+          if (!text) return;
+          const r = await fetch(`${API_BASE}/posts/${form.dataset.id}/comments`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Authorization": `Bearer ${session.token}` },
+            body: JSON.stringify({ text })
+          });
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok || !d.ok) { showStatus("err", d.error || "Comment erguun hin milkoofne."); return; }
+          input.value = "";
+          loadPosts();
+        });
+      });
+
+      applyPostProtection();
+    }
+
     async function loadPosts() {
       clearStatus();
-      const listEl = document.getElementById("postsList");
       try {
         const res = await fetch(`${API_BASE}/posts`);
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
-
-        const posts = data.posts || [];
-        if (!posts.length) {
-          listEl.innerHTML = `<div id="emptyFeedMsg" class="card muted" style="text-align:center;">${escapeHtml(I18N[currentLang].emptyFeed)}</div>`;
-          return;
-        }
-
-        listEl.innerHTML = posts.map((p) => {
-          const authorLabel = p.author_name || p.author_email || "User";
-          const initial = authorLabel.trim().charAt(0).toUpperCase();
-          const isOwnPost = currentProfileData.email && p.author_email === currentProfileData.email;
-          const avatarHtml = (isOwnPost && currentProfileData.avatar)
-            ? `<img src="${escapeHtml(currentProfileData.avatar)}" alt="avatar" />`
-            : escapeHtml(initial);
-
-          const mediaHtml = p.media_url
-            ? (String(p.media_type || "").startsWith("video/")
-                ? `<video class="post-media" controls src="${escapeHtml(p.media_url)}"></video>`
-                : `<img class="post-media" src="${escapeHtml(p.media_url)}" alt="post media" />`)
-            : "";
-
-          const commentsHtml = (p.comments || []).map((c) => `
-            <div class="comment-item">
-              <strong>${escapeHtml(c.author_name || c.author_email || "User")}:</strong> ${escapeHtml(c.text)}
-            </div>
-          `).join("");
-
-          return `
-            <article class="card" data-post-id="${p.id}">
-              <div class="post-head">
-                <div class="author-wrap">
-                  <div class="avatar">${avatarHtml}</div>
-                  <div>
-                    <strong>${escapeHtml(isOwnPost ? (currentProfileData.name || authorLabel) : authorLabel)}</strong><br />
-                    <span class="muted">${new Date(Number(p.created_at) || Date.now()).toLocaleString()}</span>
-                  </div>
-                </div>
-                <span class="muted">${escapeHtml(p.source_lang || "om")}</span>
-              </div>
-              <div class="post-text">${escapeHtml(p.text || "")}</div>
-              ${mediaHtml}
-              <div class="post-actions">
-                <button type="button" class="btn like-btn" data-id="${p.id}">👍 Like (${p.likes || 0})</button>
-                <button type="button" class="btn speak-btn" data-text="${escapeHtml(p.text || "")}">🔊 Sagalee</button>
-              </div>
-              <div class="comments">
-                ${commentsHtml}
-                <form class="comment-form" data-id="${p.id}">
-                  <input type="text" placeholder="Yaada (comment) barreessi..." required />
-                  <button type="submit" class="btn primary">Ergi</button>
-                </form>
-              </div>
-            </article>
-          `;
-        }).join("");
-
-        listEl.querySelectorAll(".like-btn").forEach((btn) => {
-          btn.addEventListener("click", async () => {
-            const id = btn.dataset.id;
-            const r = await fetch(`${API_BASE}/posts/${id}/like`, { method: "POST" });
-            if (r.ok) loadPosts();
-          });
-        });
-
-        listEl.querySelectorAll(".speak-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            if (!("speechSynthesis" in window)) return;
-            window.speechSynthesis.cancel();
-            window.speechSynthesis.speak(new SpeechSynthesisUtterance(btn.dataset.text || ""));
-          });
-        });
-
-        listEl.querySelectorAll(".comment-form").forEach((form) => {
-          form.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const input = form.querySelector("input");
-            const text = input.value.trim();
-            if (!text) return;
-            const r = await fetch(`${API_BASE}/posts/${form.dataset.id}/comments`, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${session.token}`
-              },
-              body: JSON.stringify({ text })
-            });
-            const d = await r.json().catch(() => ({}));
-            if (!r.ok || !d.ok) {
-              showStatus("err", d.error || "Comment erguun hin milkoofne.");
-              return;
-            }
-            input.value = "";
-            loadPosts();
-          });
-        });
-
-        applyPostProtection();
+        latestPostsCache = data.posts || [];
+        renderPostsList();
+        renderManagePosts();
       } catch (err) {
         showStatus("err", `Failed to load feed: ${err.message}`);
       }
@@ -1358,9 +1819,8 @@
       const sourceLang = document.getElementById("postLang").value;
       const typedUrl = document.getElementById("mediaUrlInput").value.trim();
 
-      let mediaUrl = null;
-      let mediaType = null;
-      if (uploadedMedia && (!typedUrl.startsWith("http"))) {
+      let mediaUrl = null, mediaType = null;
+      if (uploadedMedia && !typedUrl.startsWith("http")) {
         mediaUrl = uploadedMedia.url;
         mediaType = uploadedMedia.type;
       } else if (typedUrl) {
@@ -1368,25 +1828,18 @@
         mediaType = /\.(mp4|webm|ogg)(\?|$)/i.test(typedUrl) ? "video/mp4" : "image/jpeg";
       }
 
-      if (!text && !mediaUrl) {
-        showStatus("err", "Maaloo yaada ykn suuraa/viidiyoo galchi.");
-        return;
-      }
+      if (!text && !mediaUrl) { showStatus("err", "Maaloo yaada ykn suuraa/viidiyoo galchi."); return; }
 
       const publishBtn = document.getElementById("publishBtn");
       publishBtn.disabled = true;
       try {
         const res = await fetch(`${API_BASE}/posts`, {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${session.token}`
-          },
+          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${session.token}` },
           body: JSON.stringify({ text, sourceLang, mediaUrl, mediaType })
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
-
         document.getElementById("postTextInput").value = "";
         document.getElementById("mediaUrlInput").value = "";
         uploadedMedia = null;
