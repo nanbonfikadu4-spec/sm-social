@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SM Social — Fuula Duraa</title>
+  <title>SM — Fuula Duraa</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -53,20 +53,45 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
     .logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
       background: linear-gradient(135deg, #2563eb, #0ea5e9);
       color: #fff;
-      font-weight: 800;
+      font-weight: 900;
       display: grid;
       place-items: center;
       font-size: 16px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
     }
-    .brand-title { font-weight: 800; font-size: 19px; line-height: 1.1; }
-    .brand-sub { font-size: 12px; color: var(--muted); }
+    .brand-title { font-weight: 900; font-size: 20px; line-height: 1.05; letter-spacing: 0.3px; }
+
+    /* Custom standalone badge design for the logged-in user's name */
+    .viewer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 5px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.14), rgba(14, 165, 233, 0.14));
+      border: 1px solid rgba(37, 99, 235, 0.35);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .viewer-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.22);
+    }
+
     .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .lang-group {
       display: inline-flex;
@@ -178,7 +203,7 @@
       flex-wrap: wrap;
     }
     .stories-row { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 4px; }
-    .story-item { min-width: 82px; text-align: center; cursor: pointer; }
+    .story-item { min-width: 86px; text-align: center; cursor: pointer; }
     .story-ring {
       width: 64px;
       height: 64px;
@@ -205,6 +230,7 @@
     }
     .story-name {
       font-size: 12px;
+      font-weight: 600;
       color: var(--text);
       white-space: nowrap;
       overflow: hidden;
@@ -366,8 +392,11 @@
       <div class="brand">
         <div class="logo">SM</div>
         <div>
-          <div class="brand-title">SM Social</div>
-          <div class="brand-sub" id="subtitleText">Seene: Miseensa</div>
+          <div class="brand-title">SM</div>
+          <div class="viewer-badge">
+            <span class="viewer-dot"></span>
+            <span id="subtitleText">Miseensa</span>
+          </div>
         </div>
       </div>
 
@@ -409,21 +438,21 @@
       <div id="tab-feed">
         <div class="card">
           <div class="stories-head">
-            <strong>Histories Hawaasaa</strong>
-            <span class="muted">Cuqaasii ilaali, like godhi, ykn dhaggeeffadhu</span>
+            <strong id="storiesHeading">Hawaasa</strong>
+            <span class="muted" id="storiesHint">Cuqaasii ilaali, like godhi, ykn dhaggeeffadhu</span>
           </div>
           <div class="stories-row" id="storiesRow">
             <div class="story-item" id="addStoryBtn">
               <div class="story-ring add"><div class="story-avatar">+</div></div>
-              <div class="story-name">History Koo</div>
+              <div class="story-name" id="myStoryLabel">Kee</div>
             </div>
-            <div class="story-item" data-story="Caaltuu Tolosaa: Guyyaa gaarii hawaasa SM Social!">
+            <div class="story-item" data-story="Caaltuu Tolosaa: Guyyaa gaarii hawaasa SM!">
               <div class="story-ring"><div class="story-avatar">C</div></div>
-              <div class="story-name">Caaltuu Tolo...</div>
+              <div class="story-name">Caaltuu Tolosaa</div>
             </div>
             <div class="story-item" data-story="Bonaa Gemechu: Pirojektiin keenya xumuramaa jira.">
               <div class="story-ring"><div class="story-avatar">B</div></div>
-              <div class="story-name">Bonaa Geme...</div>
+              <div class="story-name">Bonaa Gemechu</div>
             </div>
           </div>
         </div>
@@ -456,7 +485,7 @@
       <!-- SECONDARY TABS -->
       <div id="tab-friends" class="card hidden">
         <h3>Hiriyoota</h3>
-        <p class="muted">Hawaasa SM Social keessatti miseensota waliin wal-qunnamaa.</p>
+        <p class="muted">Hawaasa SM keessatti miseensota waliin wal-qunnamaa.</p>
       </div>
       <div id="tab-videos" class="card hidden">
         <h3>Viidiyoo</h3>
@@ -472,7 +501,7 @@
       </div>
       <div id="tab-notifications" class="card hidden">
         <h3>Beeksisa</h3>
-        <p class="muted">• Seensi email OTP keessan milkaa'eera.<br>• Baga gara SM Social dhuftan.</p>
+        <p class="muted">• Seensi email OTP keessan milkaa'eera.<br>• Baga gara SM dhuftan.</p>
       </div>
 
       <!-- PROFILE TAB -->
@@ -615,7 +644,8 @@
         tab_profile: "Piroofayilii",
         tab_settings: "Qindaa'ina",
         placeholder: "Yaada kee hawaasaaf qoodi...",
-        publish: "Maxxansi"
+        publish: "Maxxansi",
+        myStory: "Kee"
       },
       en: {
         langLabel: "Language: English",
@@ -628,7 +658,8 @@
         tab_profile: "Profile",
         tab_settings: "Settings",
         placeholder: "What's on your mind?",
-        publish: "Publish"
+        publish: "Publish",
+        myStory: "Mine"
       },
       am: {
         langLabel: "ቋንቋ: አማርኛ",
@@ -641,7 +672,8 @@
         tab_profile: "መገለጫ",
         tab_settings: "ቅንብር",
         placeholder: "ምን እያሰቡ ነው?",
-        publish: "ለጥፍ"
+        publish: "ለጥፍ",
+        myStory: "የኔ"
       }
     };
 
@@ -726,13 +758,9 @@
     let currentLang = "om";
 
     function updateHeaderSubtitle() {
-      const viewerName = currentProfileData.name || "Miseensa";
       const subtitleEl = document.getElementById("subtitleText");
       if (!subtitleEl) return;
-      subtitleEl.textContent =
-        currentLang === "en" ? `Signed in: ${viewerName}` :
-        currentLang === "am" ? `የገባው: ${viewerName}` :
-        `Seene: ${viewerName}`;
+      subtitleEl.textContent = currentProfileData.name || "Miseensa";
     }
 
     function applyLang(lang) {
@@ -748,6 +776,7 @@
       });
       document.getElementById("postTextInput").placeholder = dict.placeholder;
       document.getElementById("publishBtn").textContent = dict.publish;
+      document.getElementById("myStoryLabel").textContent = dict.myStory;
       updateHeaderSubtitle();
     }
     document.querySelectorAll(".lang-btn").forEach((btn) => {
@@ -814,7 +843,7 @@
     function applyPostProtection() {
       const blockCopy = !currentProfileData.allowCopy || currentProfileData.protectScreenshot;
       const blockDownload = !currentProfileData.allowDownload || currentProfileData.protectScreenshot;
-      const watermarkText = `© ${currentProfileData.name || "SM Social"}`;
+      const watermarkText = `© ${currentProfileData.name || "SM"}`;
 
       document.querySelectorAll("#postsList article").forEach((card) => {
         const textEl = card.querySelector(".post-text");
