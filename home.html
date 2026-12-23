@@ -127,6 +127,11 @@
     .msg-form { display: flex; gap: 8px; padding: 10px 12px; background: var(--surface); border-top: 1px solid var(--border); }
     .msg-settings-drawer { border-top: 1px solid var(--border); background: var(--surface); padding: 12px 14px; display: none; flex-direction: column; gap: 8px; }
     .msg-settings-drawer.open { display: flex; }
+    .live-top-strip { display: flex; gap: 10px; overflow-x: auto; padding: 6px 2px 12px; margin-bottom: 12px; }
+    .live-person-chip { min-width: 104px; max-width: 124px; flex-shrink: 0; background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 10px 8px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .live-person-chip.host { border-color: #2563eb; background: rgba(37, 99, 235, 0.12); }
+    .live-person-chip.guest { border-color: #16a34a; background: rgba(22, 163, 74, 0.12); }
+    .live-role-tag { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: rgba(15, 23, 42, 0.08); color: var(--text); }
     .live-stage { background: linear-gradient(135deg, #0f172a, #1e293b); color: #f8fafc; border-radius: 16px; padding: 16px; border: 1px solid var(--border); margin-bottom: 14px; }
     .live-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
     .live-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
@@ -291,13 +296,16 @@
       </div>
 
       <div id="tab-live" class="card hidden">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
           <h3 style="margin:0;" id="liveStudioTitle">📡 SM Live Studio</h3>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn primary" id="modeGroupBtn">👥 Group Live</button>
             <button type="button" class="btn" id="modeGameBtn">🎮 Game Live</button>
           </div>
         </div>
+
+        <div class="muted" style="font-size:12px;font-weight:700;margin-bottom:4px;" id="livePeopleStripLabel">📡 Group Live &amp; People Live Now</div>
+        <div class="live-top-strip" id="livePeopleStrip"></div>
 
         <div class="live-stage">
           <div class="live-top">
@@ -660,7 +668,7 @@
         repostBtn: "Repost", shareBtn: "Share", postVideoBtn: "➕ Viidiyoo Maxxansi",
         videoSearchPh: "Mata-duree ykn abbaa viidiyoo barbaadi...", allVideos: "Viidiyoo Hunda", myVideos: "Viidiyoo Kiyya",
         onlinePeople: "🟢 Namoota Online Jiran", msgSettingsBtn: "Qindaa'ina Ergaa", msgInputPh: "Ergaa barreessi...",
-        msgEmpty: "Nama filadhuutii chat jalqabi.",
+        msgEmpty: "Nama filadhuutii chat jalqabi.", livePeopleStripLabel: "📡 Group Live & Namoota Live Irra Jiran",
         asideTitle: "Maaltu SM Adda Godha?",
         asideDesc: "Afaan filatameen barreeffama gara sagaleetti (TTS) jijjiiruun, OTP email dhugaa fi D1 database waliin hojjeta.",
         friendsDesc: "Hawaasa SM keessatti miseensota waliin wal-qunnamaa.",
@@ -692,7 +700,7 @@
         repostBtn: "Repost", shareBtn: "Share", postVideoBtn: "➕ Post Video",
         videoSearchPh: "Search video title or creator...", allVideos: "All Videos", myVideos: "My Videos",
         onlinePeople: "🟢 Online Now", msgSettingsBtn: "Message Settings", msgInputPh: "Type a message...",
-        msgEmpty: "Select someone to start chatting.",
+        msgEmpty: "Select someone to start chatting.", livePeopleStripLabel: "📡 Group Live & People Live Now",
         asideTitle: "What Makes SM Different?",
         asideDesc: "With text-to-speech (TTS) conversion in the selected language, OTP works with email and D1 database.",
         friendsDesc: "Connect with members in the SM community.",
@@ -724,7 +732,7 @@
         repostBtn: "ድጋሚ ለጥፍ", shareBtn: "አጋራ", postVideoBtn: "➕ ቪዲዮ ለጥፍ",
         videoSearchPh: "የቪዲዮ ርዕስ ወይም ፈጣሪ ይፈልጉ...", allVideos: "ሁሉም ቪዲዮዎች", myVideos: "የኔ ቪዲዮዎች",
         onlinePeople: "🟢 አሁን መስመር ላይ", msgSettingsBtn: "የመልዕክት ቅንብር", msgInputPh: "መልዕክት ይጻፉ...",
-        msgEmpty: "ቻት ለመጀመር ሰው ይምረጡ።",
+        msgEmpty: "ቻት ለመጀመር ሰው ይምረጡ።", livePeopleStripLabel: "📡 የቡድን ቀጥታ እና በቀጥታ ላይ ያሉ",
         asideTitle: "SM ምን ይለየዋል?",
         asideDesc: "በተመረጠው ቋንቋ ጽሑፍን ወደ ድምጽ (TTS) በመቀየር ከኢሜይል OTP እና ከD1 ዳታቤዝ ጋር ይሰራል።",
         friendsDesc: "በSM ማህበረሰብ ውስጥ ከአባላት ጋር ይገናኙ።",
@@ -889,6 +897,7 @@
       document.getElementById("filterAllVideosOpt").textContent = d.allVideos;
       document.getElementById("filterMineVideosOpt").textContent = d.myVideos;
       document.getElementById("liveDesc").textContent = d.liveDesc;
+      document.getElementById("livePeopleStripLabel").textContent = d.livePeopleStripLabel;
       document.getElementById("messagesDesc").textContent = d.messagesDesc;
       document.getElementById("onlinePeopleLabel").textContent = d.onlinePeople;
       document.getElementById("msgSettingsBtnLabel").textContent = d.msgSettingsBtn;
@@ -987,7 +996,7 @@
     document.getElementById("menuReloadBtn").addEventListener("click", () => { closeMoreMenu(); window.location.reload(); });
     document.getElementById("menuLogoutBtn").addEventListener("click", () => { closeMoreMenu(); doLogout(); });
 
-    // Messages (Horizontal Online Bar + Select & Chat + Per-Chat Security Settings)
+    // Messages
     const DEFAULT_CONTACTS = [
       { id: "caaltuu@sm.local", name: "Caaltuu Tolosaa", online: true },
       { id: "bonaa@sm.local", name: "Bonaa Gemechu", online: true },
@@ -1030,24 +1039,14 @@
     function renderMessagesTab() {
       const d = I18N[currentLang] || I18N.om;
       const contacts = getChatContacts();
-      if (contacts.length && !contacts.some((c) => c.id === activeChatId)) {
-        activeChatId = contacts[0].id;
-      }
+      if (contacts.length && !contacts.some((c) => c.id === activeChatId)) activeChatId = contacts[0].id;
 
       const onlineStrip = document.getElementById("msgOnlineStrip");
       const onlineContacts = contacts.filter((c) => c.online);
       onlineStrip.innerHTML = onlineContacts.map((c) => {
         const isActive = c.id === activeChatId;
         const initial = escapeHtml((c.name || "U").trim().charAt(0).toUpperCase());
-        return `
-          <div class="msg-person-chip ${isActive ? "active" : ""}" data-chat-id="${escapeHtml(c.id)}">
-            <div class="msg-avatar-wrap">
-              <div class="avatar">${initial}</div>
-              <span class="msg-online-dot"></span>
-            </div>
-            <div class="msg-person-name">${escapeHtml(c.name)}</div>
-          </div>
-        `;
+        return `<div class="msg-person-chip ${isActive ? "active" : ""}" data-chat-id="${escapeHtml(c.id)}"><div class="msg-avatar-wrap"><div class="avatar">${initial}</div><span class="msg-online-dot"></span></div><div class="msg-person-name">${escapeHtml(c.name)}</div></div>`;
       }).join("") || `<div class="muted">${escapeHtml(d.msgEmpty)}</div>`;
 
       const contactsList = document.getElementById("msgContactsList");
@@ -1056,25 +1055,11 @@
         const thread = msgThreads[c.id] || [];
         const lastMsg = thread[thread.length - 1]?.text || "";
         const initial = escapeHtml((c.name || "U").trim().charAt(0).toUpperCase());
-        return `
-          <button type="button" class="msg-contact-btn ${isActive ? "active" : ""}" data-chat-id="${escapeHtml(c.id)}">
-            <div class="msg-avatar-wrap" style="width:34px;height:34px;">
-              <div class="avatar" style="width:34px;height:34px;font-size:13px;">${initial}</div>
-              <span class="msg-online-dot ${c.online ? "" : "offline"}" style="width:10px;height:10px;"></span>
-            </div>
-            <div style="min-width:0;flex:1;">
-              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(c.name)}</div>
-              <div class="muted" style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(lastMsg || (c.online ? "Online" : "Offline"))}</div>
-            </div>
-          </button>
-        `;
+        return `<button type="button" class="msg-contact-btn ${isActive ? "active" : ""}" data-chat-id="${escapeHtml(c.id)}"><div class="msg-avatar-wrap" style="width:34px;height:34px;"><div class="avatar" style="width:34px;height:34px;font-size:13px;">${initial}</div><span class="msg-online-dot ${c.online ? "" : "offline"}" style="width:10px;height:10px;"></span></div><div style="min-width:0;flex:1;"><div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(c.name)}</div><div class="muted" style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(lastMsg || (c.online ? "Online" : "Offline"))}</div></div></button>`;
       }).join("");
 
       document.querySelectorAll("#tab-messages [data-chat-id]").forEach((el) => {
-        el.addEventListener("click", () => {
-          activeChatId = el.dataset.chatId;
-          renderMessagesTab();
-        });
+        el.addEventListener("click", () => { activeChatId = el.dataset.chatId; renderMessagesTab(); });
       });
 
       const activeContact = contacts.find((c) => c.id === activeChatId) || { id: "", name: "User", online: true };
@@ -1094,63 +1079,31 @@
       const now = Date.now();
       const rawMsgs = msgThreads[activeChatId] || [];
       const validMsgs = rawMsgs.filter((m) => !m.expiresAt || m.expiresAt > now);
-      if (validMsgs.length !== rawMsgs.length) {
-        msgThreads[activeChatId] = validMsgs;
-        saveMsgThreads();
-      }
+      if (validMsgs.length !== rawMsgs.length) { msgThreads[activeChatId] = validMsgs; saveMsgThreads(); }
 
-      if (!validMsgs.length) {
-        threadEl.innerHTML = `<div class="muted" style="text-align:center;margin:auto;">${escapeHtml(d.msgEmpty)}</div>`;
-      } else {
-        threadEl.innerHTML = validMsgs.map((m) => {
-          const timeStr = new Date(m.at || now).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-          const seenLabel = (m.from === "me" && msgSettings.readReceipts) ? " • ✓✓" : "";
-          return `
-            <div class="msg-bubble ${m.from === "me" ? "me" : "them"}">
-              <div>${escapeHtml(m.text)}</div>
-              <div class="msg-meta">${timeStr}${seenLabel}</div>
-            </div>
-          `;
-        }).join("");
-        threadEl.scrollTop = threadEl.scrollHeight;
-      }
+      threadEl.innerHTML = validMsgs.length ? validMsgs.map((m) => {
+        const timeStr = new Date(m.at || now).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        const seenLabel = (m.from === "me" && msgSettings.readReceipts) ? " • ✓✓" : "";
+        return `<div class="msg-bubble ${m.from === "me" ? "me" : "them"}"><div>${escapeHtml(m.text)}</div><div class="msg-meta">${timeStr}${seenLabel}</div></div>`;
+      }).join("") : `<div class="muted" style="text-align:center;margin:auto;">${escapeHtml(d.msgEmpty)}</div>`;
+      threadEl.scrollTop = threadEl.scrollHeight;
     }
 
-    document.getElementById("toggleMsgSettingsBtn").addEventListener("click", () => {
-      document.getElementById("msgSettingsDrawer").classList.toggle("open");
-    });
-    document.getElementById("closeMsgSettingsBtn").addEventListener("click", () => {
-      document.getElementById("msgSettingsDrawer").classList.remove("open");
-    });
+    document.getElementById("toggleMsgSettingsBtn").addEventListener("click", () => document.getElementById("msgSettingsDrawer").classList.toggle("open"));
+    document.getElementById("closeMsgSettingsBtn").addEventListener("click", () => document.getElementById("msgSettingsDrawer").classList.remove("open"));
     ["msE2e", "msReadReceipts", "msTyping", "msBlockCopy"].forEach((id) => {
       document.getElementById(id).addEventListener("change", (e) => {
         const keyMap = { msE2e: "e2e", msReadReceipts: "readReceipts", msTyping: "typing", msBlockCopy: "blockCopy" };
-        msgSettings[keyMap[id]] = e.target.checked;
-        saveMsgSettings();
-        renderMessagesTab();
+        msgSettings[keyMap[id]] = e.target.checked; saveMsgSettings(); renderMessagesTab();
       });
     });
-    document.getElementById("msDisappear").addEventListener("change", (e) => {
-      msgSettings.disappearSec = Number(e.target.value) || 0;
-      saveMsgSettings();
-    });
+    document.getElementById("msDisappear").addEventListener("change", (e) => { msgSettings.disappearSec = Number(e.target.value) || 0; saveMsgSettings(); });
     document.getElementById("msgBlockActiveBtn").addEventListener("click", () => {
       if (!activeChatId) return;
       const key = activeChatId.toLowerCase();
-      if (!blockedUsers.includes(key)) {
-        blockedUsers.push(key);
-        localStorage.setItem(BLOCKED_STORAGE_KEY, JSON.stringify(blockedUsers));
-        renderBlocked();
-        renderMessagesTab();
-        showStatus("ok", "🚫 Blocked from chat.");
-      }
+      if (!blockedUsers.includes(key)) { blockedUsers.push(key); localStorage.setItem(BLOCKED_STORAGE_KEY, JSON.stringify(blockedUsers)); renderBlocked(); renderMessagesTab(); showStatus("ok", "🚫 Blocked from chat."); }
     });
-    document.getElementById("msgClearChatBtn").addEventListener("click", () => {
-      if (!activeChatId) return;
-      msgThreads[activeChatId] = [];
-      saveMsgThreads();
-      renderMessagesTab();
-    });
+    document.getElementById("msgClearChatBtn").addEventListener("click", () => { if (!activeChatId) return; msgThreads[activeChatId] = []; saveMsgThreads(); renderMessagesTab(); });
     document.getElementById("msgSendForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const input = document.getElementById("msgInput");
@@ -1158,23 +1111,56 @@
       if (!text || !activeChatId) return;
       if (!msgThreads[activeChatId]) msgThreads[activeChatId] = [];
       const ttl = Number(msgSettings.disappearSec) || 0;
-      msgThreads[activeChatId].push({
-        from: "me",
-        text,
-        at: Date.now(),
-        expiresAt: ttl > 0 ? Date.now() + ttl * 1000 : 0
-      });
-      saveMsgThreads();
-      input.value = "";
-      renderMessagesTab();
+      msgThreads[activeChatId].push({ from: "me", text, at: Date.now(), expiresAt: ttl > 0 ? Date.now() + ttl * 1000 : 0 });
+      saveMsgThreads(); input.value = ""; renderMessagesTab();
     });
 
-    // Live Room
+    // Live Room + Horizontal Top Strip (Group Live + People Live Now)
     const roomParam = new URLSearchParams(window.location.search).get("room") || "sm-main-room";
     let liveState = Object.assign({ mode: "group", isLive: false, secretNumber: 2, score: 0, guests: [], requests: [] }, readJson(LIVE_STATE_KEY, {}));
 
     function saveLiveState() { localStorage.setItem(LIVE_STATE_KEY, JSON.stringify(liveState)); renderLiveRoom(); }
     function getInviteUrl() { const u = new URL(window.location.href); u.searchParams.set("room", roomParam); return u.toString(); }
+
+    function renderLiveTopStrip() {
+      const strip = document.getElementById("livePeopleStrip");
+      if (!strip) return;
+      const hostName = currentProfileData.name || "Host";
+      const items = [
+        { name: hostName, role: "HOST", cls: "host", canJoin: false },
+        ...(liveState.guests || []).map((g) => ({ name: g.name, role: "GUEST", cls: "guest", canJoin: false })),
+        ...(liveState.requests || []).map((r) => ({ name: r.name, role: "REQUEST", cls: "", canJoin: true, note: r.note || "" })),
+        ...DEFAULT_CONTACTS.filter((c) => c.online).slice(0, 3).map((c) => ({ name: c.name, role: "LIVE", cls: "", canJoin: true, note: "Viewer" }))
+      ];
+
+      strip.innerHTML = items.map((it, idx) => {
+        const initial = escapeHtml((it.name || "U").trim().charAt(0).toUpperCase());
+        return `
+          <div class="live-person-chip ${it.cls}" data-live-idx="${idx}" title="${it.canJoin ? "Click to add to Group Live" : it.role}">
+            <div class="msg-avatar-wrap">
+              <div class="avatar">${initial}</div>
+              <span class="msg-online-dot ${liveState.isLive || it.cls ? "" : "offline"}"></span>
+            </div>
+            <div class="msg-person-name">${escapeHtml(it.name)}</div>
+            <span class="live-role-tag">${it.role}</span>
+          </div>
+        `;
+      }).join("");
+
+      strip.querySelectorAll("[data-live-idx]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const it = items[Number(el.dataset.liveIdx)];
+          if (!it || !it.canJoin) return;
+          const exists = (liveState.guests || []).some((g) => g.name.toLowerCase() === it.name.toLowerCase());
+          if (!exists) {
+            liveState.guests.push({ name: it.name, note: it.note || "Group Live", muted: false });
+            liveState.requests = (liveState.requests || []).filter((r) => r.name.toLowerCase() !== it.name.toLowerCase());
+            saveLiveState();
+            showStatus("ok", `🎙️ ${it.name} added to Group Live.`);
+          }
+        });
+      });
+    }
 
     function renderLiveRoom() {
       const d = I18N[currentLang] || I18N.om;
@@ -1192,6 +1178,8 @@
       document.getElementById("toggleLiveBtn").textContent = liveState.isLive ? d.stopLive : d.startLive;
       document.getElementById("liveInviteLink").textContent = getInviteUrl();
       document.getElementById("gameScoreBadge").textContent = `Score: ${liveState.score}`;
+
+      renderLiveTopStrip();
 
       const hostName = currentProfileData.name || "Host";
       const grid = document.getElementById("activeGuestsGrid");
@@ -1561,10 +1549,7 @@
       reader.readAsDataURL(file);
     });
 
-    document.getElementById("goUploadVideoBtn").addEventListener("click", () => {
-      switchTab("feed");
-      document.getElementById("mediaUrlInput")?.focus();
-    });
+    document.getElementById("goUploadVideoBtn").addEventListener("click", () => { switchTab("feed"); document.getElementById("mediaUrlInput")?.focus(); });
 
     function isVideoPost(p) {
       const mType = String(p.media_type || "").toLowerCase();
@@ -1578,25 +1563,15 @@
       const res = await fetch(`${API_BASE}/posts`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Authorization": `Bearer ${session.token}` },
-        body: JSON.stringify({
-          text: repostText,
-          sourceLang: post.source_lang || currentLang,
-          mediaUrl: post.media_url || null,
-          mediaType: post.media_type || null
-        })
+        body: JSON.stringify({ text: repostText, sourceLang: post.source_lang || currentLang, mediaUrl: post.media_url || null, mediaType: post.media_type || null })
       });
-      if (res.ok) {
-        showStatus("ok", "🔁 Reposted.");
-        loadPosts();
-      }
+      if (res.ok) { showStatus("ok", "🔁 Reposted."); loadPosts(); }
     }
 
     async function handleSharePost(post) {
       const shareUrl = `${window.location.origin}${window.location.pathname}?post=${encodeURIComponent(post.id)}`;
       const title = `SM — ${post.author_name || post.author_email || "Video"}`;
-      if (navigator.share) {
-        try { await navigator.share({ title, text: post.text || "", url: shareUrl }); return; } catch {}
-      }
+      if (navigator.share) { try { await navigator.share({ title, text: post.text || "", url: shareUrl }); return; } catch {} }
       try { await navigator.clipboard.writeText(shareUrl); showStatus("ok", "🔗 Link copied."); } catch {}
     }
 
@@ -1605,114 +1580,63 @@
       const authorLabel = p.author_name || p.author_email || "User";
       const isOwnPost = currentProfileData.email && p.author_email === currentProfileData.email;
       const avatarHtml = (isOwnPost && currentProfileData.avatar) ? `<img src="${escapeHtml(currentProfileData.avatar)}" alt="avatar" />` : escapeHtml(authorLabel.trim().charAt(0).toUpperCase());
-      const mediaHtml = p.media_url
-        ? (isVideoPost(p)
-            ? `<video class="post-media" controls preload="metadata" src="${escapeHtml(p.media_url)}"></video>`
-            : `<img class="post-media" src="${escapeHtml(p.media_url)}" alt="post media" />`)
-        : "";
+      const mediaHtml = p.media_url ? (isVideoPost(p) ? `<video class="post-media" controls preload="metadata" src="${escapeHtml(p.media_url)}"></video>` : `<img class="post-media" src="${escapeHtml(p.media_url)}" alt="post media" />`) : "";
       const commentsHtml = (p.comments || []).map((c) => `<div class="comment-item"><strong>${escapeHtml(c.author_name || c.author_email || "User")}:</strong> ${escapeHtml(c.text)}</div>`).join("");
       return `
         <article class="card" data-post-id="${p.id}">
-          <div class="post-head">
-            <div class="author-wrap">
-              <div class="avatar">${avatarHtml}</div>
-              <div>
-                <strong>${escapeHtml(isOwnPost ? (currentProfileData.name || authorLabel) : authorLabel)}</strong><br />
-                <span class="muted">${new Date(Number(p.created_at) || Date.now()).toLocaleString()}</span>
-              </div>
-            </div>
-            <span class="muted">${isVideoTab ? "🎬" : escapeHtml(p.source_lang || "om")}</span>
-          </div>
-          <div class="post-text">${escapeHtml(p.text || "")}</div>
-          ${mediaHtml}
+          <div class="post-head"><div class="author-wrap"><div class="avatar">${avatarHtml}</div><div><strong>${escapeHtml(isOwnPost ? (currentProfileData.name || authorLabel) : authorLabel)}</strong><br /><span class="muted">${new Date(Number(p.created_at) || Date.now()).toLocaleString()}</span></div></div><span class="muted">${isVideoTab ? "🎬" : escapeHtml(p.source_lang || "om")}</span></div>
+          <div class="post-text">${escapeHtml(p.text || "")}</div>${mediaHtml}
           <div class="post-actions">
             <button type="button" class="btn like-btn" data-id="${p.id}">👍 ${d.likeBtn} (${p.likes || 0})</button>
             <button type="button" class="btn speak-btn" data-text="${escapeHtml(p.text || "")}">🔊 ${d.speakBtn}</button>
             <button type="button" class="btn repost-btn" data-id="${p.id}">🔁 ${d.repostBtn}</button>
             <button type="button" class="btn share-btn" data-id="${p.id}">🔗 ${d.shareBtn}</button>
           </div>
-          <div class="comments">
-            ${commentsHtml}
-            <form class="comment-form" data-id="${p.id}">
-              <input type="text" placeholder="${escapeHtml(d.commentPh)}" required />
-              <button type="submit" class="btn primary">${escapeHtml(d.sendBtn)}</button>
-            </form>
-          </div>
+          <div class="comments">${commentsHtml}<form class="comment-form" data-id="${p.id}"><input type="text" placeholder="${escapeHtml(d.commentPh)}" required /><button type="submit" class="btn primary">${escapeHtml(d.sendBtn)}</button></form></div>
         </article>
       `;
     }
 
     function bindArticleActions(container) {
-      container.querySelectorAll(".like-btn").forEach((btn) => btn.addEventListener("click", async () => {
-        if ((await fetch(`${API_BASE}/posts/${btn.dataset.id}/like`, { method: "POST" })).ok) loadPosts();
-      }));
-      container.querySelectorAll(".speak-btn").forEach((btn) => btn.addEventListener("click", () => {
-        if ("speechSynthesis" in window) { window.speechSynthesis.cancel(); window.speechSynthesis.speak(new SpeechSynthesisUtterance(btn.dataset.text || "")); }
-      }));
-      container.querySelectorAll(".repost-btn").forEach((btn) => btn.addEventListener("click", async () => {
-        const p = latestPostsCache.find((item) => String(item.id) === String(btn.dataset.id));
-        if (p) await handleRepost(p);
-      }));
-      container.querySelectorAll(".share-btn").forEach((btn) => btn.addEventListener("click", async () => {
-        const p = latestPostsCache.find((item) => String(item.id) === String(btn.dataset.id));
-        if (p) await handleSharePost(p);
-      }));
+      container.querySelectorAll(".like-btn").forEach((btn) => btn.addEventListener("click", async () => { if ((await fetch(`${API_BASE}/posts/${btn.dataset.id}/like`, { method: "POST" })).ok) loadPosts(); }));
+      container.querySelectorAll(".speak-btn").forEach((btn) => btn.addEventListener("click", () => { if ("speechSynthesis" in window) { window.speechSynthesis.cancel(); window.speechSynthesis.speak(new SpeechSynthesisUtterance(btn.dataset.text || "")); } }));
+      container.querySelectorAll(".repost-btn").forEach((btn) => btn.addEventListener("click", async () => { const p = latestPostsCache.find((item) => String(item.id) === String(btn.dataset.id)); if (p) await handleRepost(p); }));
+      container.querySelectorAll(".share-btn").forEach((btn) => btn.addEventListener("click", async () => { const p = latestPostsCache.find((item) => String(item.id) === String(btn.dataset.id)); if (p) await handleSharePost(p); }));
       container.querySelectorAll(".comment-form").forEach((form) => form.addEventListener("submit", async (e) => {
         e.preventDefault();
         const input = form.querySelector("input");
-        const r = await fetch(`${API_BASE}/posts/${form.dataset.id}/comments`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${session.token}` },
-          body: JSON.stringify({ text: input.value.trim() })
-        });
+        const r = await fetch(`${API_BASE}/posts/${form.dataset.id}/comments`, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${session.token}` }, body: JSON.stringify({ text: input.value.trim() }) });
         if (r.ok) { input.value = ""; loadPosts(); }
       }));
     }
 
-    function getVisiblePosts() {
-      return latestPostsCache.filter((p) =>
-        !hiddenPosts.includes(String(p.id)) &&
-        !blockedUsers.some((b) => String(p.author_email || p.author_name || "").toLowerCase().includes(b))
-      );
-    }
+    function getVisiblePosts() { return latestPostsCache.filter((p) => !hiddenPosts.includes(String(p.id)) && !blockedUsers.some((b) => String(p.author_email || p.author_name || "").toLowerCase().includes(b))); }
 
     function renderPostsList() {
       const d = I18N[currentLang] || I18N.om;
       const listEl = document.getElementById("postsList");
       const filtered = getVisiblePosts();
       if (!filtered.length) { listEl.innerHTML = `<div id="emptyFeedMsg" class="card muted" style="text-align:center;">${escapeHtml(d.emptyFeed)}</div>`; return; }
-
       listEl.innerHTML = filtered.map((p) => buildPostArticleHtml(p, false)).join("");
-      bindArticleActions(listEl);
-      applyPostProtection();
+      bindArticleActions(listEl); applyPostProtection();
     }
 
     function renderVideosTab() {
       const d = I18N[currentLang] || I18N.om;
       const videosEl = document.getElementById("videosList");
       const allVideos = getVisiblePosts().filter(isVideoPost);
-
       const badgeEl = document.getElementById("videoCountBadge");
       if (badgeEl) badgeEl.textContent = String(allVideos.length);
-
       const query = (document.getElementById("videoSearchInput")?.value || "").trim().toLowerCase();
       const filterMode = document.getElementById("videoFilterSelect")?.value || "all";
-
       const filtered = allVideos.filter((p) => {
         if (filterMode === "mine" && currentProfileData.email && p.author_email !== currentProfileData.email) return false;
         if (!query) return true;
-        const hay = `${p.text || ""} ${p.author_name || ""} ${p.author_email || ""}`.toLowerCase();
-        return hay.includes(query);
+        return `${p.text || ""} ${p.author_name || ""} ${p.author_email || ""}`.toLowerCase().includes(query);
       });
-
-      if (!filtered.length) {
-        videosEl.innerHTML = `<div class="card muted" style="text-align:center;">${escapeHtml(d.emptyVideos)}</div>`;
-        return;
-      }
-
+      if (!filtered.length) { videosEl.innerHTML = `<div class="card muted" style="text-align:center;">${escapeHtml(d.emptyVideos)}</div>`; return; }
       videosEl.innerHTML = filtered.map((p) => buildPostArticleHtml(p, true)).join("");
-      bindArticleActions(videosEl);
-      applyPostProtection();
+      bindArticleActions(videosEl); applyPostProtection();
     }
 
     document.getElementById("videoSearchInput").addEventListener("input", renderVideosTab);
@@ -1737,7 +1661,7 @@
       const typedUrl = document.getElementById("mediaUrlInput").value.trim();
       let mediaUrl = null, mediaType = null;
       if (uploadedMedia && !typedUrl.startsWith("http")) { mediaUrl = uploadedMedia.url; mediaType = uploadedMedia.type; }
-      else if (typedUrl) { mediaUrl = typedUrl; mediaType = /\.(mp4|webm|ogg|mov|m4v)(\?|$)/i.test(typedUrl) ? "video/mp4" : "image/jpeg"; }
+      else if (typedUrl) { mediaUrl = typedUrl; mediaType = /\.(mp4|webm|ogg|mov|m4v)(\?|$|#)/i.test(typedUrl) ? "video/mp4" : "image/jpeg"; }
       if (!text && !mediaUrl) return;
       const res = await fetch(`${API_BASE}/posts`, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${session.token}` }, body: JSON.stringify({ text, sourceLang, mediaUrl, mediaType }) });
       if (res.ok) { document.getElementById("postTextInput").value = ""; document.getElementById("mediaUrlInput").value = ""; uploadedMedia = null; loadPosts(); }
