@@ -116,9 +116,10 @@
     const API_BASE = "https://fragrant-king-fb88.nanbonfikadu4.workers.dev";
     const AUTH_STORAGE_KEY = "sm_auth_verified";
     const PROFILE_STORAGE_KEY = "sm_user_profile";
-    const REDIRECT_AFTER_LOGIN_URL = "./feed.html";
+    // Fuula SM Social isa guddaa (yoo maqaa biraa qabaate, fkn ./app.html jedhii jijjiiri)
+    const REDIRECT_AFTER_LOGIN_URL = "./home.html";
 
-    // Yoo duraan seeneera ta'e kallattiin gara feed geessi
+    // Yoo duraan seeneera ta'e kallattiin gara fuula guddaa geessi
     try {
       const existing = JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY) || "null");
       if (existing && existing.token && existing.target) {
@@ -210,22 +211,6 @@
         startCountdown(expiresAt);
         setStatus("ok", `✅ Koodiin gara <strong>${email}</strong> ergameera. Inbox / Spam ilaali.`);
       } catch (err) {
-        const isSandboxBlock = String(err.message || "").includes("testing emails");
-        if (isSandboxBlock) {
-          const expiresAt = Date.now() + 3 * 60 * 1000;
-          pendingOtp = {
-            code,
-            target: email,
-            name: name || email.split("@")[0],
-            expiresAt
-          };
-          stepRequest.classList.add("hidden");
-          stepVerify.classList.remove("hidden");
-          otpInput.value = code;
-          startCountdown(expiresAt);
-          setStatus("ok", `⚠️ Resend sandbox waan ta'eef koodiin qorannoo agarsiifameera: <strong>${code}</strong>`);
-          return;
-        }
         setStatus("err", `❌ Erguun hin milkoofne: <strong>${err.message}</strong>`);
       } finally {
         sendOtpBtn.disabled = false;
