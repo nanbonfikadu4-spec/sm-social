@@ -367,6 +367,67 @@
     }
     .comment-form { display: flex; gap: 8px; margin-top: 8px; }
 
+    /* Live Room Styles */
+    .live-stage {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .live-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+    .live-pill.idle {
+      background: rgba(148, 163, 184, 0.18);
+      color: #cbd5e1;
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+    .guest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .guest-slot {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .guest-slot.host {
+      border-color: rgba(59, 130, 246, 0.75);
+      background: rgba(37, 99, 235, 0.18);
+    }
+    .game-box {
+      margin-top: 12px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px dashed rgba(148, 163, 184, 0.45);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
     /* Profile & Protection styles */
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
@@ -405,10 +466,7 @@
       padding: 14px;
       margin-bottom: 14px;
     }
-    .settings-section h4 {
-      margin: 0 0 10px;
-      font-size: 15px;
-    }
+    .settings-section h4 { margin: 0 0 10px; font-size: 15px; }
     .toggle-row {
       display: flex;
       align-items: center;
@@ -561,10 +619,73 @@
         <h3 data-i18n="tab_videos">Viidiyoo</h3>
         <p class="muted" id="videosDesc">Viidiyoo maxxansaman asitti ni mul'atu.</p>
       </div>
+
+      <!-- LIVE TAB -->
       <div id="tab-live" class="card hidden">
-        <h3 data-i18n="tab_live">Live</h3>
-        <p class="muted" id="liveDesc">Tamsaasa kallattii (Live) yeroo ammaa hin jiru.</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+          <h3 style="margin:0;">📡 SM Live Studio</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn primary" id="modeGroupBtn">👥 Group Live</button>
+            <button type="button" class="btn" id="modeGameBtn">🎮 Game Live</button>
+          </div>
+        </div>
+
+        <div class="live-stage">
+          <div class="live-top">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <span class="live-pill idle" id="liveStatusPill">● OFFLINE</span>
+              <strong id="liveModeTitle">Group Live</strong>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn primary sm" id="toggleLiveBtn">▶ Start Live</button>
+              <button type="button" class="btn sm" id="shareLiveBtn">🔗 Share &amp; Invite</button>
+            </div>
+          </div>
+
+          <div class="muted" style="color:#cbd5e1;font-size:12px;margin-bottom:8px;">
+            Invite Link: <span id="liveInviteLink" style="color:#93c5fd;font-weight:700;"></span>
+          </div>
+
+          <!-- Game Live Mini Panel -->
+          <div id="gameLivePanel" class="game-box hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong>🎮 Live Number Guess Game</strong>
+              <span class="badge" style="background:#16a34a;" id="gameScoreBadge">Score: 0</span>
+            </div>
+            <p class="muted" style="color:#cbd5e1;margin:6px 0 10px;">
+              Host is hosting a live game. Guests &amp; viewers can pick 1–3 to score!
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn sm primary" data-pick="1">Pick 1</button>
+              <button type="button" class="btn sm primary" data-pick="2">Pick 2</button>
+              <button type="button" class="btn sm primary" data-pick="3">Pick 3</button>
+              <button type="button" class="btn sm" id="resetGameBtn">Reset</button>
+            </div>
+          </div>
+
+          <!-- Guest Stage Box -->
+          <h4 style="margin:14px 0 6px;">🎙️ Guest Box (Host &amp; Active Guests)</h4>
+          <div class="guest-grid" id="activeGuestsGrid"></div>
+        </div>
+
+        <!-- Send Guest Request Box -->
+        <div class="card" style="background:var(--surface-2);margin-bottom:12px;">
+          <h4 style="margin:0 0 8px;">🙋 Send Guest Request</h4>
+          <form id="guestRequestForm" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="guestReqName" type="text" placeholder="Your name (e.g. Caaltuu)" style="flex:1;min-width:170px;" />
+            <input id="guestReqNote" type="text" placeholder="Topic / Game note (optional)" style="flex:1.4;min-width:190px;" />
+            <button type="submit" class="btn primary">Request Guest</button>
+          </form>
+        </div>
+
+        <!-- Pending Guest Requests (Host Approve / Reject) -->
+        <div class="card" style="background:var(--surface-2);margin-bottom:0;">
+          <h4 style="margin:0 0 6px;">📋 Guest Requests (Host Controls)</h4>
+          <div class="muted" style="margin-bottom:8px;">Host can approve guests into the box or remove unwanted guests anytime.</div>
+          <div id="guestRequestsList"></div>
+        </div>
       </div>
+
       <div id="tab-messages" class="card hidden">
         <h3 data-i18n="tab_messages">Ergaa</h3>
         <p class="muted" id="messagesDesc">Ergaa dhuunfaa hiriyoota kee wajjin jalqabi.</p>
@@ -673,9 +794,8 @@
       <!-- COMPREHENSIVE SETTINGS TAB -->
       <div id="tab-settings" class="card hidden">
         <h3 style="margin-top:0;" data-i18n="tab_settings">Qindaa'ina</h3>
-        <p class="muted" id="settingsDesc">Afaan, bifa (Dark/Light), fi eegumsa herregaa asirraa to'adhu.</p>
+        <p class="muted" id="settingsDesc">Personal details, password, language, media, active status, location, accounts, posts &amp; block to'adhu.</p>
 
-        <!-- 1. Personal Details & Edit Name -->
         <div class="settings-section">
           <h4>👤 Personal Details &amp; Edit Name</h4>
           <form id="settingsPersonalForm" style="display:grid;gap:10px;">
@@ -709,7 +829,6 @@
           </form>
         </div>
 
-        <!-- 2. Password & Security + Change Password -->
         <div class="settings-section">
           <h4>🔐 Password &amp; Security</h4>
           <div class="toggle-row">
@@ -737,7 +856,6 @@
           </form>
         </div>
 
-        <!-- 3. Language & Theme -->
         <div class="settings-section">
           <h4>🌐 Language &amp; Appearance</h4>
           <div class="grid-2">
@@ -759,7 +877,6 @@
           </div>
         </div>
 
-        <!-- 4. Media -->
         <div class="settings-section">
           <h4>🎬 Media Settings</h4>
           <div class="toggle-row">
@@ -776,7 +893,6 @@
           </div>
         </div>
 
-        <!-- 5. Active Status & Location -->
         <div class="settings-section">
           <h4>📍 Active Status &amp; Location</h4>
           <div class="toggle-row">
@@ -793,7 +909,6 @@
           </div>
         </div>
 
-        <!-- 6. Add Account -->
         <div class="settings-section">
           <h4>➕ Add Account</h4>
           <form id="addAccountForm" style="display:grid;gap:8px;">
@@ -808,7 +923,6 @@
           <div id="accountsList"></div>
         </div>
 
-        <!-- 7. Manage Posts -->
         <div class="settings-section">
           <h4>🗂️ Manage Posts</h4>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -818,7 +932,6 @@
           <div id="managePostsList"></div>
         </div>
 
-        <!-- 8. Block & Unblock -->
         <div class="settings-section">
           <h4>🚫 Block &amp; Unblock</h4>
           <form id="blockUserForm" style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -828,7 +941,6 @@
           <div id="blockedUsersList"></div>
         </div>
 
-        <!-- 9. Privacy Policy -->
         <div class="settings-section">
           <h4>📜 Privacy Policy</h4>
           <p class="muted" style="margin:0 0 10px;line-height:1.55;">
@@ -893,6 +1005,7 @@
     const ACCOUNTS_STORAGE_KEY = "sm_saved_accounts";
     const BLOCKED_STORAGE_KEY = "sm_blocked_users";
     const HIDDEN_POSTS_KEY = "sm_hidden_posts";
+    const LIVE_STATE_KEY = "sm_live_room_v1";
     const THEME_STORAGE_KEY = "sm_theme";
     const LANG_STORAGE_KEY = "sm_lang";
 
@@ -1088,7 +1201,6 @@
       applyTheme(document.body.classList.contains("dark") ? "light" : "dark");
     });
 
-    // Active status UI
     function renderActiveStatus() {
       const isOnline = Boolean(settingsData.activeStatus);
       const onlineEl = document.getElementById("onlineLabel");
@@ -1101,9 +1213,7 @@
       if (dotEl) dotEl.classList.toggle("offline", !isOnline);
     }
 
-    // Language
     let currentLang = localStorage.getItem(LANG_STORAGE_KEY) || "om";
-
     function updateHeaderSubtitle() {
       const subtitleEl = document.getElementById("subtitleText");
       if (subtitleEl) subtitleEl.textContent = currentProfileData.name || "Miseensa";
@@ -1172,6 +1282,7 @@
           document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
         });
         if (tab === "settings") renderManagePosts();
+        if (tab === "live") renderLiveRoom();
       });
     });
 
@@ -1179,6 +1290,169 @@
     document.getElementById("logoutBtn").addEventListener("click", () => {
       localStorage.removeItem(AUTH_STORAGE_KEY);
       window.location.replace("./index.html");
+    });
+
+    // Live Room (Group Live, Game Live, Guest Box, Share, Host Kick)
+    const roomParam = new URLSearchParams(window.location.search).get("room") || "sm-main-room";
+    let liveState = Object.assign({
+      mode: "group",
+      isLive: false,
+      secretNumber: 2,
+      score: 0,
+      guests: [],
+      requests: []
+    }, readJson(LIVE_STATE_KEY, {}));
+
+    function saveLiveState() {
+      localStorage.setItem(LIVE_STATE_KEY, JSON.stringify(liveState));
+      renderLiveRoom();
+    }
+
+    function getInviteUrl() {
+      const u = new URL(window.location.href);
+      u.searchParams.set("room", roomParam);
+      return u.toString();
+    }
+
+    function renderLiveRoom() {
+      const isGroup = liveState.mode === "group";
+      document.getElementById("modeGroupBtn").classList.toggle("primary", isGroup);
+      document.getElementById("modeGameBtn").classList.toggle("primary", !isGroup);
+      document.getElementById("liveModeTitle").textContent = isGroup ? "Group Live" : "Game Live";
+      document.getElementById("gameLivePanel").classList.toggle("hidden", isGroup);
+
+      const pill = document.getElementById("liveStatusPill");
+      pill.textContent = liveState.isLive ? "● LIVE" : "● OFFLINE";
+      pill.classList.toggle("idle", !liveState.isLive);
+      document.getElementById("toggleLiveBtn").textContent = liveState.isLive ? "■ Stop Live" : "▶ Start Live";
+      document.getElementById("liveInviteLink").textContent = getInviteUrl();
+      document.getElementById("gameScoreBadge").textContent = `Score: ${liveState.score}`;
+
+      const hostName = currentProfileData.name || "Host";
+      const grid = document.getElementById("activeGuestsGrid");
+      const hostCard = `
+        <div class="guest-slot host">
+          <div><strong>👑 ${escapeHtml(hostName)}</strong></div>
+          <div class="muted" style="color:#bfdbfe;font-size:12px;">Host (Abbaa Mana)</div>
+        </div>
+      `;
+      const guestCards = (liveState.guests || []).map((g, idx) => `
+        <div class="guest-slot">
+          <div><strong>🎙️ ${escapeHtml(g.name)}</strong></div>
+          <div class="muted" style="color:#cbd5e1;font-size:12px;">${escapeHtml(g.note || "Guest")}</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn sm" data-mute-guest="${idx}">${g.muted ? "Unmute" : "Mute"}</button>
+            <button type="button" class="btn sm danger" data-kick-guest="${idx}">Remove</button>
+          </div>
+        </div>
+      `).join("");
+      grid.innerHTML = hostCard + guestCards;
+
+      grid.querySelectorAll("[data-mute-guest]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const g = liveState.guests[Number(btn.dataset.muteGuest)];
+          if (!g) return;
+          g.muted = !g.muted;
+          saveLiveState();
+        });
+      });
+
+      grid.querySelectorAll("[data-kick-guest]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.kickGuest);
+          const removed = liveState.guests[idx];
+          liveState.guests.splice(idx, 1);
+          saveLiveState();
+          if (removed) showStatus("ok", `🚫 ${removed.name} removed from guest box.`);
+        });
+      });
+
+      const reqList = document.getElementById("guestRequestsList");
+      if (!liveState.requests || !liveState.requests.length) {
+        reqList.innerHTML = `<div class="muted">No pending guest requests.</div>`;
+      } else {
+        reqList.innerHTML = liveState.requests.map((r, idx) => `
+          <div class="list-row">
+            <div>
+              <strong>${escapeHtml(r.name)}</strong>
+              ${r.note ? `<span class="muted"> — ${escapeHtml(r.note)}</span>` : ""}
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn sm primary" data-approve-req="${idx}">Approve</button>
+              <button type="button" class="btn sm danger" data-reject-req="${idx}">Reject</button>
+            </div>
+          </div>
+        `).join("");
+
+        reqList.querySelectorAll("[data-approve-req]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.approveReq);
+            const r = liveState.requests[idx];
+            if (!r) return;
+            liveState.guests.push({ name: r.name, note: r.note, muted: false });
+            liveState.requests.splice(idx, 1);
+            saveLiveState();
+            showStatus("ok", `✅ ${r.name} joined the guest box.`);
+          });
+        });
+
+        reqList.querySelectorAll("[data-reject-req]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.rejectReq);
+            liveState.requests.splice(idx, 1);
+            saveLiveState();
+            showStatus("ok", "Guest request rejected.");
+          });
+        });
+      }
+    }
+
+    document.getElementById("modeGroupBtn").addEventListener("click", () => { liveState.mode = "group"; saveLiveState(); });
+    document.getElementById("modeGameBtn").addEventListener("click", () => { liveState.mode = "game"; saveLiveState(); });
+    document.getElementById("toggleLiveBtn").addEventListener("click", () => {
+      liveState.isLive = !liveState.isLive;
+      saveLiveState();
+    });
+    document.getElementById("shareLiveBtn").addEventListener("click", async () => {
+      const url = getInviteUrl();
+      if (navigator.share) {
+        try { await navigator.share({ title: "SM Live", url }); return; } catch {}
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        showStatus("ok", "🔗 Live invite link copied!");
+      } catch {
+        showStatus("ok", `Invite link: ${url}`);
+      }
+    });
+    document.getElementById("guestRequestForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("guestReqName").value.trim() || "Guest";
+      const note = document.getElementById("guestReqNote").value.trim();
+      liveState.requests.push({ name, note, at: Date.now() });
+      document.getElementById("guestReqName").value = "";
+      document.getElementById("guestReqNote").value = "";
+      saveLiveState();
+      showStatus("ok", `🙋 Guest request sent for ${name}.`);
+    });
+    document.querySelectorAll("#gameLivePanel [data-pick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pick = Number(btn.dataset.pick);
+        if (pick === liveState.secretNumber) {
+          liveState.score += 10;
+          liveState.secretNumber = ((liveState.secretNumber) % 3) + 1;
+          showStatus("ok", "🎉 Correct pick! +10 points.");
+        } else {
+          liveState.secretNumber = ((liveState.secretNumber) % 3) + 1;
+          showStatus("err", "Try again! New round started.");
+        }
+        saveLiveState();
+      });
+    });
+    document.getElementById("resetGameBtn").addEventListener("click", () => {
+      liveState.score = 0;
+      liveState.secretNumber = 2;
+      saveLiveState();
     });
 
     // Stories with file upload
@@ -1341,7 +1615,6 @@
       document.getElementById("userEmailLabel").textContent = currentProfileData.email || "";
       updateHeaderSubtitle();
 
-      // Sync Settings inputs
       document.getElementById("setName").value = currentProfileData.name;
       document.getElementById("setUsername").value = currentProfileData.username;
       document.getElementById("setEmail").value = currentProfileData.email;
@@ -1373,6 +1646,7 @@
       renderProfileUI();
       applyPostProtection();
       renderPostsList();
+      renderLiveRoom();
     }
 
     function saveSettingsStorage() {
@@ -1450,7 +1724,7 @@
       showStatus("ok", "✅ Piroofayiliin ol-kaa'ameera.");
     });
 
-    // Settings Form Handlers
+    // Settings handlers
     document.getElementById("settingsPersonalForm").addEventListener("submit", (e) => {
       e.preventDefault();
       currentProfileData.name = document.getElementById("setName").value.trim() || currentProfileData.name;
@@ -1465,10 +1739,7 @@
     document.getElementById("changePasswordForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const np = document.getElementById("newPass").value;
-      if (!np || np.length < 6) {
-        showStatus("err", "New password must be at least 6 characters.");
-        return;
-      }
+      if (!np || np.length < 6) { showStatus("err", "New password must be at least 6 characters."); return; }
       settingsData.passwordHashSet = true;
       saveSettingsStorage();
       document.getElementById("curPass").value = "";
@@ -1505,13 +1776,9 @@
       );
     });
 
-    // Accounts
     function renderAccounts() {
       const box = document.getElementById("accountsList");
-      if (!savedAccounts.length) {
-        box.innerHTML = `<div class="muted" style="margin-top:8px;">No extra accounts saved.</div>`;
-        return;
-      }
+      if (!savedAccounts.length) { box.innerHTML = `<div class="muted" style="margin-top:8px;">No extra accounts saved.</div>`; return; }
       box.innerHTML = savedAccounts.map((acc, i) => `
         <div class="list-row">
           <div><strong>${escapeHtml(acc.name)}</strong> <span class="muted">(${escapeHtml(acc.email)})</span></div>
@@ -1551,13 +1818,9 @@
       showStatus("ok", "✅ Account added.");
     });
 
-    // Block & Unblock
     function renderBlocked() {
       const box = document.getElementById("blockedUsersList");
-      if (!blockedUsers.length) {
-        box.innerHTML = `<div class="muted" style="margin-top:8px;">No blocked users.</div>`;
-        return;
-      }
+      if (!blockedUsers.length) { box.innerHTML = `<div class="muted" style="margin-top:8px;">No blocked users.</div>`; return; }
       box.innerHTML = blockedUsers.map((u, i) => `
         <div class="list-row">
           <span>${escapeHtml(u)}</span>
@@ -1586,13 +1849,9 @@
       showStatus("ok", "🚫 User blocked.");
     });
 
-    // Manage Posts
     function renderManagePosts() {
       const box = document.getElementById("managePostsList");
-      if (!latestPostsCache.length) {
-        box.innerHTML = `<div class="muted" style="margin-top:8px;">No posts loaded yet.</div>`;
-        return;
-      }
+      if (!latestPostsCache.length) { box.innerHTML = `<div class="muted" style="margin-top:8px;">No posts loaded yet.</div>`; return; }
       box.innerHTML = latestPostsCache.slice(0, 15).map((p) => {
         const isHidden = hiddenPosts.includes(String(p.id));
         return `
@@ -1607,7 +1866,6 @@
           </div>
         `;
       }).join("");
-
       box.querySelectorAll("[data-toggle-hide]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const id = String(btn.dataset.toggleHide);
@@ -1618,7 +1876,6 @@
           renderPostsList();
         });
       });
-
       box.querySelectorAll("[data-del-post]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const id = btn.dataset.delPost;
@@ -1626,10 +1883,8 @@
             method: "DELETE",
             headers: { "Authorization": `Bearer ${session.token}` }
           });
-          if (r.ok) {
-            showStatus("ok", `🗑️ Post #${id} deleted.`);
-            loadPosts();
-          } else {
+          if (r.ok) { showStatus("ok", `🗑️ Post #${id} deleted.`); loadPosts(); }
+          else {
             hiddenPosts.push(String(id));
             localStorage.setItem(HIDDEN_POSTS_KEY, JSON.stringify(hiddenPosts));
             renderManagePosts();
@@ -1641,14 +1896,8 @@
     }
     document.getElementById("refreshManagePostsBtn").addEventListener("click", loadPosts);
 
-    // Export / Reset Local Data
     document.getElementById("exportDataBtn").addEventListener("click", () => {
-      const payload = {
-        profile: { ...currentProfileData, avatar: "(omitted)" },
-        settings: settingsData,
-        accounts: savedAccounts,
-        blockedUsers
-      };
+      const payload = { profile: { ...currentProfileData, avatar: "(omitted)" }, settings: settingsData, accounts: savedAccounts, blockedUsers };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -1657,19 +1906,15 @@
     });
     document.getElementById("clearLocalSettingsBtn").addEventListener("click", () => {
       [SETTINGS_STORAGE_KEY, ACCOUNTS_STORAGE_KEY, BLOCKED_STORAGE_KEY, HIDDEN_POSTS_KEY].forEach((k) => localStorage.removeItem(k));
-      savedAccounts = [];
-      blockedUsers = [];
-      hiddenPosts = [];
-      renderAccounts();
-      renderBlocked();
-      renderManagePosts();
-      renderPostsList();
+      savedAccounts = []; blockedUsers = []; hiddenPosts = [];
+      renderAccounts(); renderBlocked(); renderManagePosts(); renderPostsList();
       showStatus("ok", "Local settings reset.");
     });
 
     renderProfileUI();
     renderAccounts();
     renderBlocked();
+    renderLiveRoom();
     applyLang(currentLang);
 
     // Voice -> Text
