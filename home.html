@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SM Social — Fuula Duraa</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --ok: #16a34a;
+      --ring: rgba(37, 99, 235, 0.16);
+    }
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --border: #273549;
+      --ring: rgba(59, 130, 246, 0.25);
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    /* Top Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+    }
+    .top-bar {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #fff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+    .brand-title { font-weight: 800; font-size: 19px; line-height: 1.1; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lang-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn.primary:hover { background: var(--primary-hover); }
+    .btn.danger { color: var(--danger); }
+
+    /* Nav Tabs */
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 10px auto 0;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn.active {
+      background: rgba(37, 99, 235, 0.12);
+      color: var(--primary);
+      border-color: rgba(37, 99, 235, 0.25);
+    }
+    .badge {
+      background: #ef4444;
+      color: #fff;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1120px;
+      margin: 18px auto;
+      padding: 0 18px 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 18px;
+    }
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .banner {
+      background: rgba(37, 99, 235, 0.1);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    /* Stories / Histories */
+    .stories-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stories-row {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .story-item {
+      min-width: 82px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .story-ring {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 6px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #2563eb, #ec4899, #f59e0b);
+      display: grid;
+      place-items: center;
+    }
+    .story-ring.add {
+      background: transparent;
+      border: 2px dashed var(--border);
+    }
+    .story-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--surface-2);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      border: 2px solid var(--surface);
+    }
+    .story-name {
+      font-size: 12px;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Composer */
+    textarea, input[type="text"], select {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+    textarea:focus, input[type="text"]:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--ring);
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    .composer-grid {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 600px) {
+      .composer-grid { grid-template-columns: 1fr; }
+    }
+    .composer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    /* Posts */
+    .post-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .author-wrap { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+    .post-text { white-space: pre-wrap; line-height: 1.5; margin: 8px 0 12px; }
+    .post-media {
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+    .post-actions {
+      display: flex;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      flex-wrap: wrap;
+    }
+    .comments {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .comment-item {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    .comment-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* Sidebar */
+    .user-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .status-msg {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .status-msg.err {
+      display: block;
+      background: rgba(220, 38, 38, 0.12);
+      color: #fca5a5;
+      border: 1px solid rgba(220, 38, 38, 0.3);
+    }
+    .status-msg.ok {
+      display: block;
+      background: rgba(22, 163, 74, 0.12);
+      color: #86efac;
+      border: 1px solid rgba(22, 163, 74, 0.3);
+    }
+    .muted { color: var(--muted); font-size: 13px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-bar">
+      <div class="brand">
+        <div class="logo">SM</div>
+        <div>
+          <div class="brand-title">SM Social</div>
+          <div class="brand-sub" id="subtitleText">Hawaasa Ammayyaa • AI & Sagalee</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="lang-group" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="om">OM</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="am">አማ</button>
+        </div>
+        <button class="btn" id="themeBtn">🌙 Dark</button>
+        <button class="btn danger" id="logoutBtn">Ba'i</button>
+      </div>
+    </div>
+
+    <nav class="nav-wrap" id="navTabs">
+      <button class="tab-btn active" data-tab="feed">🏠 <span data-i18n="tab_feed">Fuula Duraa</span></button>
+      <button class="tab-btn" data-tab="friends">👥 <span data-i18n="tab_friends">Hiriyoota</span></button>
+      <button class="tab-btn" data-tab="videos">🎬 <span data-i18n="tab_videos">Viidiyoo</span></button>
+      <button class="tab-btn" data-tab="live">📡 <span data-i18n="tab_live">Live</span></button>
+      <button class="tab-btn" data-tab="messages">💬 <span data-i18n="tab_messages">Ergaa</span></button>
+      <button class="tab-btn" data-tab="notifications">🔔 <span data-i18n="tab_notif">Beeksisa</span> <span class="badge">2</span></button>
+      <button class="tab-btn" data-tab="profile">👤 <span data-i18n="tab_profile">Piroofayilii</span></button>
+      <button class="tab-btn" data-tab="settings">⚙️ <span data-i18n="tab_settings">Qindaa'ina</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="mainColumn">
+      <div class="banner">
+        <div>
+          ✨ <strong>AI Hiiki & Sagalee (Text-to-Speech)</strong> qophiidha • <span id="activeLangLabel">Afaan: Afaan Oromoo</span>
+        </div>
+        <span class="muted">1x</span>
+      </div>
+
+      <div id="statusBox" class="status-msg"></div>
+
+      <!-- FEED TAB -->
+      <div id="tab-feed">
+        <div class="card">
+          <div class="stories-head">
+            <strong>Histories Hawaasaa</strong>
+            <span class="muted">Cuqaasii ilaali, like godhi, ykn dhaggeeffadhu</span>
+          </div>
+          <div class="stories-row" id="storiesRow">
+            <div class="story-item" id="addStoryBtn">
+              <div class="story-ring add"><div class="story-avatar">+</div></div>
+              <div class="story-name">History Koo</div>
+            </div>
+            <div class="story-item" data-story="Caaltuu Tolosaa: Guyyaa gaarii hawaasa SM Social!">
+              <div class="story-ring"><div class="story-avatar">C</div></div>
+              <div class="story-name">Caaltuu Tolo...</div>
+            </div>
+            <div class="story-item" data-story="Bonaa Gemechu: Pirojektiin keenya xumuramaa jira.">
+              <div class="story-ring"><div class="story-avatar">B</div></div>
+              <div class="story-name">Bonaa Geme...</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <form id="postForm">
+            <div class="composer-grid">
+              <select id="postLang">
+                <option value="om">Afaan Oromoo</option>
+                <option value="en">English</option>
+                <option value="am">አማርኛ</option>
+              </select>
+              <input id="mediaUrlInput" type="text" placeholder="Photo / Video URL (Optional)" />
+            </div>
+            <textarea id="postTextInput" placeholder="Yaada kee hawaasaaf qoodi..."></textarea>
+            <div class="composer-actions">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn" id="voiceBtn">🎤 Audio → Text</button>
+                <label class="btn" for="mediaFileInput">📎 Select File</label>
+                <input id="mediaFileInput" type="file" accept="image/*,video/*" class="hidden" />
+              </div>
+              <button type="submit" class="btn primary" id="publishBtn">Publish</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="postsList"></div>
+      </div>
+
+      <!-- SECONDARY TABS -->
+      <div id="tab-friends" class="card hidden">
+        <h3>Hiriyoota</h3>
+        <p class="muted">Hawaasa SM Social keessatti miseensota waliin wal-qunnamaa.</p>
+      </div>
+      <div id="tab-videos" class="card hidden">
+        <h3>Viidiyoo</h3>
+        <p class="muted">Viidiyoo maxxansaman asitti ni mul'atu.</p>
+      </div>
+      <div id="tab-live" class="card hidden">
+        <h3>Live</h3>
+        <p class="muted">Tamsaasa kallattii (Live) yeroo ammaa hin jiru.</p>
+      </div>
+      <div id="tab-messages" class="card hidden">
+        <h3>Ergaa</h3>
+        <p class="muted">Ergaa dhuunfaa hiriyoota kee wajjin jalqabi.</p>
+      </div>
+      <div id="tab-notifications" class="card hidden">
+        <h3>Beeksisa</h3>
+        <p class="muted">• Seensi email OTP keessan milkaa'eera.<br>• Baga gara SM Social dhuftan.</p>
+      </div>
+      <div id="tab-profile" class="card hidden">
+        <h3>Piroofayilii</h3>
+        <p id="profileDetails" class="muted"></p>
+      </div>
+      <div id="tab-settings" class="card hidden">
+        <h3>Qindaa'ina</h3>
+        <p class="muted">Afaan, bifa (Dark/Light), fi eegumsa herregaa asirraa to'adhu.</p>
+      </div>
+    </section>
+
+    <aside>
+      <div class="card">
+        <div class="user-pill">
+          <div>
+            <strong id="userNameLabel">Miseensa</strong><br />
+            <span class="muted" id="userEmailLabel"></span>
+          </div>
+          <span style="color:var(--ok);font-weight:700;font-size:12px;">● Online</span>
+        </div>
+        <h4 style="margin:0 0 8px;">Maaltu SM Adda Godha?</h4>
+        <p class="muted" style="margin:0;line-height:1.5;">
+          Afaan filatameen barreeffama gara sagaleetti (TTS) jijjiiruun, OTP email dhugaa fi D1 database waliin hojjeta.
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const API_BASE = "https://fragrant-king-fb88.nanbonfikadu4.workers.dev";
+    const AUTH_STORAGE_KEY = "sm_auth_verified";
+    const PROFILE_STORAGE_KEY = "sm_user_profile";
+    const THEME_STORAGE_KEY = "sm_theme";
+
+    const I18N = {
+      om: {
+        langLabel: "Afaan: Afaan Oromoo",
+        tab_feed: "Fuula Duraa",
+        tab_friends: "Hiriyoota",
+        tab_videos: "Viidiyoo",
+        tab_live: "Live",
+        tab_messages: "Ergaa",
+        tab_notif: "Beeksisa",
+        tab_profile: "Piroofayilii",
+        tab_settings: "Qindaa'ina",
+        placeholder: "Yaada kee hawaasaaf qoodi...",
+        publish: "Maxxansi"
+      },
+      en: {
+        langLabel: "Language: English",
+        tab_feed: "Home",
+        tab_friends: "Friends",
+        tab_videos: "Videos",
+        tab_live: "Live",
+        tab_messages: "Messages",
+        tab_notif: "Notifications",
+        tab_profile: "Profile",
+        tab_settings: "Settings",
+        placeholder: "What's on your mind?",
+        publish: "Publish"
+      },
+      am: {
+        langLabel: "ቋንቋ: አማርኛ",
+        tab_feed: "መነሻ",
+        tab_friends: "ጓደኞች",
+        tab_videos: "ቪዲዮ",
+        tab_live: "ቀጥታ",
+        tab_messages: "መልዕክት",
+        tab_notif: "ማሳወቂያ",
+        tab_profile: "መገለጫ",
+        tab_settings: "ቅንብር",
+        placeholder: "ምን እያሰቡ ነው?",
+        publish: "ለጥፍ"
+      }
+    };
+
+    // Auth check -> if not logged in, return to index.html
+    let session = null;
+    try {
+      session = JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY) || "null");
+    } catch {}
+
+    if (!session || !session.token) {
+      window.location.replace("./index.html");
+    }
+
+    const profile = (() => {
+      try {
+        return JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || "null") || {
+          name: session?.name || (session?.target || "User").split("@")[0],
+          email: session?.target || ""
+        };
+      } catch {
+        return { name: "User", email: "" };
+      }
+    })();
+
+    document.getElementById("userNameLabel").textContent = profile.name;
+    document.getElementById("userEmailLabel").textContent = profile.email;
+    document.getElementById("profileDetails").textContent = `Maqaa: ${profile.name} | Email: ${profile.email}`;
+
+    // Theme
+    const themeBtn = document.getElementById("themeBtn");
+    function applyTheme(mode) {
+      document.body.classList.toggle("dark", mode === "dark");
+      localStorage.setItem(THEME_STORAGE_KEY, mode);
+      themeBtn.textContent = mode === "dark" ? "☀️ Light" : "🌙 Dark";
+    }
+    applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || "light");
+    themeBtn.addEventListener("click", () => {
+      applyTheme(document.body.classList.contains("dark") ? "light" : "dark");
+    });
+
+    // Language
+    let currentLang = "om";
+    function applyLang(lang) {
+      currentLang = I18N[lang] ? lang : "om";
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === currentLang);
+      });
+      const dict = I18N[currentLang];
+      document.getElementById("activeLangLabel").textContent = dict.langLabel;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById("postTextInput").placeholder = dict.placeholder;
+      document.getElementById("publishBtn").textContent = dict.publish;
+    }
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+    });
+    applyLang("om");
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        ["feed", "friends", "videos", "live", "messages", "notifications", "profile", "settings"].forEach((t) => {
+          document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
+        });
+      });
+    });
+
+    // Logout
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem(AUTH_STORAGE_KEY);
+      window.location.replace("./index.html");
+    });
+
+    // Status helper
+    const statusBox = document.getElementById("statusBox");
+    function showStatus(type, msg) {
+      statusBox.className = `status-msg ${type}`;
+      statusBox.textContent = msg;
+    }
+    function clearStatus() {
+      statusBox.className = "status-msg";
+      statusBox.textContent = "";
+    }
+
+    // Stories click
+    document.querySelectorAll(".story-item[data-story]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const text = el.dataset.story;
+        showStatus("ok", `📖 ${text}`);
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+        }
+      });
+    });
+    document.getElementById("addStoryBtn").addEventListener("click", () => {
+      document.getElementById("postTextInput").focus();
+    });
+
+    // Voice -> Text (Web Speech API if supported)
+    document.getElementById("voiceBtn").addEventListener("click", () => {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showStatus("err", "Browser kun sagalee gara barreeffamaatti jijjiiruu hin deeggaru.");
+        return;
+      }
+      const rec = new SR();
+      rec.lang = currentLang === "am" ? "am-ET" : currentLang === "en" ? "en-US" : "om-ET";
+      rec.onresult = (e) => {
+        const transcript = e.results?.[0]?.[0]?.transcript || "";
+        const ta = document.getElementById("postTextInput");
+        ta.value = (ta.value ? ta.value + " " : "") + transcript;
+      };
+      rec.onerror = () => showStatus("err", "Sagalee waraabuun hin milkoofne.");
+      rec.start();
+    });
+
+    // File -> Data URL (small files)
+    let uploadedMedia = null;
+    document.getElementById("mediaFileInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (file.size > 1.5 * 1024 * 1024) {
+        showStatus("err", "Faayiliin 1.5MB gadi haa ta'u ykn URL fayyadamaa.");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedMedia = { url: reader.result, type: file.type };
+        document.getElementById("mediaUrlInput").value = file.name;
+        showStatus("ok", `📎 Faayiliin filatameera: ${file.name}`);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function loadPosts() {
+      clearStatus();
+      const listEl = document.getElementById("postsList");
+      try {
+        const res = await fetch(`${API_BASE}/posts`);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+
+        const posts = data.posts || [];
+        if (!posts.length) {
+          listEl.innerHTML = `<div class="card muted" style="text-align:center;">Maxxansi hin jiru. Kan jalqabaa maxxansi!</div>`;
+          return;
+        }
+
+        listEl.innerHTML = posts.map((p) => {
+          const initial = (p.author_name || p.author_email || "U").trim().charAt(0).toUpperCase();
+          const mediaHtml = p.media_url
+            ? (String(p.media_type || "").startsWith("video/")
+                ? `<video class="post-media" controls src="${escapeHtml(p.media_url)}"></video>`
+                : `<img class="post-media" src="${escapeHtml(p.media_url)}" alt="post media" />`)
+            : "";
+
+          const commentsHtml = (p.comments || []).map((c) => `
+            <div class="comment-item">
+              <strong>${escapeHtml(c.author_name || c.author_email || "User")}:</strong> ${escapeHtml(c.text)}
+            </div>
+          `).join("");
+
+          return `
+            <article class="card" data-post-id="${p.id}">
+              <div class="post-head">
+                <div class="author-wrap">
+                  <div class="avatar">${escapeHtml(initial)}</div>
+                  <div>
+                    <strong>${escapeHtml(p.author_name || p.author_email || "User")}</strong><br />
+                    <span class="muted">${new Date(Number(p.created_at) || Date.now()).toLocaleString()}</span>
+                  </div>
+                </div>
+                <span class="muted">${escapeHtml(p.source_lang || "om")}</span>
+              </div>
+              <div class="post-text">${escapeHtml(p.text || "")}</div>
+              ${mediaHtml}
+              <div class="post-actions">
+                <button type="button" class="btn like-btn" data-id="${p.id}">👍 Like (${p.likes || 0})</button>
+                <button type="button" class="btn speak-btn" data-text="${escapeHtml(p.text || "")}">🔊 Sagalee</button>
+              </div>
+              <div class="comments">
+                ${commentsHtml}
+                <form class="comment-form" data-id="${p.id}">
+                  <input type="text" placeholder="Yaada (comment) barreessi..." required />
+                  <button type="submit" class="btn primary">Ergi</button>
+                </form>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        // Bind like
+        listEl.querySelectorAll(".like-btn").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const id = btn.dataset.id;
+            const r = await fetch(`${API_BASE}/posts/${id}/like`, { method: "POST" });
+            if (r.ok) loadPosts();
+          });
+        });
+
+        // Bind speak
+        listEl.querySelectorAll(".speak-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (!("speechSynthesis" in window)) return;
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(new SpeechSynthesisUtterance(btn.dataset.text || ""));
+          });
+        });
+
+        // Bind comments
+        listEl.querySelectorAll(".comment-form").forEach((form) => {
+          form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const input = form.querySelector("input");
+            const text = input.value.trim();
+            if (!text) return;
+            const r = await fetch(`${API_BASE}/posts/${form.dataset.id}/comments`, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${session.token}`
+              },
+              body: JSON.stringify({ text })
+            });
+            const d = await r.json().catch(() => ({}));
+            if (!r.ok || !d.ok) {
+              showStatus("err", d.error || "Comment erguun hin milkoofne.");
+              return;
+            }
+            input.value = "";
+            loadPosts();
+          });
+        });
+      } catch (err) {
+        showStatus("err", `Failed to load feed: ${err.message}`);
+      }
+    }
+
+    // Publish post
+    document.getElementById("postForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearStatus();
+      const text = document.getElementById("postTextInput").value.trim();
+      const sourceLang = document.getElementById("postLang").value;
+      const typedUrl = document.getElementById("mediaUrlInput").value.trim();
+
+      let mediaUrl = null;
+      let mediaType = null;
+      if (uploadedMedia && typedUrl === uploadedMedia.url.slice(0, typedUrl.length)) {
+        mediaUrl = uploadedMedia.url;
+        mediaType = uploadedMedia.type;
+      } else if (uploadedMedia && !typedUrl.startsWith("http")) {
+        mediaUrl = uploadedMedia.url;
+        mediaType = uploadedMedia.type;
+      } else if (typedUrl) {
+        mediaUrl = typedUrl;
+        mediaType = /\.(mp4|webm|ogg)(\?|$)/i.test(typedUrl) ? "video/mp4" : "image/jpeg";
+      }
+
+      if (!text && !mediaUrl) {
+        showStatus("err", "Maaloo yaada ykn suuraa/viidiyoo galchi.");
+        return;
+      }
+
+      const publishBtn = document.getElementById("publishBtn");
+      publishBtn.disabled = true;
+      try {
+        const res = await fetch(`${API_BASE}/posts`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${session.token}`
+          },
+          body: JSON.stringify({ text, sourceLang, mediaUrl, mediaType })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+
+        document.getElementById("postTextInput").value = "";
+        document.getElementById("mediaUrlInput").value = "";
+        uploadedMedia = null;
+        showStatus("ok", "✅ Maxxansi keessan milkaa'inaan maxxanfameera.");
+        loadPosts();
+      } catch (err) {
+        showStatus("err", `❌ Maxxansuu hin dandeenye: ${err.message}`);
+      } finally {
+        publishBtn.disabled = false;
+      }
+    });
+
+    loadPosts();
+  </script>
+</body>
+</html>
