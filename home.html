@@ -228,6 +228,11 @@
       border: 2px solid var(--surface);
       overflow: hidden;
     }
+    .story-avatar img, .story-avatar video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
     .story-name {
       font-size: 12px;
       font-weight: 600;
@@ -235,6 +240,42 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    /* Story Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .story-preview-box {
+      margin-top: 12px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      max-height: 280px;
+      display: grid;
+      place-items: center;
+    }
+    .story-preview-box img, .story-preview-box video {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
     }
 
     textarea, input[type="text"], select {
@@ -427,7 +468,7 @@
     <section id="mainColumn">
       <div class="banner">
         <div>
-          ✨ <strong>AI Hiiki &amp; Sagalee (Text-to-Speech)</strong> qophiidha • <span id="activeLangLabel">Afaan: Afaan Oromoo</span>
+          ✨ <strong id="bannerTitle">AI Hiiki &amp; Sagalee (Text-to-Speech) qophiidha</strong> • <span id="activeLangLabel">Afaan: Afaan Oromoo</span>
         </div>
         <span class="muted">1x</span>
       </div>
@@ -441,20 +482,8 @@
             <strong id="storiesHeading">Hawaasa</strong>
             <span class="muted" id="storiesHint">Cuqaasii ilaali, like godhi, ykn dhaggeeffadhu</span>
           </div>
-          <div class="stories-row" id="storiesRow">
-            <div class="story-item" id="addStoryBtn">
-              <div class="story-ring add"><div class="story-avatar">+</div></div>
-              <div class="story-name" id="myStoryLabel">Kee</div>
-            </div>
-            <div class="story-item" data-story="Caaltuu Tolosaa: Guyyaa gaarii hawaasa SM!">
-              <div class="story-ring"><div class="story-avatar">C</div></div>
-              <div class="story-name">Caaltuu Tolosaa</div>
-            </div>
-            <div class="story-item" data-story="Bonaa Gemechu: Pirojektiin keenya xumuramaa jira.">
-              <div class="story-ring"><div class="story-avatar">B</div></div>
-              <div class="story-name">Bonaa Gemechu</div>
-            </div>
-          </div>
+          <div class="stories-row" id="storiesRow"></div>
+          <input id="storyFileInput" type="file" accept="image/*,video/*" class="hidden" />
         </div>
 
         <div class="card">
@@ -471,7 +500,7 @@
             <div class="composer-actions">
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button type="button" class="btn" id="voiceBtn">🎤 Audio → Text</button>
-                <label class="btn" for="mediaFileInput">📎 Select File</label>
+                <label class="btn" for="mediaFileInput" id="selectFileLabel">📎 Select File</label>
                 <input id="mediaFileInput" type="file" accept="image/*,video/*" class="hidden" />
               </div>
               <button type="submit" class="btn primary" id="publishBtn">Publish</button>
@@ -484,30 +513,30 @@
 
       <!-- SECONDARY TABS -->
       <div id="tab-friends" class="card hidden">
-        <h3>Hiriyoota</h3>
-        <p class="muted">Hawaasa SM keessatti miseensota waliin wal-qunnamaa.</p>
+        <h3 data-i18n="tab_friends">Hiriyoota</h3>
+        <p class="muted" id="friendsDesc">Hawaasa SM keessatti miseensota waliin wal-qunnamaa.</p>
       </div>
       <div id="tab-videos" class="card hidden">
-        <h3>Viidiyoo</h3>
-        <p class="muted">Viidiyoo maxxansaman asitti ni mul'atu.</p>
+        <h3 data-i18n="tab_videos">Viidiyoo</h3>
+        <p class="muted" id="videosDesc">Viidiyoo maxxansaman asitti ni mul'atu.</p>
       </div>
       <div id="tab-live" class="card hidden">
-        <h3>Live</h3>
-        <p class="muted">Tamsaasa kallattii (Live) yeroo ammaa hin jiru.</p>
+        <h3 data-i18n="tab_live">Live</h3>
+        <p class="muted" id="liveDesc">Tamsaasa kallattii (Live) yeroo ammaa hin jiru.</p>
       </div>
       <div id="tab-messages" class="card hidden">
-        <h3>Ergaa</h3>
-        <p class="muted">Ergaa dhuunfaa hiriyoota kee wajjin jalqabi.</p>
+        <h3 data-i18n="tab_messages">Ergaa</h3>
+        <p class="muted" id="messagesDesc">Ergaa dhuunfaa hiriyoota kee wajjin jalqabi.</p>
       </div>
       <div id="tab-notifications" class="card hidden">
-        <h3>Beeksisa</h3>
-        <p class="muted">• Seensi email OTP keessan milkaa'eera.<br>• Baga gara SM dhuftan.</p>
+        <h3 data-i18n="tab_notif">Beeksisa</h3>
+        <p class="muted" id="notifDesc">• Seensi email OTP keessan milkaa'eera.<br>• Baga gara SM dhuftan.</p>
       </div>
 
       <!-- PROFILE TAB -->
       <div id="tab-profile" class="card hidden">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
-          <h3 style="margin:0;">Piroofayilii, Odeeffannoo &amp; Eegumsa</h3>
+          <h3 style="margin:0;" id="profileHeading">Piroofayilii, Odeeffannoo &amp; Eegumsa</h3>
           <span id="profilePrivacyBadge" class="badge" style="background:var(--primary);padding:4px 10px;font-size:12px;">Public</span>
         </div>
 
@@ -517,7 +546,7 @@
           <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
             <div id="profileAvatarPreview" class="avatar" style="width:68px;height:68px;font-size:24px;">N</div>
             <div>
-              <label class="btn" for="profilePhotoInput">📷 Suuraa Piroofayilii Jijjiiri</label>
+              <label class="btn" for="profilePhotoInput" id="changePhotoLabel">📷 Suuraa Piroofayilii Jijjiiri</label>
               <input id="profilePhotoInput" type="file" accept="image/*" class="hidden" />
               <div class="muted" style="margin-top:4px;font-size:12px;">PNG/JPG (1.5MB gadi)</div>
             </div>
@@ -525,48 +554,48 @@
 
           <div class="grid-2">
             <div>
-              <label class="field-label" for="pfName">Maqaa Guutuu</label>
+              <label class="field-label" for="pfName" id="lblName">Maqaa Guutuu</label>
               <input id="pfName" type="text" placeholder="Maqaa kee" />
             </div>
             <div>
-              <label class="field-label" for="pfUsername">Username</label>
+              <label class="field-label" for="pfUsername" id="lblUsername">Username</label>
               <input id="pfUsername" type="text" placeholder="@nabon" />
             </div>
           </div>
 
           <div>
-            <label class="field-label" for="pfBio">Waa'ee Koo (Bio / Odeeffannoo Dabalataa)</label>
-            <textarea id="pfBio" placeholder="Waa'ee kee, hojii, fedhii kee, ykn ergaa piroofayilii irratti mul'atu barreessi..." style="min-height:78px;"></textarea>
+            <label class="field-label" for="pfBio" id="lblBio">Waa'ee Koo (Bio / Odeeffannoo Dabalataa)</label>
+            <textarea id="pfBio" placeholder="Waa'ee kee, hojii, fedhii kee barreessi..." style="min-height:78px;"></textarea>
           </div>
 
           <div class="grid-2">
             <div>
-              <label class="field-label" for="pfLocation">Bakka Jireenyaa</label>
+              <label class="field-label" for="pfLocation" id="lblLocation">Bakka Jireenyaa</label>
               <input id="pfLocation" type="text" placeholder="Fkn: Adaamaa, Itoophiyaa" />
             </div>
             <div>
-              <label class="field-label" for="pfWork">Hojii / Barnoota</label>
+              <label class="field-label" for="pfWork" id="lblWork">Hojii / Barnoota</label>
               <input id="pfWork" type="text" placeholder="Fkn: Engineer / Student" />
             </div>
           </div>
 
           <div class="grid-2">
             <div>
-              <label class="field-label" for="pfPhone">Lakkoofsa Bilbilaa (Optional)</label>
+              <label class="field-label" for="pfPhone" id="lblPhone">Lakkoofsa Bilbilaa (Optional)</label>
               <input id="pfPhone" type="text" placeholder="+251..." />
             </div>
             <div>
-              <label class="field-label" for="pfWebsite">Website / Link</label>
+              <label class="field-label" for="pfWebsite" id="lblWebsite">Website / Link</label>
               <input id="pfWebsite" type="text" placeholder="https://..." />
             </div>
           </div>
 
           <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
 
-          <h4 style="margin:0;">🔒 Heyyama Ilaaluu &amp; Eegumsa Postii</h4>
+          <h4 style="margin:0;" id="privacyHeading">🔒 Heyyama Ilaaluu &amp; Eegumsa Postii</h4>
 
           <div>
-            <label class="field-label" for="pfVisibility">Piroofayilii koo eenyu haa ilaalu?</label>
+            <label class="field-label" for="pfVisibility" id="lblVisibility">Piroofayilii koo eenyu haa ilaalu?</label>
             <select id="pfVisibility">
               <option value="public">🌍 Namni hundi (Public)</option>
               <option value="friends">👥 Namoota ani filadhe / Hiriyoota qofa (Selected)</option>
@@ -575,34 +604,34 @@
           </div>
 
           <div id="selectedViewersWrap" class="hidden">
-            <label class="field-label" for="pfAllowedViewers">Email ykn maqaa namoota heyyemte (comma dhaan addaan baasi)</label>
+            <label class="field-label" for="pfAllowedViewers">Email ykn maqaa namoota heyyemte</label>
             <input id="pfAllowedViewers" type="text" placeholder="fkn: caaltuu@gmail.com, bonaa@gmail.com" />
           </div>
 
           <div style="display:grid;gap:8px;background:var(--surface-2);border:1px solid var(--border);padding:12px;border-radius:12px;">
             <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
               <input id="pfAllowCopy" type="checkbox" checked />
-              <span>Namoonni barreeffama postii koo <strong>Copy</strong> gochuu haa danda'an</span>
+              <span id="lblAllowCopy">Namoonni barreeffama postii koo <strong>Copy</strong> gochuu haa danda'an</span>
             </label>
             <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
               <input id="pfAllowDownload" type="checkbox" checked />
-              <span>Namoonni suuraa/viidiyoo postii koo <strong>Download</strong> gochuu haa danda'an</span>
+              <span id="lblAllowDownload">Namoonni suuraa/viidiyoo postii koo <strong>Download</strong> gochuu haa danda'an</span>
             </label>
             <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
               <input id="pfProtectScreenshot" type="checkbox" />
-              <span><strong>Screenshot &amp; Save Protection</strong> (Right-click, selection &amp; watermark ugguruu)</span>
+              <span id="lblProtectScreenshot"><strong>Screenshot &amp; Save Protection</strong> (Right-click, selection &amp; watermark ugguruu)</span>
             </label>
           </div>
 
           <div style="display:flex;justify-content:flex-end;gap:8px;">
-            <button type="submit" class="btn primary">💾 Piroofayilii Ol-kaa'i (Save)</button>
+            <button type="submit" class="btn primary" id="saveProfileBtn">💾 Piroofayilii Ol-kaa'i (Save)</button>
           </div>
         </form>
       </div>
 
       <div id="tab-settings" class="card hidden">
-        <h3>Qindaa'ina</h3>
-        <p class="muted">Afaan, bifa (Dark/Light), fi eegumsa herregaa asirraa to'adhu.</p>
+        <h3 data-i18n="tab_settings">Qindaa'ina</h3>
+        <p class="muted" id="settingsDesc">Afaan, bifa (Dark/Light), fi eegumsa herregaa asirraa to'adhu.</p>
       </div>
     </section>
 
@@ -616,25 +645,51 @@
               <span class="muted" id="userEmailLabel"></span>
             </div>
           </div>
-          <span style="color:var(--ok);font-weight:700;font-size:12px;">● Online</span>
+          <span style="color:var(--ok);font-weight:700;font-size:12px;" id="onlineLabel">● Online</span>
         </div>
-        <h4 style="margin:0 0 8px;">Maaltu SM Adda Godha?</h4>
-        <p class="muted" style="margin:0;line-height:1.5;">
+        <h4 style="margin:0 0 8px;" id="asideTitle">Maaltu SM Adda Godha?</h4>
+        <p class="muted" style="margin:0;line-height:1.5;" id="asideDesc">
           Afaan filatameen barreeffama gara sagaleetti (TTS) jijjiiruun, OTP email dhugaa fi D1 database waliin hojjeta.
         </p>
       </div>
     </aside>
   </main>
 
+  <!-- STORY UPLOAD / VIEW MODAL -->
+  <div class="modal-backdrop" id="storyModal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong id="storyModalTitle">Story</strong>
+        <button type="button" class="btn" id="closeStoryModal">✕</button>
+      </div>
+      <div id="storyModalBody"></div>
+      <form id="storyUploadForm" class="hidden" style="display:grid;gap:10px;margin-top:10px;">
+        <input id="storyCaptionInput" type="text" placeholder="Yaada gabaabaa (Optional)" />
+        <div class="story-preview-box" id="storyPreviewBox">
+          <span class="muted">Suuraa ykn viidiyoo filatame asitti mul'ata</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn" id="pickStoryFileBtn">📎 File Filadhu</button>
+          <button type="submit" class="btn primary" id="saveStoryBtn">Maxxansi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
     const API_BASE = "https://fragrant-king-fb88.nanbonfikadu4.workers.dev";
     const AUTH_STORAGE_KEY = "sm_auth_verified";
     const PROFILE_STORAGE_KEY = "sm_user_profile";
+    const STORIES_STORAGE_KEY = "sm_user_stories";
     const THEME_STORAGE_KEY = "sm_theme";
+    const LANG_STORAGE_KEY = "sm_lang";
 
     const I18N = {
       om: {
         langLabel: "Afaan: Afaan Oromoo",
+        bannerTitle: "AI Hiiki & Sagalee (Text-to-Speech) qophiidha",
+        logout: "Ba'i",
+        online: "● Online",
         tab_feed: "Fuula Duraa",
         tab_friends: "Hiriyoota",
         tab_videos: "Viidiyoo",
@@ -643,12 +698,32 @@
         tab_notif: "Beeksisa",
         tab_profile: "Piroofayilii",
         tab_settings: "Qindaa'ina",
+        storiesHeading: "Hawaasa",
+        storiesHint: "Cuqaasii ilaali, like godhi, ykn dhaggeeffadhu",
+        myStory: "Kee",
         placeholder: "Yaada kee hawaasaaf qoodi...",
+        mediaUrlPlaceholder: "Photo / Video URL (Optional)",
+        selectFile: "📎 Select File",
         publish: "Maxxansi",
-        myStory: "Kee"
+        asideTitle: "Maaltu SM Adda Godha?",
+        asideDesc: "Afaan filatameen barreeffama gara sagaleetti (TTS) jijjiiruun, OTP email dhugaa fi D1 database waliin hojjeta.",
+        friendsDesc: "Hawaasa SM keessatti miseensota waliin wal-qunnamaa.",
+        videosDesc: "Viidiyoo maxxansaman asitti ni mul'atu.",
+        liveDesc: "Tamsaasa kallattii (Live) yeroo ammaa hin jiru.",
+        messagesDesc: "Ergaa dhuunfaa hiriyoota kee wajjin jalqabi.",
+        notifDesc: "• Seensi email OTP keessan milkaa'eera.<br>• Baga gara SM dhuftan.",
+        settingsDesc: "Afaan, bifa (Dark/Light), fi eegumsa herregaa asirraa to'adhu.",
+        profileHeading: "Piroofayilii, Odeeffannoo & Eegumsa",
+        changePhoto: "📷 Suuraa Piroofayilii Jijjiiri",
+        saveProfile: "💾 Piroofayilii Ol-kaa'i (Save)",
+        pickStoryFile: "📎 File Filadhu",
+        storyCaptionPh: "Yaada gabaabaa (Optional)"
       },
       en: {
         langLabel: "Language: English",
+        bannerTitle: "AI Translate & Voice (Text-to-Speech) ready",
+        logout: "Logout",
+        online: "● Online",
         tab_feed: "Home",
         tab_friends: "Friends",
         tab_videos: "Videos",
@@ -657,12 +732,32 @@
         tab_notif: "Notifications",
         tab_profile: "Profile",
         tab_settings: "Settings",
+        storiesHeading: "Community",
+        storiesHint: "Tap to view, like, or listen",
+        myStory: "Mine",
         placeholder: "What's on your mind?",
+        mediaUrlPlaceholder: "Photo / Video URL (Optional)",
+        selectFile: "📎 Select File",
         publish: "Publish",
-        myStory: "Mine"
+        asideTitle: "What Makes SM Different?",
+        asideDesc: "With text-to-speech (TTS) conversion in the selected language, OTP works with email and D1 database.",
+        friendsDesc: "Connect with members in the SM community.",
+        videosDesc: "Published videos will appear here.",
+        liveDesc: "No live broadcast is active right now.",
+        messagesDesc: "Start a private message with your friends.",
+        notifDesc: "• Your email OTP sign-in succeeded.<br>• Welcome to SM.",
+        settingsDesc: "Manage language, theme (Dark/Light), and account security here.",
+        profileHeading: "Profile, Info & Protection",
+        changePhoto: "📷 Change Profile Photo",
+        saveProfile: "💾 Save Profile",
+        pickStoryFile: "📎 Choose File",
+        storyCaptionPh: "Short caption (Optional)"
       },
       am: {
         langLabel: "ቋንቋ: አማርኛ",
+        bannerTitle: "AI ትርጉም እና ድምጽ (Text-to-Speech) ዝግጁ ነው",
+        logout: "ውጣ",
+        online: "● መስመር ላይ",
         tab_feed: "መነሻ",
         tab_friends: "ጓደኞች",
         tab_videos: "ቪዲዮ",
@@ -671,17 +766,31 @@
         tab_notif: "ማሳወቂያ",
         tab_profile: "መገለጫ",
         tab_settings: "ቅንብር",
+        storiesHeading: "ማህበረሰብ",
+        storiesHint: "ለማየት፣ ላይክ ለማድረግ ወይም ለማዳመጥ ይጫኑ",
+        myStory: "የኔ",
         placeholder: "ምን እያሰቡ ነው?",
+        mediaUrlPlaceholder: "የፎቶ / ቪዲዮ አገናኝ (አማራጭ)",
+        selectFile: "📎 ፋይል ምረጥ",
         publish: "ለጥፍ",
-        myStory: "የኔ"
+        asideTitle: "SM ምን ይለየዋል?",
+        asideDesc: "በተመረጠው ቋንቋ ጽሑፍን ወደ ድምጽ (TTS) በመቀየር ከኢሜይል OTP እና ከD1 ዳታቤዝ ጋር ይሰራል።",
+        friendsDesc: "በSM ማህበረሰብ ውስጥ ከአባላት ጋር ይገናኙ።",
+        videosDesc: "የተለጠፉ ቪዲዮዎች እዚህ ይታያሉ።",
+        liveDesc: "በአሁኑ ጊዜ የቀጥታ ስርጭት የለም።",
+        messagesDesc: "ከጓደኞችዎ ጋር የግል መልዕክት ይጀምሩ።",
+        notifDesc: "• የኢሜይል OTP መግቢያዎ ተሳክቷል።<br>• ወደ SM እንኳን ደህና መጡ።",
+        settingsDesc: "ቋንቋ፣ ገጽታ (Dark/Light) እና የመለያ ደህንነት እዚህ ያስተዳድሩ።",
+        profileHeading: "መገለጫ፣ መረጃ እና ጥበቃ",
+        changePhoto: "📷 የመገለጫ ፎቶ ቀይር",
+        saveProfile: "💾 መገለጫ አስቀምጥ",
+        pickStoryFile: "📎 ፋይል ምረጥ",
+        storyCaptionPh: "አጭር መግለጫ (አማራጭ)"
       }
     };
 
     let session = null;
-    try {
-      session = JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY) || "null");
-    } catch {}
-
+    try { session = JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY) || "null"); } catch {}
     if (!session || !session.token) {
       window.location.replace("./index.html");
     }
@@ -737,48 +846,57 @@
       applyTheme(document.body.classList.contains("dark") ? "light" : "dark");
     });
 
-    // Profile rendering & saving
-    const pfForm = document.getElementById("profileForm");
-    const pfPhotoInput = document.getElementById("profilePhotoInput");
-    const pfAvatarPreview = document.getElementById("profileAvatarPreview");
-    const asideAvatar = document.getElementById("asideAvatar");
-    const pfVisibility = document.getElementById("pfVisibility");
-    const selectedViewersWrap = document.getElementById("selectedViewersWrap");
-    const profilePrivacyBadge = document.getElementById("profilePrivacyBadge");
-    const profileSummaryCard = document.getElementById("profileSummaryCard");
-
-    function setAvatarElement(el, name, avatar) {
-      if (avatar) {
-        el.innerHTML = `<img src="${escapeHtml(avatar)}" alt="avatar" />`;
-      } else {
-        el.textContent = (name || "U").trim().charAt(0).toUpperCase() || "U";
-      }
-    }
-
-    let currentLang = "om";
+    // Language
+    let currentLang = localStorage.getItem(LANG_STORAGE_KEY) || "om";
 
     function updateHeaderSubtitle() {
       const subtitleEl = document.getElementById("subtitleText");
-      if (!subtitleEl) return;
-      subtitleEl.textContent = currentProfileData.name || "Miseensa";
+      if (subtitleEl) subtitleEl.textContent = currentProfileData.name || "Miseensa";
     }
 
     function applyLang(lang) {
       currentLang = I18N[lang] ? lang : "om";
+      localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+      document.documentElement.lang = currentLang;
+
       document.querySelectorAll(".lang-btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.lang === currentLang);
       });
-      const dict = I18N[currentLang];
-      document.getElementById("activeLangLabel").textContent = dict.langLabel;
+
+      const d = I18N[currentLang];
+      document.getElementById("activeLangLabel").textContent = d.langLabel;
+      document.getElementById("bannerTitle").textContent = d.bannerTitle;
+      document.getElementById("logoutBtn").textContent = d.logout;
+      document.getElementById("onlineLabel").textContent = d.online;
+      document.getElementById("storiesHeading").textContent = d.storiesHeading;
+      document.getElementById("storiesHint").textContent = d.storiesHint;
+      document.getElementById("postTextInput").placeholder = d.placeholder;
+      document.getElementById("mediaUrlInput").placeholder = d.mediaUrlPlaceholder;
+      document.getElementById("selectFileLabel").textContent = d.selectFile;
+      document.getElementById("publishBtn").textContent = d.publish;
+      document.getElementById("asideTitle").textContent = d.asideTitle;
+      document.getElementById("asideDesc").textContent = d.asideDesc;
+      document.getElementById("friendsDesc").textContent = d.friendsDesc;
+      document.getElementById("videosDesc").textContent = d.videosDesc;
+      document.getElementById("liveDesc").textContent = d.liveDesc;
+      document.getElementById("messagesDesc").textContent = d.messagesDesc;
+      document.getElementById("notifDesc").innerHTML = d.notifDesc;
+      document.getElementById("settingsDesc").textContent = d.settingsDesc;
+      document.getElementById("profileHeading").textContent = d.profileHeading;
+      document.getElementById("changePhotoLabel").textContent = d.changePhoto;
+      document.getElementById("saveProfileBtn").textContent = d.saveProfile;
+      document.getElementById("pickStoryFileBtn").textContent = d.pickStoryFile;
+      document.getElementById("storyCaptionInput").placeholder = d.storyCaptionPh;
+
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.dataset.i18n;
-        if (dict[key]) el.textContent = dict[key];
+        if (d[key]) el.textContent = d[key];
       });
-      document.getElementById("postTextInput").placeholder = dict.placeholder;
-      document.getElementById("publishBtn").textContent = dict.publish;
-      document.getElementById("myStoryLabel").textContent = dict.myStory;
+
       updateHeaderSubtitle();
+      renderStories();
     }
+
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => applyLang(btn.dataset.lang));
     });
@@ -799,6 +917,159 @@
       localStorage.removeItem(AUTH_STORAGE_KEY);
       window.location.replace("./index.html");
     });
+
+    // Stories with file upload
+    let userStories = [];
+    try { userStories = JSON.parse(localStorage.getItem(STORIES_STORAGE_KEY) || "[]"); } catch {}
+
+    const storiesRow = document.getElementById("storiesRow");
+    const storyFileInput = document.getElementById("storyFileInput");
+    const storyModal = document.getElementById("storyModal");
+    const storyModalTitle = document.getElementById("storyModalTitle");
+    const storyModalBody = document.getElementById("storyModalBody");
+    const storyUploadForm = document.getElementById("storyUploadForm");
+    const storyPreviewBox = document.getElementById("storyPreviewBox");
+    let pendingStoryMedia = null;
+
+    function renderStories() {
+      const d = I18N[currentLang];
+      const ownHtml = `
+        <div class="story-item" id="addStoryBtn">
+          <div class="story-ring add"><div class="story-avatar">+</div></div>
+          <div class="story-name">${escapeHtml(d.myStory)}</div>
+        </div>
+      `;
+
+      const uploadedHtml = userStories.map((st, idx) => {
+        const mediaThumb = st.type && st.type.startsWith("video/")
+          ? `<video src="${escapeHtml(st.dataUrl)}" muted></video>`
+          : `<img src="${escapeHtml(st.dataUrl)}" alt="story" />`;
+        return `
+          <div class="story-item" data-story-idx="${idx}">
+            <div class="story-ring"><div class="story-avatar">${mediaThumb}</div></div>
+            <div class="story-name">${escapeHtml(st.author || currentProfileData.name || d.myStory)}</div>
+          </div>
+        `;
+      }).join("");
+
+      const defaultsHtml = `
+        <div class="story-item" data-sample="Caaltuu Tolosaa: Guyyaa gaarii hawaasa SM!">
+          <div class="story-ring"><div class="story-avatar">C</div></div>
+          <div class="story-name">Caaltuu Tolosaa</div>
+        </div>
+        <div class="story-item" data-sample="Bonaa Gemechu: Pirojektiin keenya xumuramaa jira.">
+          <div class="story-ring"><div class="story-avatar">B</div></div>
+          <div class="story-name">Bonaa Gemechu</div>
+        </div>
+      `;
+
+      storiesRow.innerHTML = ownHtml + uploadedHtml + defaultsHtml;
+
+      document.getElementById("addStoryBtn").addEventListener("click", () => {
+        pendingStoryMedia = null;
+        document.getElementById("storyCaptionInput").value = "";
+        storyPreviewBox.innerHTML = `<span class="muted">${escapeHtml(d.pickStoryFile)}</span>`;
+        storyModalTitle.textContent = d.myStory;
+        storyModalBody.innerHTML = "";
+        storyUploadForm.classList.remove("hidden");
+        storyModal.classList.add("open");
+        storyFileInput.click();
+      });
+
+      storiesRow.querySelectorAll("[data-story-idx]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const st = userStories[Number(el.dataset.storyIdx)];
+          if (!st) return;
+          storyUploadForm.classList.add("hidden");
+          storyModalTitle.textContent = st.author || currentProfileData.name;
+          const mediaEl = st.type && st.type.startsWith("video/")
+            ? `<video src="${escapeHtml(st.dataUrl)}" controls autoplay style="width:100%;max-height:360px;border-radius:12px;"></video>`
+            : `<img src="${escapeHtml(st.dataUrl)}" alt="story" style="width:100%;max-height:360px;object-fit:cover;border-radius:12px;" />`;
+          storyModalBody.innerHTML = `${mediaEl}${st.caption ? `<p style="margin-top:10px;">${escapeHtml(st.caption)}</p>` : ""}`;
+          storyModal.classList.add("open");
+        });
+      });
+
+      storiesRow.querySelectorAll("[data-sample]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const text = el.dataset.sample;
+          storyUploadForm.classList.add("hidden");
+          storyModalTitle.textContent = "SM";
+          storyModalBody.innerHTML = `<p style="font-size:15px;line-height:1.5;">${escapeHtml(text)}</p>`;
+          storyModal.classList.add("open");
+          if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+          }
+        });
+      });
+    }
+
+    document.getElementById("pickStoryFileBtn").addEventListener("click", () => storyFileInput.click());
+    document.getElementById("closeStoryModal").addEventListener("click", () => storyModal.classList.remove("open"));
+    storyModal.addEventListener("click", (e) => {
+      if (e.target === storyModal) storyModal.classList.remove("open");
+    });
+
+    storyFileInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (file.size > 2 * 1024 * 1024) {
+        showStatus("err", "Story file 2MB gadi haa ta'u.");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        pendingStoryMedia = { dataUrl: reader.result, type: file.type };
+        storyPreviewBox.innerHTML = file.type.startsWith("video/")
+          ? `<video src="${reader.result}" controls muted></video>`
+          : `<img src="${reader.result}" alt="preview" />`;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    storyUploadForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!pendingStoryMedia) {
+        storyFileInput.click();
+        return;
+      }
+      userStories.unshift({
+        author: currentProfileData.name || "Miseensa",
+        caption: document.getElementById("storyCaptionInput").value.trim(),
+        dataUrl: pendingStoryMedia.dataUrl,
+        type: pendingStoryMedia.type,
+        createdAt: Date.now()
+      });
+      userStories = userStories.slice(0, 10);
+      try {
+        localStorage.setItem(STORIES_STORAGE_KEY, JSON.stringify(userStories));
+      } catch {
+        showStatus("err", "Storage guuteera; viidiyoo gabaabaa fayyadamaa.");
+        return;
+      }
+      storyModal.classList.remove("open");
+      renderStories();
+      showStatus("ok", "✅ Story ol-kaa'ameera.");
+    });
+
+    // Profile rendering & saving
+    const pfForm = document.getElementById("profileForm");
+    const pfPhotoInput = document.getElementById("profilePhotoInput");
+    const pfAvatarPreview = document.getElementById("profileAvatarPreview");
+    const asideAvatar = document.getElementById("asideAvatar");
+    const pfVisibility = document.getElementById("pfVisibility");
+    const selectedViewersWrap = document.getElementById("selectedViewersWrap");
+    const profilePrivacyBadge = document.getElementById("profilePrivacyBadge");
+    const profileSummaryCard = document.getElementById("profileSummaryCard");
+
+    function setAvatarElement(el, name, avatar) {
+      if (avatar) {
+        el.innerHTML = `<img src="${escapeHtml(avatar)}" alt="avatar" />`;
+      } else {
+        el.textContent = (name || "U").trim().charAt(0).toUpperCase() || "U";
+      }
+    }
 
     function renderProfileUI() {
       document.getElementById("pfName").value = currentProfileData.name;
@@ -922,23 +1193,8 @@
       showStatus("ok", "✅ Piroofayiliin, heyyamni ilaaluu fi eegumsi postii ol-kaa'amaniiru.");
     });
 
-    applyLang("om");
     renderProfileUI();
-
-    // Stories
-    document.querySelectorAll(".story-item[data-story]").forEach((el) => {
-      el.addEventListener("click", () => {
-        const text = el.dataset.story;
-        showStatus("ok", `📖 ${text}`);
-        if ("speechSynthesis" in window) {
-          window.speechSynthesis.cancel();
-          window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
-        }
-      });
-    });
-    document.getElementById("addStoryBtn").addEventListener("click", () => {
-      document.getElementById("postTextInput").focus();
-    });
+    applyLang(currentLang);
 
     // Voice -> Text
     document.getElementById("voiceBtn").addEventListener("click", () => {
@@ -958,7 +1214,7 @@
       rec.start();
     });
 
-    // File -> Data URL
+    // Post File -> Data URL
     let uploadedMedia = null;
     document.getElementById("mediaFileInput").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
