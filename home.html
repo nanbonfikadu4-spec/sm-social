@@ -367,7 +367,7 @@
         <div class="logo">SM</div>
         <div>
           <div class="brand-title">SM Social</div>
-          <div class="brand-sub" id="subtitleText">Hawaasa Ammayyaa • AI &amp; Sagalee</div>
+          <div class="brand-sub" id="subtitleText">Seene: Miseensa</div>
         </div>
       </div>
 
@@ -705,44 +705,6 @@
       applyTheme(document.body.classList.contains("dark") ? "light" : "dark");
     });
 
-    // Language
-    let currentLang = "om";
-    function applyLang(lang) {
-      currentLang = I18N[lang] ? lang : "om";
-      document.querySelectorAll(".lang-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.lang === currentLang);
-      });
-      const dict = I18N[currentLang];
-      document.getElementById("activeLangLabel").textContent = dict.langLabel;
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.dataset.i18n;
-        if (dict[key]) el.textContent = dict[key];
-      });
-      document.getElementById("postTextInput").placeholder = dict.placeholder;
-      document.getElementById("publishBtn").textContent = dict.publish;
-    }
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
-      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
-    });
-    applyLang("om");
-
-    // Tabs
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const tab = btn.dataset.tab;
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
-        ["feed", "friends", "videos", "live", "messages", "notifications", "profile", "settings"].forEach((t) => {
-          document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
-        });
-      });
-    });
-
-    // Logout
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      localStorage.removeItem(AUTH_STORAGE_KEY);
-      window.location.replace("./index.html");
-    });
-
     // Profile rendering & saving
     const pfForm = document.getElementById("profileForm");
     const pfPhotoInput = document.getElementById("profilePhotoInput");
@@ -760,6 +722,54 @@
         el.textContent = (name || "U").trim().charAt(0).toUpperCase() || "U";
       }
     }
+
+    let currentLang = "om";
+
+    function updateHeaderSubtitle() {
+      const viewerName = currentProfileData.name || "Miseensa";
+      const subtitleEl = document.getElementById("subtitleText");
+      if (!subtitleEl) return;
+      subtitleEl.textContent =
+        currentLang === "en" ? `Signed in: ${viewerName}` :
+        currentLang === "am" ? `የገባው: ${viewerName}` :
+        `Seene: ${viewerName}`;
+    }
+
+    function applyLang(lang) {
+      currentLang = I18N[lang] ? lang : "om";
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === currentLang);
+      });
+      const dict = I18N[currentLang];
+      document.getElementById("activeLangLabel").textContent = dict.langLabel;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById("postTextInput").placeholder = dict.placeholder;
+      document.getElementById("publishBtn").textContent = dict.publish;
+      updateHeaderSubtitle();
+    }
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+    });
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        ["feed", "friends", "videos", "live", "messages", "notifications", "profile", "settings"].forEach((t) => {
+          document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
+        });
+      });
+    });
+
+    // Logout
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem(AUTH_STORAGE_KEY);
+      window.location.replace("./index.html");
+    });
 
     function renderProfileUI() {
       document.getElementById("pfName").value = currentProfileData.name;
@@ -786,6 +796,7 @@
       setAvatarElement(asideAvatar, currentProfileData.name, currentProfileData.avatar);
       document.getElementById("userNameLabel").textContent = currentProfileData.name || "Miseensa";
       document.getElementById("userEmailLabel").textContent = currentProfileData.email || "";
+      updateHeaderSubtitle();
 
       profileSummaryCard.innerHTML = `
         <div><strong>Maqaa:</strong> ${escapeHtml(currentProfileData.name || "-")} ${currentProfileData.username ? `(${escapeHtml(currentProfileData.username)})` : ""}</div>
@@ -882,6 +893,7 @@
       showStatus("ok", "✅ Piroofayiliin, heyyamni ilaaluu fi eegumsi postii ol-kaa'amaniiru.");
     });
 
+    applyLang("om");
     renderProfileUI();
 
     // Stories
