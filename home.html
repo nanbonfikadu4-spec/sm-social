@@ -39,7 +39,7 @@
     .viewer-badge { display: inline-flex; align-items: center; gap: 7px; margin-top: 5px; padding: 3px 11px; border-radius: 999px; background: linear-gradient(90deg, rgba(37, 99, 235, 0.14), rgba(14, 165, 233, 0.14)); border: 1px solid rgba(37, 99, 235, 0.35); color: var(--text); font-size: 12px; font-weight: 700; letter-spacing: 0.2px; }
     .viewer-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.22); }
     .viewer-dot.offline { background: var(--muted); box-shadow: none; }
-    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; position: relative; }
     .lang-group { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface-2); }
     .lang-btn { border: none; background: transparent; color: var(--text); padding: 7px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .lang-btn.active { background: var(--primary); color: #fff; }
@@ -49,6 +49,14 @@
     .btn.primary:hover { background: var(--primary-hover); }
     .btn.danger { color: var(--danger); }
     .btn.sm { padding: 5px 9px; font-size: 12px; border-radius: 8px; }
+    .more-wrap { position: relative; }
+    .more-btn { width: 38px; height: 36px; padding: 0; justify-content: center; font-size: 18px; line-height: 1; font-weight: 900; }
+    .more-menu { position: absolute; right: 0; top: calc(100% + 6px); min-width: 210px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 14px 30px rgba(2, 6, 23, 0.18); padding: 6px; z-index: 60; display: none; flex-direction: column; gap: 2px; }
+    .more-menu.open { display: flex; }
+    .more-item { border: none; background: transparent; color: var(--text); padding: 9px 12px; border-radius: 10px; text-align: left; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+    .more-item:hover { background: var(--surface-2); }
+    .more-item.danger { color: var(--danger); }
+    .more-sep { height: 1px; background: var(--border); margin: 4px 0; }
     .nav-wrap { max-width: 1120px; margin: 10px auto 0; display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
     .tab-btn { border: 1px solid transparent; background: transparent; color: var(--muted); padding: 8px 13px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
     .tab-btn.active { background: rgba(37, 99, 235, 0.12); color: var(--primary); border-color: rgba(37, 99, 235, 0.25); }
@@ -144,6 +152,18 @@
         </div>
         <button class="btn" id="themeBtn">🌙 Dark</button>
         <button class="btn danger" id="logoutBtn">Ba'i</button>
+        <div class="more-wrap" id="moreMenuWrap">
+          <button type="button" class="btn more-btn" id="moreBtn" aria-label="More options" aria-expanded="false">⋮</button>
+          <div class="more-menu" id="moreMenu" role="menu">
+            <button type="button" class="more-item" id="menuProfileBtn">👤 <span id="menuProfileLabel">Profile</span></button>
+            <button type="button" class="more-item" id="menuSettingsBtn">⚙️ <span id="menuSettingsLabel">Settings</span></button>
+            <button type="button" class="more-item" id="menuAddAccountBtn">➕ <span id="menuAddAccountLabel">Add Account</span></button>
+            <button type="button" class="more-item" id="menuExportBtn">⬇️ <span id="menuExportLabel">Export Settings JSON</span></button>
+            <button type="button" class="more-item" id="menuReloadBtn">↻ <span id="menuReloadLabel">Reload</span></button>
+            <div class="more-sep"></div>
+            <button type="button" class="more-item danger" id="menuLogoutBtn">🚪 <span id="menuLogoutLabel">Logout</span></button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -430,7 +450,7 @@
           </div>
         </div>
 
-        <div class="settings-section">
+        <div class="settings-section" id="addAccountSection">
           <h4>➕ Add Account</h4>
           <form id="addAccountForm" style="display:grid;gap:8px;">
             <div class="grid-2">
@@ -529,6 +549,7 @@
         logout: "Ba'i", online: "● Online", offline: "○ Offline",
         tab_feed: "Fuula Duraa", tab_friends: "Hiriyoota", tab_videos: "Viidiyoo", tab_live: "Live",
         tab_messages: "Ergaa", tab_notif: "Beeksisa", tab_profile: "Piroofayilii", tab_settings: "Qindaa'ina",
+        menuAddAccount: "Account Dabalii", menuExport: "JSON Qindaa'ina Buusi", menuReload: "Deebisii Fe'i",
         lang_om: "Afaan Oromoo", lang_en: "Ingiliffa", lang_am: "Amaariffa",
         storiesHeading: "Hawaasa", storiesHint: "Cuqaasii ilaali, like godhi, ykn dhaggeeffadhu", myStory: "Kee",
         placeholder: "Yaada kee hawaasaaf qoodi...", mediaUrlPlaceholder: "Suuraa / Viidiyoo URL (Filannoo)",
@@ -555,6 +576,7 @@
         logout: "Logout", online: "● Online", offline: "○ Offline",
         tab_feed: "Home", tab_friends: "Friends", tab_videos: "Videos", tab_live: "Live",
         tab_messages: "Messages", tab_notif: "Notifications", tab_profile: "Profile", tab_settings: "Settings",
+        menuAddAccount: "Add Account", menuExport: "Export Settings JSON", menuReload: "Reload",
         lang_om: "Afaan Oromoo", lang_en: "English", lang_am: "Amharic",
         storiesHeading: "Community", storiesHint: "Tap to view, like, or listen", myStory: "Mine",
         placeholder: "What's on your mind?", mediaUrlPlaceholder: "Photo / Video URL (Optional)",
@@ -581,6 +603,7 @@
         logout: "ውጣ", online: "● መስመር ላይ", offline: "○ ከመስመር ውጭ",
         tab_feed: "መነሻ", tab_friends: "ጓደኞች", tab_videos: "ቪዲዮ", tab_live: "ቀጥታ",
         tab_messages: "መልዕክት", tab_notif: "ማሳወቂያ", tab_profile: "መገለጫ", tab_settings: "ቅንብር",
+        menuAddAccount: "አካውንት ጨምር", menuExport: "JSON ቅንብር አውርድ", menuReload: "እንደገና ጫን",
         lang_om: "ኦሮምኛ", lang_en: "እንግሊዝኛ", lang_am: "አማርኛ",
         storiesHeading: "ማህበረሰብ", storiesHint: "ለማየት፣ ላይክ ለማድረግ ወይም ለማዳመጥ ይጫኑ", myStory: "የኔ",
         placeholder: "ምን እያሰቡ ነው?", mediaUrlPlaceholder: "የፎቶ / ቪዲዮ አገናኝ (አማራጭ)",
@@ -719,6 +742,13 @@
       setNavButtonLabel("nav_profile", "👤", d.tab_profile);
       setNavButtonLabel("nav_settings", "⚙️", d.tab_settings);
 
+      document.getElementById("menuProfileLabel").textContent = d.tab_profile;
+      document.getElementById("menuSettingsLabel").textContent = d.tab_settings;
+      document.getElementById("menuAddAccountLabel").textContent = d.menuAddAccount;
+      document.getElementById("menuExportLabel").textContent = d.menuExport;
+      document.getElementById("menuReloadLabel").textContent = d.menuReload;
+      document.getElementById("menuLogoutLabel").textContent = d.logout;
+
       document.getElementById("friendsHeading").textContent = d.tab_friends;
       document.getElementById("videosHeading").textContent = d.tab_videos;
       document.getElementById("messagesHeading").textContent = d.tab_messages;
@@ -779,22 +809,55 @@
 
     document.querySelectorAll(".lang-btn").forEach((btn) => btn.addEventListener("click", () => applyLang(btn.dataset.lang)));
 
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const tab = btn.dataset.tab;
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
-        ["feed", "friends", "videos", "live", "messages", "notifications", "profile", "settings"].forEach((t) => {
-          document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
-        });
-        if (tab === "settings") renderManagePosts();
-        if (tab === "live") renderLiveRoom();
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+      ["feed", "friends", "videos", "live", "messages", "notifications", "profile", "settings"].forEach((t) => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
       });
+      if (tab === "settings") renderManagePosts();
+      if (tab === "live") renderLiveRoom();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
-    document.getElementById("logoutBtn").addEventListener("click", () => {
+    function doLogout() {
       localStorage.removeItem(AUTH_STORAGE_KEY);
       window.location.replace("./index.html");
+    }
+    document.getElementById("logoutBtn").addEventListener("click", doLogout);
+
+    // Three-dots (⋮) Menu
+    const moreBtn = document.getElementById("moreBtn");
+    const moreMenu = document.getElementById("moreMenu");
+    function closeMoreMenu() {
+      moreMenu.classList.remove("open");
+      moreBtn.setAttribute("aria-expanded", "false");
+    }
+    moreBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = moreMenu.classList.toggle("open");
+      moreBtn.setAttribute("aria-expanded", String(isOpen));
     });
+    document.addEventListener("click", (e) => {
+      if (!document.getElementById("moreMenuWrap").contains(e.target)) closeMoreMenu();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeMoreMenu();
+    });
+    document.getElementById("menuProfileBtn").addEventListener("click", () => { closeMoreMenu(); switchTab("profile"); });
+    document.getElementById("menuSettingsBtn").addEventListener("click", () => { closeMoreMenu(); switchTab("settings"); });
+    document.getElementById("menuAddAccountBtn").addEventListener("click", () => {
+      closeMoreMenu();
+      switchTab("settings");
+      const sec = document.getElementById("addAccountSection");
+      sec?.scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById("accName")?.focus();
+    });
+    document.getElementById("menuExportBtn").addEventListener("click", () => { closeMoreMenu(); exportSettingsJson(); });
+    document.getElementById("menuReloadBtn").addEventListener("click", () => { closeMoreMenu(); window.location.reload(); });
+    document.getElementById("menuLogoutBtn").addEventListener("click", () => { closeMoreMenu(); doLogout(); });
 
     // Live Room
     const roomParam = new URLSearchParams(window.location.search).get("room") || "sm-main-room";
@@ -1156,11 +1219,12 @@
       }));
     }
     document.getElementById("refreshManagePostsBtn").addEventListener("click", loadPosts);
-    document.getElementById("exportDataBtn").addEventListener("click", () => {
+    function exportSettingsJson() {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([JSON.stringify({ profile: currentProfileData, settings: settingsData }, null, 2)], { type: "application/json" }));
       a.download = "sm-settings.json"; a.click();
-    });
+    }
+    document.getElementById("exportDataBtn").addEventListener("click", exportSettingsJson);
     document.getElementById("clearLocalSettingsBtn").addEventListener("click", () => {
       [SETTINGS_STORAGE_KEY, ACCOUNTS_STORAGE_KEY, BLOCKED_STORAGE_KEY, HIDDEN_POSTS_KEY].forEach((k) => localStorage.removeItem(k));
       savedAccounts = []; blockedUsers = []; hiddenPosts = []; renderAccounts(); renderBlocked(); renderManagePosts(); renderPostsList();
