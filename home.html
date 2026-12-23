@@ -36,7 +36,6 @@
       color: var(--text);
       min-height: 100vh;
     }
-    /* Top Header */
     header {
       position: sticky;
       top: 0;
@@ -54,11 +53,7 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .logo {
       width: 40px;
       height: 40px;
@@ -72,12 +67,7 @@
     }
     .brand-title { font-weight: 800; font-size: 19px; line-height: 1.1; }
     .brand-sub { font-size: 12px; color: var(--muted); }
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .lang-group {
       display: inline-flex;
       border: 1px solid var(--border);
@@ -94,10 +84,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .lang-btn.active {
-      background: var(--primary);
-      color: #fff;
-    }
+    .lang-btn.active { background: var(--primary); color: #fff; }
     .btn {
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -112,15 +99,10 @@
       gap: 6px;
     }
     .btn:hover { border-color: var(--primary); }
-    .btn.primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
+    .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
     .btn.primary:hover { background: var(--primary-hover); }
     .btn.danger { color: var(--danger); }
 
-    /* Nav Tabs */
     .nav-wrap {
       max-width: 1120px;
       margin: 10px auto 0;
@@ -156,7 +138,6 @@
       border-radius: 999px;
     }
 
-    /* Main Layout */
     main {
       max-width: 1120px;
       margin: 18px auto;
@@ -165,9 +146,8 @@
       grid-template-columns: minmax(0, 1fr) 310px;
       gap: 18px;
     }
-    @media (max-width: 900px) {
-      main { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -189,7 +169,6 @@
       flex-wrap: wrap;
     }
 
-    /* Stories / Histories */
     .stories-head {
       display: flex;
       justify-content: space-between;
@@ -198,17 +177,8 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .stories-row {
-      display: flex;
-      gap: 14px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-    .story-item {
-      min-width: 82px;
-      text-align: center;
-      cursor: pointer;
-    }
+    .stories-row { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 4px; }
+    .story-item { min-width: 82px; text-align: center; cursor: pointer; }
     .story-ring {
       width: 64px;
       height: 64px;
@@ -219,10 +189,7 @@
       display: grid;
       place-items: center;
     }
-    .story-ring.add {
-      background: transparent;
-      border: 2px dashed var(--border);
-    }
+    .story-ring.add { background: transparent; border: 2px dashed var(--border); }
     .story-avatar {
       width: 100%;
       height: 100%;
@@ -234,6 +201,7 @@
       font-weight: 800;
       font-size: 18px;
       border: 2px solid var(--surface);
+      overflow: hidden;
     }
     .story-name {
       font-size: 12px;
@@ -243,7 +211,6 @@
       text-overflow: ellipsis;
     }
 
-    /* Composer */
     textarea, input[type="text"], select {
       width: 100%;
       border: 1px solid var(--border);
@@ -265,9 +232,7 @@
       gap: 10px;
       margin-bottom: 10px;
     }
-    @media (max-width: 600px) {
-      .composer-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 600px) { .composer-grid { grid-template-columns: 1fr; } }
     .composer-actions {
       display: flex;
       justify-content: space-between;
@@ -277,7 +242,6 @@
       margin-top: 10px;
     }
 
-    /* Posts */
     .post-head {
       display: flex;
       justify-content: space-between;
@@ -295,7 +259,10 @@
       font-weight: 800;
       display: grid;
       place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
     }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
     .post-text { white-space: pre-wrap; line-height: 1.5; margin: 8px 0 12px; }
     .post-media {
       width: 100%;
@@ -326,13 +293,38 @@
       padding: 8px 10px;
       font-size: 13px;
     }
-    .comment-form {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
+    .comment-form { display: flex; gap: 8px; margin-top: 8px; }
+
+    /* Profile & Protection styles */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+    .field-label { display: block; margin-bottom: 5px; font-size: 12px; color: var(--muted); font-weight: 600; }
+    .profile-meta-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .no-copy { user-select: none; -webkit-user-select: none; }
+    .protected-media { pointer-events: none; user-select: none; }
+    .watermark-wrap { position: relative; }
+    .watermark-wrap::after {
+      content: attr(data-wm);
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.28);
+      transform: rotate(-20deg);
+      pointer-events: none;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
     }
 
-    /* Sidebar */
     .user-pill {
       display: flex;
       align-items: center;
@@ -375,7 +367,7 @@
         <div class="logo">SM</div>
         <div>
           <div class="brand-title">SM Social</div>
-          <div class="brand-sub" id="subtitleText">Hawaasa Ammayyaa • AI & Sagalee</div>
+          <div class="brand-sub" id="subtitleText">Hawaasa Ammayyaa • AI &amp; Sagalee</div>
         </div>
       </div>
 
@@ -406,7 +398,7 @@
     <section id="mainColumn">
       <div class="banner">
         <div>
-          ✨ <strong>AI Hiiki & Sagalee (Text-to-Speech)</strong> qophiidha • <span id="activeLangLabel">Afaan: Afaan Oromoo</span>
+          ✨ <strong>AI Hiiki &amp; Sagalee (Text-to-Speech)</strong> qophiidha • <span id="activeLangLabel">Afaan: Afaan Oromoo</span>
         </div>
         <span class="muted">1x</span>
       </div>
@@ -482,10 +474,103 @@
         <h3>Beeksisa</h3>
         <p class="muted">• Seensi email OTP keessan milkaa'eera.<br>• Baga gara SM Social dhuftan.</p>
       </div>
+
+      <!-- PROFILE TAB -->
       <div id="tab-profile" class="card hidden">
-        <h3>Piroofayilii</h3>
-        <p id="profileDetails" class="muted"></p>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+          <h3 style="margin:0;">Piroofayilii, Odeeffannoo &amp; Eegumsa</h3>
+          <span id="profilePrivacyBadge" class="badge" style="background:var(--primary);padding:4px 10px;font-size:12px;">Public</span>
+        </div>
+
+        <div id="profileSummaryCard" class="profile-meta-box"></div>
+
+        <form id="profileForm" style="display:grid;gap:12px;">
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+            <div id="profileAvatarPreview" class="avatar" style="width:68px;height:68px;font-size:24px;">N</div>
+            <div>
+              <label class="btn" for="profilePhotoInput">📷 Suuraa Piroofayilii Jijjiiri</label>
+              <input id="profilePhotoInput" type="file" accept="image/*" class="hidden" />
+              <div class="muted" style="margin-top:4px;font-size:12px;">PNG/JPG (1.5MB gadi)</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="pfName">Maqaa Guutuu</label>
+              <input id="pfName" type="text" placeholder="Maqaa kee" />
+            </div>
+            <div>
+              <label class="field-label" for="pfUsername">Username</label>
+              <input id="pfUsername" type="text" placeholder="@nabon" />
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="pfBio">Waa'ee Koo (Bio / Odeeffannoo Dabalataa)</label>
+            <textarea id="pfBio" placeholder="Waa'ee kee, hojii, fedhii kee, ykn ergaa piroofayilii irratti mul'atu barreessi..." style="min-height:78px;"></textarea>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="pfLocation">Bakka Jireenyaa</label>
+              <input id="pfLocation" type="text" placeholder="Fkn: Adaamaa, Itoophiyaa" />
+            </div>
+            <div>
+              <label class="field-label" for="pfWork">Hojii / Barnoota</label>
+              <input id="pfWork" type="text" placeholder="Fkn: Engineer / Student" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="pfPhone">Lakkoofsa Bilbilaa (Optional)</label>
+              <input id="pfPhone" type="text" placeholder="+251..." />
+            </div>
+            <div>
+              <label class="field-label" for="pfWebsite">Website / Link</label>
+              <input id="pfWebsite" type="text" placeholder="https://..." />
+            </div>
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
+
+          <h4 style="margin:0;">🔒 Heyyama Ilaaluu &amp; Eegumsa Postii</h4>
+
+          <div>
+            <label class="field-label" for="pfVisibility">Piroofayilii koo eenyu haa ilaalu?</label>
+            <select id="pfVisibility">
+              <option value="public">🌍 Namni hundi (Public)</option>
+              <option value="friends">👥 Namoota ani filadhe / Hiriyoota qofa (Selected)</option>
+              <option value="private">🔒 Ana qofa (Only Me)</option>
+            </select>
+          </div>
+
+          <div id="selectedViewersWrap" class="hidden">
+            <label class="field-label" for="pfAllowedViewers">Email ykn maqaa namoota heyyemte (comma dhaan addaan baasi)</label>
+            <input id="pfAllowedViewers" type="text" placeholder="fkn: caaltuu@gmail.com, bonaa@gmail.com" />
+          </div>
+
+          <div style="display:grid;gap:8px;background:var(--surface-2);border:1px solid var(--border);padding:12px;border-radius:12px;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
+              <input id="pfAllowCopy" type="checkbox" checked />
+              <span>Namoonni barreeffama postii koo <strong>Copy</strong> gochuu haa danda'an</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
+              <input id="pfAllowDownload" type="checkbox" checked />
+              <span>Namoonni suuraa/viidiyoo postii koo <strong>Download</strong> gochuu haa danda'an</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
+              <input id="pfProtectScreenshot" type="checkbox" />
+              <span><strong>Screenshot &amp; Save Protection</strong> (Right-click, selection &amp; watermark ugguruu)</span>
+            </label>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;gap:8px;">
+            <button type="submit" class="btn primary">💾 Piroofayilii Ol-kaa'i (Save)</button>
+          </div>
+        </form>
       </div>
+
       <div id="tab-settings" class="card hidden">
         <h3>Qindaa'ina</h3>
         <p class="muted">Afaan, bifa (Dark/Light), fi eegumsa herregaa asirraa to'adhu.</p>
@@ -495,9 +580,12 @@
     <aside>
       <div class="card">
         <div class="user-pill">
-          <div>
-            <strong id="userNameLabel">Miseensa</strong><br />
-            <span class="muted" id="userEmailLabel"></span>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div id="asideAvatar" class="avatar" style="width:36px;height:36px;font-size:14px;">N</div>
+            <div>
+              <strong id="userNameLabel">Miseensa</strong><br />
+              <span class="muted" id="userEmailLabel"></span>
+            </div>
           </div>
           <span style="color:var(--ok);font-weight:700;font-size:12px;">● Online</span>
         </div>
@@ -557,7 +645,6 @@
       }
     };
 
-    // Auth check -> if not logged in, return to index.html
     let session = null;
     try {
       session = JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY) || "null");
@@ -567,20 +654,44 @@
       window.location.replace("./index.html");
     }
 
-    const profile = (() => {
-      try {
-        return JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || "null") || {
-          name: session?.name || (session?.target || "User").split("@")[0],
-          email: session?.target || ""
-        };
-      } catch {
-        return { name: "User", email: "" };
-      }
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    let currentProfileData = (() => {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || "{}"); } catch {}
+      return {
+        name: saved.name || session?.name || (session?.target || "User").split("@")[0],
+        email: saved.email || session?.target || "",
+        username: saved.username || "",
+        bio: saved.bio || "",
+        location: saved.location || "",
+        work: saved.work || "",
+        phone: saved.phone || "",
+        website: saved.website || "",
+        avatar: saved.avatar || "",
+        visibility: saved.visibility || "public",
+        allowedViewers: saved.allowedViewers || "",
+        allowCopy: saved.allowCopy !== false,
+        allowDownload: saved.allowDownload !== false,
+        protectScreenshot: Boolean(saved.protectScreenshot)
+      };
     })();
 
-    document.getElementById("userNameLabel").textContent = profile.name;
-    document.getElementById("userEmailLabel").textContent = profile.email;
-    document.getElementById("profileDetails").textContent = `Maqaa: ${profile.name} | Email: ${profile.email}`;
+    const statusBox = document.getElementById("statusBox");
+    function showStatus(type, msg) {
+      statusBox.className = `status-msg ${type}`;
+      statusBox.textContent = msg;
+    }
+    function clearStatus() {
+      statusBox.className = "status-msg";
+      statusBox.textContent = "";
+    }
 
     // Theme
     const themeBtn = document.getElementById("themeBtn");
@@ -632,18 +743,148 @@
       window.location.replace("./index.html");
     });
 
-    // Status helper
-    const statusBox = document.getElementById("statusBox");
-    function showStatus(type, msg) {
-      statusBox.className = `status-msg ${type}`;
-      statusBox.textContent = msg;
-    }
-    function clearStatus() {
-      statusBox.className = "status-msg";
-      statusBox.textContent = "";
+    // Profile rendering & saving
+    const pfForm = document.getElementById("profileForm");
+    const pfPhotoInput = document.getElementById("profilePhotoInput");
+    const pfAvatarPreview = document.getElementById("profileAvatarPreview");
+    const asideAvatar = document.getElementById("asideAvatar");
+    const pfVisibility = document.getElementById("pfVisibility");
+    const selectedViewersWrap = document.getElementById("selectedViewersWrap");
+    const profilePrivacyBadge = document.getElementById("profilePrivacyBadge");
+    const profileSummaryCard = document.getElementById("profileSummaryCard");
+
+    function setAvatarElement(el, name, avatar) {
+      if (avatar) {
+        el.innerHTML = `<img src="${escapeHtml(avatar)}" alt="avatar" />`;
+      } else {
+        el.textContent = (name || "U").trim().charAt(0).toUpperCase() || "U";
+      }
     }
 
-    // Stories click
+    function renderProfileUI() {
+      document.getElementById("pfName").value = currentProfileData.name;
+      document.getElementById("pfUsername").value = currentProfileData.username;
+      document.getElementById("pfBio").value = currentProfileData.bio;
+      document.getElementById("pfLocation").value = currentProfileData.location;
+      document.getElementById("pfWork").value = currentProfileData.work;
+      document.getElementById("pfPhone").value = currentProfileData.phone;
+      document.getElementById("pfWebsite").value = currentProfileData.website;
+      pfVisibility.value = currentProfileData.visibility;
+      document.getElementById("pfAllowedViewers").value = currentProfileData.allowedViewers;
+      document.getElementById("pfAllowCopy").checked = currentProfileData.allowCopy;
+      document.getElementById("pfAllowDownload").checked = currentProfileData.allowDownload;
+      document.getElementById("pfProtectScreenshot").checked = currentProfileData.protectScreenshot;
+
+      selectedViewersWrap.classList.toggle("hidden", currentProfileData.visibility !== "friends");
+
+      const visLabel =
+        currentProfileData.visibility === "public" ? "Public" :
+        currentProfileData.visibility === "friends" ? "Selected Only" : "Only Me";
+      profilePrivacyBadge.textContent = visLabel;
+
+      setAvatarElement(pfAvatarPreview, currentProfileData.name, currentProfileData.avatar);
+      setAvatarElement(asideAvatar, currentProfileData.name, currentProfileData.avatar);
+      document.getElementById("userNameLabel").textContent = currentProfileData.name || "Miseensa";
+      document.getElementById("userEmailLabel").textContent = currentProfileData.email || "";
+
+      profileSummaryCard.innerHTML = `
+        <div><strong>Maqaa:</strong> ${escapeHtml(currentProfileData.name || "-")} ${currentProfileData.username ? `(${escapeHtml(currentProfileData.username)})` : ""}</div>
+        <div><strong>Email:</strong> ${escapeHtml(currentProfileData.email || "-")}</div>
+        ${currentProfileData.bio ? `<div><strong>Bio:</strong> ${escapeHtml(currentProfileData.bio)}</div>` : ""}
+        ${currentProfileData.location ? `<div><strong>Bakka:</strong> ${escapeHtml(currentProfileData.location)}</div>` : ""}
+        ${currentProfileData.work ? `<div><strong>Hojii/Barnoota:</strong> ${escapeHtml(currentProfileData.work)}</div>` : ""}
+        ${currentProfileData.phone ? `<div><strong>Bilbila:</strong> ${escapeHtml(currentProfileData.phone)}</div>` : ""}
+        ${currentProfileData.website ? `<div><strong>Website:</strong> ${escapeHtml(currentProfileData.website)}</div>` : ""}
+        <div><strong>Heyyama Ilaaluu:</strong> ${escapeHtml(visLabel)}${currentProfileData.visibility === "friends" && currentProfileData.allowedViewers ? ` (${escapeHtml(currentProfileData.allowedViewers)})` : ""}</div>
+        <div><strong>Eegumsa Postii:</strong> Copy: ${currentProfileData.allowCopy ? "Eeyyee" : "Dhorkaa"} • Download: ${currentProfileData.allowDownload ? "Eeyyee" : "Dhorkaa"} • Screenshot/Watermark: ${currentProfileData.protectScreenshot ? "Eegamaa" : "Cufaa"}</div>
+      `;
+    }
+
+    function applyPostProtection() {
+      const blockCopy = !currentProfileData.allowCopy || currentProfileData.protectScreenshot;
+      const blockDownload = !currentProfileData.allowDownload || currentProfileData.protectScreenshot;
+      const watermarkText = `© ${currentProfileData.name || "SM Social"}`;
+
+      document.querySelectorAll("#postsList article").forEach((card) => {
+        const textEl = card.querySelector(".post-text");
+        if (textEl) textEl.classList.toggle("no-copy", blockCopy);
+
+        const mediaList = card.querySelectorAll(".post-media");
+        mediaList.forEach((media) => {
+          media.classList.toggle("protected-media", blockDownload);
+          if (media.tagName === "VIDEO") {
+            media.controlsList = blockDownload ? "nodownload" : "";
+          }
+        });
+
+        if (currentProfileData.protectScreenshot && mediaList.length) {
+          card.classList.add("watermark-wrap");
+          card.setAttribute("data-wm", watermarkText);
+        } else {
+          card.classList.remove("watermark-wrap");
+          card.removeAttribute("data-wm");
+        }
+      });
+    }
+
+    document.addEventListener("contextmenu", (e) => {
+      if ((!currentProfileData.allowDownload || currentProfileData.protectScreenshot) && e.target.closest("#postsList")) {
+        e.preventDefault();
+      }
+    });
+
+    document.addEventListener("copy", (e) => {
+      if ((!currentProfileData.allowCopy || currentProfileData.protectScreenshot) && e.target.closest("#postsList")) {
+        e.preventDefault();
+        showStatus("err", "🔒 Abbaan postii kanaa Copy uggureera.");
+      }
+    });
+
+    pfVisibility.addEventListener("change", () => {
+      selectedViewersWrap.classList.toggle("hidden", pfVisibility.value !== "friends");
+    });
+
+    pfPhotoInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (file.size > 1.5 * 1024 * 1024) {
+        showStatus("err", "Suuraan 1.5MB gadi haa ta'u.");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        currentProfileData.avatar = reader.result;
+        renderProfileUI();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    pfForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      currentProfileData = {
+        ...currentProfileData,
+        name: document.getElementById("pfName").value.trim() || currentProfileData.name,
+        username: document.getElementById("pfUsername").value.trim(),
+        bio: document.getElementById("pfBio").value.trim(),
+        location: document.getElementById("pfLocation").value.trim(),
+        work: document.getElementById("pfWork").value.trim(),
+        phone: document.getElementById("pfPhone").value.trim(),
+        website: document.getElementById("pfWebsite").value.trim(),
+        visibility: pfVisibility.value,
+        allowedViewers: document.getElementById("pfAllowedViewers").value.trim(),
+        allowCopy: document.getElementById("pfAllowCopy").checked,
+        allowDownload: document.getElementById("pfAllowDownload").checked,
+        protectScreenshot: document.getElementById("pfProtectScreenshot").checked
+      };
+      localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(currentProfileData));
+      renderProfileUI();
+      applyPostProtection();
+      showStatus("ok", "✅ Piroofayiliin, heyyamni ilaaluu fi eegumsi postii ol-kaa'amaniiru.");
+    });
+
+    renderProfileUI();
+
+    // Stories
     document.querySelectorAll(".story-item[data-story]").forEach((el) => {
       el.addEventListener("click", () => {
         const text = el.dataset.story;
@@ -658,7 +899,7 @@
       document.getElementById("postTextInput").focus();
     });
 
-    // Voice -> Text (Web Speech API if supported)
+    // Voice -> Text
     document.getElementById("voiceBtn").addEventListener("click", () => {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
@@ -676,7 +917,7 @@
       rec.start();
     });
 
-    // File -> Data URL (small files)
+    // File -> Data URL
     let uploadedMedia = null;
     document.getElementById("mediaFileInput").addEventListener("change", (e) => {
       const file = e.target.files?.[0];
@@ -694,14 +935,6 @@
       reader.readAsDataURL(file);
     });
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
     async function loadPosts() {
       clearStatus();
       const listEl = document.getElementById("postsList");
@@ -717,7 +950,13 @@
         }
 
         listEl.innerHTML = posts.map((p) => {
-          const initial = (p.author_name || p.author_email || "U").trim().charAt(0).toUpperCase();
+          const authorLabel = p.author_name || p.author_email || "User";
+          const initial = authorLabel.trim().charAt(0).toUpperCase();
+          const isOwnPost = currentProfileData.email && p.author_email === currentProfileData.email;
+          const avatarHtml = (isOwnPost && currentProfileData.avatar)
+            ? `<img src="${escapeHtml(currentProfileData.avatar)}" alt="avatar" />`
+            : escapeHtml(initial);
+
           const mediaHtml = p.media_url
             ? (String(p.media_type || "").startsWith("video/")
                 ? `<video class="post-media" controls src="${escapeHtml(p.media_url)}"></video>`
@@ -734,9 +973,9 @@
             <article class="card" data-post-id="${p.id}">
               <div class="post-head">
                 <div class="author-wrap">
-                  <div class="avatar">${escapeHtml(initial)}</div>
+                  <div class="avatar">${avatarHtml}</div>
                   <div>
-                    <strong>${escapeHtml(p.author_name || p.author_email || "User")}</strong><br />
+                    <strong>${escapeHtml(isOwnPost ? (currentProfileData.name || authorLabel) : authorLabel)}</strong><br />
                     <span class="muted">${new Date(Number(p.created_at) || Date.now()).toLocaleString()}</span>
                   </div>
                 </div>
@@ -759,7 +998,6 @@
           `;
         }).join("");
 
-        // Bind like
         listEl.querySelectorAll(".like-btn").forEach((btn) => {
           btn.addEventListener("click", async () => {
             const id = btn.dataset.id;
@@ -768,7 +1006,6 @@
           });
         });
 
-        // Bind speak
         listEl.querySelectorAll(".speak-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             if (!("speechSynthesis" in window)) return;
@@ -777,7 +1014,6 @@
           });
         });
 
-        // Bind comments
         listEl.querySelectorAll(".comment-form").forEach((form) => {
           form.addEventListener("submit", async (e) => {
             e.preventDefault();
@@ -801,12 +1037,13 @@
             loadPosts();
           });
         });
+
+        applyPostProtection();
       } catch (err) {
         showStatus("err", `Failed to load feed: ${err.message}`);
       }
     }
 
-    // Publish post
     document.getElementById("postForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       clearStatus();
@@ -816,10 +1053,7 @@
 
       let mediaUrl = null;
       let mediaType = null;
-      if (uploadedMedia && typedUrl === uploadedMedia.url.slice(0, typedUrl.length)) {
-        mediaUrl = uploadedMedia.url;
-        mediaType = uploadedMedia.type;
-      } else if (uploadedMedia && !typedUrl.startsWith("http")) {
+      if (uploadedMedia && (!typedUrl.startsWith("http"))) {
         mediaUrl = uploadedMedia.url;
         mediaType = uploadedMedia.type;
       } else if (typedUrl) {
