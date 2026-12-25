@@ -39,11 +39,11 @@
     .viewer-badge { display: inline-flex; align-items: center; gap: 7px; margin-top: 5px; padding: 3px 11px; border-radius: 999px; background: linear-gradient(90deg, rgba(37, 99, 235, 0.14), rgba(14, 165, 233, 0.14)); border: 1px solid rgba(37, 99, 235, 0.35); color: var(--text); font-size: 12px; font-weight: 700; letter-spacing: 0.2px; }
     .viewer-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.22); }
     .viewer-dot.offline { background: var(--muted); box-shadow: none; }
-    .global-search-wrap { position: relative; flex: 1; min-width: 210px; max-width: 340px; }
+    .global-search-wrap { position: relative; flex: 1; min-width: 220px; max-width: 360px; }
     .global-search-input { width: 100%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 999px; padding: 9px 14px 9px 36px; font-size: 13px; outline: none; }
     .global-search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--ring); }
     .global-search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; pointer-events: none; opacity: 0.7; }
-    .search-results-drop { position: absolute; left: 0; right: 0; top: calc(100% + 6px); background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 14px 30px rgba(2, 6, 23, 0.18); padding: 8px; z-index: 65; display: none; max-height: 320px; overflow-y: auto; }
+    .search-results-drop { position: absolute; left: 0; right: 0; top: calc(100% + 6px); background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 14px 30px rgba(2, 6, 23, 0.18); padding: 8px; z-index: 65; display: none; max-height: 360px; overflow-y: auto; }
     .search-results-drop.open { display: block; }
     .search-result-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px; border-radius: 10px; }
     .search-result-row:hover { background: var(--surface-2); }
@@ -188,7 +188,7 @@
 
       <div class="global-search-wrap" id="globalSearchWrap">
         <span class="global-search-icon">🔍</span>
-        <input type="text" class="global-search-input" id="globalUserSearch" placeholder="Namoota barbaadi (Search users)..." autocomplete="off" />
+        <input type="text" class="global-search-input" id="globalUserSearch" placeholder="Maqaa, Gmail ykn bilbilaan barbaadi..." autocomplete="off" />
         <div class="search-results-drop" id="searchResultsDrop"></div>
       </div>
 
@@ -295,7 +295,7 @@
           </div>
         </div>
         <div style="margin-bottom:12px;">
-          <input type="text" id="friendsSearchInput" placeholder="Namoota barbaadi (Search users to add)..." />
+          <input type="text" id="friendsSearchInput" placeholder="Maqaa, Gmail ykn bilbilaan barbaadi..." />
         </div>
         <div id="friendsDirectoryList"></div>
       </div>
@@ -707,8 +707,8 @@
         tab_messages: "Ergaa", tab_notif: "Beeksisa", tab_profile: "Piroofayilii", tab_settings: "Qindaa'ina",
         menuAddAccount: "Account Dabalii", menuExport: "JSON Qindaa'ina Buusi", menuReload: "Deebisii Fe'i",
         lang_om: "Afaan Oromoo", lang_en: "Ingiliffa", lang_am: "Amaariffa",
-        searchUsersPh: "Namoota barbaadi (Search users)...", addFriend: "+ Add Friend", friendAdded: "✓ Hiriyaa",
-        noUsersFound: "Namni maqaa kanaan argame hin jiru.",
+        searchUsersPh: "Maqaa, Gmail ykn bilbilaan barbaadi...", addFriend: "+ Add Friend", friendAdded: "✓ Hiriyaa",
+        noUsersFound: "Namni maqaa, Gmail ykn bilbila kanaan argame hin jiru.",
         storiesHeading: "Hawaasa", storiesHint: "Cuqaasii ilaali, like godhi, ykn dhaggeeffadhu", myStory: "Kee",
         placeholder: "Yaada kee hawaasaaf qoodi...", mediaUrlPlaceholder: "Suuraa / Viidiyoo URL (Filannoo)",
         selectFile: "📎 Faayilii Filadhu", publish: "Maxxansi", emptyFeed: "Maxxansi hin jiru. Kan jalqabaa maxxansi!",
@@ -720,7 +720,7 @@
         msgEmpty: "Nama filadhuutii chat jalqabi.", livePeopleStripLabel: "📡 Group Live & Namoota Live Irra Jiran",
         asideTitle: "Maaltu SM Adda Godha?",
         asideDesc: "Afaan filatameen barreeffama gara sagaleetti (TTS) jijjiiruun, OTP email dhugaa fi D1 database waliin hojjeta.",
-        friendsDesc: "Namoota SM fayyadaman barbaadiitii Add Friend godhi.",
+        friendsDesc: "Namoota SM galmaa'an maqaa, Gmail ykn bilbilaan barbaadiitii Add Friend godhi.",
         videosDesc: "Viidiyoo namoonni maxxansan ofumaan asitti ni galu — ilaali, like, comment, repost fi share godhi.",
         liveDesc: "Tamsaasa kallattii (Live) yeroo ammaa hin jiru.",
         messagesDesc: "Nama filadhuutii chat dhuunfaa jalqabi; eegumsa ergaa (security) ofii kee to'adhu.",
@@ -747,8 +747,8 @@
         tab_messages: "Messages", tab_notif: "Notifications", tab_profile: "Profile", tab_settings: "Settings",
         menuAddAccount: "Add Account", menuExport: "Export Settings JSON", menuReload: "Reload",
         lang_om: "Afaan Oromoo", lang_en: "English", lang_am: "Amharic",
-        searchUsersPh: "Search users to add friend...", addFriend: "+ Add Friend", friendAdded: "✓ Friends",
-        noUsersFound: "No users found matching that name.",
+        searchUsersPh: "Search by name, Gmail or phone...", addFriend: "+ Add Friend", friendAdded: "✓ Friends",
+        noUsersFound: "No users found matching that name, Gmail, or phone.",
         storiesHeading: "Community", storiesHint: "Tap to view, like, or listen", myStory: "Mine",
         placeholder: "What's on your mind?", mediaUrlPlaceholder: "Photo / Video URL (Optional)",
         selectFile: "📎 Select File", publish: "Publish", emptyFeed: "No posts yet. Be the first to post!",
@@ -760,7 +760,7 @@
         msgEmpty: "Select someone to start chatting.", livePeopleStripLabel: "📡 Group Live & People Live Now",
         asideTitle: "What Makes SM Different?",
         asideDesc: "With text-to-speech (TTS) conversion in the selected language, OTP works with email and D1 database.",
-        friendsDesc: "Search SM users and add them as friends.",
+        friendsDesc: "Search registered SM users by name, Gmail, or phone and add them as friends.",
         videosDesc: "Videos posted by users automatically appear here — watch, like, comment, repost & share.",
         liveDesc: "No live broadcast is active right now.",
         messagesDesc: "Pick anyone to chat with and configure your own message security.",
@@ -787,8 +787,8 @@
         tab_messages: "መልዕክት", tab_notif: "ማሳወቂያ", tab_profile: "መገለጫ", tab_settings: "ቅንብር",
         menuAddAccount: "አካውንት ጨምር", menuExport: "JSON ቅንብር አውርድ", menuReload: "እንደገና ጫን",
         lang_om: "ኦሮምኛ", lang_en: "እንግሊዝኛ", lang_am: "አማርኛ",
-        searchUsersPh: "ሰዎችን ይፈልጉ (Search users)...", addFriend: "+ ጓደኛ አክል", friendAdded: "✓ ጓደኛ",
-        noUsersFound: "በዚህ ስም የተገኘ ተጠቃሚ የለም።",
+        searchUsersPh: "በስም፣ በጂሜይል ወይም በስልክ ይፈልጉ...", addFriend: "+ ጓደኛ አክል", friendAdded: "✓ ጓደኛ",
+        noUsersFound: "በዚህ ስም፣ ጂሜይል ወይም ስልክ የተገኘ ተጠቃሚ የለም።",
         storiesHeading: "ማህበረሰብ", storiesHint: "ለማየት፣ ላይክ ለማድረግ ወይም ለማዳመጥ ይጫኑ", myStory: "የኔ",
         placeholder: "ምን እያሰቡ ነው?", mediaUrlPlaceholder: "የፎቶ / ቪዲዮ አገናኝ (አማራጭ)",
         selectFile: "📎 ፋይል ምረጥ", publish: "ለጥፍ", emptyFeed: "እስካሁን ልጥፍ የለም። የመጀመሪያውን ይለጥፉ!",
@@ -800,7 +800,7 @@
         msgEmpty: "ቻት ለመጀመር ሰው ይምረጡ።", livePeopleStripLabel: "📡 የቡድን ቀጥታ እና በቀጥታ ላይ ያሉ",
         asideTitle: "SM ምን ይለየዋል?",
         asideDesc: "በተመረጠው ቋንቋ ጽሑፍን ወደ ድምጽ (TTS) በመቀየር ከኢሜይል OTP እና ከD1 ዳታቤዝ ጋር ይሰራል።",
-        friendsDesc: "የSM ተጠቃሚዎችን ይፈልጉ እና ጓደኛ ያክሉ።",
+        friendsDesc: "የተመዘገቡ የSM ተጠቃሚዎችን በስም፣ በጂሜይል ወይም በስልክ ይፈልጉ እና ጓደኛ ያክሉ።",
         videosDesc: "ሰዎች የሚለጥፉት ቪዲዮ በራስ-ሰር እዚህ ይገባል — ይመልከቱ፣ ላይክ፣ ኮመንት፣ ሪፖስት እና ሼር ያድርጉ።",
         liveDesc: "በአሁኑ ጊዜ የቀጥታ ስርጭት የለም።",
         messagesDesc: "የሚፈልጉትን ሰው መርጠው ቻት ያድርጉ እና የመልዕክት ደህንነት ያስተካክሉ።",
@@ -831,6 +831,9 @@
     function readJson(key, fallback) {
       try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); } catch { return fallback; }
     }
+    function normalizePhoneDigits(v) {
+      return String(v || "").replace(/\D+/g, "");
+    }
 
     let currentProfileData = (() => {
       const saved = readJson(PROFILE_STORAGE_KEY, {});
@@ -855,6 +858,7 @@
     let hiddenPosts = readJson(HIDDEN_POSTS_KEY, []);
     let addedFriends = readJson(FRIENDS_STORAGE_KEY, []);
     let latestPostsCache = [];
+    let backendUsersCache = [];
 
     const statusBox = document.getElementById("statusBox");
     function showStatus(type, msg) { statusBox.className = `status-msg ${type}`; statusBox.textContent = msg; }
@@ -873,6 +877,11 @@
     themeBtn.addEventListener("click", () => applyTheme(document.body.classList.contains("dark") ? "light" : "dark"));
 
     let currentLang = localStorage.getItem(LANG_STORAGE_KEY) || "om";
+
+    function setAvatarElement(el, name, avatar) {
+      if (avatar) el.innerHTML = `<img src="${escapeHtml(avatar)}" alt="avatar" />`;
+      else el.textContent = (name || "U").trim().charAt(0).toUpperCase() || "U";
+    }
 
     function renderHomeAccountStrip() {
       const avatarEl = document.getElementById("homeAccountAvatar");
@@ -1080,31 +1089,92 @@
     document.getElementById("menuReloadBtn").addEventListener("click", () => { closeMoreMenu(); window.location.reload(); });
     document.getElementById("menuLogoutBtn").addEventListener("click", () => { closeMoreMenu(); doLogout(); });
 
-    // Contacts / Global Search / Add Friend
+    // Registered Users Directory (Name, Gmail, Phone Search)
     const DEFAULT_CONTACTS = [
-      { id: "caaltuu@sm.local", name: "Caaltuu Tolosaa", online: true },
-      { id: "bonaa@sm.local", name: "Bonaa Gemechu", online: true },
-      { id: "lalise@sm.local", name: "Lalise Daba", online: true },
-      { id: "kenea@sm.local", name: "Kenea Tadesse", online: false },
-      { id: "merti@sm.local", name: "Merti Bekele", online: true }
+      { id: "caaltuu@sm.local", name: "Caaltuu Tolosaa", email: "caaltuu@sm.local", phone: "251911000001", online: true },
+      { id: "bonaa@sm.local", name: "Bonaa Gemechu", email: "bonaa@sm.local", phone: "251911000002", online: true },
+      { id: "lalise@sm.local", name: "Lalise Daba", email: "lalise@sm.local", phone: "251911000003", online: true },
+      { id: "kenea@sm.local", name: "Kenea Tadesse", email: "kenea@sm.local", phone: "251911000004", online: false },
+      { id: "merti@sm.local", name: "Merti Bekele", email: "merti@sm.local", phone: "251911000005", online: true }
     ];
 
-    function getChatContacts() {
+    function getAllUsersDirectory() {
       const map = new Map();
-      DEFAULT_CONTACTS.forEach((c) => map.set(c.id, { ...c }));
-      savedAccounts.forEach((acc) => {
-        const key = (acc.email || acc.name).toLowerCase();
-        if (key && key !== (currentProfileData.email || "").toLowerCase()) {
-          map.set(key, { id: key, name: acc.name || acc.email, online: true });
-        }
-      });
+      const pushUser = (u, onlineDefault = true) => {
+        const email = String(u.email || "").trim().toLowerCase();
+        const phone = normalizePhoneDigits(u.phone);
+        const name = String(u.name || email || phone || "Miseensa").trim();
+        const key = email || phone || name.toLowerCase();
+        if (!key) return;
+        const prev = map.get(key) || {};
+        map.set(key, {
+          id: key,
+          name: name || prev.name || "Miseensa",
+          email: email || prev.email || "",
+          phone: phone || prev.phone || "",
+          online: typeof u.online === "boolean" ? u.online : (prev.online ?? onlineDefault)
+        });
+      };
+
+      DEFAULT_CONTACTS.forEach((c) => pushUser(c, c.online));
+
+      // Registered accounts from index.html
+      const registry = readJson(REGISTRY_STORAGE_KEY, []);
+      if (Array.isArray(registry)) {
+        registry.forEach((acc) => pushUser(acc, true));
+      }
+
+      // Current logged-in user
+      pushUser({
+        name: currentProfileData.name,
+        email: currentProfileData.email,
+        phone: currentProfileData.phone,
+        online: Boolean(settingsData.activeStatus)
+      }, Boolean(settingsData.activeStatus));
+
+      // Saved accounts
+      savedAccounts.forEach((acc) => pushUser(acc, true));
+
+      // Users from D1 posts
       latestPostsCache.forEach((p) => {
-        const key = (p.author_email || p.author_name || "").toLowerCase();
-        if (key && key !== (currentProfileData.email || "").toLowerCase() && !map.has(key)) {
-          map.set(key, { id: key, name: p.author_name || p.author_email, online: true });
+        if (p.author_email || p.author_name) {
+          pushUser({ name: p.author_name || p.author_email, email: p.author_email || "" }, true);
         }
       });
-      return Array.from(map.values()).filter((c) => !blockedUsers.includes(c.id.toLowerCase()));
+
+      // Optional backend /users endpoint
+      backendUsersCache.forEach((u) => pushUser(u, true));
+
+      return Array.from(map.values()).filter((u) => !blockedUsers.includes(u.id.toLowerCase()));
+    }
+
+    function matchesUserQuery(u, rawQuery) {
+      const q = String(rawQuery || "").trim().toLowerCase();
+      if (!q) return true;
+      const qDigits = normalizePhoneDigits(q);
+      const nameMatch = String(u.name || "").toLowerCase().includes(q);
+      const emailMatch = String(u.email || "").toLowerCase().includes(q);
+      const phoneMatch = qDigits.length >= 2 && normalizePhoneDigits(u.phone).includes(qDigits);
+      return nameMatch || emailMatch || phoneMatch;
+    }
+
+    async function fetchBackendUsersIfAvailable() {
+      try {
+        const res = await fetch(`${API_BASE}/users`);
+        if (!res.ok) return;
+        const data = await res.json().catch(() => ({}));
+        if (Array.isArray(data.users)) {
+          backendUsersCache = data.users;
+          renderGlobalSearch();
+          renderFriendsTab();
+          renderMessagesTab();
+        }
+      } catch {}
+    }
+
+    function getChatContacts() {
+      const meEmail = String(currentProfileData.email || "").trim().toLowerCase();
+      return getAllUsersDirectory().filter((u) => u.email !== meEmail);
     }
 
     function toggleFriend(userId, userName) {
@@ -1132,12 +1202,10 @@
       const input = document.getElementById("globalUserSearch");
       const drop = document.getElementById("searchResultsDrop");
       const d = I18N[currentLang] || I18N.om;
-      const q = (input?.value || "").trim().toLowerCase();
+      const q = (input?.value || "").trim();
       if (!q) { drop.classList.remove("open"); return; }
 
-      const matches = getChatContacts().filter((u) =>
-        `${u.name} ${u.id}`.toLowerCase().includes(q)
-      );
+      const matches = getAllUsersDirectory().filter((u) => matchesUserQuery(u, q));
 
       if (!matches.length) {
         drop.innerHTML = `<div class="muted" style="padding:8px;text-align:center;">${escapeHtml(d.noUsersFound)}</div>`;
@@ -1145,17 +1213,19 @@
         drop.innerHTML = matches.map((u) => {
           const isFriend = addedFriends.includes(u.id.toLowerCase());
           const initial = escapeHtml((u.name || "U").trim().charAt(0).toUpperCase());
+          const contactLine = [u.email, u.phone ? `+${u.phone}` : ""].filter(Boolean).join(" • ");
           return `
             <div class="search-result-row">
               <div style="display:flex;align-items:center;gap:8px;min-width:0;">
                 <div class="avatar" style="width:32px;height:32px;font-size:12px;">${initial}</div>
                 <div style="min-width:0;">
                   <div style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(u.name)}</div>
-                  <div class="muted" style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(u.id)}</div>
+                  <div class="muted" style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(contactLine || u.id)}</div>
                 </div>
               </div>
               <div style="display:flex;gap:4px;flex-shrink:0;">
                 <button type="button" class="btn sm ${isFriend ? "" : "primary"}" data-gs-add="${escapeHtml(u.id)}" data-gs-name="${escapeHtml(u.name)}">${isFriend ? d.friendAdded : d.addFriend}</button>
+                <button type="button" class="btn sm" data-gs-msg="${escapeHtml(u.id)}">💬</button>
               </div>
             </div>
           `;
@@ -1165,6 +1235,14 @@
           btn.addEventListener("click", (e) => {
             e.stopPropagation();
             toggleFriend(btn.dataset.gsAdd, btn.dataset.gsName);
+          });
+        });
+        drop.querySelectorAll("[data-gs-msg]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            activeChatId = btn.dataset.gsMsg;
+            drop.classList.remove("open");
+            switchTab("messages");
           });
         });
       }
@@ -1179,8 +1257,8 @@
       const box = document.getElementById("friendsDirectoryList");
       if (!box) return;
       const d = I18N[currentLang] || I18N.om;
-      const q = (document.getElementById("friendsSearchInput")?.value || "").trim().toLowerCase();
-      const users = getChatContacts().filter((u) => !q || `${u.name} ${u.id}`.toLowerCase().includes(q));
+      const q = (document.getElementById("friendsSearchInput")?.value || "").trim();
+      const users = getAllUsersDirectory().filter((u) => matchesUserQuery(u, q));
 
       if (!users.length) {
         box.innerHTML = `<div class="muted" style="padding:12px;text-align:center;">${escapeHtml(d.noUsersFound)}</div>`;
@@ -1190,6 +1268,7 @@
       box.innerHTML = users.map((u) => {
         const isFriend = addedFriends.includes(u.id.toLowerCase());
         const initial = escapeHtml((u.name || "U").trim().charAt(0).toUpperCase());
+        const contactLine = [u.email, u.phone ? `+${u.phone}` : ""].filter(Boolean).join(" • ");
         return `
           <div class="list-row">
             <div style="display:flex;align-items:center;gap:10px;">
@@ -1199,7 +1278,7 @@
               </div>
               <div>
                 <strong>${escapeHtml(u.name)}</strong><br />
-                <span class="muted" style="font-size:12px;">${escapeHtml(u.id)}</span>
+                <span class="muted" style="font-size:12px;">${escapeHtml(contactLine || u.id)}</span>
               </div>
             </div>
             <div style="display:flex;gap:6px;">
@@ -1529,11 +1608,6 @@
     const pfPhotoInput = document.getElementById("profilePhotoInput");
     const pfVisibility = document.getElementById("pfVisibility");
 
-    function setAvatarElement(el, name, avatar) {
-      if (avatar) el.innerHTML = `<img src="${escapeHtml(avatar)}" alt="avatar" />`;
-      else el.textContent = (name || "U").trim().charAt(0).toUpperCase() || "U";
-    }
-
     function renderProfileUI() {
       document.getElementById("pfName").value = currentProfileData.name;
       document.getElementById("pfUsername").value = currentProfileData.username;
@@ -1577,11 +1651,12 @@
       document.getElementById("profileSummaryCard").innerHTML = `
         <div><strong>Name:</strong> ${escapeHtml(currentProfileData.name || "-")}</div>
         <div><strong>Email:</strong> ${escapeHtml(currentProfileData.email || "-")}</div>
+        <div><strong>Phone:</strong> ${escapeHtml(currentProfileData.phone || "-")}</div>
         <div><strong>Location:</strong> ${escapeHtml(locDisplay)}</div>
       `;
     }
 
-    function saveProfileStorage() { localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(currentProfileData)); renderProfileUI(); applyPostProtection(); renderPostsList(); renderVideosTab(); renderLiveRoom(); }
+    function saveProfileStorage() { localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(currentProfileData)); renderProfileUI(); applyPostProtection(); renderPostsList(); renderVideosTab(); renderLiveRoom(); renderFriendsTab(); }
     function saveSettingsStorage() { localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settingsData)); renderActiveStatus(); }
 
     function applyPostProtection() {
@@ -1737,8 +1812,8 @@
       try {
         const reg = JSON.parse(localStorage.getItem(REGISTRY_STORAGE_KEY) || "[]");
         const curEmail = String(currentProfileData.email || session?.target || "").trim().toLowerCase();
-        const curPhone = String(currentProfileData.phone || "").replace(/\D+/g, "");
-        const nextReg = reg.filter((a) => !((curEmail && a.email === curEmail) || (curPhone && a.phone === curPhone)));
+        const curPhone = normalizePhoneDigits(currentProfileData.phone);
+        const nextReg = reg.filter((a) => !((curEmail && a.email === curEmail) || (curPhone && normalizePhoneDigits(a.phone) === curPhone)));
         localStorage.setItem(REGISTRY_STORAGE_KEY, JSON.stringify(nextReg));
       } catch {}
 
@@ -1898,6 +1973,7 @@
       if (res.ok) { document.getElementById("postTextInput").value = ""; document.getElementById("mediaUrlInput").value = ""; uploadedMedia = null; loadPosts(); }
     });
 
+    fetchBackendUsersIfAvailable();
     loadPosts();
   </script>
 </body>
