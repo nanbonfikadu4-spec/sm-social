@@ -3,278 +3,273 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SM Social — Seensa & Galmee</title>
+  <title>SM — Seensa &amp; Galmee</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --ok: #16a34a;
+      --ring: rgba(37, 99, 235, 0.16);
+    }
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
       --text: #f8fafc;
       --muted: #94a3b8;
       --primary: #3b82f6;
       --primary-hover: #2563eb;
-      --border: #334155;
-      --err: #ef4444;
-      --ok: #22c55e;
+      --border: #273549;
+      --ring: rgba(59, 130, 246, 0.25);
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at top, #1e293b, #0f172a);
-      color: var(--text);
-      padding: 20px;
-    }
-    .card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
-    }
-    h1 { margin: 0 0 6px; font-size: 24px; }
-    p.sub { margin: 0 0 22px; color: var(--muted); font-size: 14px; }
-    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-    input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #0f172a;
-      color: var(--text);
-      font-size: 15px;
-      margin-bottom: 14px;
-      outline: none;
-    }
-    input:focus { border-color: var(--primary); }
-    button {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 10px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    button:hover:not(:disabled) { background: var(--primary-hover); }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
-    button.secondary {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      margin-top: 10px;
-    }
-    .status {
-      margin-top: 14px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      display: none;
-    }
-    .status.ok { display: block; background: rgba(34,197,94,0.15); color: #86efac; border: 1px solid rgba(34,197,94,0.3); }
-    .status.err { display: block; background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; display: grid; place-items: center; padding: 18px; }
+    .auth-wrap { width: 100%; max-width: 440px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: 0 12px 32px rgba(2, 6, 23, 0.08); }
+    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff; font-weight: 900; display: grid; place-items: center; font-size: 16px; }
+    .brand-title { font-weight: 900; font-size: 20px; line-height: 1.1; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn.primary { width: 100%; padding: 11px 14px; background: var(--primary); border-color: var(--primary); color: #fff; font-size: 14px; }
+    .btn.primary:hover { background: var(--primary-hover); }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--surface-2); padding: 5px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 16px; }
+    .tab-btn { border: none; background: transparent; color: var(--muted); padding: 9px; border-radius: 9px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .tab-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 6px rgba(2, 6, 23, 0.08); }
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    input { width: 100%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 12px; padding: 10px 12px; font-size: 14px; outline: none; }
+    input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--ring); }
+    .msg { padding: 10px 12px; border-radius: 12px; font-size: 13px; margin-bottom: 12px; display: none; line-height: 1.45; }
+    .msg.err { display: block; background: rgba(220, 38, 38, 0.12); color: #fca5a5; border: 1px solid rgba(220, 38, 38, 0.35); }
+    .msg.ok { display: block; background: rgba(22, 163, 74, 0.12); color: #86efac; border: 1px solid rgba(22, 163, 74, 0.35); }
     .hidden { display: none; }
-    .timer { font-size: 12px; color: var(--muted); margin-bottom: 12px; text-align: center; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>SM Social</h1>
-    <p class="sub">Email keetiin galmaa'ii hawaasa waliin hirmaadhu.</p>
+  <div class="auth-wrap">
+    <div class="card">
+      <div class="top-row">
+        <div class="brand">
+          <div class="logo">SM</div>
+          <div>
+            <div class="brand-title">SM</div>
+            <div class="muted" id="authSubtitle">Log In ykn Register</div>
+          </div>
+        </div>
+        <button type="button" class="btn" id="themeBtn">🌙 Dark</button>
+      </div>
 
-    <!-- Step 1: Name & Email -->
-    <div id="stepRequest">
-      <label for="nameInput">Maqaa Kee</label>
-      <input id="nameInput" type="text" placeholder="Fkn: Caaltuu Tolaa" autocomplete="name" />
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabLoginBtn">Log In</button>
+        <button type="button" class="tab-btn" id="tabRegisterBtn">Register</button>
+      </div>
 
-      <label for="emailInput">Email Kee</label>
-      <input id="emailInput" type="email" placeholder="example@gmail.com" autocomplete="email" />
+      <div id="authMsg" class="msg"></div>
 
-      <button id="sendOtpBtn">Koodii Mirkaneessaa (OTP) Ergi</button>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginIdentifier">Gmail ykn Lakkoofsa Bilbilaa</label>
+          <input id="loginIdentifier" type="text" placeholder="example@gmail.com ykn +2519..." required />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password (filannoo)</label>
+          <input id="loginPassword" type="password" placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn primary">Log In</button>
+      </form>
+
+      <form id="registerForm" class="hidden">
+        <div class="field">
+          <label for="regName">Maqaa Guutuu</label>
+          <input id="regName" type="text" placeholder="Maqaa kee" required />
+        </div>
+        <div class="field">
+          <label for="regEmail">Gmail / Email</label>
+          <input id="regEmail" type="email" placeholder="example@gmail.com" required />
+        </div>
+        <div class="field">
+          <label for="regPhone">Lakkoofsa Bilbilaa</label>
+          <input id="regPhone" type="text" placeholder="+2519..." required />
+        </div>
+        <div class="field">
+          <label for="regPassword">Password</label>
+          <input id="regPassword" type="password" placeholder="Yoo xiqqaate 6" minlength="6" required />
+        </div>
+        <button type="submit" class="btn primary">Register</button>
+      </form>
     </div>
-
-    <!-- Step 2: Verify OTP -->
-    <div id="stepVerify" class="hidden">
-      <label for="otpInput">Koodii OTP (Email keessatti siif ergame)</label>
-      <input id="otpInput" type="text" inputmode="numeric" maxlength="6" placeholder="123456" />
-      <div class="timer" id="timerText">Yeroon hafe: 03:00</div>
-      <button id="verifyBtn">Mirkaneessi & Seeni</button>
-      <button id="backBtn" class="secondary">Email Jijjiiri</button>
-    </div>
-
-    <div id="statusBox" class="status"></div>
   </div>
 
   <script>
-    const API_BASE = "https://fragrant-king-fb88.nanbonfikadu4.workers.dev";
-    const AUTH_STORAGE_KEY = "sm_auth_verified";
-    const PROFILE_STORAGE_KEY = "sm_user_profile";
-    // Fuula SM Social isa guddaa (yoo maqaa biraa qabaate, fkn ./app.html jedhii jijjiiri)
-    const REDIRECT_AFTER_LOGIN_URL = "./home.html";
+    const SM_REGISTRY_KEY = "sm_registered_accounts_v1";
+    const SM_AUTH_KEY = "sm_auth_verified";
+    const SM_PROFILE_KEY = "sm_user_profile";
+    const SM_THEME_KEY = "sm_theme";
 
-    // Yoo duraan seeneera ta'e kallattiin gara fuula guddaa geessi
+    // Yoo duraan session jiraate, gara home.html dabarsi
     try {
-      const existing = JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY) || "null");
-      if (existing && existing.token && existing.target) {
-        window.location.replace(REDIRECT_AFTER_LOGIN_URL);
+      const existingSession = JSON.parse(localStorage.getItem(SM_AUTH_KEY) || "null");
+      if (existingSession && existingSession.token) {
+        window.location.replace("./home.html");
       }
     } catch {}
 
-    const stepRequest = document.getElementById("stepRequest");
-    const stepVerify = document.getElementById("stepVerify");
-    const nameInput = document.getElementById("nameInput");
-    const emailInput = document.getElementById("emailInput");
-    const otpInput = document.getElementById("otpInput");
-    const sendOtpBtn = document.getElementById("sendOtpBtn");
-    const verifyBtn = document.getElementById("verifyBtn");
-    const backBtn = document.getElementById("backBtn");
-    const timerText = document.getElementById("timerText");
-    const statusBox = document.getElementById("statusBox");
+    const themeBtn = document.getElementById("themeBtn");
+    function applyTheme(mode) {
+      const isDark = mode === "dark";
+      document.body.classList.toggle("dark", isDark);
+      localStorage.setItem(SM_THEME_KEY, isDark ? "dark" : "light");
+      themeBtn.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+    }
+    applyTheme(localStorage.getItem(SM_THEME_KEY) || "light");
+    themeBtn.addEventListener("click", () => applyTheme(document.body.classList.contains("dark") ? "light" : "dark"));
 
-    let pendingOtp = null;
-    let countdownInterval = null;
+    const tabLoginBtn = document.getElementById("tabLoginBtn");
+    const tabRegisterBtn = document.getElementById("tabRegisterBtn");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const authMsg = document.getElementById("authMsg");
 
-    function setStatus(type, html) {
-      statusBox.className = `status ${type}`;
-      statusBox.innerHTML = html;
+    function setMsg(type, text) {
+      authMsg.className = `msg ${type}`;
+      authMsg.textContent = text;
+    }
+    function clearMsg() {
+      authMsg.className = "msg";
+      authMsg.textContent = "";
     }
 
-    function clearStatus() {
-      statusBox.className = "status";
-      statusBox.innerHTML = "";
+    function showTab(mode) {
+      clearMsg();
+      const isLogin = mode === "login";
+      tabLoginBtn.classList.toggle("active", isLogin);
+      tabRegisterBtn.classList.toggle("active", !isLogin);
+      loginForm.classList.toggle("hidden", !isLogin);
+      registerForm.classList.toggle("hidden", isLogin);
+    }
+    tabLoginBtn.addEventListener("click", () => showTab("login"));
+    tabRegisterBtn.addEventListener("click", () => showTab("register"));
+
+    function normalizeEmail(v) {
+      return String(v || "").trim().toLowerCase();
+    }
+    function normalizePhone(v) {
+      return String(v || "").replace(/\D+/g, "");
+    }
+    function readRegistry() {
+      try { return JSON.parse(localStorage.getItem(SM_REGISTRY_KEY) || "[]"); } catch { return []; }
+    }
+    function writeRegistry(list) {
+      localStorage.setItem(SM_REGISTRY_KEY, JSON.stringify(list));
+    }
+    function simpleHash(str) {
+      let h = 0;
+      const s = String(str || "");
+      for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+      return String(h);
     }
 
-    function saveLocalUserProfile(name, email) {
-      const profile = { name: name || email.split("@")[0], email };
-      localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
-      return profile;
+    function findExistingAccount({ email, phone }) {
+      const e = normalizeEmail(email);
+      const p = normalizePhone(phone);
+      const reg = readRegistry();
+      return reg.find((acc) => (e && acc.email === e) || (p && acc.phone && acc.phone === p)) || null;
     }
 
-    function startCountdown(expiresAt) {
-      clearInterval(countdownInterval);
-      countdownInterval = setInterval(() => {
-        const diff = Math.max(0, Math.floor((expiresAt - Date.now()) / 1000));
-        const m = String(Math.floor(diff / 60)).padStart(2, "0");
-        const s = String(diff % 60).padStart(2, "0");
-        timerText.textContent = `Yeroon hafe: ${m}:${s}`;
-        if (diff === 0) {
-          clearInterval(countdownInterval);
-          setStatus("err", "Koodiin yeroon isaa xumurameera. Duubatti deebi'iitii irra deebi'i.");
-        }
-      }, 1000);
-    }
-
-    async function handleSendOtp() {
-      clearStatus();
-      const name = nameInput.value.trim();
-      const email = emailInput.value.trim().toLowerCase();
-
-      if (!email || !email.includes("@")) {
-        setStatus("err", "Maaloo email sirrii galchi.");
-        return;
-      }
-
-      const code = String(Math.floor(100000 + Math.random() * 900000));
-      sendOtpBtn.disabled = true;
-      setStatus("ok", "⏳ Koodiin mirkaneessaa ergamaa jira...");
-
-      try {
-        const res = await fetch(`${API_BASE}/send-email-otp`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, otp: code })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.ok) {
-          throw new Error(data.error || `HTTP ${res.status}`);
-        }
-
-        const expiresAt = Date.now() + 3 * 60 * 1000;
-        pendingOtp = {
-          code,
-          target: email,
-          name: name || email.split("@")[0],
-          expiresAt
+    function registerAccount({ name, email, phone, password }) {
+      const e = normalizeEmail(email);
+      const p = normalizePhone(phone);
+      const existing = findExistingAccount({ email: e, phone: p });
+      if (existing) {
+        return {
+          ok: false,
+          error: "Gmail ykn lakkoofsi bilbilaa kun galmaa'ee jira. Kan duraa sanaan Log In godhaa, ykn akka haaraatti galmaa'uuf Delete Account godhaa."
         };
-
-        stepRequest.classList.add("hidden");
-        stepVerify.classList.remove("hidden");
-        otpInput.value = "";
-        otpInput.focus();
-        startCountdown(expiresAt);
-        setStatus("ok", `✅ Koodiin gara <strong>${email}</strong> ergameera. Inbox / Spam ilaali.`);
-      } catch (err) {
-        setStatus("err", `❌ Erguun hin milkoofne: <strong>${err.message}</strong>`);
-      } finally {
-        sendOtpBtn.disabled = false;
       }
+      const reg = readRegistry();
+      const record = {
+        id: "usr_" + Date.now(),
+        name: String(name || e.split("@")[0] || "Miseensa").trim(),
+        email: e,
+        phone: p,
+        passwordHash: simpleHash(password),
+        createdAt: Date.now()
+      };
+      reg.push(record);
+      writeRegistry(reg);
+      return { ok: true, account: record };
     }
 
-    async function handleVerifyOtp() {
-      clearStatus();
-      if (!pendingOtp) {
-        setStatus("err", "Dura koodii mirkaneessaa ergadhu.");
-        return;
+    function loginExistingAccount({ identifier, password }) {
+      const raw = String(identifier || "").trim();
+      const e = normalizeEmail(raw);
+      const p = normalizePhone(raw);
+      const reg = readRegistry();
+      const found = reg.find((acc) => (e && acc.email === e) || (p && acc.phone && acc.phone === p));
+      if (!found) {
+        return { ok: false, error: "Account kun hin argamne. Dura Register godhaa." };
       }
-      if (Date.now() > pendingOtp.expiresAt) {
-        setStatus("err", "Koodiin yeroon isaa xumurameera. Duubatti deebi'iitii irra deebi'i.");
-        return;
+      if (password && found.passwordHash && found.passwordHash !== simpleHash(password)) {
+        return { ok: false, error: "Password sirrii miti." };
       }
-      if (otpInput.value.trim() !== pendingOtp.code) {
-        setStatus("err", "Koodiin galchite sirrii miti.");
-        return;
-      }
-
-      clearInterval(countdownInterval);
-      verifyBtn.disabled = true;
-      setStatus("ok", "⏳ Herrega mirkaneessaa jira...");
-
-      try {
-        const res = await fetch(`${API_BASE}/auth/session`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            email: pendingOtp.target,
-            name: pendingOtp.name
-          })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.ok || !data.token) {
-          throw new Error(data.error || `HTTP ${res.status}`);
-        }
-
-        const profile = saveLocalUserProfile(data.user.name, data.user.email);
-        const session = {
-          channel: "email",
-          name: profile.name,
-          target: profile.email,
-          token: data.token,
-          verifiedAt: Date.now()
-        };
-        localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(session));
-        pendingOtp = null;
-        window.location.replace(REDIRECT_AFTER_LOGIN_URL);
-      } catch (err) {
-        verifyBtn.disabled = false;
-        setStatus("err", `❌ Session uumuu hin dandeenye: <strong>${err.message}</strong>`);
-      }
+      const session = {
+        token: "sm_tok_" + btoa(unescape(encodeURIComponent(found.email || found.phone || found.id))).slice(0, 24),
+        target: found.email || found.phone,
+        name: found.name,
+        verifiedAt: Date.now()
+      };
+      localStorage.setItem(SM_AUTH_KEY, JSON.stringify(session));
+      localStorage.setItem(SM_PROFILE_KEY, JSON.stringify({
+        name: found.name,
+        email: found.email,
+        phone: found.phone
+      }));
+      return { ok: true, session };
     }
 
-    sendOtpBtn.addEventListener("click", handleSendOtp);
-    verifyBtn.addEventListener("click", handleVerifyOtp);
-    backBtn.addEventListener("click", () => {
-      clearInterval(countdownInterval);
-      pendingOtp = null;
-      stepVerify.classList.add("hidden");
-      stepRequest.classList.remove("hidden");
-      clearStatus();
+    registerForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      clearMsg();
+      const res = registerAccount({
+        name: document.getElementById("regName").value,
+        email: document.getElementById("regEmail").value,
+        phone: document.getElementById("regPhone").value,
+        password: document.getElementById("regPassword").value
+      });
+      if (!res.ok) {
+        setMsg("err", res.error);
+        return;
+      }
+      loginExistingAccount({
+        identifier: res.account.email || res.account.phone,
+        password: document.getElementById("regPassword").value
+      });
+      setMsg("ok", "Galmeen milkaa'eera! Gara SMtti si dabarsaa jira...");
+      setTimeout(() => window.location.replace("./home.html"), 500);
+    });
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      clearMsg();
+      const res = loginExistingAccount({
+        identifier: document.getElementById("loginIdentifier").value,
+        password: document.getElementById("loginPassword").value
+      });
+      if (!res.ok) {
+        setMsg("err", res.error);
+        return;
+      }
+      setMsg("ok", "Seensi milkaa'eera! Gara SMtti si dabarsaa jira...");
+      setTimeout(() => window.location.replace("./home.html"), 400);
     });
   </script>
 </body>
