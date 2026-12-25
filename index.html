@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SM — Seensa, Hiriyyoota &amp; Chat (OTP)</title>
+  <title>SM — Seensa &amp; Galmee (OTP)</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -13,9 +13,9 @@
       --muted: #64748b;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
-      --ok: #16a34a;
       --border: #e2e8f0;
       --danger: #dc2626;
+      --ok: #16a34a;
       --ring: rgba(37, 99, 235, 0.16);
     }
     body.dark {
@@ -26,16 +26,14 @@
       --muted: #94a3b8;
       --primary: #3b82f6;
       --primary-hover: #2563eb;
-      --ok: #22c55e;
       --border: #273549;
       --ring: rgba(59, 130, 246, 0.25);
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+- { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; display: grid; place-items: center; padding: 18px; }
     .auth-wrap { width: 100%; max-width: 440px; }
-    .app-wrap { width: 100%; max-width: 760px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: 0 12px 32px rgba(2, 6, 23, 0.08); margin-bottom: 14px; }
-    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: 0 12px 32px rgba(2, 6, 23, 0.08); }
+    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
     .brand { display: flex; align-items: center; gap: 10px; }
     .logo { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff; font-weight: 900; display: grid; place-items: center; font-size: 16px; }
     .brand-title { font-weight: 900; font-size: 20px; line-height: 1.1; }
@@ -44,8 +42,6 @@
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn.primary { width: 100%; padding: 11px 14px; background: var(--primary); border-color: var(--primary); color: #fff; font-size: 14px; }
     .btn.primary:hover:not(:disabled) { background: var(--primary-hover); }
-    .btn.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
-    .btn.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
     .btn.link { background: transparent; border: none; color: var(--primary); padding: 4px 0; font-size: 13px; cursor: pointer; }
     .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--surface-2); padding: 5px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 16px; }
     .tab-btn { border: none; background: transparent; color: var(--muted); padding: 9px; border-radius: 9px; font-weight: 700; font-size: 13px; cursor: pointer; }
@@ -60,19 +56,12 @@
     body.dark .msg.err { color: #fca5a5; }
     .msg.ok { display: block; background: rgba(22, 163, 74, 0.12); color: #15803d; border: 1px solid rgba(22, 163, 74, 0.35); }
     body.dark .msg.ok { color: #86efac; }
-    .hidden { display: none !important; }
-    .row-between { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 8px; flex-wrap: wrap; }
-    .item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); margin-bottom: 8px; flex-wrap: wrap; }
-    .chat-box { height: 250px; overflow-y: auto; border: 1px solid var(--border); border-radius: 12px; padding: 10px; background: var(--surface-2); margin-bottom: 10px; }
-    .bubble { padding: 8px 12px; border-radius: 12px; max-width: 78%; margin-bottom: 8px; font-size: 14px; }
-    .bubble.me { background: var(--primary); color: #fff; margin-left: auto; }
-    .bubble.them { background: var(--surface); border: 1px solid var(--border); }
-    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); font-size: 13px; font-weight: 700; cursor: pointer; margin: 0 6px 6px 0; }
+    .hidden { display: none; }
+    .row-between { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 8px; }
   </style>
 </head>
 <body>
-  <!-- AUTH WRAPPER -->
-  <div class="auth-wrap" id="authWrap">
+  <div class="auth-wrap">
     <div class="card">
       <div class="top-row">
         <div class="brand">
@@ -142,78 +131,30 @@
     </div>
   </div>
 
-  <!-- SOCIAL APP WRAPPER -->
-  <div class="app-wrap hidden" id="appWrap">
-    <div class="card">
-      <div class="top-row" style="margin-bottom:0;">
-        <div class="brand">
-          <div class="logo">SM</div>
-          <div>
-            <div class="brand-title" id="meName">Miseensa</div>
-            <div class="muted" id="meEmail"></div>
-          </div>
-        </div>
-        <div class="row-between" style="margin-top:0;">
-          <button type="button" class="btn" id="themeBtnApp">🌙 Dark</button>
-          <button type="button" class="btn danger" id="logoutBtn">Ba'i</button>
-        </div>
-      </div>
-      <div id="appMsg" class="msg" style="margin-top:12px;"></div>
-    </div>
-
-    <!-- Friend Requests (Pending) -->
-    <div class="card">
-      <h3 style="margin:0 0 10px;">Friend Requests (Pending) — Confirm</h3>
-      <div id="pendingRequestsBox" class="muted">Gaaffii eegamaa jiru hin jiru.</div>
-    </div>
-
-    <!-- D1 Users Search (always shows list; filters when typing) -->
-    <div class="card">
-      <h3 style="margin:0 0 10px;">Miseensota Barbaadi (D1)</h3>
-      <div class="field" style="margin-bottom:10px;">
-        <input id="searchUsersInput" type="text" placeholder="Maqaa, email ykn bilbilaan filter godhi (duwwaa yoo ta'e hunda agarsiisa)..." />
-      </div>
-      <div id="usersSearchBox" class="muted">Fe'amaa jira...</div>
-    </div>
-
-    <!-- Friends & Chat -->
-    <div class="card">
-      <h3 style="margin:0 0 8px;">Hiriyyoota &amp; Chat</h3>
-      <div id="friendsBox" style="margin-bottom:10px;" class="muted">Ammaaf hiriyyaa Confirm ta'e hin qabdu.</div>
-      <div id="chatTitle" class="muted" style="margin-bottom:6px;">Hiriyyaa filadhuutii ergaa ergi.</div>
-      <div id="chatBox" class="chat-box"></div>
-      <div class="row-between" style="margin-top:0;">
-        <input id="chatInput" type="text" placeholder="Ergaa barreessi..." style="flex:1;margin-bottom:0;" />
-        <button type="button" class="btn ok" id="sendChatBtn">Ergi</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     const API_BASE = "https://fragrant-king-fb88.nanbonfikadu4.workers.dev";
     const SM_REGISTRY_KEY = "sm_registered_accounts_v1";
     const SM_AUTH_KEY = "sm_auth_verified";
     const SM_PROFILE_KEY = "sm_user_profile";
     const SM_THEME_KEY = "sm_theme";
-    const USE_HOME_REDIRECT = false; // true yoo goote erga login booda gara ./home.html dabarsa
 
-    const authWrap = document.getElementById("authWrap");
-    const appWrap = document.getElementById("appWrap");
+    // Yoo duraan session jiraate, gara home.html dabarsi
+    try {
+      const existingSession = JSON.parse(localStorage.getItem(SM_AUTH_KEY) || "null");
+      if (existingSession && existingSession.token) {
+        window.location.replace("./home.html");
+      }
+    } catch {}
+
     const themeBtn = document.getElementById("themeBtn");
-    const themeBtnApp = document.getElementById("themeBtnApp");
-
     function applyTheme(mode) {
       const isDark = mode === "dark";
       document.body.classList.toggle("dark", isDark);
       localStorage.setItem(SM_THEME_KEY, isDark ? "dark" : "light");
-      const label = isDark ? "☀️ Light" : "🌙 Dark";
-      if (themeBtn) themeBtn.textContent = label;
-      if (themeBtnApp) themeBtnApp.textContent = label;
+      themeBtn.textContent = isDark ? "☀️ Light" : "🌙 Dark";
     }
     applyTheme(localStorage.getItem(SM_THEME_KEY) || "light");
-    const toggleTheme = () => applyTheme(document.body.classList.contains("dark") ? "light" : "dark");
-    themeBtn.addEventListener("click", toggleTheme);
-    themeBtnApp.addEventListener("click", toggleTheme);
+    themeBtn.addEventListener("click", () => applyTheme(document.body.classList.contains("dark") ? "light" : "dark"));
 
     const authTabs = document.getElementById("authTabs");
     const tabLoginBtn = document.getElementById("tabLoginBtn");
@@ -222,59 +163,17 @@
     const registerForm = document.getElementById("registerForm");
     const otpForm = document.getElementById("otpForm");
     const authMsg = document.getElementById("authMsg");
-    const appMsg = document.getElementById("appMsg");
     const otpInfoText = document.getElementById("otpInfoText");
 
-    let pendingAuth = null;
-    let activeFriend = null;
-    let pollHandle = null;
-
-    function esc(s) {
-      return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    }
-    function normalizeEmail(v) { return String(v || "").trim().toLowerCase(); }
-    function normalizePhone(v) { return String(v || "").replace(/\D+/g, ""); }
+    let pendingAuth = null; // { mode: "login" | "register", email, phone, name, password }
 
     function setMsg(type, text) {
-      const target = appWrap.classList.contains("hidden") ? authMsg : appMsg;
-      target.className = `msg ${type}`;
-      target.textContent = text;
+      authMsg.className = `msg ${type}`;
+      authMsg.textContent = text;
     }
     function clearMsg() {
-      authMsg.className = "msg"; authMsg.textContent = "";
-      appMsg.className = "msg"; appMsg.textContent = "";
-    }
-
-    function readRegistry() {
-      try { return JSON.parse(localStorage.getItem(SM_REGISTRY_KEY) || "[]"); } catch { return []; }
-    }
-    function writeRegistry(list) {
-      localStorage.setItem(SM_REGISTRY_KEY, JSON.stringify(list));
-    }
-    function simpleHash(str) {
-      let h = 0;
-      const s = String(str || "");
-      for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
-      return String(h);
-    }
-    function findExistingAccount({ email, phone }) {
-      const e = normalizeEmail(email);
-      const p = normalizePhone(phone);
-      return readRegistry().find(acc => (e && acc.email === e) || (p && acc.phone && acc.phone === p)) || null;
-    }
-
-    function getSession() {
-      try { return JSON.parse(localStorage.getItem(SM_AUTH_KEY) || "null"); } catch { return null; }
-    }
-    function getProfile() {
-      try { return JSON.parse(localStorage.getItem(SM_PROFILE_KEY) || "null"); } catch { return null; }
-    }
-    function authHeaders() {
-      const s = getSession();
-      return {
-        "Content-Type": "application/json",
-        ...(s && s.token ? { "Authorization": `Bearer ${s.token}` } : {})
-      };
+      authMsg.className = "msg";
+      authMsg.textContent = "";
     }
 
     function showTab(mode) {
@@ -290,19 +189,25 @@
     tabLoginBtn.addEventListener("click", () => showTab("login"));
     tabRegisterBtn.addEventListener("click", () => showTab("register"));
 
-    async function findAccountInD1({ email, phone }) {
-      const q = encodeURIComponent(normalizeEmail(email) || normalizePhone(phone) || "");
-      if (!q) return null;
-      try {
-        const res = await fetch(`${API_BASE}/users?q=${q}`);
-        const data = await res.json().catch(() => ({}));
-        const list = data.users || [];
-        const e = normalizeEmail(email);
-        const p = normalizePhone(phone);
-        return list.find(u => (e && normalizeEmail(u.email) === e) || (p && normalizePhone(u.phone) === p)) || null;
-      } catch {
-        return null;
-      }
+    function normalizeEmail(v) { return String(v || "").trim().toLowerCase(); }
+    function normalizePhone(v) { return String(v || "").replace(/\D+/g, ""); }
+    function readRegistry() {
+      try { return JSON.parse(localStorage.getItem(SM_REGISTRY_KEY) || "[]"); } catch { return []; }
+    }
+    function writeRegistry(list) {
+      localStorage.setItem(SM_REGISTRY_KEY, JSON.stringify(list));
+    }
+    function simpleHash(str) {
+      let h = 0;
+      const s = String(str || "");
+      for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+      return String(h);
+    }
+    function findExistingAccount({ email, phone }) {
+      const e = normalizeEmail(email);
+      const p = normalizePhone(phone);
+      const reg = readRegistry();
+      return reg.find((acc) => (e && acc.email === e) || (p && acc.phone && acc.phone === p)) || null;
     }
 
     async function requestWorkerOtp(email) {
@@ -318,14 +223,11 @@
       return data;
     }
 
-    async function verifyWorkerOtp(email, code, profile = {}) {
+    async function verifyWorkerOtp(email, code) {
       const res = await fetch(`${API_BASE}/verify-otp`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email, target: email, code, otp: code,
-          name: profile.name || "", phone: profile.phone || ""
-        })
+        body: JSON.stringify({ email, target: email, code, otp: code })
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.ok === false) {
@@ -340,11 +242,11 @@
       registerForm.classList.add("hidden");
       otpForm.classList.remove("hidden");
       otpInfoText.textContent = `Koodiin mirkaneessaa gara ${email} ergameera. Asirratti barreessi:`;
-      const inp = document.getElementById("otpCodeInput");
-      inp.value = "";
-      inp.focus();
+      document.getElementById("otpCodeInput").value = "";
+      document.getElementById("otpCodeInput").focus();
     }
 
+    // 1. REGISTER SUBMIT
     registerForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       clearMsg();
@@ -353,13 +255,15 @@
       const phone = normalizePhone(document.getElementById("regPhone").value);
       const password = document.getElementById("regPassword").value;
 
+      const existing = findExistingAccount({ email, phone });
+      if (existing) {
+        setMsg("err", "Gmail ykn lakkoofsi bilbilaa kun galmaa'ee jira. Kan duraa sanaan Log In godhaa, ykn akka haaraatti galmaa'uuf Delete Account godhaa.");
+        return;
+      }
+
       const btn = document.getElementById("regSubmitBtn");
       btn.disabled = true;
       try {
-        if (findExistingAccount({ email, phone }) || await findAccountInD1({ email, phone })) {
-          setMsg("err", "Gmail ykn lakkoofsi bilbilaa kun galmaa'ee jira. Log In godhaa.");
-          return;
-        }
         await requestWorkerOtp(email);
         pendingAuth = { mode: "register", name, email, phone, password };
         openOtpStep(email);
@@ -371,6 +275,7 @@
       }
     });
 
+    // 2. LOGIN SUBMIT
     loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       clearMsg();
@@ -379,29 +284,28 @@
       const eNorm = normalizeEmail(raw);
       const pNorm = normalizePhone(raw);
 
+      const found = findExistingAccount({ email: eNorm, phone: pNorm });
+      const targetEmail = found ? found.email : (raw.includes("@") ? eNorm : "");
+
+      if (found && password && found.passwordHash && found.passwordHash !== simpleHash(password)) {
+        setMsg("err", "Password sirrii miti.");
+        return;
+      }
+
+      if (!targetEmail) {
+        setMsg("err", "Account kun hin argamne. Dura Register godhaa ykn email sirrii galchaa.");
+        return;
+      }
+
       const btn = document.getElementById("loginSubmitBtn");
       btn.disabled = true;
       try {
-        const foundLocal = findExistingAccount({ email: eNorm, phone: pNorm });
-        const foundRemote = foundLocal ? null : await findAccountInD1({ email: eNorm, phone: pNorm });
-        const found = foundLocal || foundRemote;
-        const targetEmail = found ? normalizeEmail(found.email) : (raw.includes("@") ? eNorm : "");
-
-        if (foundLocal && password && foundLocal.passwordHash && foundLocal.passwordHash !== simpleHash(password)) {
-          setMsg("err", "Password sirrii miti.");
-          return;
-        }
-        if (!targetEmail) {
-          setMsg("err", "Account kun hin argamne. Dura Register godhaa ykn email sirrii galchaa.");
-          return;
-        }
-
         await requestWorkerOtp(targetEmail);
         pendingAuth = {
           mode: "login",
-          name: found ? (found.name || targetEmail.split("@")[0]) : targetEmail.split("@")[0],
+          name: found ? found.name : targetEmail.split("@")[0],
           email: targetEmail,
-          phone: found ? normalizePhone(found.phone) : pNorm,
+          phone: found ? found.phone : pNorm,
           password
         };
         openOtpStep(targetEmail);
@@ -413,51 +317,53 @@
       }
     });
 
+    // 3. OTP VERIFY SUBMIT
     otpForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       clearMsg();
       if (!pendingAuth) { showTab("login"); return; }
       const code = document.getElementById("otpCodeInput").value.trim();
-      if (code.length < 4) return setMsg("err", "Koodii sirrii barreessi.");
+      if (code.length < 4) {
+        setMsg("err", "Koodii sirrii barreessi.");
+        return;
+      }
 
       const btn = document.getElementById("otpVerifyBtn");
       btn.disabled = true;
       try {
-        const resData = await verifyWorkerOtp(pendingAuth.email, code, {
-          name: pendingAuth.name,
-          phone: pendingAuth.phone
-        });
-        const d1User = resData.user || {};
-        const finalName = d1User.name || pendingAuth.name || pendingAuth.email.split("@")[0];
-        const finalPhone = normalizePhone(d1User.phone || pendingAuth.phone);
+        const resData = await verifyWorkerOtp(pendingAuth.email, code);
 
-        const reg = readRegistry();
-        if (!findExistingAccount({ email: pendingAuth.email, phone: finalPhone })) {
-          reg.push({
-            id: d1User.id || ("usr_" + Date.now()),
-            name: finalName,
-            email: pendingAuth.email,
-            phone: finalPhone,
-            passwordHash: pendingAuth.password ? simpleHash(pendingAuth.password) : "",
-            createdAt: Date.now()
-          });
-          writeRegistry(reg);
+        // Yoo register ta'e, registry keessa kaa'i
+        if (pendingAuth.mode === "register") {
+          const reg = readRegistry();
+          if (!findExistingAccount({ email: pendingAuth.email, phone: pendingAuth.phone })) {
+            reg.push({
+              id: "usr_" + Date.now(),
+              name: pendingAuth.name,
+              email: pendingAuth.email,
+              phone: pendingAuth.phone,
+              passwordHash: simpleHash(pendingAuth.password),
+              createdAt: Date.now()
+            });
+            writeRegistry(reg);
+          }
         }
 
         const session = {
           token: resData.token || ("sm_tok_" + btoa(unescape(encodeURIComponent(pendingAuth.email))).slice(0, 24)),
           target: pendingAuth.email,
-          name: finalName,
+          name: pendingAuth.name,
           verifiedAt: Date.now()
         };
         localStorage.setItem(SM_AUTH_KEY, JSON.stringify(session));
-        localStorage.setItem(SM_PROFILE_KEY, JSON.stringify({ name: finalName, email: pendingAuth.email, phone: finalPhone }));
+        localStorage.setItem(SM_PROFILE_KEY, JSON.stringify({
+          name: pendingAuth.name,
+          email: pendingAuth.email,
+          phone: pendingAuth.phone
+        }));
 
-        if (USE_HOME_REDIRECT) {
-          window.location.replace("./home.html");
-        } else {
-          enterApp();
-        }
+        setMsg("ok", "Mirkaneessi milkaa'eera! Gara SMtti si dabarsaa jira...");
+        setTimeout(() => window.location.replace("./home.html"), 400);
       } catch (err) {
         setMsg("err", err.message);
       } finally {
@@ -481,193 +387,6 @@
         setMsg("err", err.message);
       }
     });
-
-    // --- D1 SEARCH, ADD FRIEND, CONFIRM & CHAT ---
-    async function loadUsersD1() {
-      const prof = getProfile();
-      if (!prof?.email) return;
-      const q = encodeURIComponent(document.getElementById("searchUsersInput").value.trim());
-      const res = await fetch(`${API_BASE}/users?q=${q}&me=${encodeURIComponent(prof.email)}`, { headers: authHeaders() });
-      const data = await res.json().catch(() => ({}));
-      const users = (data.users || []).filter(u => normalizeEmail(u.email) !== normalizeEmail(prof.email));
-      const box = document.getElementById("usersSearchBox");
-
-      if (!users.length) {
-        box.innerHTML = `<div class="muted">Namni biraa hin argamne.</div>`;
-        return;
-      }
-
-      box.innerHTML = users.map(u => {
-        const em = esc(u.email);
-        const nm = esc(u.name || u.email);
-        let actionBtn = `<button type="button" class="btn ok" onclick="sendFriendRequest('${em}')">Add Friend</button>`;
-        if (u.relation === "outgoing") actionBtn = `<button type="button" class="btn" disabled>Pending...</button>`;
-        if (u.relation === "incoming") actionBtn = `<button type="button" class="btn ok" onclick="confirmFriend('${em}')">Confirm</button>`;
-        if (u.relation === "friends") actionBtn = `<button type="button" class="btn" onclick="openChat('${em}','${nm}')">Chat</button>`;
-
-        return `
-          <div class="item">
-            <div>
-              <strong>${nm}</strong>
-              <div class="muted">${em}${u.phone ? " · " + esc(u.phone) : ""}</div>
-            </div>
-            <div>${actionBtn}</div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    async function loadFriendsAndPending() {
-      const prof = getProfile();
-      if (!prof?.email) return;
-      const res = await fetch(`${API_BASE}/friends/requests?email=${encodeURIComponent(prof.email)}`, { headers: authHeaders() });
-      const data = await res.json().catch(() => ({}));
-      if (!data.ok) return;
-
-      const incoming = data.incoming || [];
-      const pendingBox = document.getElementById("pendingRequestsBox");
-      pendingBox.innerHTML = incoming.length
-        ? incoming.map(r => `
-            <div class="item">
-              <div>
-                <strong>${esc(r.from_name || r.from_email)}</strong>
-                <div class="muted">${esc(r.from_email)} · Pending</div>
-              </div>
-              <div style="display:flex;gap:6px;">
-                <button type="button" class="btn ok" onclick="confirmFriend('${esc(r.from_email)}')">Confirm</button>
-                <button type="button" class="btn danger" onclick="rejectFriend('${esc(r.from_email)}')">Didi</button>
-              </div>
-            </div>
-          `).join("")
-        : `<div class="muted">Gaaffii eegamaa jiru hin jiru.</div>`;
-
-      const friends = data.friends || [];
-      const friendsBox = document.getElementById("friendsBox");
-      friendsBox.innerHTML = friends.length
-        ? friends.map(f => `<button type="button" class="pill" onclick="openChat('${esc(f.email)}','${esc(f.name)}')">💬 ${esc(f.name)}</button>`).join("")
-        : `<div class="muted">Ammaaf hiriyyaa Confirm ta'e hin qabdu.</div>`;
-    }
-
-    async function sendFriendRequest(toEmail) {
-      const prof = getProfile();
-      if (!prof?.email) return;
-      const res = await fetch(`${API_BASE}/friends/request`, {
-        method: "POST",
-        headers: authHeaders(),
-        body: JSON.stringify({ fromEmail: prof.email, toEmail })
-      });
-      const data = await res.json().catch(() => ({}));
-      setMsg("ok", data.status === "accepted" ? "Hiriyyaa taataniittu!" : "Gaaffiin hiriyyummaa ergameera (Pending).");
-      loadUsersD1();
-      loadFriendsAndPending();
-    }
-
-    async function confirmFriend(fromEmail) {
-      const prof = getProfile();
-      if (!prof?.email) return;
-      await fetch(`${API_BASE}/friends/confirm`, {
-        method: "POST",
-        headers: authHeaders(),
-        body: JSON.stringify({ email: prof.email, fromEmail })
-      });
-      setMsg("ok", "Hiriyyummaa Confirm gooteetta! Amma Chat gochuu dandeessa.");
-      loadUsersD1();
-      loadFriendsAndPending();
-    }
-
-    async function rejectFriend(otherEmail) {
-      const prof = getProfile();
-      if (!prof?.email) return;
-      await fetch(`${API_BASE}/friends/reject`, {
-        method: "POST",
-        headers: authHeaders(),
-        body: JSON.stringify({ email: prof.email, otherEmail })
-      });
-      loadUsersD1();
-      loadFriendsAndPending();
-    }
-
-    function openChat(email, name) {
-      activeFriend = { email, name };
-      document.getElementById("chatTitle").textContent = `Chat: ${name} (${email})`;
-      loadChatMessages();
-    }
-
-    async function loadChatMessages() {
-      const prof = getProfile();
-      if (!prof?.email || !activeFriend) return;
-      const res = await fetch(
-        `${API_BASE}/messages?me=${encodeURIComponent(prof.email)}&with=${encodeURIComponent(activeFriend.email)}`,
-        { headers: authHeaders() }
-      );
-      const data = await res.json().catch(() => ({}));
-      const box = document.getElementById("chatBox");
-      const msgs = data.messages || [];
-      box.innerHTML = msgs.length
-        ? msgs.map(m => {
-            const mine = normalizeEmail(m.sender_email) === normalizeEmail(prof.email);
-            return `<div class="bubble ${mine ? "me" : "them"}"><div>${esc(m.text)}</div><div style="font-size:11px;opacity:.75;margin-top:3px;">${new Date(m.created_at).toLocaleTimeString()}</div></div>`;
-          }).join("")
-        : `<div class="muted">Ergaan hin jiru.</div>`;
-      box.scrollTop = box.scrollHeight;
-    }
-
-    async function sendChatMessage() {
-      const prof = getProfile();
-      if (!prof?.email || !activeFriend) return setMsg("err", "Dura hiriyyaa Confirm ta'e filadhu.");
-      const inp = document.getElementById("chatInput");
-      const text = inp.value.trim();
-      if (!text) return;
-
-      const res = await fetch(`${API_BASE}/messages`, {
-        method: "POST",
-        headers: authHeaders(),
-        body: JSON.stringify({ senderEmail: prof.email, recipientEmail: activeFriend.email, text })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) return setMsg("err", data.error || "Ergaan hin ergamne.");
-      inp.value = "";
-      loadChatMessages();
-    }
-
-    document.getElementById("searchUsersInput").addEventListener("input", loadUsersD1);
-    document.getElementById("sendChatBtn").addEventListener("click", sendChatMessage);
-    document.getElementById("chatInput").addEventListener("keydown", e => { if (e.key === "Enter") sendChatMessage(); });
-
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      clearInterval(pollHandle);
-      localStorage.removeItem(SM_AUTH_KEY);
-      localStorage.removeItem(SM_PROFILE_KEY);
-      activeFriend = null;
-      appWrap.classList.add("hidden");
-      authWrap.classList.remove("hidden");
-      showTab("login");
-    });
-
-    function enterApp() {
-      const prof = getProfile();
-      const sess = getSession();
-      if (!prof || !sess?.token) return;
-      if (USE_HOME_REDIRECT) {
-        window.location.replace("./home.html");
-        return;
-      }
-      document.body.style.placeItems = "start center";
-      authWrap.classList.add("hidden");
-      appWrap.classList.remove("hidden");
-      document.getElementById("meName").textContent = prof.name || "Miseensa";
-      document.getElementById("meEmail").textContent = prof.email || "";
-
-      loadUsersD1();
-      loadFriendsAndPending();
-      clearInterval(pollHandle);
-      pollHandle = setInterval(() => {
-        loadFriendsAndPending();
-        if (activeFriend) loadChatMessages();
-      }, 4000);
-    }
-
-    enterApp();
   </script>
 </body>
 </html>
