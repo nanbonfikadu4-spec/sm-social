@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SM — Seensa &amp; Galmee</title>
+  <title>SM — Seensa &amp; Galmee (OTP)</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -39,8 +39,10 @@
     .brand-title { font-weight: 900; font-size: 20px; line-height: 1.1; }
     .muted { color: var(--muted); font-size: 13px; }
     .btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn.primary { width: 100%; padding: 11px 14px; background: var(--primary); border-color: var(--primary); color: #fff; font-size: 14px; }
-    .btn.primary:hover { background: var(--primary-hover); }
+    .btn.primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn.link { background: transparent; border: none; color: var(--primary); padding: 4px 0; font-size: 13px; cursor: pointer; }
     .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--surface-2); padding: 5px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 16px; }
     .tab-btn { border: none; background: transparent; color: var(--muted); padding: 9px; border-radius: 9px; font-weight: 700; font-size: 13px; cursor: pointer; }
     .tab-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 6px rgba(2, 6, 23, 0.08); }
@@ -48,10 +50,14 @@
     label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
     input { width: 100%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 12px; padding: 10px 12px; font-size: 14px; outline: none; }
     input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--ring); }
+    .otp-input { text-align: center; font-size: 20px; letter-spacing: 6px; font-weight: 800; }
     .msg { padding: 10px 12px; border-radius: 12px; font-size: 13px; margin-bottom: 12px; display: none; line-height: 1.45; }
-    .msg.err { display: block; background: rgba(220, 38, 38, 0.12); color: #fca5a5; border: 1px solid rgba(220, 38, 38, 0.35); }
-    .msg.ok { display: block; background: rgba(22, 163, 74, 0.12); color: #86efac; border: 1px solid rgba(22, 163, 74, 0.35); }
+    .msg.err { display: block; background: rgba(220, 38, 38, 0.12); color: #dc2626; border: 1px solid rgba(220, 38, 38, 0.35); }
+    body.dark .msg.err { color: #fca5a5; }
+    .msg.ok { display: block; background: rgba(22, 163, 74, 0.12); color: #15803d; border: 1px solid rgba(22, 163, 74, 0.35); }
+    body.dark .msg.ok { color: #86efac; }
     .hidden { display: none; }
+    .row-between { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 8px; }
   </style>
 </head>
 <body>
@@ -62,31 +68,33 @@
           <div class="logo">SM</div>
           <div>
             <div class="brand-title">SM</div>
-            <div class="muted" id="authSubtitle">Log In ykn Register</div>
+            <div class="muted" id="authSubtitle">Email OTP &amp; Seensa</div>
           </div>
         </div>
         <button type="button" class="btn" id="themeBtn">🌙 Dark</button>
       </div>
 
-      <div class="tabs">
+      <div class="tabs" id="authTabs">
         <button type="button" class="tab-btn active" id="tabLoginBtn">Log In</button>
         <button type="button" class="tab-btn" id="tabRegisterBtn">Register</button>
       </div>
 
       <div id="authMsg" class="msg"></div>
 
+      <!-- STEP 1: LOG IN -->
       <form id="loginForm">
         <div class="field">
-          <label for="loginIdentifier">Gmail ykn Lakkoofsa Bilbilaa</label>
+          <label for="loginIdentifier">Gmail / Email ykn Lakkoofsa Bilbilaa</label>
           <input id="loginIdentifier" type="text" placeholder="example@gmail.com ykn +2519..." required />
         </div>
         <div class="field">
-          <label for="loginPassword">Password (filannoo)</label>
+          <label for="loginPassword">Password (yoo qabaatte)</label>
           <input id="loginPassword" type="password" placeholder="••••••••" />
         </div>
-        <button type="submit" class="btn primary">Log In</button>
+        <button type="submit" class="btn primary" id="loginSubmitBtn">OTP Ergi &amp; Log In</button>
       </form>
 
+      <!-- STEP 1: REGISTER -->
       <form id="registerForm" class="hidden">
         <div class="field">
           <label for="regName">Maqaa Guutuu</label>
@@ -104,12 +112,27 @@
           <label for="regPassword">Password</label>
           <input id="regPassword" type="password" placeholder="Yoo xiqqaate 6" minlength="6" required />
         </div>
-        <button type="submit" class="btn primary">Register</button>
+        <button type="submit" class="btn primary" id="regSubmitBtn">Koodii Mirkaneessaa Ergi</button>
+      </form>
+
+      <!-- STEP 2: OTP VERIFICATION -->
+      <form id="otpForm" class="hidden">
+        <p class="muted" id="otpInfoText" style="margin-top:0;">Koodii dijiitii 6 gara email keetti ergame barreessi:</p>
+        <div class="field">
+          <label for="otpCodeInput">Verification Code (OTP)</label>
+          <input id="otpCodeInput" class="otp-input" type="text" inputmode="numeric" maxlength="6" placeholder="123456" required />
+        </div>
+        <button type="submit" class="btn primary" id="otpVerifyBtn">Mirkaneessi &amp; Seeni</button>
+        <div class="row-between">
+          <button type="button" class="btn link" id="otpBackBtn">← Deebi'i</button>
+          <button type="button" class="btn link" id="otpResendBtn">Koodii irra deebii ergi</button>
+        </div>
       </form>
     </div>
   </div>
 
   <script>
+    const API_BASE = "https://fragrant-king-fb88.nanbonfikadu4.workers.dev";
     const SM_REGISTRY_KEY = "sm_registered_accounts_v1";
     const SM_AUTH_KEY = "sm_auth_verified";
     const SM_PROFILE_KEY = "sm_user_profile";
@@ -133,11 +156,16 @@
     applyTheme(localStorage.getItem(SM_THEME_KEY) || "light");
     themeBtn.addEventListener("click", () => applyTheme(document.body.classList.contains("dark") ? "light" : "dark"));
 
+    const authTabs = document.getElementById("authTabs");
     const tabLoginBtn = document.getElementById("tabLoginBtn");
     const tabRegisterBtn = document.getElementById("tabRegisterBtn");
     const loginForm = document.getElementById("loginForm");
     const registerForm = document.getElementById("registerForm");
+    const otpForm = document.getElementById("otpForm");
     const authMsg = document.getElementById("authMsg");
+    const otpInfoText = document.getElementById("otpInfoText");
+
+    let pendingAuth = null; // { mode: "login" | "register", email, phone, name, password }
 
     function setMsg(type, text) {
       authMsg.className = `msg ${type}`;
@@ -150,6 +178,8 @@
 
     function showTab(mode) {
       clearMsg();
+      authTabs.classList.remove("hidden");
+      otpForm.classList.add("hidden");
       const isLogin = mode === "login";
       tabLoginBtn.classList.toggle("active", isLogin);
       tabRegisterBtn.classList.toggle("active", !isLogin);
@@ -159,12 +189,8 @@
     tabLoginBtn.addEventListener("click", () => showTab("login"));
     tabRegisterBtn.addEventListener("click", () => showTab("register"));
 
-    function normalizeEmail(v) {
-      return String(v || "").trim().toLowerCase();
-    }
-    function normalizePhone(v) {
-      return String(v || "").replace(/\D+/g, "");
-    }
+    function normalizeEmail(v) { return String(v || "").trim().toLowerCase(); }
+    function normalizePhone(v) { return String(v || "").replace(/\D+/g, ""); }
     function readRegistry() {
       try { return JSON.parse(localStorage.getItem(SM_REGISTRY_KEY) || "[]"); } catch { return []; }
     }
@@ -177,7 +203,6 @@
       for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
       return String(h);
     }
-
     function findExistingAccount({ email, phone }) {
       const e = normalizeEmail(email);
       const p = normalizePhone(phone);
@@ -185,91 +210,182 @@
       return reg.find((acc) => (e && acc.email === e) || (p && acc.phone && acc.phone === p)) || null;
     }
 
-    function registerAccount({ name, email, phone, password }) {
-      const e = normalizeEmail(email);
-      const p = normalizePhone(phone);
-      const existing = findExistingAccount({ email: e, phone: p });
-      if (existing) {
-        return {
-          ok: false,
-          error: "Gmail ykn lakkoofsi bilbilaa kun galmaa'ee jira. Kan duraa sanaan Log In godhaa, ykn akka haaraatti galmaa'uuf Delete Account godhaa."
-        };
+    async function requestWorkerOtp(email) {
+      const res = await fetch(`${API_BASE}/send-otp`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, target: email })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.ok === false) {
+        throw new Error(data.error || `OTP erguun hin milkoofne (HTTP ${res.status})`);
       }
-      const reg = readRegistry();
-      const record = {
-        id: "usr_" + Date.now(),
-        name: String(name || e.split("@")[0] || "Miseensa").trim(),
-        email: e,
-        phone: p,
-        passwordHash: simpleHash(password),
-        createdAt: Date.now()
-      };
-      reg.push(record);
-      writeRegistry(reg);
-      return { ok: true, account: record };
+      return data;
     }
 
-    function loginExistingAccount({ identifier, password }) {
-      const raw = String(identifier || "").trim();
-      const e = normalizeEmail(raw);
-      const p = normalizePhone(raw);
-      const reg = readRegistry();
-      const found = reg.find((acc) => (e && acc.email === e) || (p && acc.phone && acc.phone === p));
-      if (!found) {
-        return { ok: false, error: "Account kun hin argamne. Dura Register godhaa." };
+    async function verifyWorkerOtp(email, code) {
+      const res = await fetch(`${API_BASE}/verify-otp`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, target: email, code, otp: code })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.ok === false) {
+        throw new Error(data.error || "Koodiin galchite sirrii miti ykn yeroon isaa darbeera.");
       }
-      if (password && found.passwordHash && found.passwordHash !== simpleHash(password)) {
-        return { ok: false, error: "Password sirrii miti." };
-      }
-      const session = {
-        token: "sm_tok_" + btoa(unescape(encodeURIComponent(found.email || found.phone || found.id))).slice(0, 24),
-        target: found.email || found.phone,
-        name: found.name,
-        verifiedAt: Date.now()
-      };
-      localStorage.setItem(SM_AUTH_KEY, JSON.stringify(session));
-      localStorage.setItem(SM_PROFILE_KEY, JSON.stringify({
-        name: found.name,
-        email: found.email,
-        phone: found.phone
-      }));
-      return { ok: true, session };
+      return data;
     }
 
-    registerForm.addEventListener("submit", (e) => {
+    function openOtpStep(email) {
+      authTabs.classList.add("hidden");
+      loginForm.classList.add("hidden");
+      registerForm.classList.add("hidden");
+      otpForm.classList.remove("hidden");
+      otpInfoText.textContent = `Koodiin mirkaneessaa gara ${email} ergameera. Asirratti barreessi:`;
+      document.getElementById("otpCodeInput").value = "";
+      document.getElementById("otpCodeInput").focus();
+    }
+
+    // 1. REGISTER SUBMIT
+    registerForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       clearMsg();
-      const res = registerAccount({
-        name: document.getElementById("regName").value,
-        email: document.getElementById("regEmail").value,
-        phone: document.getElementById("regPhone").value,
-        password: document.getElementById("regPassword").value
-      });
-      if (!res.ok) {
-        setMsg("err", res.error);
+      const name = document.getElementById("regName").value.trim();
+      const email = normalizeEmail(document.getElementById("regEmail").value);
+      const phone = normalizePhone(document.getElementById("regPhone").value);
+      const password = document.getElementById("regPassword").value;
+
+      const existing = findExistingAccount({ email, phone });
+      if (existing) {
+        setMsg("err", "Gmail ykn lakkoofsi bilbilaa kun galmaa'ee jira. Kan duraa sanaan Log In godhaa, ykn akka haaraatti galmaa'uuf Delete Account godhaa.");
         return;
       }
-      loginExistingAccount({
-        identifier: res.account.email || res.account.phone,
-        password: document.getElementById("regPassword").value
-      });
-      setMsg("ok", "Galmeen milkaa'eera! Gara SMtti si dabarsaa jira...");
-      setTimeout(() => window.location.replace("./home.html"), 500);
+
+      const btn = document.getElementById("regSubmitBtn");
+      btn.disabled = true;
+      try {
+        await requestWorkerOtp(email);
+        pendingAuth = { mode: "register", name, email, phone, password };
+        openOtpStep(email);
+        setMsg("ok", "Koodiin mirkaneessaa gara email keetti ergameera!");
+      } catch (err) {
+        setMsg("err", err.message);
+      } finally {
+        btn.disabled = false;
+      }
     });
 
-    loginForm.addEventListener("submit", (e) => {
+    // 2. LOGIN SUBMIT
+    loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       clearMsg();
-      const res = loginExistingAccount({
-        identifier: document.getElementById("loginIdentifier").value,
-        password: document.getElementById("loginPassword").value
-      });
-      if (!res.ok) {
-        setMsg("err", res.error);
+      const raw = document.getElementById("loginIdentifier").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      const eNorm = normalizeEmail(raw);
+      const pNorm = normalizePhone(raw);
+
+      const found = findExistingAccount({ email: eNorm, phone: pNorm });
+      const targetEmail = found ? found.email : (raw.includes("@") ? eNorm : "");
+
+      if (found && password && found.passwordHash && found.passwordHash !== simpleHash(password)) {
+        setMsg("err", "Password sirrii miti.");
         return;
       }
-      setMsg("ok", "Seensi milkaa'eera! Gara SMtti si dabarsaa jira...");
-      setTimeout(() => window.location.replace("./home.html"), 400);
+
+      if (!targetEmail) {
+        setMsg("err", "Account kun hin argamne. Dura Register godhaa ykn email sirrii galchaa.");
+        return;
+      }
+
+      const btn = document.getElementById("loginSubmitBtn");
+      btn.disabled = true;
+      try {
+        await requestWorkerOtp(targetEmail);
+        pendingAuth = {
+          mode: "login",
+          name: found ? found.name : targetEmail.split("@")[0],
+          email: targetEmail,
+          phone: found ? found.phone : pNorm,
+          password
+        };
+        openOtpStep(targetEmail);
+        setMsg("ok", "Koodiin mirkaneessaa gara email keetti ergameera!");
+      } catch (err) {
+        setMsg("err", err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // 3. OTP VERIFY SUBMIT
+    otpForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearMsg();
+      if (!pendingAuth) { showTab("login"); return; }
+      const code = document.getElementById("otpCodeInput").value.trim();
+      if (code.length < 4) {
+        setMsg("err", "Koodii sirrii barreessi.");
+        return;
+      }
+
+      const btn = document.getElementById("otpVerifyBtn");
+      btn.disabled = true;
+      try {
+        const resData = await verifyWorkerOtp(pendingAuth.email, code);
+
+        // Yoo register ta'e, registry keessa kaa'i
+        if (pendingAuth.mode === "register") {
+          const reg = readRegistry();
+          if (!findExistingAccount({ email: pendingAuth.email, phone: pendingAuth.phone })) {
+            reg.push({
+              id: "usr_" + Date.now(),
+              name: pendingAuth.name,
+              email: pendingAuth.email,
+              phone: pendingAuth.phone,
+              passwordHash: simpleHash(pendingAuth.password),
+              createdAt: Date.now()
+            });
+            writeRegistry(reg);
+          }
+        }
+
+        const session = {
+          token: resData.token || ("sm_tok_" + btoa(unescape(encodeURIComponent(pendingAuth.email))).slice(0, 24)),
+          target: pendingAuth.email,
+          name: pendingAuth.name,
+          verifiedAt: Date.now()
+        };
+        localStorage.setItem(SM_AUTH_KEY, JSON.stringify(session));
+        localStorage.setItem(SM_PROFILE_KEY, JSON.stringify({
+          name: pendingAuth.name,
+          email: pendingAuth.email,
+          phone: pendingAuth.phone
+        }));
+
+        setMsg("ok", "Mirkaneessi milkaa'eera! Gara SMtti si dabarsaa jira...");
+        setTimeout(() => window.location.replace("./home.html"), 400);
+      } catch (err) {
+        setMsg("err", err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("otpBackBtn").addEventListener("click", () => {
+      const m = pendingAuth?.mode || "login";
+      pendingAuth = null;
+      showTab(m);
+    });
+
+    document.getElementById("otpResendBtn").addEventListener("click", async () => {
+      if (!pendingAuth?.email) return;
+      clearMsg();
+      try {
+        await requestWorkerOtp(pendingAuth.email);
+        setMsg("ok", "Koodiin haaraan gara email keetti ergameera.");
+      } catch (err) {
+        setMsg("err", err.message);
+      }
     });
   </script>
 </body>
