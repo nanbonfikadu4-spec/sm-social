@@ -694,6 +694,7 @@
     const MSG_THREADS_KEY = "sm_msg_threads_v1";
     const MSG_SETTINGS_KEY = "sm_msg_settings_v1";
     const FRIENDS_STORAGE_KEY = "sm_friends_v1";
+    const REGISTRY_STORAGE_KEY = "sm_registered_accounts_v1";
     const THEME_STORAGE_KEY = "sm_theme";
     const LANG_STORAGE_KEY = "sm_lang";
 
@@ -1714,7 +1715,7 @@
       savedAccounts = []; blockedUsers = []; hiddenPosts = []; addedFriends = []; renderAccounts(); renderBlocked(); renderManagePosts(); renderPostsList(); renderVideosTab(); renderMessagesTab(); renderFriendsTab();
     });
 
-    // Delete Account
+    // Delete Account + Remove from sm_registered_accounts_v1 registry
     document.getElementById("deleteAccountForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       clearStatus();
@@ -1731,6 +1732,14 @@
           method: "DELETE",
           headers: { "Authorization": `Bearer ${session.token}` }
         }).catch(() => null);
+      } catch {}
+
+      try {
+        const reg = JSON.parse(localStorage.getItem(REGISTRY_STORAGE_KEY) || "[]");
+        const curEmail = String(currentProfileData.email || session?.target || "").trim().toLowerCase();
+        const curPhone = String(currentProfileData.phone || "").replace(/\D+/g, "");
+        const nextReg = reg.filter((a) => !((curEmail && a.email === curEmail) || (curPhone && a.phone === curPhone)));
+        localStorage.setItem(REGISTRY_STORAGE_KEY, JSON.stringify(nextReg));
       } catch {}
 
       [
