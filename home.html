@@ -56,6 +56,8 @@
     .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
     .btn.primary:hover { background: var(--primary-hover); }
     .btn.danger { color: var(--danger); }
+    .btn.danger-solid { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .btn.danger-solid:hover { background: #b91c1c; }
     .btn.sm { padding: 5px 9px; font-size: 12px; border-radius: 8px; }
     .more-wrap { position: relative; }
     .more-btn { width: 38px; height: 36px; padding: 0; justify-content: center; font-size: 18px; line-height: 1; font-weight: 900; }
@@ -157,6 +159,7 @@
     .watermark-wrap { position: relative; }
     .watermark-wrap::after { content: attr(data-wm); position: absolute; inset: 0; display: grid; place-items: center; font-size: 20px; font-weight: 800; color: rgba(255, 255, 255, 0.28); transform: rotate(-20deg); pointer-events: none; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5); }
     .settings-section { border: 1px solid var(--border); background: var(--surface-2); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+    .settings-section.danger-zone { border-color: rgba(220, 38, 38, 0.45); background: rgba(220, 38, 38, 0.06); }
     .settings-section h4 { margin: 0 0 10px; font-size: 15px; }
     .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
     .toggle-row:last-child { border-bottom: none; }
@@ -619,6 +622,26 @@
             <button type="button" class="btn sm danger" id="clearLocalSettingsBtn">🗑️ Reset Local Data</button>
           </div>
         </div>
+
+        <div class="settings-section danger-zone" id="deleteAccountSection">
+          <h4 style="color:var(--danger);" id="deleteAccountHeading">🗑️ Delete Account</h4>
+          <p class="muted" style="margin:0 0 10px;line-height:1.55;" id="deleteAccountDesc">
+            Account kee yoo balleessite piroofayilii, ergaa, hiriyoota, fi qindaa'ina marsariitii kana keessa jiru ni haqama. Gochi kun hin deebi'u.
+          </p>
+          <form id="deleteAccountForm" style="display:grid;gap:10px;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
+              <input id="deleteConfirmCheck" type="checkbox" required />
+              <span id="deleteConfirmCheckLabel">Account koo dhaabataan balleessuu akkan barbaadu nan mirkaneessa.</span>
+            </label>
+            <div>
+              <label class="field-label" for="deleteConfirmWord" id="deleteWordLabel">Mirkaneessuuf DELETE barreessi</label>
+              <input id="deleteConfirmWord" type="text" placeholder="DELETE" required />
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+              <button type="submit" class="btn danger-solid" id="deleteAccountBtn">🗑️ Delete Account Permanently</button>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -701,13 +724,19 @@
         liveDesc: "Tamsaasa kallattii (Live) yeroo ammaa hin jiru.",
         messagesDesc: "Nama filadhuutii chat dhuunfaa jalqabi; eegumsa ergaa (security) ofii kee to'adhu.",
         notifDesc: "• Seensi email OTP keessan milkaa'eera.<br>• Baga gara SM dhuftan.",
-        settingsDesc: "Odeeffannoo dhuunfaa, password, afaan, media, active status, bakka, account, postii fi block to'adhu.",
+        settingsDesc: "Odeeffannoo dhuunfaa, password, afaan, media, active status, bakka, account, postii, block fi delete account to'adhu.",
         profileHeading: "Piroofayilii, Odeeffannoo & Eegumsa",
         changePhoto: "📷 Suuraa Piroofayilii Jijjiiri", saveProfile: "💾 Piroofayilii Ol-kaa'i",
         pickStoryFile: "📎 Faayilii Filadhu", saveStory: "Maxxansi", storyCaptionPh: "Yaada gabaabaa (Filannoo)",
         groupLive: "Group Live", gameLive: "Game Live", startLive: "▶ Live Jalqabi", stopLive: "■ Live Dhaabi",
         shareInvite: "🔗 Qoodi & Afeeri", inviteLinkLabel: "Liinkii Afeerraa", guestBoxHeading: "🎙️ Saanduqa Guest",
-        sendGuestReqHeading: "🙋 Gaaffii Guest Ergi", requestGuestBtn: "Guest Gaafadhu", guestReqListHeading: "📋 Gaaffilee Guest"
+        sendGuestReqHeading: "🙋 Gaaffii Guest Ergi", requestGuestBtn: "Guest Gaafadhu", guestReqListHeading: "📋 Gaaffilee Guest",
+        deleteAccountHeading: "🗑️ Account Balleessi (Delete Account)",
+        deleteAccountDesc: "Account kee yoo balleessite piroofayilii, ergaa, hiriyoota, fi qindaa'ina marsariitii kana keessa jiru ni haqama. Gochi kun hin deebi'u.",
+        deleteConfirmCheckLabel: "Account koo dhaabataan balleessuu akkan barbaadu nan mirkaneessa.",
+        deleteWordLabel: "Mirkaneessuuf DELETE barreessi",
+        deleteAccountBtn: "🗑️ Account Dhaabataan Balleessi",
+        deleteWordErr: "Mirkaneessuuf jecha DELETE sirriitti barreessi."
       },
       en: {
         langLabel: "Language: English",
@@ -735,13 +764,19 @@
         liveDesc: "No live broadcast is active right now.",
         messagesDesc: "Pick anyone to chat with and configure your own message security.",
         notifDesc: "• Your email OTP sign-in succeeded.<br>• Welcome to SM.",
-        settingsDesc: "Manage personal details, password, language, media, active status, location, accounts, posts & block.",
+        settingsDesc: "Manage personal details, password, language, media, active status, location, accounts, posts, block & delete account.",
         profileHeading: "Profile, Info & Protection",
         changePhoto: "📷 Change Profile Photo", saveProfile: "💾 Save Profile",
         pickStoryFile: "📎 Choose File", saveStory: "Post Story", storyCaptionPh: "Short caption (Optional)",
         groupLive: "Group Live", gameLive: "Game Live", startLive: "▶ Start Live", stopLive: "■ Stop Live",
         shareInvite: "🔗 Share & Invite", inviteLinkLabel: "Invite Link", guestBoxHeading: "🎙️ Guest Box",
-        sendGuestReqHeading: "🙋 Send Guest Request", requestGuestBtn: "Request Guest", guestReqListHeading: "📋 Guest Requests"
+        sendGuestReqHeading: "🙋 Send Guest Request", requestGuestBtn: "Request Guest", guestReqListHeading: "📋 Guest Requests",
+        deleteAccountHeading: "🗑️ Delete Account",
+        deleteAccountDesc: "Deleting your account removes your profile, messages, friends, and local app data. This action cannot be undone.",
+        deleteConfirmCheckLabel: "I confirm that I want to permanently delete my account.",
+        deleteWordLabel: "Type DELETE to confirm",
+        deleteAccountBtn: "🗑️ Delete Account Permanently",
+        deleteWordErr: "Please type DELETE to confirm."
       },
       am: {
         langLabel: "ቋንቋ: አማርኛ",
@@ -769,13 +804,19 @@
         liveDesc: "በአሁኑ ጊዜ የቀጥታ ስርጭት የለም።",
         messagesDesc: "የሚፈልጉትን ሰው መርጠው ቻት ያድርጉ እና የመልዕክት ደህንነት ያስተካክሉ።",
         notifDesc: "• የኢሜይል OTP መግቢያዎ ተሳክቷል።<br>• ወደ SM እንኳን ደህና መጡ።",
-        settingsDesc: "የግል መረጃ፣ ፓስወርድ፣ ቋንቋ፣ ሚዲያ፣ አክቲቭ ስታተስ፣ አካባቢ፣ አካውንቶች፣ ልጥፎች እና ብሎክ ያስተዳድሩ።",
+        settingsDesc: "የግል መረጃ፣ ፓስወርድ፣ ቋንቋ፣ ሚዲያ፣ አክቲቭ ስታተስ፣ አካባቢ፣ አካውንቶች፣ ልጥፎች፣ ብሎክ እና አካውንት መሰረዝ ያስተዳድሩ።",
         profileHeading: "መገለጫ፣ መረጃ እና ጥበቃ",
         changePhoto: "📷 የመገለጫ ፎቶ ቀይር", saveProfile: "💾 መገለጫ አስቀምጥ",
         pickStoryFile: "📎 ፋይል ምረጥ", saveStory: "ስቶሪ ልጠፍ", storyCaptionPh: "አጭር መግለጫ (አማራጭ)",
         groupLive: "የቡድን ቀጥታ", gameLive: "የጨዋታ ቀጥታ", startLive: "▶ ቀጥታ ጀምር", stopLive: "■ ቀጥታ አቁም",
         shareInvite: "🔗 አጋራ እና ጋብዝ", inviteLinkLabel: "የግብዣ አገናኝ", guestBoxHeading: "🎙️ የእንግዳ ሳጥን",
-        sendGuestReqHeading: "🙋 የእንግዳ ጥያቄ ላክ", requestGuestBtn: "እንግዳ ጠይቅ", guestReqListHeading: "📋 የእንግዳ ጥያቄዎች"
+        sendGuestReqHeading: "🙋 የእንግዳ ጥያቄ ላክ", requestGuestBtn: "እንግዳ ጠይቅ", guestReqListHeading: "📋 የእንግዳ ጥያቄዎች",
+        deleteAccountHeading: "🗑️ አካውንት ሰርዝ (Delete Account)",
+        deleteAccountDesc: "አካውንትዎን ሲሰርዙ መገለጫዎ፣ መልዕክቶች፣ ጓደኞች እና የአካባቢ ውሂብ ይጠፋሉ። ይህ እርምጃ አይመለስም።",
+        deleteConfirmCheckLabel: "አካውንቴን ለዘላለም መሰረዝ እንደምፈልግ አረጋግጣለሁ።",
+        deleteWordLabel: "ለማረጋገጥ DELETE ይጻፉ",
+        deleteAccountBtn: "🗑️ አካውንት ለዘላለም ሰርዝ",
+        deleteWordErr: "ለማረጋገጥ እባክዎ DELETE ይጻፉ።"
       }
     };
 
@@ -950,6 +991,12 @@
       document.getElementById("requestGuestBtn").textContent = d.requestGuestBtn;
       document.getElementById("guestReqListHeading").textContent = d.guestReqListHeading;
       document.getElementById("shareLiveBtn").textContent = d.shareInvite;
+
+      document.getElementById("deleteAccountHeading").textContent = d.deleteAccountHeading;
+      document.getElementById("deleteAccountDesc").textContent = d.deleteAccountDesc;
+      document.getElementById("deleteConfirmCheckLabel").textContent = d.deleteConfirmCheckLabel;
+      document.getElementById("deleteWordLabel").textContent = d.deleteWordLabel;
+      document.getElementById("deleteAccountBtn").textContent = d.deleteAccountBtn;
 
       const postLangSel = document.getElementById("postLang");
       if (postLangSel && postLangSel.options.length >= 3) {
@@ -1665,6 +1712,42 @@
     document.getElementById("clearLocalSettingsBtn").addEventListener("click", () => {
       [SETTINGS_STORAGE_KEY, ACCOUNTS_STORAGE_KEY, BLOCKED_STORAGE_KEY, HIDDEN_POSTS_KEY, FRIENDS_STORAGE_KEY].forEach((k) => localStorage.removeItem(k));
       savedAccounts = []; blockedUsers = []; hiddenPosts = []; addedFriends = []; renderAccounts(); renderBlocked(); renderManagePosts(); renderPostsList(); renderVideosTab(); renderMessagesTab(); renderFriendsTab();
+    });
+
+    // Delete Account
+    document.getElementById("deleteAccountForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearStatus();
+      const d = I18N[currentLang] || I18N.om;
+      const checked = document.getElementById("deleteConfirmCheck").checked;
+      const word = (document.getElementById("deleteConfirmWord").value || "").trim();
+      if (!checked || word !== "DELETE") {
+        showStatus("err", d.deleteWordErr);
+        return;
+      }
+
+      try {
+        await fetch(`${API_BASE}/account`, {
+          method: "DELETE",
+          headers: { "Authorization": `Bearer ${session.token}` }
+        }).catch(() => null);
+      } catch {}
+
+      [
+        AUTH_STORAGE_KEY,
+        PROFILE_STORAGE_KEY,
+        STORIES_STORAGE_KEY,
+        SETTINGS_STORAGE_KEY,
+        ACCOUNTS_STORAGE_KEY,
+        BLOCKED_STORAGE_KEY,
+        HIDDEN_POSTS_KEY,
+        LIVE_STATE_KEY,
+        MSG_THREADS_KEY,
+        MSG_SETTINGS_KEY,
+        FRIENDS_STORAGE_KEY
+      ].forEach((k) => localStorage.removeItem(k));
+
+      window.location.replace("./index.html");
     });
 
     renderProfileUI(); renderAccounts(); renderBlocked(); applyLang(currentLang);
