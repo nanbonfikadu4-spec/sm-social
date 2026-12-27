@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SM — Seensa &amp; Galmee (OTP)</title>
+  <title>SM — Seensa, Hiriyyoota, Chat &amp; Posts</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -13,9 +13,9 @@
       --muted: #64748b;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
+      --ok: #16a34a;
       --border: #e2e8f0;
       --danger: #dc2626;
-      --ok: #16a34a;
       --ring: rgba(37, 99, 235, 0.16);
     }
     body.dark {
@@ -26,14 +26,16 @@
       --muted: #94a3b8;
       --primary: #3b82f6;
       --primary-hover: #2563eb;
+      --ok: #22c55e;
       --border: #273549;
       --ring: rgba(59, 130, 246, 0.25);
     }
-- { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; display: grid; place-items: center; padding: 18px; }
     .auth-wrap { width: 100%; max-width: 440px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: 0 12px 32px rgba(2, 6, 23, 0.08); }
-    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+    .app-wrap { width: 100%; max-width: 760px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: 0 12px 32px rgba(2, 6, 23, 0.08); margin-bottom: 14px; }
+    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 10px; }
     .logo { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff; font-weight: 900; display: grid; place-items: center; font-size: 16px; }
     .brand-title { font-weight: 900; font-size: 20px; line-height: 1.1; }
@@ -42,26 +44,45 @@
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn.primary { width: 100%; padding: 11px 14px; background: var(--primary); border-color: var(--primary); color: #fff; font-size: 14px; }
     .btn.primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .btn.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
     .btn.link { background: transparent; border: none; color: var(--primary); padding: 4px 0; font-size: 13px; cursor: pointer; }
     .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--surface-2); padding: 5px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 16px; }
     .tab-btn { border: none; background: transparent; color: var(--muted); padding: 9px; border-radius: 9px; font-weight: 700; font-size: 13px; cursor: pointer; }
     .tab-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 6px rgba(2, 6, 23, 0.08); }
     .field { margin-bottom: 12px; }
     label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
-    input { width: 100%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 12px; padding: 10px 12px; font-size: 14px; outline: none; }
-    input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--ring); }
+    input, textarea { width: 100%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 12px; padding: 10px 12px; font-size: 14px; outline: none; }
+    input:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--ring); }
     .otp-input { text-align: center; font-size: 20px; letter-spacing: 6px; font-weight: 800; }
     .msg { padding: 10px 12px; border-radius: 12px; font-size: 13px; margin-bottom: 12px; display: none; line-height: 1.45; }
     .msg.err { display: block; background: rgba(220, 38, 38, 0.12); color: #dc2626; border: 1px solid rgba(220, 38, 38, 0.35); }
     body.dark .msg.err { color: #fca5a5; }
     .msg.ok { display: block; background: rgba(22, 163, 74, 0.12); color: #15803d; border: 1px solid rgba(22, 163, 74, 0.35); }
     body.dark .msg.ok { color: #86efac; }
-    .hidden { display: none; }
-    .row-between { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 8px; }
+    .hidden { display: none !important; }
+    .row-between { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 8px; flex-wrap: wrap; }
+    .item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); margin-bottom: 8px; flex-wrap: wrap; }
+    .chat-box { height: 250px; overflow-y: auto; border: 1px solid var(--border); border-radius: 12px; padding: 10px; background: var(--surface-2); margin-bottom: 10px; }
+    .bubble { padding: 8px 12px; border-radius: 12px; max-width: 78%; margin-bottom: 8px; font-size: 14px; }
+    .bubble.me { background: var(--primary); color: #fff; margin-left: auto; }
+    .bubble.them { background: var(--surface); border: 1px solid var(--border); }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); font-size: 13px; font-weight: 700; cursor: pointer; margin: 0 6px 6px 0; }
+    .post-card { border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: var(--surface-2); margin-bottom: 12px; }
+    .post-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .post-body { font-size: 15px; white-space: pre-wrap; margin-bottom: 10px; line-height: 1.45; }
+    .repost-tag { font-size: 12px; color: var(--primary); font-weight: 700; margin-bottom: 6px; }
+    .post-actions { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; border-top: 1px solid var(--border); padding-top: 8px; }
+    .act-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 8px; padding: 7px 6px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; }
+    .act-btn:hover { border-color: var(--primary); }
+    .comments-panel { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); }
+    .comment-row { font-size: 13px; padding: 6px 8px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 6px; }
+    @media (max-width: 600px) { .post-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   </style>
 </head>
 <body>
-  <div class="auth-wrap">
+  <!-- AUTH WRAPPER -->
+  <div class="auth-wrap" id="authWrap">
     <div class="card">
       <div class="top-row">
         <div class="brand">
@@ -81,7 +102,6 @@
 
       <div id="authMsg" class="msg"></div>
 
-      <!-- STEP 1: LOG IN -->
       <form id="loginForm">
         <div class="field">
           <label for="loginIdentifier">Gmail / Email ykn Lakkoofsa Bilbilaa</label>
@@ -94,7 +114,6 @@
         <button type="submit" class="btn primary" id="loginSubmitBtn">OTP Ergi &amp; Log In</button>
       </form>
 
-      <!-- STEP 1: REGISTER -->
       <form id="registerForm" class="hidden">
         <div class="field">
           <label for="regName">Maqaa Guutuu</label>
@@ -115,7 +134,6 @@
         <button type="submit" class="btn primary" id="regSubmitBtn">Koodii Mirkaneessaa Ergi</button>
       </form>
 
-      <!-- STEP 2: OTP VERIFICATION -->
       <form id="otpForm" class="hidden">
         <p class="muted" id="otpInfoText" style="margin-top:0;">Koodii dijiitii 6 gara email keetti ergame barreessi:</p>
         <div class="field">
@@ -131,6 +149,61 @@
     </div>
   </div>
 
+  <!-- SOCIAL APP WRAPPER -->
+  <div class="app-wrap hidden" id="appWrap">
+    <div class="card">
+      <div class="top-row" style="margin-bottom:0;">
+        <div class="brand">
+          <div class="logo">SM</div>
+          <div>
+            <div class="brand-title" id="meName">Miseensa</div>
+            <div class="muted" id="meEmail"></div>
+          </div>
+        </div>
+        <div class="row-between" style="margin-top:0;">
+          <button type="button" class="btn" id="themeBtnApp">🌙 Dark</button>
+          <button type="button" class="btn danger" id="logoutBtn">Ba'i</button>
+        </div>
+      </div>
+      <div id="appMsg" class="msg" style="margin-top:12px;"></div>
+    </div>
+
+    <!-- Friend Requests (Pending) -->
+    <div class="card">
+      <h3 style="margin:0 0 10px;">Friend Requests (Pending) — Confirm</h3>
+      <div id="pendingRequestsBox" class="muted">Gaaffii eegamaa jiru hin jiru.</div>
+    </div>
+
+    <!-- D1 Users Search -->
+    <div class="card">
+      <h3 style="margin:0 0 10px;">Miseensota Barbaadi (D1)</h3>
+      <div class="field" style="margin-bottom:10px;">
+        <input id="searchUsersInput" type="text" placeholder="Maqaa, email ykn bilbilaan filter godhi (duwwaa yoo ta'e hunda agarsiisa)..." />
+      </div>
+      <div id="usersSearchBox" class="muted">Fe'amaa jira...</div>
+    </div>
+
+    <!-- Friends & Chat -->
+    <div class="card">
+      <h3 style="margin:0 0 8px;">Hiriyyoota &amp; Chat</h3>
+      <div id="friendsBox" style="margin-bottom:10px;" class="muted">Ammaaf hiriyyaa Confirm ta'e hin qabdu.</div>
+      <div id="chatTitle" class="muted" style="margin-bottom:6px;">Hiriyyaa filadhuutii ergaa ergi.</div>
+      <div id="chatBox" class="chat-box"></div>
+      <div class="row-between" style="margin-top:0;">
+        <input id="chatInput" type="text" placeholder="Ergaa barreessi..." style="flex:1;margin-bottom:0;" disabled />
+        <button type="button" class="btn ok" id="sendChatBtn" disabled>Ergi</button>
+      </div>
+    </div>
+
+    <!-- Maxxansaalee (Posts Feed) -->
+    <div class="card">
+      <h3 style="margin:0 0 10px;">Maxxansaalee</h3>
+      <textarea id="postInput" rows="2" placeholder="Maal yaadaa jirta?"></textarea>
+      <button type="button" class="btn primary" id="createPostBtn" style="margin-bottom:14px;">Maxxansi</button>
+      <div id="postsFeedBox" class="muted">Fe'amaa jira...</div>
+    </div>
+  </div>
+
   <script>
     const API_BASE = "https://fragrant-king-fb88.nanbonfikadu4.workers.dev";
     const SM_REGISTRY_KEY = "sm_registered_accounts_v1";
@@ -138,23 +211,23 @@
     const SM_PROFILE_KEY = "sm_user_profile";
     const SM_THEME_KEY = "sm_theme";
 
-    // Yoo duraan session jiraate, gara home.html dabarsi
-    try {
-      const existingSession = JSON.parse(localStorage.getItem(SM_AUTH_KEY) || "null");
-      if (existingSession && existingSession.token) {
-        window.location.replace("./home.html");
-      }
-    } catch {}
-
+    const authWrap = document.getElementById("authWrap");
+    const appWrap = document.getElementById("appWrap");
     const themeBtn = document.getElementById("themeBtn");
+    const themeBtnApp = document.getElementById("themeBtnApp");
+
     function applyTheme(mode) {
       const isDark = mode === "dark";
       document.body.classList.toggle("dark", isDark);
       localStorage.setItem(SM_THEME_KEY, isDark ? "dark" : "light");
-      themeBtn.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+      const label = isDark ? "☀️ Light" : "🌙 Dark";
+      if (themeBtn) themeBtn.textContent = label;
+      if (themeBtnApp) themeBtnApp.textContent = label;
     }
     applyTheme(localStorage.getItem(SM_THEME_KEY) || "light");
-    themeBtn.addEventListener("click", () => applyTheme(document.body.classList.contains("dark") ? "light" : "dark"));
+    const toggleTheme = () => applyTheme(document.body.classList.contains("dark") ? "light" : "dark");
+    themeBtn.addEventListener("click", toggleTheme);
+    themeBtnApp.addEventListener("click", toggleTheme);
 
     const authTabs = document.getElementById("authTabs");
     const tabLoginBtn = document.getElementById("tabLoginBtn");
@@ -163,34 +236,30 @@
     const registerForm = document.getElementById("registerForm");
     const otpForm = document.getElementById("otpForm");
     const authMsg = document.getElementById("authMsg");
+    const appMsg = document.getElementById("appMsg");
     const otpInfoText = document.getElementById("otpInfoText");
 
-    let pendingAuth = null; // { mode: "login" | "register", email, phone, name, password }
+    let pendingAuth = null;
+    let activeFriend = null;
+    let pollHandle = null;
+    const openCommentPanels = new Set();
 
-    function setMsg(type, text) {
-      authMsg.className = `msg ${type}`;
-      authMsg.textContent = text;
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     }
-    function clearMsg() {
-      authMsg.className = "msg";
-      authMsg.textContent = "";
-    }
-
-    function showTab(mode) {
-      clearMsg();
-      authTabs.classList.remove("hidden");
-      otpForm.classList.add("hidden");
-      const isLogin = mode === "login";
-      tabLoginBtn.classList.toggle("active", isLogin);
-      tabRegisterBtn.classList.toggle("active", !isLogin);
-      loginForm.classList.toggle("hidden", !isLogin);
-      registerForm.classList.toggle("hidden", isLogin);
-    }
-    tabLoginBtn.addEventListener("click", () => showTab("login"));
-    tabRegisterBtn.addEventListener("click", () => showTab("register"));
-
     function normalizeEmail(v) { return String(v || "").trim().toLowerCase(); }
     function normalizePhone(v) { return String(v || "").replace(/\D+/g, ""); }
+
+    function setMsg(type, text) {
+      const target = appWrap.classList.contains("hidden") ? authMsg : appMsg;
+      target.className = `msg ${type}`;
+      target.textContent = text;
+    }
+    function clearMsg() {
+      authMsg.className = "msg"; authMsg.textContent = "";
+      appMsg.className = "msg"; appMsg.textContent = "";
+    }
+
     function readRegistry() {
       try { return JSON.parse(localStorage.getItem(SM_REGISTRY_KEY) || "[]"); } catch { return []; }
     }
@@ -206,8 +275,49 @@
     function findExistingAccount({ email, phone }) {
       const e = normalizeEmail(email);
       const p = normalizePhone(phone);
-      const reg = readRegistry();
-      return reg.find((acc) => (e && acc.email === e) || (p && acc.phone && acc.phone === p)) || null;
+      return readRegistry().find(acc => (e && acc.email === e) || (p && acc.phone && acc.phone === p)) || null;
+    }
+
+    function getSession() {
+      try { return JSON.parse(localStorage.getItem(SM_AUTH_KEY) || "null"); } catch { return null; }
+    }
+    function getProfile() {
+      try { return JSON.parse(localStorage.getItem(SM_PROFILE_KEY) || "null"); } catch { return null; }
+    }
+    function authHeaders() {
+      const s = getSession();
+      return {
+        "Content-Type": "application/json",
+        ...(s && s.token ? { "Authorization": `Bearer ${s.token}` } : {})
+      };
+    }
+
+    function showTab(mode) {
+      clearMsg();
+      authTabs.classList.remove("hidden");
+      otpForm.classList.add("hidden");
+      const isLogin = mode === "login";
+      tabLoginBtn.classList.toggle("active", isLogin);
+      tabRegisterBtn.classList.toggle("active", !isLogin);
+      loginForm.classList.toggle("hidden", !isLogin);
+      registerForm.classList.toggle("hidden", isLogin);
+    }
+    tabLoginBtn.addEventListener("click", () => showTab("login"));
+    tabRegisterBtn.addEventListener("click", () => showTab("register"));
+
+    async function findAccountInD1({ email, phone }) {
+      const q = encodeURIComponent(normalizeEmail(email) || normalizePhone(phone) || "");
+      if (!q) return null;
+      try {
+        const res = await fetch(`${API_BASE}/users?q=${q}`);
+        const data = await res.json().catch(() => ({}));
+        const list = data.users || [];
+        const e = normalizeEmail(email);
+        const p = normalizePhone(phone);
+        return list.find(u => (e && normalizeEmail(u.email) === e) || (p && normalizePhone(u.phone) === p)) || null;
+      } catch {
+        return null;
+      }
     }
 
     async function requestWorkerOtp(email) {
@@ -223,11 +333,14 @@
       return data;
     }
 
-    async function verifyWorkerOtp(email, code) {
+    async function verifyWorkerOtp(email, code, profile = {}) {
       const res = await fetch(`${API_BASE}/verify-otp`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, target: email, code, otp: code })
+        body: JSON.stringify({
+          email, target: email, code, otp: code,
+          name: profile.name || "", phone: profile.phone || ""
+        })
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.ok === false) {
@@ -242,11 +355,11 @@
       registerForm.classList.add("hidden");
       otpForm.classList.remove("hidden");
       otpInfoText.textContent = `Koodiin mirkaneessaa gara ${email} ergameera. Asirratti barreessi:`;
-      document.getElementById("otpCodeInput").value = "";
-      document.getElementById("otpCodeInput").focus();
+      const inp = document.getElementById("otpCodeInput");
+      inp.value = "";
+      inp.focus();
     }
 
-    // 1. REGISTER SUBMIT
     registerForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       clearMsg();
@@ -255,15 +368,13 @@
       const phone = normalizePhone(document.getElementById("regPhone").value);
       const password = document.getElementById("regPassword").value;
 
-      const existing = findExistingAccount({ email, phone });
-      if (existing) {
-        setMsg("err", "Gmail ykn lakkoofsi bilbilaa kun galmaa'ee jira. Kan duraa sanaan Log In godhaa, ykn akka haaraatti galmaa'uuf Delete Account godhaa.");
-        return;
-      }
-
       const btn = document.getElementById("regSubmitBtn");
       btn.disabled = true;
       try {
+        if (findExistingAccount({ email, phone }) || await findAccountInD1({ email, phone })) {
+          setMsg("err", "Gmail ykn lakkoofsi bilbilaa kun galmaa'ee jira. Log In godhaa.");
+          return;
+        }
         await requestWorkerOtp(email);
         pendingAuth = { mode: "register", name, email, phone, password };
         openOtpStep(email);
@@ -275,7 +386,6 @@
       }
     });
 
-    // 2. LOGIN SUBMIT
     loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       clearMsg();
@@ -284,28 +394,29 @@
       const eNorm = normalizeEmail(raw);
       const pNorm = normalizePhone(raw);
 
-      const found = findExistingAccount({ email: eNorm, phone: pNorm });
-      const targetEmail = found ? found.email : (raw.includes("@") ? eNorm : "");
-
-      if (found && password && found.passwordHash && found.passwordHash !== simpleHash(password)) {
-        setMsg("err", "Password sirrii miti.");
-        return;
-      }
-
-      if (!targetEmail) {
-        setMsg("err", "Account kun hin argamne. Dura Register godhaa ykn email sirrii galchaa.");
-        return;
-      }
-
       const btn = document.getElementById("loginSubmitBtn");
       btn.disabled = true;
       try {
+        const foundLocal = findExistingAccount({ email: eNorm, phone: pNorm });
+        const foundRemote = foundLocal ? null : await findAccountInD1({ email: eNorm, phone: pNorm });
+        const found = foundLocal || foundRemote;
+        const targetEmail = found ? normalizeEmail(found.email) : (raw.includes("@") ? eNorm : "");
+
+        if (foundLocal && password && foundLocal.passwordHash && foundLocal.passwordHash !== simpleHash(password)) {
+          setMsg("err", "Password sirrii miti.");
+          return;
+        }
+        if (!targetEmail) {
+          setMsg("err", "Account kun hin argamne. Dura Register godhaa ykn email sirrii galchaa.");
+          return;
+        }
+
         await requestWorkerOtp(targetEmail);
         pendingAuth = {
           mode: "login",
-          name: found ? found.name : targetEmail.split("@")[0],
+          name: found ? (found.name || targetEmail.split("@")[0]) : targetEmail.split("@")[0],
           email: targetEmail,
-          phone: found ? found.phone : pNorm,
+          phone: found ? normalizePhone(found.phone) : pNorm,
           password
         };
         openOtpStep(targetEmail);
@@ -317,53 +428,46 @@
       }
     });
 
-    // 3. OTP VERIFY SUBMIT
     otpForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       clearMsg();
       if (!pendingAuth) { showTab("login"); return; }
       const code = document.getElementById("otpCodeInput").value.trim();
-      if (code.length < 4) {
-        setMsg("err", "Koodii sirrii barreessi.");
-        return;
-      }
+      if (code.length < 4) return setMsg("err", "Koodii sirrii barreessi.");
 
       const btn = document.getElementById("otpVerifyBtn");
       btn.disabled = true;
       try {
-        const resData = await verifyWorkerOtp(pendingAuth.email, code);
+        const resData = await verifyWorkerOtp(pendingAuth.email, code, {
+          name: pendingAuth.name,
+          phone: pendingAuth.phone
+        });
+        const d1User = resData.user || {};
+        const finalName = d1User.name || pendingAuth.name || pendingAuth.email.split("@")[0];
+        const finalPhone = normalizePhone(d1User.phone || pendingAuth.phone);
 
-        // Yoo register ta'e, registry keessa kaa'i
-        if (pendingAuth.mode === "register") {
-          const reg = readRegistry();
-          if (!findExistingAccount({ email: pendingAuth.email, phone: pendingAuth.phone })) {
-            reg.push({
-              id: "usr_" + Date.now(),
-              name: pendingAuth.name,
-              email: pendingAuth.email,
-              phone: pendingAuth.phone,
-              passwordHash: simpleHash(pendingAuth.password),
-              createdAt: Date.now()
-            });
-            writeRegistry(reg);
-          }
+        const reg = readRegistry();
+        if (!findExistingAccount({ email: pendingAuth.email, phone: finalPhone })) {
+          reg.push({
+            id: d1User.id || ("usr_" + Date.now()),
+            name: finalName,
+            email: pendingAuth.email,
+            phone: finalPhone,
+            passwordHash: pendingAuth.password ? simpleHash(pendingAuth.password) : "",
+            createdAt: Date.now()
+          });
+          writeRegistry(reg);
         }
 
         const session = {
           token: resData.token || ("sm_tok_" + btoa(unescape(encodeURIComponent(pendingAuth.email))).slice(0, 24)),
           target: pendingAuth.email,
-          name: pendingAuth.name,
+          name: finalName,
           verifiedAt: Date.now()
         };
         localStorage.setItem(SM_AUTH_KEY, JSON.stringify(session));
-        localStorage.setItem(SM_PROFILE_KEY, JSON.stringify({
-          name: pendingAuth.name,
-          email: pendingAuth.email,
-          phone: pendingAuth.phone
-        }));
-
-        setMsg("ok", "Mirkaneessi milkaa'eera! Gara SMtti si dabarsaa jira...");
-        setTimeout(() => window.location.replace("./home.html"), 400);
+        localStorage.setItem(SM_PROFILE_KEY, JSON.stringify({ name: finalName, email: pendingAuth.email, phone: finalPhone }));
+        enterApp();
       } catch (err) {
         setMsg("err", err.message);
       } finally {
@@ -387,6 +491,359 @@
         setMsg("err", err.message);
       }
     });
+
+    // --- D1 SEARCH, ADD FRIEND, CONFIRM & CHAT ---
+    async function loadUsersD1() {
+      const prof = getProfile();
+      if (!prof?.email) return;
+      const q = encodeURIComponent(document.getElementById("searchUsersInput").value.trim());
+      const res = await fetch(`${API_BASE}/users?q=${q}&me=${encodeURIComponent(prof.email)}`, { headers: authHeaders() });
+      const data = await res.json().catch(() => ({}));
+      const users = (data.users || []).filter(u => normalizeEmail(u.email) !== normalizeEmail(prof.email));
+      const box = document.getElementById("usersSearchBox");
+
+      if (!users.length) {
+        box.innerHTML = `<div class="muted">Namni biraa hin argamne.</div>`;
+        return;
+      }
+
+      box.innerHTML = users.map(u => {
+        const em = esc(u.email);
+        const nm = esc(u.name || u.email);
+        let actionBtn = `<button type="button" class="btn ok" onclick="sendFriendRequest('${em}')">Add Friend</button>`;
+        if (u.relation === "outgoing") actionBtn = `<button type="button" class="btn" disabled>Pending...</button>`;
+        if (u.relation === "incoming") actionBtn = `<button type="button" class="btn ok" onclick="confirmFriend('${em}')">Confirm</button>`;
+        if (u.relation === "friends") actionBtn = `<button type="button" class="btn" onclick="openChat('${em}','${nm}')">Chat</button>`;
+
+        return `
+          <div class="item">
+            <div>
+              <strong>${nm}</strong>
+              <div class="muted">${em}${u.phone ? " · " + esc(u.phone) : ""}</div>
+            </div>
+            <div>${actionBtn}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function loadFriendsAndPending() {
+      const prof = getProfile();
+      if (!prof?.email) return;
+      const res = await fetch(`${API_BASE}/friends/requests?email=${encodeURIComponent(prof.email)}`, { headers: authHeaders() });
+      const data = await res.json().catch(() => ({}));
+      if (!data.ok) return;
+
+      const incoming = data.incoming || [];
+      const pendingBox = document.getElementById("pendingRequestsBox");
+      pendingBox.innerHTML = incoming.length
+        ? incoming.map(r => `
+            <div class="item">
+              <div>
+                <strong>${esc(r.from_name || r.from_email)}</strong>
+                <div class="muted">${esc(r.from_email)} · Pending (Confirm barbaada)</div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn ok" onclick="confirmFriend('${esc(r.from_email)}')">Confirm</button>
+                <button type="button" class="btn danger" onclick="rejectFriend('${esc(r.from_email)}')">Didi</button>
+              </div>
+            </div>
+          `).join("")
+        : `<div class="muted">Gaaffii eegamaa jiru hin jiru.</div>`;
+
+      const friends = data.friends || [];
+      const friendsBox = document.getElementById("friendsBox");
+      friendsBox.innerHTML = friends.length
+        ? friends.map(f => `<button type="button" class="pill" onclick="openChat('${esc(f.email)}','${esc(f.name)}')">💬 ${esc(f.name)}</button>`).join("")
+        : `<div class="muted">Ammaaf hiriyyaa Confirm ta'e hin qabdu.</div>`;
+    }
+
+    async function sendFriendRequest(toEmail) {
+      const prof = getProfile();
+      if (!prof?.email) return;
+      const res = await fetch(`${API_BASE}/friends/request`, {
+        method: "POST",
+        headers: authHeaders(),
+        body: JSON.stringify({ fromEmail: prof.email, toEmail })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (data.status === "incoming_pending") {
+        setMsg("ok", data.message || "Namni kun duraan si gaafateera. Confirm godhi.");
+      } else if (data.status === "accepted") {
+        setMsg("ok", "Hiriyyaa taataniittu!");
+      } else {
+        setMsg("ok", "Gaaffiin hiriyyummaa ergameera. Hiriyyaan kee Confirm hanga godhutti eegi.");
+      }
+      loadUsersD1();
+      loadFriendsAndPending();
+    }
+
+    async function confirmFriend(fromEmail) {
+      const prof = getProfile();
+      if (!prof?.email) return;
+      const res = await fetch(`${API_BASE}/friends/confirm`, {
+        method: "POST",
+        headers: authHeaders(),
+        body: JSON.stringify({ email: prof.email, fromEmail })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.ok === false) return setMsg("err", data.error || "Confirm gochuun hin danda'amne.");
+      setMsg("ok", "Hiriyyummaa Confirm gooteetta! Amma Chat gochuu dandeessa.");
+      loadUsersD1();
+      loadFriendsAndPending();
+      if (activeFriend && normalizeEmail(activeFriend.email) === normalizeEmail(fromEmail)) loadChatMessages();
+    }
+
+    async function rejectFriend(otherEmail) {
+      const prof = getProfile();
+      if (!prof?.email) return;
+      await fetch(`${API_BASE}/friends/reject`, {
+        method: "POST",
+        headers: authHeaders(),
+        body: JSON.stringify({ email: prof.email, otherEmail })
+      });
+      setMsg("ok", "Gaaffiin hiriyyummaa didameera.");
+      loadUsersD1();
+      loadFriendsAndPending();
+    }
+
+    function openChat(email, name) {
+      activeFriend = { email, name };
+      document.getElementById("chatTitle").textContent = `Chat: ${name} (${email})`;
+      document.getElementById("chatInput").disabled = false;
+      document.getElementById("sendChatBtn").disabled = false;
+      loadChatMessages();
+    }
+
+    async function loadChatMessages() {
+      const prof = getProfile();
+      if (!prof?.email || !activeFriend) return;
+      const res = await fetch(
+        `${API_BASE}/messages?me=${encodeURIComponent(prof.email)}&with=${encodeURIComponent(activeFriend.email)}`,
+        { headers: authHeaders() }
+      );
+      const data = await res.json().catch(() => ({}));
+      const box = document.getElementById("chatBox");
+
+      if (data.isFriend === false) {
+        document.getElementById("chatInput").disabled = true;
+        document.getElementById("sendChatBtn").disabled = true;
+        box.innerHTML = `<div class="muted">Hiriyyummaan hin mirkanoofne. Dura <strong>Confirm</strong> godhamuu qaba.</div>`;
+        return;
+      }
+
+      document.getElementById("chatInput").disabled = false;
+      document.getElementById("sendChatBtn").disabled = false;
+
+      const msgs = data.messages || [];
+      box.innerHTML = msgs.length
+        ? msgs.map(m => {
+            const mine = normalizeEmail(m.sender_email) === normalizeEmail(prof.email);
+            return `<div class="bubble ${mine ? "me" : "them"}"><div>${esc(m.text)}</div><div style="font-size:11px;opacity:.75;margin-top:3px;">${new Date(m.created_at).toLocaleTimeString()}</div></div>`;
+          }).join("")
+        : `<div class="muted">Ergaan hin jiru.</div>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendChatMessage() {
+      const prof = getProfile();
+      if (!prof?.email || !activeFriend) return setMsg("err", "Dura hiriyyaa Confirm ta'e filadhu.");
+      const inp = document.getElementById("chatInput");
+      const text = inp.value.trim();
+      if (!text) return;
+
+      const res = await fetch(`${API_BASE}/messages`, {
+        method: "POST",
+        headers: authHeaders(),
+        body: JSON.stringify({ senderEmail: prof.email, recipientEmail: activeFriend.email, text })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) return setMsg("err", data.error || "Ergaan hin ergamne.");
+      inp.value = "";
+      loadChatMessages();
+    }
+
+    // --- POSTS FEED: LIKE, LOVE, COMMENT, SHARE, REPOST, COPY LINK ---
+    function getPostShareUrl(postId) {
+      const u = new URL(window.location.href);
+      u.hash = `post-${postId}`;
+      return u.toString();
+    }
+
+    async function loadPostsFeed() {
+      const box = document.getElementById("postsFeedBox");
+      if (!box) return;
+      try {
+        const res = await fetch(`${API_BASE}/posts`);
+        const data = await res.json().catch(() => ({}));
+        const posts = data.posts || [];
+        if (!posts.length) {
+          box.innerHTML = `<div class="muted">Maxxansi hin jiru.</div>`;
+          return;
+        }
+        box.innerHTML = posts.map(p => {
+          const comments = p.comments || [];
+          const isOpen = openCommentPanels.has(p.id);
+          const repostBadge = p.repost_of_id
+            ? `<div class="repost-tag">🔁 Reposted from ${esc(p.repost_author || "Miseensa")}</div>`
+            : "";
+          return `
+            <div class="post-card" id="post-${p.id}">
+              ${repostBadge}
+              <div class="post-meta">
+                <strong style="color:var(--text);">${esc(p.author_name || p.author_email || "Miseensa")}</strong>
+                <span>${new Date(p.created_at).toLocaleString()}</span>
+              </div>
+              <div class="post-body">${esc(p.text || "")}</div>
+              <div class="post-actions">
+                <button type="button" class="act-btn" onclick="reactPost(${p.id}, 'like')">👍 Like (${p.likes || 0})</button>
+                <button type="button" class="act-btn" onclick="reactPost(${p.id}, 'love')">❤️ Love (${p.loves || 0})</button>
+                <button type="button" class="act-btn" onclick="toggleComments(${p.id})">💬 (${comments.length})</button>
+                <button type="button" class="act-btn" onclick="sharePost(${p.id})">↗️ Share (${p.shares || 0})</button>
+                <button type="button" class="act-btn" onclick="repostPost(${p.id})">🔁 Repost (${p.reposts || 0})</button>
+                <button type="button" class="act-btn" onclick="copyPostLink(${p.id})">🔗 Copy</button>
+              </div>
+              <div class="comments-panel ${isOpen ? "" : "hidden"}" id="comments-panel-${p.id}">
+                <div id="comments-list-${p.id}">
+                  ${comments.length
+                    ? comments.map(c => `<div class="comment-row"><strong>${esc(c.author_name || c.author_email || "Miseensa")}:</strong> ${esc(c.text)}</div>`).join("")
+                    : `<div class="muted" style="margin-bottom:6px;">Comment hin jiru.</div>`
+                  }
+                </div>
+                <div style="display:flex;gap:6px;margin-top:6px;">
+                  <input id="comment-input-${p.id}" type="text" placeholder="Comment barreessi..." style="flex:1;margin-bottom:0;" onkeydown="if(event.key==='Enter')submitComment(${p.id})" />
+                  <button type="button" class="btn ok" onclick="submitComment(${p.id})">Ergi</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      } catch {
+        box.innerHTML = `<div class="muted">Maxxansaalee fe'uun hin danda'amne.</div>`;
+      }
+    }
+
+    function toggleComments(postId) {
+      if (openCommentPanels.has(postId)) openCommentPanels.delete(postId);
+      else openCommentPanels.add(postId);
+      document.getElementById(`comments-panel-${postId}`)?.classList.toggle("hidden");
+    }
+
+    async function submitPost() {
+      const prof = getProfile();
+      const inp = document.getElementById("postInput");
+      const text = (inp?.value || "").trim();
+      if (!text) return;
+      const res = await fetch(`${API_BASE}/posts`, {
+        method: "POST",
+        headers: authHeaders(),
+        body: JSON.stringify({ text, authorEmail: prof?.email || "", authorName: prof?.name || "" })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) return setMsg("err", data.error || "Maxxansuun hin danda'amne.");
+      inp.value = "";
+      loadPostsFeed();
+    }
+
+    async function reactPost(postId, kind) {
+      const prof = getProfile();
+      const res = await fetch(`${API_BASE}/posts/${postId}/react`, {
+        method: "POST",
+        headers: authHeaders(),
+        body: JSON.stringify({ kind, userEmail: prof?.email || "" })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) loadPostsFeed();
+    }
+
+    async function submitComment(postId) {
+      const prof = getProfile();
+      const inp = document.getElementById(`comment-input-${postId}`);
+      const text = (inp?.value || "").trim();
+      if (!text) return;
+      openCommentPanels.add(postId);
+      const res = await fetch(`${API_BASE}/posts/${postId}/comments`, {
+        method: "POST",
+        headers: authHeaders(),
+        body: JSON.stringify({ text, authorEmail: prof?.email || "", authorName: prof?.name || "" })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) return setMsg("err", data.error || "Comment hin ergamne.");
+      inp.value = "";
+      loadPostsFeed();
+    }
+
+    async function sharePost(postId) {
+      const link = getPostShareUrl(postId);
+      await fetch(`${API_BASE}/posts/${postId}/share`, { method: "POST" }).catch(() => {});
+      if (navigator.share) {
+        try { await navigator.share({ title: "SM Post", url: link }); } catch {}
+      } else if (navigator.clipboard) {
+        try { await navigator.clipboard.writeText(link); } catch {}
+      }
+      setMsg("ok", "Post share ta'eera / linkiin copy ta'eera.");
+      loadPostsFeed();
+    }
+
+    async function repostPost(postId) {
+      const prof = getProfile();
+      const res = await fetch(`${API_BASE}/posts/${postId}/repost`, {
+        method: "POST",
+        headers: authHeaders(),
+        body: JSON.stringify({ authorEmail: prof?.email || "", authorName: prof?.name || "" })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) return setMsg("err", data.error || "Repost hin danda'amne.");
+      setMsg("ok", "Post repost godhameera!");
+      loadPostsFeed();
+    }
+
+    async function copyPostLink(postId) {
+      const link = getPostShareUrl(postId);
+      try {
+        await navigator.clipboard.writeText(link);
+        setMsg("ok", "Linkiin post copy ta'eera: " + link);
+      } catch {
+        prompt("Linkii kana copy godhi:", link);
+      }
+    }
+
+    document.getElementById("createPostBtn").addEventListener("click", submitPost);
+    document.getElementById("searchUsersInput").addEventListener("input", loadUsersD1);
+    document.getElementById("sendChatBtn").addEventListener("click", sendChatMessage);
+    document.getElementById("chatInput").addEventListener("keydown", e => { if (e.key === "Enter") sendChatMessage(); });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      clearInterval(pollHandle);
+      localStorage.removeItem(SM_AUTH_KEY);
+      localStorage.removeItem(SM_PROFILE_KEY);
+      activeFriend = null;
+      appWrap.classList.add("hidden");
+      authWrap.classList.remove("hidden");
+      showTab("login");
+    });
+
+    function enterApp() {
+      const prof = getProfile();
+      const sess = getSession();
+      if (!prof || !sess?.token) return;
+      document.body.style.placeItems = "start center";
+      authWrap.classList.add("hidden");
+      appWrap.classList.remove("hidden");
+      document.getElementById("meName").textContent = prof.name || "Miseensa";
+      document.getElementById("meEmail").textContent = prof.email || "";
+
+      loadUsersD1();
+      loadFriendsAndPending();
+      loadPostsFeed();
+      clearInterval(pollHandle);
+      pollHandle = setInterval(() => {
+        loadFriendsAndPending();
+        if (activeFriend) loadChatMessages();
+      }, 4000);
+    }
+
+    enterApp();
   </script>
 </body>
 </html>
