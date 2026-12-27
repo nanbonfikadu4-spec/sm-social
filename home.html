@@ -34,51 +34,20 @@
     * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
 
-    /* Header */
-    .topbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 18px;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-    .topbar-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 18px; position: sticky; top: 0; z-index: 40; }
+    .topbar-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .logo {
-      width: 42px; height: 42px; border-radius: 12px;
-      background: linear-gradient(135deg, #2563eb, #0ea5e9);
-      color: #fff; font-weight: 900; display: grid; place-items: center; font-size: 16px;
-    }
+    .logo { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff; font-weight: 900; display: grid; place-items: center; font-size: 16px; }
     .brand-title { font-weight: 900; font-size: 20px; line-height: 1.1; }
-    .online-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 2px 10px; border-radius: 999px;
-      background: rgba(37, 99, 235, 0.1); color: var(--text);
-      font-size: 12px; font-weight: 700; margin-top: 2px;
-    }
+    .online-pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; background: rgba(37, 99, 235, 0.1); font-size: 12px; font-weight: 700; margin-top: 2px; }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); display: inline-block; }
 
-    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; position: relative; }
     .lang-group { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface-2); }
-    .lang-btn {
-      border: none; background: transparent; color: var(--text);
-      padding: 6px 10px; font-size: 12px; font-weight: 800; cursor: pointer;
-    }
+    .lang-btn { border: none; background: transparent; color: var(--text); padding: 6px 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
     .lang-btn.active { background: var(--primary); color: #fff; }
 
-    .btn {
-      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
-      padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
-    }
+    .btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
     .btn.primary:hover:not(:disabled) { background: var(--primary-hover); }
@@ -86,62 +55,38 @@
     .btn.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
     .btn.outline-danger { color: var(--danger); background: var(--surface); }
 
-    /* Nav Tabs */
-    .nav-row {
-      max-width: 1120px; margin: 10px auto 0;
-      display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+    /* Three-dots menu */
+    .menu-wrap { position: relative; }
+    .menu-pop {
+      position: absolute; right: 0; top: 42px; min-width: 210px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(2, 6, 23, 0.16); padding: 6px; z-index: 60;
     }
-    .nav-btn {
-      border: 1px solid transparent; background: transparent; color: var(--muted);
-      padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px;
+    .menu-item {
+      width: 100%; border: none; background: transparent; color: var(--text);
+      text-align: left; padding: 9px 11px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    .nav-btn.active {
-      background: rgba(37, 99, 235, 0.12); color: var(--primary);
-      border-color: rgba(37, 99, 235, 0.2);
-    }
-    .badge {
-      background: var(--danger); color: #fff; border-radius: 999px;
-      padding: 1px 7px; font-size: 11px; font-weight: 800;
-    }
+    .menu-item:hover { background: var(--surface-2); }
 
-    /* Layout */
-    .layout {
-      max-width: 1120px; margin: 18px auto; padding: 0 16px 32px;
-      display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 16px;
-    }
-    @media (max-width: 860px) {
-      .layout { grid-template-columns: 1fr; }
-    }
+    .nav-row { max-width: 1120px; margin: 10px auto 0; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .nav-btn { border: 1px solid transparent; background: transparent; color: var(--muted); padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .nav-btn.active { background: rgba(37, 99, 235, 0.12); color: var(--primary); border-color: rgba(37, 99, 235, 0.2); }
+    .badge { background: var(--danger); color: #fff; border-radius: 999px; padding: 1px 7px; font-size: 11px; font-weight: 800; }
 
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 16px; margin-bottom: 14px;
-      box-shadow: 0 4px 16px rgba(2, 6, 23, 0.04);
-    }
-    .banner {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      background: rgba(37, 99, 235, 0.08); border: 1px solid rgba(37, 99, 235, 0.22);
-      border-radius: 14px; padding: 11px 14px; margin-bottom: 14px; font-size: 13px; font-weight: 600;
-    }
+    .layout { max-width: 1120px; margin: 18px auto; padding: 0 16px 32px; display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 16px; }
+    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(2, 6, 23, 0.04); }
+    .banner { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: rgba(37, 99, 235, 0.08); border: 1px solid rgba(37, 99, 235, 0.22); border-radius: 14px; padding: 11px 14px; margin-bottom: 14px; font-size: 13px; font-weight: 600; }
     .muted { color: var(--muted); font-size: 13px; }
     .hidden { display: none !important; }
 
-    .avatar {
-      width: 48px; height: 48px; border-radius: 50%;
-      background: linear-gradient(135deg, #2563eb, #0ea5e9);
-      color: #fff; font-weight: 900; display: grid; place-items: center; font-size: 18px; flex-shrink: 0;
-    }
+    .avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff; font-weight: 900; display: grid; place-items: center; font-size: 18px; flex-shrink: 0; }
     .profile-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .profile-left { display: flex; align-items: center; gap: 12px; }
 
-    input, textarea, select {
-      width: 100%; border: 1px solid var(--border); background: var(--surface-2);
-      color: var(--text); border-radius: 12px; padding: 10px 12px; font-size: 14px; outline: none;
-    }
-    input:focus, textarea:focus, select:focus {
-      border-color: var(--primary); box-shadow: 0 0 0 3px var(--ring);
-    }
+    input, textarea, select { width: 100%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 12px; padding: 10px 12px; font-size: 14px; outline: none; }
+    input:focus, textarea:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--ring); }
     .composer-top { display: grid; grid-template-columns: 160px 1fr; gap: 10px; margin-bottom: 10px; }
     @media (max-width: 560px) { .composer-top { grid-template-columns: 1fr; } }
 
@@ -150,53 +95,24 @@
     .msg.ok { display: block; background: rgba(22, 163, 74, 0.12); color: #15803d; border: 1px solid rgba(22, 163, 74, 0.35); }
     body.dark .msg.ok { color: #86efac; }
 
-    .item {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px;
-      background: var(--surface-2); margin-bottom: 8px; flex-wrap: wrap;
-    }
+    .item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); margin-bottom: 8px; flex-wrap: wrap; }
 
-    /* Posts */
-    .post-card {
-      border: 1px solid var(--border); border-radius: 14px; padding: 14px;
-      background: var(--surface-2); margin-bottom: 12px;
-    }
+    .post-card { border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: var(--surface-2); margin-bottom: 12px; }
     .post-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; gap: 8px; flex-wrap: wrap; }
     .post-body { font-size: 15px; white-space: pre-wrap; margin-bottom: 10px; line-height: 1.5; }
-    .post-media { max-width: 100%; border-radius: 12px; margin-bottom: 10px; display: block; }
     .repost-tag { font-size: 12px; color: var(--primary); font-weight: 700; margin-bottom: 6px; }
-    .post-actions {
-      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px;
-      border-top: 1px solid var(--border); padding-top: 8px;
-    }
-    .act-btn {
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      border-radius: 8px; padding: 7px 6px; font-size: 12px; font-weight: 700;
-      cursor: pointer; text-align: center;
-    }
+    .post-actions { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; border-top: 1px solid var(--border); padding-top: 8px; }
+    .act-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 8px; padding: 7px 6px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; }
     .act-btn:hover { border-color: var(--primary); }
     .comments-panel { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); }
-    .comment-row {
-      font-size: 13px; padding: 6px 8px; border-radius: 8px;
-      background: var(--surface); border: 1px solid var(--border); margin-bottom: 6px;
-    }
-    @media (max-width: 600px) {
-      .post-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
+    .comment-row { font-size: 13px; padding: 6px 8px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 6px; }
+    @media (max-width: 600px) { .post-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-    /* Chat */
-    .chat-box {
-      height: 290px; overflow-y: auto; border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px; background: var(--surface-2); margin-bottom: 10px;
-    }
+    .chat-box { height: 290px; overflow-y: auto; border: 1px solid var(--border); border-radius: 12px; padding: 10px; background: var(--surface-2); margin-bottom: 10px; }
     .bubble { padding: 8px 12px; border-radius: 12px; max-width: 78%; margin-bottom: 8px; font-size: 14px; }
     .bubble.me { background: var(--primary); color: #fff; margin-left: auto; }
     .bubble.them { background: var(--surface); border: 1px solid var(--border); }
-    .pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
-      border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2);
-      font-size: 13px; font-weight: 700; cursor: pointer; margin: 0 6px 6px 0;
-    }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); font-size: 13px; font-weight: 700; cursor: pointer; margin: 0 6px 6px 0; }
   </style>
 </head>
 <body>
@@ -217,31 +133,38 @@
           <button type="button" class="lang-btn" data-lang="am" onclick="setLang('am')">አማ</button>
         </div>
         <button type="button" class="btn" id="themeBtn">🌙 Dark</button>
+        <div class="menu-wrap">
+          <button type="button" class="btn" id="moreMenuBtn" title="More">⋮</button>
+          <div class="menu-pop hidden" id="moreMenuPop">
+            <button type="button" class="menu-item" onclick="openProfileEdit()">✏️ Edit Name / Profile</button>
+            <button type="button" class="menu-item" onclick="copyProfileLink()">🔗 Copy Profile Link</button>
+            <button type="button" class="menu-item" onclick="loadPostsFeed(); closeMoreMenu();">🔄 Reload Feed</button>
+            <button type="button" class="menu-item" onclick="resetLocalLangAndTheme(); closeMoreMenu();">🧹 Reset Lang &amp; Theme</button>
+          </div>
+        </div>
         <button type="button" class="btn outline-danger" id="logoutBtn">Logout</button>
       </div>
     </div>
 
     <nav class="nav-row">
-      <button type="button" class="nav-btn active" data-tab="home" onclick="switchTab('home')">🏠 Home</button>
-      <button type="button" class="nav-btn" data-tab="friends" onclick="switchTab('friends')">👥 Friends</button>
-      <button type="button" class="nav-btn" data-tab="videos" onclick="switchTab('videos')">🎬 Videos</button>
-      <button type="button" class="nav-btn" data-tab="live" onclick="switchTab('live')">📡 Live</button>
-      <button type="button" class="nav-btn" data-tab="messages" onclick="switchTab('messages')">💬 Messages</button>
-      <button type="button" class="nav-btn" data-tab="notifications" onclick="switchTab('notifications')">🔔 Notifications <span class="badge hidden" id="notifBadge">0</span></button>
-      <button type="button" class="nav-btn" data-tab="profile" onclick="switchTab('profile')">👤 Profile</button>
-      <button type="button" class="nav-btn" data-tab="settings" onclick="switchTab('settings')">⚙️ Settings</button>
+      <button type="button" class="nav-btn active" data-tab="home" onclick="switchTab('home')" data-i18n="navHome">🏠 Home</button>
+      <button type="button" class="nav-btn" data-tab="friends" onclick="switchTab('friends')" data-i18n="navFriends">👥 Friends</button>
+      <button type="button" class="nav-btn" data-tab="videos" onclick="switchTab('videos')" data-i18n="navVideos">🎬 Videos</button>
+      <button type="button" class="nav-btn" data-tab="live" onclick="switchTab('live')" data-i18n="navLive">📡 Live</button>
+      <button type="button" class="nav-btn" data-tab="messages" onclick="switchTab('messages')" data-i18n="navMessages">💬 Messages</button>
+      <button type="button" class="nav-btn" data-tab="notifications" onclick="switchTab('notifications')">🔔 <span data-i18n="navNotif">Notifications</span> <span class="badge hidden" id="notifBadge">0</span></button>
+      <button type="button" class="nav-btn" data-tab="profile" onclick="switchTab('profile')" data-i18n="navProfile">👤 Profile</button>
+      <button type="button" class="nav-btn" data-tab="settings" onclick="switchTab('settings')" data-i18n="navSettings">⚙️ Settings</button>
     </nav>
   </header>
 
   <main class="layout">
-    <!-- Left / Main Column -->
     <section>
       <div id="appMsg" class="msg"></div>
 
-      <!-- TAB: HOME -->
       <div id="tab-home">
         <div class="banner">
-          <span>✨ AI Translate &amp; Voice (Text-to-Speech) qophii dha • Language: <strong id="langLabel">Afaan Oromoo</strong></span>
+          <span>✨ <span data-i18n="bannerText">AI Translate &amp; Voice (Text-to-Speech) qophii dha</span> • <strong id="langLabel">Afaan Oromoo</strong></span>
           <span class="muted">1x</span>
         </div>
 
@@ -256,15 +179,15 @@
             </div>
             <div style="display:flex;align-items:center;gap:10px;">
               <span style="color:var(--ok);font-size:13px;font-weight:700;">● Online</span>
-              <button type="button" class="btn" onclick="switchTab('profile')">👤 Profile</button>
+              <button type="button" class="btn" onclick="switchTab('profile')" data-i18n="navProfile">👤 Profile</button>
             </div>
           </div>
         </div>
 
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-            <h3 style="margin:0;">Community</h3>
-            <span class="muted">Ilaaluu, like gochuu ykn dhaggeeffachuu cuqaasi</span>
+            <h3 style="margin:0;" data-i18n="communityTitle">Community</h3>
+            <span class="muted" data-i18n="communitySub">Ilaaluu, like gochuu ykn dhaggeeffachuu cuqaasi</span>
           </div>
         </div>
 
@@ -279,38 +202,34 @@
           </div>
           <textarea id="postInput" rows="3" placeholder="Maal yaadaa jirta?"></textarea>
           <div style="display:flex;justify-content:flex-end;margin-top:10px;">
-            <button type="button" class="btn primary" id="createPostBtn">Maxxansi</button>
+            <button type="button" class="btn primary" id="createPostBtn" data-i18n="publishBtn">Maxxansi</button>
           </div>
         </div>
 
         <div class="card">
-          <h3 style="margin:0 0 12px;">Maxxansaalee</h3>
+          <h3 style="margin:0 0 12px;" data-i18n="postsTitle">Maxxansaalee</h3>
           <div id="postsFeedBox" class="muted">Fe'amaa jira...</div>
         </div>
       </div>
 
-      <!-- TAB: FRIENDS -->
       <div id="tab-friends" class="hidden">
         <div class="card">
           <h3 style="margin:0 0 10px;">Friend Requests (Pending) — Confirm</h3>
           <div id="pendingRequestsBox" class="muted">Gaaffii eegamaa jiru hin jiru.</div>
         </div>
-
         <div class="card">
           <h3 style="margin:0 0 10px;">Miseensota Barbaadi (D1)</h3>
           <div style="margin-bottom:10px;">
-            <input id="searchUsersInput" type="text" placeholder="Maqaa, email ykn bilbilaan filter godhi (duwwaa yoo ta'e hunda agarsiisa)..." />
+            <input id="searchUsersInput" type="text" placeholder="Maqaa, email ykn bilbilaan filter godhi..." />
           </div>
           <div id="usersSearchBox" class="muted">Fe'amaa jira...</div>
         </div>
-
         <div class="card">
           <h3 style="margin:0 0 8px;">Hiriyyoota Confirm Ta'an</h3>
           <div id="friendsListBox" class="muted">Ammaaf hiriyyaa Confirm ta'e hin qabdu.</div>
         </div>
       </div>
 
-      <!-- TAB: VIDEOS -->
       <div id="tab-videos" class="hidden">
         <div class="card">
           <h3 style="margin:0 0 10px;">Videos</h3>
@@ -318,15 +237,13 @@
         </div>
       </div>
 
-      <!-- TAB: LIVE -->
       <div id="tab-live" class="hidden">
         <div class="card">
           <h3 style="margin:0 0 8px;">Live</h3>
-          <p class="muted" style="margin:0;">Tamsaasa kallattii (Live) yeroo dhiyootti asirratti banama.</p>
+          <p class="muted" style="margin:0;">Tamsaasa kallattii yeroo dhiyootti asirratti banama.</p>
         </div>
       </div>
 
-      <!-- TAB: MESSAGES -->
       <div id="tab-messages" class="hidden">
         <div class="card">
           <h3 style="margin:0 0 8px;">Messages &amp; Chat</h3>
@@ -340,7 +257,6 @@
         </div>
       </div>
 
-      <!-- TAB: NOTIFICATIONS -->
       <div id="tab-notifications" class="hidden">
         <div class="card">
           <h3 style="margin:0 0 10px;">Notifications</h3>
@@ -348,7 +264,6 @@
         </div>
       </div>
 
-      <!-- TAB: PROFILE -->
       <div id="tab-profile" class="hidden">
         <div class="card">
           <h3 style="margin:0 0 10px;">Profile</h3>
@@ -360,20 +275,21 @@
               <div class="muted" id="profPhone"></div>
             </div>
           </div>
+          <div style="display:grid;gap:8px;max-width:420px;">
+            <input id="editNameInput" type="text" placeholder="Maqaa haaraa galchi..." />
+            <button type="button" class="btn primary" onclick="saveProfileName()">Maqaa Olkaa'i (D1 + Local)</button>
+          </div>
         </div>
       </div>
 
-      <!-- TAB: SETTINGS -->
       <div id="tab-settings" class="hidden">
         <div class="card">
           <h3 style="margin:0 0 10px;">Settings</h3>
-          <p class="muted">Afaan, Dark/Light mode fi Logout gubbaa irraa to'achuu dandeessa.</p>
           <button type="button" class="btn danger" onclick="doLogout()">Logout</button>
         </div>
       </div>
     </section>
 
-    <!-- Right Sidebar -->
     <aside>
       <div class="card">
         <div class="profile-row">
@@ -387,10 +303,9 @@
           <span style="color:var(--ok);font-size:12px;font-weight:700;">● Online</span>
         </div>
       </div>
-
       <div class="card">
-        <h3 style="margin:0 0 8px;">Maaltu SM Adda Godha?</h3>
-        <p class="muted" style="margin:0;line-height:1.5;">
+        <h3 style="margin:0 0 8px;" data-i18n="sideTitle">Maaltu SM Adda Godha?</h3>
+        <p class="muted" style="margin:0;line-height:1.5;" data-i18n="sideBody">
           Dubbisaa sagalee (Text-to-Speech) afaan filatameen, OTP email (Resend) fi kuusaa deetaa D1 waliin.
         </p>
       </div>
@@ -404,30 +319,20 @@
     const SM_THEME_KEY = "sm_theme";
     const SM_LANG_KEY = "sm_lang";
 
-    function getSession() {
-      try { return JSON.parse(localStorage.getItem(SM_AUTH_KEY) || "null"); } catch { return null; }
-    }
-    function getProfile() {
-      try { return JSON.parse(localStorage.getItem(SM_PROFILE_KEY) || "null"); } catch { return null; }
-    }
+    function getSession() { try { return JSON.parse(localStorage.getItem(SM_AUTH_KEY) || "null"); } catch { return null; } }
+    function getProfile() { try { return JSON.parse(localStorage.getItem(SM_PROFILE_KEY) || "null"); } catch { return null; } }
 
     const session = getSession();
-    const profile = getProfile();
+    let profile = getProfile();
     if (!session || !session.token || !profile || !profile.email) {
       window.location.replace("./index.html");
     }
 
     function authHeaders() {
       const s = getSession();
-      return {
-        "Content-Type": "application/json",
-        ...(s && s.token ? { "Authorization": `Bearer ${s.token}` } : {})
-      };
+      return { "Content-Type": "application/json", ...(s && s.token ? { "Authorization": `Bearer ${s.token}` } : {}) };
     }
-
-    function esc(s) {
-      return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    }
+    function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
     function normalizeEmail(v) { return String(v || "").trim().toLowerCase(); }
 
     let activeFriend = null;
@@ -438,6 +343,56 @@
       el.className = `msg ${type}`;
       el.textContent = text;
       setTimeout(() => { if (el.textContent === text) el.className = "msg"; }, 5000);
+    }
+
+    // Translations (OM / EN / AM)
+    const I18N = {
+      om: {
+        label: "Afaan Oromoo",
+        navHome: "🏠 Home", navFriends: "👥 Friends", navVideos: "🎬 Videos", navLive: "📡 Live",
+        navMessages: "💬 Messages", navNotif: "Notifications", navProfile: "👤 Profile", navSettings: "⚙️ Settings",
+        bannerText: "AI Translate & Voice (Text-to-Speech) qophii dha",
+        communityTitle: "Community", communitySub: "Ilaaluu, like gochuu ykn dhaggeeffachuu cuqaasi",
+        publishBtn: "Maxxansi", postsTitle: "Maxxansaalee",
+        postPlaceholder: "Maal yaadaa jirta?",
+        sideTitle: "Maaltu SM Adda Godha?",
+        sideBody: "Dubbisaa sagalee (Text-to-Speech) afaan filatameen, OTP email (Resend) fi kuusaa deetaa D1 waliin."
+      },
+      en: {
+        label: "English",
+        navHome: "🏠 Home", navFriends: "👥 Friends", navVideos: "🎬 Videos", navLive: "📡 Live",
+        navMessages: "💬 Messages", navNotif: "Notifications", navProfile: "👤 Profile", navSettings: "⚙️ Settings",
+        bannerText: "AI Translate & Voice (Text-to-Speech) is ready",
+        communityTitle: "Community", communitySub: "Tap to view, like, or listen",
+        publishBtn: "Post", postsTitle: "Posts",
+        postPlaceholder: "What's on your mind?",
+        sideTitle: "What Makes SM Special?",
+        sideBody: "Voice reader (Text-to-Speech) in selected language, with email OTP (Resend) and D1 database."
+      },
+      am: {
+        label: "አማርኛ",
+        navHome: "🏠 መነሻ", navFriends: "👥 ጓደኞች", navVideos: "🎬 ቪዲዮዎች", navLive: "📡 ቀጥታ",
+        navMessages: "💬 መልዕክቶች", navNotif: "ማሳወቂያዎች", navProfile: "👤 መገለጫ", navSettings: "⚙️ ቅንብሮች",
+        bannerText: "AI ትርጉም እና ድምፅ (Text-to-Speech) ዝግጁ ነው",
+        communityTitle: "ማህበረሰብ", communitySub: "ለማየት፣ ላይክ ለማድረግ ወይም ለማዳመጥ ይጫኑ",
+        publishBtn: "ለጥፍ", postsTitle: "ልጥፎች",
+        postPlaceholder: "ምን እያሰቡ ነው?",
+        sideTitle: "SM ምን ይለያል?",
+        sideBody: "በተመረጠው ቋንቋ የድምፅ አንባቢ፣ የኢሜይል OTP (Resend) እና የD1 ዳታቤዝ።"
+      }
+    };
+
+    function setLang(code) {
+      const lang = I18N[code] ? code : "om";
+      localStorage.setItem(SM_LANG_KEY, lang);
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      document.getElementById("langLabel").textContent = I18N[lang].label;
+      document.getElementById("postLangSelect").value = lang;
+      document.getElementById("postInput").placeholder = I18N[lang].postPlaceholder;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
     }
 
     // Theme
@@ -451,34 +406,67 @@
     applyTheme(localStorage.getItem(SM_THEME_KEY) || "light");
     themeBtn.addEventListener("click", () => applyTheme(document.body.classList.contains("dark") ? "light" : "dark"));
 
-    // Language
-    const LANG_NAMES = { om: "Afaan Oromoo", en: "English", am: "አማርኛ" };
-    function setLang(code) {
-      localStorage.setItem(SM_LANG_KEY, code);
-      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === code));
-      document.getElementById("langLabel").textContent = LANG_NAMES[code] || "Afaan Oromoo";
-      document.getElementById("postLangSelect").value = code;
+    // Three-dots menu
+    const moreMenuPop = document.getElementById("moreMenuPop");
+    document.getElementById("moreMenuBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      moreMenuPop.classList.toggle("hidden");
+    });
+    document.addEventListener("click", () => moreMenuPop.classList.add("hidden"));
+    function closeMoreMenu() { moreMenuPop.classList.add("hidden"); }
+
+    function openProfileEdit() {
+      closeMoreMenu();
+      switchTab("profile");
+      document.getElementById("editNameInput").focus();
     }
+    function copyProfileLink() {
+      closeMoreMenu();
+      navigator.clipboard?.writeText(window.location.href).catch(() => {});
+      setMsg("ok", "Linkiin profile copy ta'eera.");
+    }
+    function resetLocalLangAndTheme() {
+      localStorage.removeItem(SM_LANG_KEY);
+      localStorage.removeItem(SM_THEME_KEY);
+      applyTheme("light");
+      setLang("om");
+      setMsg("ok", "Afaan fi theme gara jalqabaatti deebi'aniiru.");
+    }
+
+    // Render user profile
+    let userEmail = normalizeEmail(profile?.email || "");
+    let userName = profile?.name || userEmail.split("@")[0] || "Miseensa";
+    function renderUserInfo() {
+      const initials = userName.split(/\s+/).map(p => p[0] || "").join("").slice(0, 2).toUpperCase() || "SM";
+      document.getElementById("headerName").textContent = userName;
+      document.getElementById("mainName").textContent = userName;
+      document.getElementById("mainEmail").textContent = userEmail;
+      document.getElementById("sideName").textContent = userName;
+      document.getElementById("sideEmail").textContent = userEmail;
+      document.getElementById("profName").textContent = userName;
+      document.getElementById("profEmail").textContent = userEmail;
+      document.getElementById("profPhone").textContent = profile?.phone || "";
+      document.getElementById("editNameInput").value = userName;
+      ["mainAvatar", "sideAvatar", "profAvatar"].forEach(id => { document.getElementById(id).textContent = initials; });
+    }
+    renderUserInfo();
     setLang(localStorage.getItem(SM_LANG_KEY) || "om");
 
-    // Populate user info
-    const userName = profile?.name || profile?.email?.split("@")[0] || "Miseensa";
-    const userEmail = normalizeEmail(profile?.email || "");
-    const initials = userName.split(/\s+/).map(p => p[0] || "").join("").slice(0, 2).toUpperCase() || "SM";
+    async function saveProfileName() {
+      const nextName = document.getElementById("editNameInput").value.trim();
+      if (!nextName) return;
+      userName = nextName;
+      profile = { ...(profile || {}), name: nextName };
+      localStorage.setItem(SM_PROFILE_KEY, JSON.stringify(profile));
+      renderUserInfo();
+      await fetch(`${API_BASE}/profile/update`, {
+        method: "POST",
+        headers: authHeaders(),
+        body: JSON.stringify({ email: userEmail, name: nextName, phone: profile.phone || "" })
+      }).catch(() => {});
+      setMsg("ok", "Maqaan kee ni haaromfame!");
+    }
 
-    document.getElementById("headerName").textContent = userName;
-    document.getElementById("mainName").textContent = userName;
-    document.getElementById("mainEmail").textContent = userEmail;
-    document.getElementById("sideName").textContent = userName;
-    document.getElementById("sideEmail").textContent = userEmail;
-    document.getElementById("profName").textContent = userName;
-    document.getElementById("profEmail").textContent = userEmail;
-    document.getElementById("profPhone").textContent = profile?.phone || "";
-    document.getElementById("mainAvatar").textContent = initials;
-    document.getElementById("sideAvatar").textContent = initials;
-    document.getElementById("profAvatar").textContent = initials;
-
-    // Tabs
     function switchTab(tab) {
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       ["home", "friends", "videos", "live", "messages", "notifications", "profile", "settings"].forEach(t => {
@@ -496,35 +484,22 @@
     }
     document.getElementById("logoutBtn").addEventListener("click", doLogout);
 
-    // --- D1 SEARCH, ADD FRIEND, CONFIRM, REJECT ---
+    // D1 Users & Friends
     async function loadUsersD1() {
       const q = encodeURIComponent(document.getElementById("searchUsersInput").value.trim());
       const res = await fetch(`${API_BASE}/users?q=${q}&me=${encodeURIComponent(userEmail)}`, { headers: authHeaders() });
       const data = await res.json().catch(() => ({}));
       const users = (data.users || []).filter(u => normalizeEmail(u.email) !== userEmail);
       const box = document.getElementById("usersSearchBox");
-
-      if (!users.length) {
-        box.innerHTML = `<div class="muted">Namni biraa hin argamne.</div>`;
-        return;
-      }
+      if (!users.length) { box.innerHTML = `<div class="muted">Namni biraa hin argamne.</div>`; return; }
 
       box.innerHTML = users.map(u => {
-        const em = esc(u.email);
-        const nm = esc(u.name || u.email);
+        const em = esc(u.email), nm = esc(u.name || u.email);
         let btn = `<button type="button" class="btn ok" onclick="sendFriendRequest('${em}')">Add Friend</button>`;
         if (u.relation === "outgoing") btn = `<button type="button" class="btn" disabled>Pending...</button>`;
         if (u.relation === "incoming") btn = `<button type="button" class="btn ok" onclick="confirmFriend('${em}')">Confirm</button>`;
         if (u.relation === "friends") btn = `<button type="button" class="btn" onclick="openChat('${em}','${nm}')">Chat</button>`;
-        return `
-          <div class="item">
-            <div>
-              <strong>${nm}</strong>
-              <div class="muted">${em}${u.phone ? " · " + esc(u.phone) : ""}</div>
-            </div>
-            <div>${btn}</div>
-          </div>
-        `;
+        return `<div class="item"><div><strong>${nm}</strong><div class="muted">${em}${u.phone ? " · " + esc(u.phone) : ""}</div></div><div>${btn}</div></div>`;
       }).join("");
     }
 
@@ -535,28 +510,12 @@
 
       const incoming = data.incoming || [];
       const badge = document.getElementById("notifBadge");
-      if (incoming.length > 0) {
-        badge.textContent = incoming.length;
-        badge.classList.remove("hidden");
-      } else {
-        badge.classList.add("hidden");
-      }
+      if (incoming.length > 0) { badge.textContent = incoming.length; badge.classList.remove("hidden"); }
+      else badge.classList.add("hidden");
 
       const pendingHtml = incoming.length
-        ? incoming.map(r => `
-            <div class="item">
-              <div>
-                <strong>${esc(r.from_name || r.from_email)}</strong>
-                <div class="muted">${esc(r.from_email)} · Pending (Confirm barbaada)</div>
-              </div>
-              <div style="display:flex;gap:6px;">
-                <button type="button" class="btn ok" onclick="confirmFriend('${esc(r.from_email)}')">Confirm</button>
-                <button type="button" class="btn danger" onclick="rejectFriend('${esc(r.from_email)}')">Didi</button>
-              </div>
-            </div>
-          `).join("")
+        ? incoming.map(r => `<div class="item"><div><strong>${esc(r.from_name || r.from_email)}</strong><div class="muted">${esc(r.from_email)} · Pending</div></div><div style="display:flex;gap:6px;"><button type="button" class="btn ok" onclick="confirmFriend('${esc(r.from_email)}')">Confirm</button><button type="button" class="btn danger" onclick="rejectFriend('${esc(r.from_email)}')">Didi</button></div></div>`).join("")
         : `<div class="muted">Gaaffii eegamaa jiru hin jiru.</div>`;
-
       document.getElementById("pendingRequestsBox").innerHTML = pendingHtml;
       document.getElementById("notificationsBox").innerHTML = pendingHtml;
 
@@ -564,50 +523,28 @@
       const pillsHtml = friends.length
         ? friends.map(f => `<button type="button" class="pill" onclick="openChat('${esc(f.email)}','${esc(f.name)}')">💬 ${esc(f.name)}</button>`).join("")
         : `<div class="muted">Ammaaf hiriyyaa Confirm ta'e hin qabdu.</div>`;
-
       document.getElementById("friendsListBox").innerHTML = pillsHtml;
       document.getElementById("friendsChatPills").innerHTML = pillsHtml;
     }
 
     async function sendFriendRequest(toEmail) {
-      const res = await fetch(`${API_BASE}/friends/request`, {
-        method: "POST",
-        headers: authHeaders(),
-        body: JSON.stringify({ fromEmail: userEmail, toEmail })
-      });
+      const res = await fetch(`${API_BASE}/friends/request`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ fromEmail: userEmail, toEmail }) });
       const data = await res.json().catch(() => ({}));
-      if (data.status === "incoming_pending") setMsg("ok", data.message || "Namni kun duraan si gaafateera. Confirm godhi.");
-      else if (data.status === "accepted") setMsg("ok", "Hiriyyaa taataniittu!");
-      else setMsg("ok", "Gaaffiin hiriyyummaa ergameera. Hiriyyaan kee Confirm hanga godhutti eegi.");
-      loadUsersD1();
-      loadFriendsAndPending();
+      setMsg("ok", data.message || "Gaaffiin hiriyyummaa ergameera.");
+      loadUsersD1(); loadFriendsAndPending();
     }
-
     async function confirmFriend(fromEmail) {
-      const res = await fetch(`${API_BASE}/friends/confirm`, {
-        method: "POST",
-        headers: authHeaders(),
-        body: JSON.stringify({ email: userEmail, fromEmail })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || data.ok === false) return setMsg("err", data.error || "Confirm gochuun hin danda'amne.");
-      setMsg("ok", "Hiriyyummaa Confirm gooteetta! Amma Chat gochuu dandeessa.");
-      loadUsersD1();
-      loadFriendsAndPending();
+      await fetch(`${API_BASE}/friends/confirm`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ email: userEmail, fromEmail }) });
+      setMsg("ok", "Confirm ta'eera!");
+      loadUsersD1(); loadFriendsAndPending();
     }
-
     async function rejectFriend(otherEmail) {
-      await fetch(`${API_BASE}/friends/reject`, {
-        method: "POST",
-        headers: authHeaders(),
-        body: JSON.stringify({ email: userEmail, otherEmail })
-      });
-      setMsg("ok", "Gaaffiin hiriyyummaa didameera.");
-      loadUsersD1();
-      loadFriendsAndPending();
+      await fetch(`${API_BASE}/friends/reject`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ email: userEmail, otherEmail }) });
+      setMsg("ok", "Didameera.");
+      loadUsersD1(); loadFriendsAndPending();
     }
 
-    // --- CHAT ---
+    // Chat
     function openChat(email, name) {
       activeFriend = { email, name };
       switchTab("messages");
@@ -616,98 +553,62 @@
       document.getElementById("sendChatBtn").disabled = false;
       loadChatMessages();
     }
-
     async function loadChatMessages() {
       if (!activeFriend) return;
-      const res = await fetch(
-        `${API_BASE}/messages?me=${encodeURIComponent(userEmail)}&with=${encodeURIComponent(activeFriend.email)}`,
-        { headers: authHeaders() }
-      );
+      const res = await fetch(`${API_BASE}/messages?me=${encodeURIComponent(userEmail)}&with=${encodeURIComponent(activeFriend.email)}`, { headers: authHeaders() });
       const data = await res.json().catch(() => ({}));
       const box = document.getElementById("chatBox");
-
       if (data.isFriend === false) {
         document.getElementById("chatInput").disabled = true;
         document.getElementById("sendChatBtn").disabled = true;
-        box.innerHTML = `<div class="muted">Hiriyyummaan hin mirkanoofne. Dura <strong>Confirm</strong> godhamuu qaba.</div>`;
+        box.innerHTML = `<div class="muted">Dura <strong>Confirm</strong> godhamuu qaba.</div>`;
         return;
       }
-
-      document.getElementById("chatInput").disabled = false;
-      document.getElementById("sendChatBtn").disabled = false;
-
       const msgs = data.messages || [];
       box.innerHTML = msgs.length
-        ? msgs.map(m => {
-            const mine = normalizeEmail(m.sender_email) === userEmail;
-            return `<div class="bubble ${mine ? "me" : "them"}"><div>${esc(m.text)}</div><div style="font-size:11px;opacity:.75;margin-top:3px;">${new Date(m.created_at).toLocaleTimeString()}</div></div>`;
-          }).join("")
+        ? msgs.map(m => `<div class="bubble ${normalizeEmail(m.sender_email) === userEmail ? "me" : "them"}"><div>${esc(m.text)}</div><div style="font-size:11px;opacity:.75;margin-top:3px;">${new Date(m.created_at).toLocaleTimeString()}</div></div>`).join("")
         : `<div class="muted">Ergaan hin jiru.</div>`;
       box.scrollTop = box.scrollHeight;
     }
-
     async function sendChatMessage() {
-      if (!activeFriend) return setMsg("err", "Dura hiriyyaa Confirm ta'e filadhu.");
+      if (!activeFriend) return;
       const inp = document.getElementById("chatInput");
       const text = inp.value.trim();
       if (!text) return;
-
-      const res = await fetch(`${API_BASE}/messages`, {
-        method: "POST",
-        headers: authHeaders(),
-        body: JSON.stringify({ senderEmail: userEmail, recipientEmail: activeFriend.email, text })
-      });
+      const res = await fetch(`${API_BASE}/messages`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ senderEmail: userEmail, recipientEmail: activeFriend.email, text }) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) return setMsg("err", data.error || "Ergaan hin ergamne.");
       inp.value = "";
       loadChatMessages();
     }
 
-    // --- POSTS: LIKE, LOVE, COMMENT, SHARE, REPOST, COPY LINK & TTS ---
-    function getPostShareUrl(postId) {
-      const u = new URL(window.location.href);
-      u.hash = `post-${postId}`;
-      return u.toString();
-    }
-
+    // Posts
+    function getPostShareUrl(postId) { const u = new URL(window.location.href); u.hash = `post-${postId}`; return u.toString(); }
     function speakText(text) {
-      if (!("speechSynthesis" in window)) return setMsg("err", "Browser kun Text-to-Speech hin deggeru.");
+      if (!("speechSynthesis" in window)) return setMsg("err", "TTS hin deggeramu.");
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(String(text || ""));
-      window.speechSynthesis.speak(utter);
+      window.speechSynthesis.speak(new SpeechSynthesisUtterance(String(text || "")));
     }
 
     async function loadPostsFeed() {
       const box = document.getElementById("postsFeedBox");
-      const vBox = document.getElementById("videosFeedBox");
       try {
         const res = await fetch(`${API_BASE}/posts`);
         const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.ok === false) return setMsg("err", data.error || "D1 Error");
         const posts = data.posts || [];
-        if (!posts.length) {
-          box.innerHTML = `<div class="muted">Maxxansi hin jiru.</div>`;
-          vBox.innerHTML = `<div class="muted">Viidiyoon hin jiru.</div>`;
-          return;
-        }
+        if (!posts.length) { box.innerHTML = `<div class="muted">Maxxansi hin jiru.</div>`; return; }
 
         box.innerHTML = posts.map(p => {
           const comments = p.comments || [];
           const isOpen = openCommentPanels.has(p.id);
-          const repostBadge = p.repost_of_id
-            ? `<div class="repost-tag">🔁 Reposted from ${esc(p.repost_author || "Miseensa")}</div>`
-            : "";
-
+          const repostBadge = p.repost_of_id ? `<div class="repost-tag">🔁 Reposted from ${esc(p.repost_author || "Miseensa")}</div>` : "";
           return `
             <div class="post-card" id="post-${p.id}">
               ${repostBadge}
-              <div class="post-meta">
-                <strong style="color:var(--text);">${esc(p.author_name || p.author_email || "Miseensa")}</strong>
-                <span>${new Date(p.created_at).toLocaleString()}</span>
-              </div>
+              <div class="post-meta"><strong style="color:var(--text);">${esc(p.author_name || p.author_email || "Miseensa")}</strong><span>${new Date(p.created_at).toLocaleString()}</span></div>
               <div class="post-body">${esc(p.text || "")}</div>
-              <div style="margin-bottom:8px;">
-                <button type="button" class="btn" style="padding:4px 10px;font-size:12px;" onclick='speakText(${JSON.stringify(p.text || "")})'>🔊 Dhaggeeffadhu</button>
-              </div>
+              <div style="margin-bottom:8px;"><button type="button" class="btn" style="padding:4px 10px;font-size:12px;" onclick='speakText(${JSON.stringify(p.text || "")})'>🔊 Listen</button></div>
               <div class="post-actions">
                 <button type="button" class="act-btn" onclick="reactPost(${p.id}, 'like')">👍 Like (${p.likes || 0})</button>
                 <button type="button" class="act-btn" onclick="reactPost(${p.id}, 'love')">❤️ Love (${p.loves || 0})</button>
@@ -718,10 +619,7 @@
               </div>
               <div class="comments-panel ${isOpen ? "" : "hidden"}" id="comments-panel-${p.id}">
                 <div id="comments-list-${p.id}">
-                  ${comments.length
-                    ? comments.map(c => `<div class="comment-row"><strong>${esc(c.author_name || c.author_email || "Miseensa")}:</strong> ${esc(c.text)}</div>`).join("")
-                    : `<div class="muted" style="margin-bottom:6px;">Comment hin jiru.</div>`
-                  }
+                  ${comments.length ? comments.map(c => `<div class="comment-row"><strong>${esc(c.author_name || c.author_email || "Miseensa")}:</strong> ${esc(c.text)}</div>`).join("") : `<div class="muted" style="margin-bottom:6px;">Comment hin jiru.</div>`}
                 </div>
                 <div style="display:flex;gap:6px;margin-top:6px;">
                   <input id="comment-input-${p.id}" type="text" placeholder="Comment barreessi..." style="flex:1;" onkeydown="if(event.key==='Enter')submitComment(${p.id})" />
@@ -731,96 +629,59 @@
             </div>
           `;
         }).join("");
-
-        vBox.innerHTML = `<div class="muted">Viidiyoowwan maxxanfaman asitti mul'atu.</div>`;
       } catch {
         box.innerHTML = `<div class="muted">Maxxansaalee fe'uun hin danda'amne.</div>`;
       }
     }
 
     function toggleComments(postId) {
-      if (openCommentPanels.has(postId)) openCommentPanels.delete(postId);
-      else openCommentPanels.add(postId);
+      if (openCommentPanels.has(postId)) openCommentPanels.delete(postId); else openCommentPanels.add(postId);
       document.getElementById(`comments-panel-${postId}`)?.classList.toggle("hidden");
     }
-
     async function submitPost() {
       const inp = document.getElementById("postInput");
       const media = document.getElementById("postMediaUrl").value.trim();
-      const rawText = inp.value.trim();
-      const text = media ? `${rawText}\n${media}` : rawText;
+      const text = media ? `${inp.value.trim()}\n${media}` : inp.value.trim();
       if (!text) return;
-
-      const res = await fetch(`${API_BASE}/posts`, {
-        method: "POST",
-        headers: authHeaders(),
-        body: JSON.stringify({ text, authorEmail: userEmail, authorName: userName })
-      });
+      const res = await fetch(`${API_BASE}/posts`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ text, authorEmail: userEmail, authorName: userName }) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) return setMsg("err", data.error || "Maxxansuun hin danda'amne.");
-      inp.value = "";
-      document.getElementById("postMediaUrl").value = "";
+      inp.value = ""; document.getElementById("postMediaUrl").value = "";
       loadPostsFeed();
     }
-
     async function reactPost(postId, kind) {
-      const res = await fetch(`${API_BASE}/posts/${postId}/react`, {
-        method: "POST",
-        headers: authHeaders(),
-        body: JSON.stringify({ kind, userEmail })
-      });
+      const res = await fetch(`${API_BASE}/posts/${postId}/react`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ kind, userEmail }) });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) loadPostsFeed();
     }
-
     async function submitComment(postId) {
       const inp = document.getElementById(`comment-input-${postId}`);
       const text = (inp?.value || "").trim();
       if (!text) return;
       openCommentPanels.add(postId);
-      const res = await fetch(`${API_BASE}/posts/${postId}/comments`, {
-        method: "POST",
-        headers: authHeaders(),
-        body: JSON.stringify({ text, authorEmail: userEmail, authorName: userName })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) return setMsg("err", data.error || "Comment hin ergamne.");
+      await fetch(`${API_BASE}/posts/${postId}/comments`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ text, authorEmail: userEmail, authorName: userName }) });
       inp.value = "";
       loadPostsFeed();
     }
-
     async function sharePost(postId) {
       const link = getPostShareUrl(postId);
       await fetch(`${API_BASE}/posts/${postId}/share`, { method: "POST" }).catch(() => {});
-      if (navigator.share) {
-        try { await navigator.share({ title: "SM Post", url: link }); } catch {}
-      } else if (navigator.clipboard) {
-        try { await navigator.clipboard.writeText(link); } catch {}
-      }
-      setMsg("ok", "Post share ta'eera / linkiin copy ta'eera.");
+      if (navigator.share) { try { await navigator.share({ title: "SM Post", url: link }); } catch {} }
+      else { navigator.clipboard?.writeText(link).catch(() => {}); }
+      setMsg("ok", "Share ta'eera.");
       loadPostsFeed();
     }
-
     async function repostPost(postId) {
-      const res = await fetch(`${API_BASE}/posts/${postId}/repost`, {
-        method: "POST",
-        headers: authHeaders(),
-        body: JSON.stringify({ authorEmail: userEmail, authorName: userName })
-      });
+      const res = await fetch(`${API_BASE}/posts/${postId}/repost`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ authorEmail: userEmail, authorName: userName }) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) return setMsg("err", data.error || "Repost hin danda'amne.");
-      setMsg("ok", "Post repost godhameera!");
+      setMsg("ok", "Repost godhameera!");
       loadPostsFeed();
     }
-
     async function copyPostLink(postId) {
       const link = getPostShareUrl(postId);
-      try {
-        await navigator.clipboard.writeText(link);
-        setMsg("ok", "Linkiin post copy ta'eera: " + link);
-      } catch {
-        prompt("Linkii kana copy godhi:", link);
-      }
+      try { await navigator.clipboard.writeText(link); setMsg("ok", "Linkiin copy ta'eera: " + link); }
+      catch { prompt("Copy:", link); }
     }
 
     document.getElementById("createPostBtn").addEventListener("click", submitPost);
@@ -828,14 +689,10 @@
     document.getElementById("sendChatBtn").addEventListener("click", sendChatMessage);
     document.getElementById("chatInput").addEventListener("keydown", e => { if (e.key === "Enter") sendChatMessage(); });
 
-    // Initial load + 4s polling
     loadUsersD1();
     loadFriendsAndPending();
     loadPostsFeed();
-    setInterval(() => {
-      loadFriendsAndPending();
-      if (activeFriend) loadChatMessages();
-    }, 4000);
+    setInterval(() => { loadFriendsAndPending(); if (activeFriend) loadChatMessages(); }, 4000);
   </script>
 </body>
 </html>
