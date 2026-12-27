@@ -54,6 +54,8 @@
     .btn.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
     .btn.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
     .btn.outline-danger { color: var(--danger); background: var(--surface); }
+    .btn.recording { background: var(--danger); border-color: var(--danger); color: #fff; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.6;} }
 
     .menu-wrap { position: relative; }
     .menu-pop { position: absolute; right: 0; top: 42px; min-width: 220px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 12px 28px rgba(2, 6, 23, 0.16); padding: 6px; z-index: 60; }
@@ -72,32 +74,17 @@
     .muted { color: var(--muted); font-size: 13px; }
     .hidden { display: none !important; }
 
-    /* Horizontal Story Cards (Image 2 style) */
     .h-strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; }
-    .story-card {
-      position: relative; min-width: 126px; max-width: 126px; height: 184px;
-      border-radius: 16px; overflow: hidden; flex-shrink: 0;
-      border: 1px solid var(--border); background: linear-gradient(160deg, #1d4ed8, #0ea5e9);
-      cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end;
-    }
+    .story-card { position: relative; min-width: 126px; max-width: 126px; height: 184px; border-radius: 16px; overflow: hidden; flex-shrink: 0; border: 1px solid var(--border); background: linear-gradient(160deg, #1d4ed8, #0ea5e9); cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; }
     .story-card img.story-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .story-card .story-grad { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.78), rgba(0,0,0,0.12)); }
     .story-create { background: var(--surface-2); justify-content: space-between; }
     .story-create-top { height: 124px; display: grid; place-items: center; padding: 10px; text-align: center; font-size: 12px; color: var(--muted); background: var(--bg); position: relative; }
-    .story-plus {
-      position: absolute; bottom: -16px; left: 50%; transform: translateX(-50%);
-      width: 34px; height: 34px; border-radius: 50%; background: var(--primary); color: #fff;
-      display: grid; place-items: center; font-size: 20px; font-weight: 900; border: 3px solid var(--surface);
-    }
+    .story-plus { position: absolute; bottom: -16px; left: 50%; transform: translateX(-50%); width: 34px; height: 34px; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center; font-size: 20px; font-weight: 900; border: 3px solid var(--surface); }
     .story-create-lbl { padding: 20px 8px 10px; text-align: center; font-size: 12px; font-weight: 800; }
-    .story-badge-num {
-      position: absolute; top: 8px; left: 8px; z-index: 2;
-      background: var(--primary); color: #fff; font-size: 11px; font-weight: 900;
-      padding: 2px 7px; border-radius: 8px;
-    }
+    .story-badge-num { position: absolute; top: 8px; left: 8px; z-index: 2; background: var(--primary); color: #fff; font-size: 11px; font-weight: 900; padding: 2px 7px; border-radius: 8px; }
     .story-caption { position: relative; z-index: 2; color: #fff; padding: 8px; font-size: 12px; font-weight: 800; line-height: 1.25; }
 
-    /* Messages Header & Online Row (Image 3 style) */
     .msg-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
     .msg-head-left { display: flex; align-items: center; gap: 8px; }
     .icon-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 16px; cursor: pointer; display: grid; place-items: center; }
@@ -119,6 +106,8 @@
     input, textarea, select { width: 100%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 12px; padding: 10px 12px; font-size: 14px; outline: none; }
     input:focus, textarea:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--ring); }
     .composer-top { display: grid; grid-template-columns: 155px 1fr; gap: 10px; margin-bottom: 10px; }
+    .composer-modes { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    .file-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12px; font-weight: 700; margin-top: 8px; }
     @media (max-width: 560px) { .composer-top { grid-template-columns: 1fr; } }
 
     .msg { padding: 10px 12px; border-radius: 12px; font-size: 13px; margin-bottom: 12px; display: none; }
@@ -129,7 +118,10 @@
     .item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); margin-bottom: 8px; flex-wrap: wrap; }
     .post-card { border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: var(--surface-2); margin-bottom: 12px; }
     .post-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; gap: 8px; flex-wrap: wrap; }
-    .post-body { font-size: 15px; white-space: pre-wrap; margin-bottom: 10px; line-height: 1.5; }
+    .post-body { font-size: 15px; white-space: pre-wrap; margin-bottom: 8px; line-height: 1.5; }
+    .translated-box { background: rgba(37, 99, 235, 0.08); border: 1px solid rgba(37, 99, 235, 0.25); border-radius: 10px; padding: 8px 10px; font-size: 14px; margin-bottom: 10px; }
+    .post-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    .post-tools select { width: auto; padding: 4px 8px; font-size: 12px; border-radius: 8px; }
     .post-media { width: 100%; max-height: 360px; object-fit: cover; border-radius: 12px; margin-bottom: 10px; display: block; }
     .post-actions { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; border-top: 1px solid var(--border); padding-top: 8px; }
     .act-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 8px; padding: 7px 6px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; }
@@ -202,7 +194,7 @@
       <!-- TAB: HOME -->
       <div id="tab-home">
         <div class="card" style="padding:12px;">
-          <input id="globalSearchInput" type="text" data-i18n-ph="globalSearchPh" placeholder="🔍 Maqaa, Gmail ykn lakkoofsa bilbilaan miseensa barbaadi..." oninput="runGlobalSearch()" />
+          <input id="globalSearchInput" type="text" data-i18n-ph="globalSearchPh" placeholder="🔍 Maqaa, Gmail ykn bilbilaan miseensa barbaadi..." oninput="runGlobalSearch()" />
           <div id="globalSearchResults" style="margin-top:8px;"></div>
         </div>
 
@@ -218,7 +210,15 @@
           <div id="storiesStrip" class="h-strip"></div>
         </div>
 
+        <!-- Post Composer with Text, Sound (Voice-to-Text), and Upload (Images/Videos/Files) -->
         <div class="card">
+          <div class="composer-modes">
+            <button type="button" class="btn primary" id="modeTextBtn" onclick="focusTextComposer()">✍️ Text</button>
+            <button type="button" class="btn" id="modeSoundBtn" onclick="toggleVoiceToText()">🎤 Sound (Voice → Text)</button>
+            <button type="button" class="btn" onclick="document.getElementById('postFileInput').click()">📁 Upload (Photo/Video/File)</button>
+            <input id="postFileInput" type="file" multiple accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.txt,.zip" class="hidden" onchange="handleFilesSelected(event)" />
+          </div>
+
           <div class="composer-top">
             <select id="postLangSelect">
               <option value="om">Afaan Oromoo</option>
@@ -228,6 +228,7 @@
             <input id="postMediaUrl" type="url" data-i18n-ph="mediaPh" placeholder="URL Suuraa / Viidiyoo (.mp4, YouTube, kkf)" />
           </div>
           <textarea id="postInput" rows="3" data-i18n-ph="postPh" placeholder="Maal yaadaa jirta?"></textarea>
+          <div id="selectedFilesBox"></div>
           <div style="display:flex;justify-content:flex-end;margin-top:10px;">
             <button type="button" class="btn primary" id="createPostBtn" data-i18n="publishBtn">Maxxansi</button>
           </div>
@@ -241,33 +242,18 @@
 
       <!-- TAB: FRIENDS -->
       <div id="tab-friends" class="hidden">
-        <div class="card">
-          <h3 style="margin:0 0 10px;" data-i18n="pendingTitle">Friend Requests (Pending) — Confirm / Didi</h3>
-          <div id="pendingRequestsBox" class="muted"></div>
-        </div>
-        <div class="card">
-          <h3 style="margin:0 0 10px;" data-i18n="membersTitle">Miseensota App Irratti Galmaa'an (D1)</h3>
-          <input id="searchUsersInput" type="text" data-i18n-ph="searchUsersPh" placeholder="Maqaa, email ykn bilbilaan filter godhi..." style="margin-bottom:10px;" />
-          <div id="usersSearchBox" class="muted"></div>
-        </div>
-        <div class="card">
-          <h3 style="margin:0 0 8px;" data-i18n="friendsTitle">Hiriyyoota Mirkanaa'an</h3>
-          <div id="friendsListBox" class="muted"></div>
-        </div>
+        <div class="card"><h3 style="margin:0 0 10px;" data-i18n="pendingTitle">Friend Requests</h3><div id="pendingRequestsBox" class="muted"></div></div>
+        <div class="card"><h3 style="margin:0 0 10px;" data-i18n="membersTitle">Members (D1)</h3><input id="searchUsersInput" type="text" data-i18n-ph="searchUsersPh" style="margin-bottom:10px;" /><div id="usersSearchBox" class="muted"></div></div>
+        <div class="card"><h3 style="margin:0 0 8px;" data-i18n="friendsTitle">Friends</h3><div id="friendsListBox" class="muted"></div></div>
       </div>
 
       <!-- TAB: VIDEOS -->
-      <div id="tab-videos" class="hidden">
-        <div class="card">
-          <h3 style="margin:0 0 10px;" data-i18n="videosTitle">🎬 Viidiyoowwan</h3>
-          <div id="videosFeedBox" class="muted"></div>
-        </div>
-      </div>
+      <div id="tab-videos" class="hidden"><div class="card"><h3 style="margin:0 0 10px;" data-i18n="videosTitle">🎬 Videos</h3><div id="videosFeedBox" class="muted"></div></div></div>
 
       <!-- TAB: LIVE -->
       <div id="tab-live" class="hidden">
         <div class="card">
-          <h3 style="margin:0 0 10px;" data-i18n="liveTitle">📡 Live (Group Live &amp; Game Live)</h3>
+          <h3 style="margin:0 0 10px;" data-i18n="liveTitle">📡 Live</h3>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
             <button type="button" class="btn primary" onclick="startLive('Group Live')">👥 Group Live</button>
             <button type="button" class="btn ok" onclick="startLive('Game Live')">🎮 Game Live</button>
@@ -275,80 +261,40 @@
             <button type="button" class="btn" id="btnToggleMute" onclick="toggleLiveMute()">🔊 Mute: OFF</button>
           </div>
           <div class="live-stage">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <strong id="liveModeBadge">⚪ Live</strong>
-              <span id="liveStatusText" style="font-size:12px;opacity:.85;">Video ON • Unmuted</span>
-            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;"><strong id="liveModeBadge">⚪ Live</strong><span id="liveStatusText" style="font-size:12px;opacity:.85;">Video ON • Unmuted</span></div>
             <div id="liveCanvasMsg" style="text-align:center;font-size:18px;font-weight:800;margin:28px 0;">Group Live / Game Live</div>
             <div id="liveGuestsStage" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
           </div>
-          <div style="display:flex;gap:8px;margin-bottom:10px;">
-            <input id="guestNameInput" type="text" data-i18n-ph="guestPh" placeholder="Maqaa guest galchuuf..." style="flex:1;" />
-            <button type="button" class="btn ok" onclick="addLiveGuest()">+ Guest</button>
-          </div>
+          <div style="display:flex;gap:8px;margin-bottom:10px;"><input id="guestNameInput" type="text" data-i18n-ph="guestPh" style="flex:1;" /><button type="button" class="btn ok" onclick="addLiveGuest()">+ Guest</button></div>
           <div id="liveGuestsList" class="muted"></div>
         </div>
       </div>
 
-      <!-- TAB: MESSAGES (Image 3 style + Message Settings) -->
+      <!-- TAB: MESSAGES -->
       <div id="tab-messages" class="hidden">
         <div class="card">
           <div class="msg-head">
-            <div class="msg-head-left">
-              <button type="button" class="icon-btn" onclick="switchTab('home')" title="Back">‹</button>
-              <h3 style="margin:0;" data-i18n="messagesTitle">Messages</h3>
-            </div>
-            <div style="display:flex;gap:6px;">
-              <button type="button" class="icon-btn" onclick="toggleMsgSearchBar()" title="Search">🔍</button>
-              <button type="button" class="icon-btn" onclick="toggleMsgSettingsPanel()" title="Message Settings">⚙️</button>
-            </div>
+            <div class="msg-head-left"><button type="button" class="icon-btn" onclick="switchTab('home')">‹</button><h3 style="margin:0;" data-i18n="messagesTitle">Messages</h3></div>
+            <div style="display:flex;gap:6px;"><button type="button" class="icon-btn" onclick="toggleMsgSearchBar()">🔍</button><button type="button" class="icon-btn" onclick="toggleMsgSettingsPanel()">⚙️</button></div>
           </div>
-
-          <div id="msgSearchWrap" class="hidden" style="margin-bottom:10px;">
-            <input id="msgSearchInput" type="text" data-i18n-ph="msgSearchPh" placeholder="Search messages or friends..." oninput="filterMessageFriends()" />
-          </div>
-
-          <!-- Dedicated Message Security Settings -->
+          <div id="msgSearchWrap" class="hidden" style="margin-bottom:10px;"><input id="msgSearchInput" type="text" data-i18n-ph="msgSearchPh" oninput="filterMessageFriends()" /></div>
           <div id="msgSettingsPanel" class="setting-row hidden" style="margin-bottom:12px;">
-            <div class="setting-title" data-i18n="msgSecTitle">🛡️ Message Privacy &amp; Security Settings</div>
-            <label style="display:flex;align-items:center;gap:8px;margin:6px 0;cursor:pointer;">
-              <input type="checkbox" id="msgLockToggle" style="width:auto;" onchange="saveMsgSecurity()" />
-              <span data-i18n="msgLockLbl">Lock messages with PIN (Eegumsa PIN)</span>
-            </label>
-            <input id="msgPinInput" type="password" maxlength="6" data-i18n-ph="msgPinPh" placeholder="4-6 digit PIN" style="max-width:180px;margin-bottom:8px;" />
-            <label style="display:flex;align-items:center;gap:8px;margin:6px 0;cursor:pointer;">
-              <input type="checkbox" id="msgFriendsOnlyToggle" style="width:auto;" onchange="saveMsgSecurity()" />
-              <span data-i18n="msgFriendsOnlyLbl">Allow messages from confirmed friends only</span>
-            </label>
-            <label style="display:flex;align-items:center;gap:8px;margin:6px 0;cursor:pointer;">
-              <input type="checkbox" id="msgHideReceiptsToggle" style="width:auto;" onchange="saveMsgSecurity()" />
-              <span data-i18n="msgReceiptsLbl">Hide read receipts</span>
-            </label>
+            <div class="setting-title" data-i18n="msgSecTitle">🛡️ Message Security</div>
+            <label style="display:flex;align-items:center;gap:8px;margin:6px 0;cursor:pointer;"><input type="checkbox" id="msgLockToggle" style="width:auto;" onchange="saveMsgSecurity()" /><span data-i18n="msgLockLbl">Lock with PIN</span></label>
+            <input id="msgPinInput" type="password" maxlength="6" data-i18n-ph="msgPinPh" style="max-width:180px;margin-bottom:8px;" />
+            <label style="display:flex;align-items:center;gap:8px;margin:6px 0;cursor:pointer;"><input type="checkbox" id="msgFriendsOnlyToggle" style="width:auto;" onchange="saveMsgSecurity()" /><span data-i18n="msgFriendsOnlyLbl">Friends only</span></label>
+            <label style="display:flex;align-items:center;gap:8px;margin:6px 0;cursor:pointer;"><input type="checkbox" id="msgHideReceiptsToggle" style="width:auto;" onchange="saveMsgSecurity()" /><span data-i18n="msgReceiptsLbl">Hide read receipts</span></label>
           </div>
-
-          <!-- Horizontal Online Strip + Your Note -->
           <div id="onlineUsersStrip" class="h-strip" style="margin-bottom:10px;"></div>
-
-          <!-- Threads List -->
           <div id="friendsChatPills" style="margin-bottom:12px;"></div>
-
-          <!-- Active Chat Box -->
           <div id="chatTitle" class="muted" style="margin-bottom:6px;"></div>
           <div id="chatBox" class="chat-box"></div>
-          <div style="display:flex;gap:8px;">
-            <input id="chatInput" type="text" data-i18n-ph="chatPh" placeholder="Write a message..." style="flex:1;" disabled />
-            <button type="button" class="btn ok" id="sendChatBtn" disabled data-i18n="sendBtn">Send</button>
-          </div>
+          <div style="display:flex;gap:8px;"><input id="chatInput" type="text" data-i18n-ph="chatPh" style="flex:1;" disabled /><button type="button" class="btn ok" id="sendChatBtn" disabled data-i18n="sendBtn">Send</button></div>
         </div>
       </div>
 
       <!-- TAB: NOTIFICATIONS -->
-      <div id="tab-notifications" class="hidden">
-        <div class="card">
-          <h3 style="margin:0 0 10px;" data-i18n="navNotif">Notifications</h3>
-          <div id="notificationsBox" class="muted"></div>
-        </div>
-      </div>
+      <div id="tab-notifications" class="hidden"><div class="card"><h3 style="margin:0 0 10px;" data-i18n="navNotif">Notifications</h3><div id="notificationsBox" class="muted"></div></div></div>
 
       <!-- TAB: PROFILE -->
       <div id="tab-profile" class="hidden">
@@ -356,12 +302,7 @@
           <div class="profile-left" style="margin-bottom:10px;">
             <img id="profAvatarImg" class="avatar hidden" style="width:72px;height:72px;" alt="Avatar" />
             <div class="avatar" id="profAvatar" style="width:72px;height:72px;font-size:24px;">SM</div>
-            <div>
-              <div style="font-weight:900;font-size:20px;" id="profName">Miseensa</div>
-              <div class="muted" id="profEmail"></div>
-              <div class="muted" id="profPhone"></div>
-              <div class="muted" id="profBio" style="margin-top:4px;font-style:italic;"></div>
-            </div>
+            <div><div style="font-weight:900;font-size:20px;" id="profName">Miseensa</div><div class="muted" id="profEmail"></div><div class="muted" id="profPhone"></div><div class="muted" id="profBio" style="margin-top:4px;font-style:italic;"></div></div>
           </div>
           <div class="stats-grid">
             <div class="stat-box"><div class="stat-num" id="statPosts">0</div><div class="muted" data-i18n="statPosts">Posts</div></div>
@@ -369,11 +310,11 @@
             <div class="stat-box"><div class="stat-num" id="statFollowing">0</div><div class="muted" data-i18n="statFollowing">Following</div></div>
           </div>
           <div style="display:grid;gap:8px;max-width:480px;">
-            <input id="editNameInput" type="text" data-i18n-ph="editNamePh" placeholder="Name" />
-            <input id="editPhoneInput" type="text" data-i18n-ph="editPhonePh" placeholder="Phone" />
-            <input id="editLocationInput" type="text" data-i18n-ph="editLocPh" placeholder="Location" />
-            <input id="editPhotoInput" type="url" data-i18n-ph="editPhotoPh" placeholder="Photo URL" />
-            <textarea id="editBioInput" rows="2" data-i18n-ph="editBioPh" placeholder="Bio"></textarea>
+            <input id="editNameInput" type="text" data-i18n-ph="editNamePh" />
+            <input id="editPhoneInput" type="text" data-i18n-ph="editPhonePh" />
+            <input id="editLocationInput" type="text" data-i18n-ph="editLocPh" />
+            <input id="editPhotoInput" type="url" data-i18n-ph="editPhotoPh" />
+            <textarea id="editBioInput" rows="2" data-i18n-ph="editBioPh"></textarea>
             <button type="button" class="btn primary" onclick="saveProfileFull()" data-i18n="saveBtn">Save</button>
           </div>
         </div>
@@ -384,13 +325,10 @@
         <div class="card">
           <h3 style="margin:0 0 10px;" data-i18n="promoTitle">🛍️ File Promotion</h3>
           <div style="display:grid;gap:8px;margin-bottom:14px;">
-            <div style="display:grid;grid-template-columns:1fr 140px;gap:8px;">
-              <input id="promoTitle" type="text" data-i18n-ph="promoNamePh" placeholder="Product title" />
-              <input id="promoPrice" type="text" data-i18n-ph="promoPricePh" placeholder="Price (ETB)" />
-            </div>
-            <input id="promoMedia" type="url" data-i18n-ph="promoMediaPh" placeholder="Product Image URL" />
-            <input id="promoPhone" type="text" data-i18n-ph="promoPhonePh" placeholder="Contact phone" />
-            <textarea id="promoDesc" rows="2" data-i18n-ph="promoDescPh" placeholder="Description"></textarea>
+            <div style="display:grid;grid-template-columns:1fr 140px;gap:8px;"><input id="promoTitle" type="text" data-i18n-ph="promoNamePh" /><input id="promoPrice" type="text" data-i18n-ph="promoPricePh" /></div>
+            <input id="promoMedia" type="url" data-i18n-ph="promoMediaPh" />
+            <input id="promoPhone" type="text" data-i18n-ph="promoPhonePh" />
+            <textarea id="promoDesc" rows="2" data-i18n-ph="promoDescPh"></textarea>
             <button type="button" class="btn primary" onclick="submitPromotion()" data-i18n="promoBtn">Promote</button>
           </div>
           <div id="promotionsGrid" class="promo-grid"></div>
@@ -401,54 +339,17 @@
       <div id="tab-settings" class="hidden">
         <div class="card">
           <h3 style="margin:0 0 12px;" data-i18n="settingsTitle">⚙️ Settings</h3>
-          <div class="setting-row">
-            <div class="setting-title" data-i18n="devicesTitle">📱 Active Devices / Sessions</div>
-            <div class="muted" id="deviceCountText" style="margin-bottom:8px;"></div>
-            <div id="sessionsListBox"></div>
-          </div>
-          <div class="setting-row">
-            <div class="setting-title" data-i18n="lockTitle">🔒 Profile Lock &amp; Privacy</div>
-            <label style="display:flex;align-items:center;gap:8px;margin-top:6px;cursor:pointer;">
-              <input type="checkbox" id="profileLockToggle" style="width:auto;" onchange="toggleProfileLock()" />
-              <span data-i18n="lockLbl">Lock Profile</span>
-            </label>
-          </div>
-          <div class="setting-row">
-            <div class="setting-title" data-i18n="blockTitle">🚫 Block / Unblock</div>
-            <div style="display:flex;gap:8px;margin-top:6px;">
-              <input id="blockEmailInput" type="email" data-i18n-ph="blockPh" placeholder="user@example.com" />
-              <button type="button" class="btn danger" onclick="blockUserAction()">Block</button>
-              <button type="button" class="btn ok" onclick="unblockUserAction()">Unblock</button>
-            </div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
-            <button type="button" class="btn primary" onclick="addOtherAccount()">+ Account</button>
-            <button type="button" class="btn" onclick="doLogout()" data-i18n="logoutBtn">Logout</button>
-            <button type="button" class="btn danger" onclick="deleteMyAccount()">Delete Account</button>
-          </div>
+          <div class="setting-row"><div class="setting-title" data-i18n="devicesTitle">📱 Active Devices</div><div class="muted" id="deviceCountText" style="margin-bottom:8px;"></div><div id="sessionsListBox"></div></div>
+          <div class="setting-row"><div class="setting-title" data-i18n="lockTitle">🔒 Profile Lock</div><label style="display:flex;align-items:center;gap:8px;margin-top:6px;cursor:pointer;"><input type="checkbox" id="profileLockToggle" style="width:auto;" onchange="toggleProfileLock()" /><span data-i18n="lockLbl">Lock Profile</span></label></div>
+          <div class="setting-row"><div class="setting-title" data-i18n="blockTitle">🚫 Block / Unblock</div><div style="display:flex;gap:8px;margin-top:6px;"><input id="blockEmailInput" type="email" data-i18n-ph="blockPh" /><button type="button" class="btn danger" onclick="blockUserAction()">Block</button><button type="button" class="btn ok" onclick="unblockUserAction()">Unblock</button></div></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;"><button type="button" class="btn primary" onclick="addOtherAccount()">+ Account</button><button type="button" class="btn" onclick="doLogout()" data-i18n="logoutBtn">Logout</button><button type="button" class="btn danger" onclick="deleteMyAccount()">Delete Account</button></div>
         </div>
       </div>
     </section>
 
     <aside>
-      <div class="card">
-        <div class="profile-row">
-          <div class="profile-left">
-            <div class="avatar" id="sideAvatar" style="width:42px;height:42px;font-size:15px;">SM</div>
-            <div>
-              <div style="font-weight:800;font-size:14px;" id="sideName">Miseensa</div>
-              <div class="muted" id="sideEmail" style="font-size:12px;"></div>
-            </div>
-          </div>
-          <span style="color:var(--ok);font-size:12px;font-weight:700;" data-i18n="onlineLbl">● Online</span>
-        </div>
-      </div>
-      <div class="card">
-        <h3 style="margin:0 0 8px;" data-i18n="sideTitle">Maaltu SM Adda Godha?</h3>
-        <p class="muted" style="margin:0;line-height:1.5;" data-i18n="sideBody">
-          History sa'aatii 24, Promotion, Group/Game Live, D1 Search, fi Active Device Control waliin.
-        </p>
-      </div>
+      <div class="card"><div class="profile-row"><div class="profile-left"><div class="avatar" id="sideAvatar" style="width:42px;height:42px;font-size:15px;">SM</div><div><div style="font-weight:800;font-size:14px;" id="sideName">Miseensa</div><div class="muted" id="sideEmail" style="font-size:12px;"></div></div></div><span style="color:var(--ok);font-size:12px;font-weight:700;" data-i18n="onlineLbl">● Online</span></div></div>
+      <div class="card"><h3 style="margin:0 0 8px;" data-i18n="sideTitle">Maaltu SM Adda Godha?</h3><p class="muted" style="margin:0;line-height:1.5;" data-i18n="sideBody">History sa'aatii 24, Promotion, Group/Game Live, D1 Search, fi Active Device Control waliin.</p></div>
     </aside>
   </main>
 
@@ -465,27 +366,19 @@
 
     const session = getSession();
     let profile = getProfile();
-    if (!session || !session.token || !profile || !profile.email) {
-      window.location.replace("./index.html");
-    }
+    if (!session || !session.token || !profile || !profile.email) window.location.replace("./index.html");
 
-    function authHeaders() {
-      const s = getSession();
-      return { "Content-Type": "application/json", ...(s && s.token ? { "Authorization": `Bearer ${s.token}` } : {}) };
-    }
+    function authHeaders() { const s = getSession(); return { "Content-Type": "application/json", ...(s && s.token ? { "Authorization": `Bearer ${s.token}` } : {}) }; }
     function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
     function normalizeEmail(v) { return String(v || "").trim().toLowerCase(); }
 
     let userEmail = normalizeEmail(profile?.email || "");
     let userName = profile?.name || userEmail.split("@")[0] || "Miseensa";
-    let activeFriend = null;
-    let cachedFriends = [];
-    let liveMode = "";
-    let liveVideoOn = true;
-    let liveMuted = false;
-    let liveGuests = [];
-    let currentLang = "om";
+    let activeFriend = null, cachedFriends = [], liveMode = "", liveVideoOn = true, liveMuted = false, liveGuests = [], currentLang = "om";
+    let selectedAttachments = []; // { name, type, dataUrl }
+    let recognition = null, isListening = false;
     const openCommentPanels = new Set();
+    const translatedCache = new Map(); // `${postId}_${targetLang}` -> text
 
     function setMsg(type, text) {
       const el = document.getElementById("appMsg");
@@ -495,63 +388,9 @@
     }
 
     const I18N = {
-      om: {
-        navHome:"🏠 Mana", navFriends:"👥 Hiriyyoota", navVideos:"🎬 Viidiyoo", navLive:"📡 Kallattii",
-        navMessages:"💬 Ergaa", navNotif:"Beeksisa", navProfile:"👤 Seenaa", navPromo:"🛍️ Promotion", navSettings:"⚙️ Qindaa'ina",
-        publishBtn:"Maxxansi", postsTitle:"Maxxansaalee", logoutBtn:"Ba'i", onlineLbl:"● Tora irra",
-        menuProfile:"✏️ Profile Gulaali", menuPromo:"🛍️ File Promotion", menuReload:"🔄 Feed Haaromsi",
-        historyTitle:"⏱️ History (Sa'aatii 24)", createStoryLbl:"Create story", addStoryBtn:"+ History",
-        pendingTitle:"Gaaffii Hiriyyummaa (Eegamaa)", membersTitle:"Miseensota Galmaa'an (D1)", friendsTitle:"Hiriyyoota Mirkanaa'an",
-        videosTitle:"🎬 Viidiyoowwan", liveTitle:"📡 Live (Group & Game)", messagesTitle:"Messages",
-        msgSecTitle:"🛡️ Eegumsa Ergaa (Message Security)", msgLockLbl:"Ergaa PIN dhaan cufi", msgFriendsOnlyLbl:"Hiriyyoota mirkanaa'an qofa irraa ergaa fudhadhu", msgReceiptsLbl:"Mallattoo dubbifamuu dhoksi",
-        statPosts:"Maxxansa", statFollowers:"Hordoftoota", statFollowing:"Hordofaa", saveBtn:"Olkaa'i",
-        promoTitle:"🛍️ File Promotion", promoBtn:"Beeksisi", settingsTitle:"⚙️ Qindaa'ina", devicesTitle:"📱 Devices Banaman", lockTitle:"🔒 Profile Lock", lockLbl:"Profile Cufi", blockTitle:"🚫 Block / Unblock",
-        sideTitle:"Maaltu SM Adda Godha?", sideBody:"History sa'aatii 24, Promotion, Group/Game Live, D1 Search, fi Active Device Control waliin.",
-        optOm:"Afaan Oromoo", optEn:"English", optAm:"አማርኛ",
-        globalSearchPh:"🔍 Maqaa, Gmail ykn bilbilaan barbaadi...", storyTextPh:"Barreeffama gabaabaa...", storyMediaPh:"URL Suuraa (opt)",
-        mediaPh:"URL Suuraa / Viidiyoo (.mp4, YouTube, kkf)", postPh:"Maal yaadaa jirta?", searchUsersPh:"Maqaa, email ykn bilbilaan filter godhi...",
-        guestPh:"Maqaa guest...", msgSearchPh:"Ergaa ykn hiriyyaa barbaadi...", msgPinPh:"PIN (4-6)", chatPh:"Ergaa barreessi...", sendBtn:"Ergi",
-        editNamePh:"Maqaa", editPhonePh:"Bilbila", editLocPh:"Bakka", editPhotoPh:"URL Suuraa", editBioPh:"Bio",
-        promoNamePh:"Maqaa omishaa", promoPricePh:"Gatii (ETB)", promoMediaPh:"URL Suuraa", promoPhonePh:"Bilbila", promoDescPh:"Ibsa", blockPh:"email@example.com"
-      },
-      en: {
-        navHome:"🏠 Home", navFriends:"👥 Friends", navVideos:"🎬 Videos", navLive:"📡 Live",
-        navMessages:"💬 Messages", navNotif:"Notifications", navProfile:"👤 Profile", navPromo:"🛍️ Promotion", navSettings:"⚙️ Settings",
-        publishBtn:"Post", postsTitle:"Posts", logoutBtn:"Logout", onlineLbl:"● Online",
-        menuProfile:"✏️ Edit Profile", menuPromo:"🛍️ File Promotion", menuReload:"🔄 Reload Feed",
-        historyTitle:"⏱️ History (24 Hours)", createStoryLbl:"Create story", addStoryBtn:"+ History",
-        pendingTitle:"Friend Requests (Pending)", membersTitle:"Registered Members (D1)", friendsTitle:"Confirmed Friends",
-        videosTitle:"🎬 Videos", liveTitle:"📡 Live (Group & Game)", messagesTitle:"Messages",
-        msgSecTitle:"🛡️ Message Privacy & Security Settings", msgLockLbl:"Lock messages with PIN", msgFriendsOnlyLbl:"Allow messages from confirmed friends only", msgReceiptsLbl:"Hide read receipts",
-        statPosts:"Posts", statFollowers:"Followers", statFollowing:"Following", saveBtn:"Save",
-        promoTitle:"🛍️ File Promotion", promoBtn:"Promote", settingsTitle:"⚙️ Settings", devicesTitle:"📱 Active Devices", lockTitle:"🔒 Profile Lock", lockLbl:"Lock Profile", blockTitle:"🚫 Block / Unblock",
-        sideTitle:"What Makes SM Special?", sideBody:"24h History, Promotion, Group/Game Live, D1 Search, and Active Device Control.",
-        optOm:"Afaan Oromoo", optEn:"English", optAm:"አማርኛ",
-        globalSearchPh:"🔍 Search by name, Gmail or phone...", storyTextPh:"Short text...", storyMediaPh:"Photo URL (opt)",
-        mediaPh:"Photo / Video URL (.mp4, YouTube, etc.)", postPh:"What's on your mind?", searchUsersPh:"Filter by name, email or phone...",
-        guestPh:"Guest name...", msgSearchPh:"Search messages or friends...", msgPinPh:"PIN (4-6)", chatPh:"Write a message...", sendBtn:"Send",
-        editNamePh:"Name", editPhonePh:"Phone", editLocPh:"Location", editPhotoPh:"Photo URL", editBioPh:"Bio",
-        promoNamePh:"Product title", promoPricePh:"Price (ETB)", promoMediaPh:"Photo URL", promoPhonePh:"Phone", promoDescPh:"Description", blockPh:"email@example.com"
-      },
-      am: {
-        navHome:"🏠 መነሻ", navFriends:"👥 ጓደኞች", navVideos:"🎬 ቪዲዮዎች", navLive:"📡 ቀጥታ",
-        navMessages:"💬 መልዕክቶች", navNotif:"ማሳወቂያዎች", navProfile:"👤 መገለጫ", navPromo:"🛍️ ማስታወቂያ", navSettings:"⚙️ ቅንብሮች",
-        publishBtn:"ለጥፍ", postsTitle:"ልጥፎች", logoutBtn:"ውጣ", onlineLbl:"● በመስመር ላይ",
-        menuProfile:"✏️ መገለጫ አስተካክል", menuPromo:"🛍️ ማስታወቂያ", menuReload:"🔄 ፊድ አድስ",
-        historyTitle:"⏱️ ታሪክ (24 ሰዓት)", createStoryLbl:"Create story", addStoryBtn:"+ History",
-        pendingTitle:"የጓደኝነት ጥያቄዎች", membersTitle:"የተመዘገቡ አባላት (D1)", friendsTitle:"የተረጋገጡ ጓደኞች",
-        videosTitle:"🎬 ቪዲዮዎች", liveTitle:"📡 ቀጥታ (Group & Game)", messagesTitle:"Messages",
-        msgSecTitle:"🛡️ የመልዕክት ደህንነት ቅንብር", msgLockLbl:"መልዕክት በPIN ቆልፍ", msgFriendsOnlyLbl:"ከተረጋገጡ ጓደኞች ብቻ መልዕክት ተቀበል", msgReceiptsLbl:"የተነበበ ምልክት ደብቅ",
-        statPosts:"ልጥፎች", statFollowers:"ተከታዮች", statFollowing:"የሚከተሏቸው", saveBtn:"አስቀምጥ",
-        promoTitle:"🛍️ ማስታወቂያ", promoBtn:"አስተዋውቅ", settingsTitle:"⚙️ ቅንብሮች", devicesTitle:"📱 ክፍት መሳሪያዎች", lockTitle:"🔒 መገለጫ መቆለፍ", lockLbl:"መገለጫ ቆልፍ", blockTitle:"🚫 አግድ / ክፈት",
-        sideTitle:"SM ምን ይለያል?", sideBody:"የ24 ሰዓት ታሪክ፣ ማስታወቂያ፣ Group/Game Live፣ D1 ፍለጋ እና የመሳሪያ ቁጥጥር።",
-        optOm:"Afaan Oromoo", optEn:"English", optAm:"አማርኛ",
-        globalSearchPh:"🔍 በስም፣ በGmail ወይም በስልክ ይፈልጉ...", storyTextPh:"አጭር ጽሁፍ...", storyMediaPh:"የፎቶ URL",
-        mediaPh:"የፎቶ / ቪዲዮ URL (.mp4, YouTube)", postPh:"ምን እያሰቡ ነው?", searchUsersPh:"በስም፣ ኢሜይል ወይም ስልክ ያጣሩ...",
-        guestPh:"የእንግዳ ስም...", msgSearchPh:"መልዕክት ወይም ጓደኛ ይፈልጉ...", msgPinPh:"PIN (4-6)", chatPh:"መልዕክት ይጻፉ...", sendBtn:"ላክ",
-        editNamePh:"ስም", editPhonePh:"ስልክ", editLocPh:"አድራሻ", editPhotoPh:"የፎቶ URL", editBioPh:"ባዮ",
-        promoNamePh:"የምርት ስም", promoPricePh:"ዋጋ (ETB)", promoMediaPh:"የፎቶ URL", promoPhonePh:"ስልክ", promoDescPh:"መግለጫ", blockPh:"email@example.com"
-      }
+      om: { navHome:"🏠 Mana", navFriends:"👥 Hiriyyoota", navVideos:"🎬 Viidiyoo", navLive:"📡 Kallattii", navMessages:"💬 Ergaa", navNotif:"Beeksisa", navProfile:"👤 Seenaa", navPromo:"🛍️ Promotion", navSettings:"⚙️ Qindaa'ina", publishBtn:"Maxxansi", postsTitle:"Maxxansaalee", logoutBtn:"Ba'i", onlineLbl:"● Tora irra", menuProfile:"✏️ Profile Gulaali", menuPromo:"🛍️ File Promotion", menuReload:"🔄 Feed Haaromsi", historyTitle:"⏱️ History (Sa'aatii 24)", createStoryLbl:"Create story", addStoryBtn:"+ History", pendingTitle:"Gaaffii Hiriyyummaa", membersTitle:"Miseensota (D1)", friendsTitle:"Hiriyyoota", videosTitle:"🎬 Viidiyoowwan", liveTitle:"📡 Live", messagesTitle:"Messages", msgSecTitle:"🛡️ Eegumsa Ergaa", msgLockLbl:"PIN dhaan cufi", msgFriendsOnlyLbl:"Hiriyyoota qofa", msgReceiptsLbl:"Read receipt dhoksi", statPosts:"Maxxansa", statFollowers:"Hordoftoota", statFollowing:"Hordofaa", saveBtn:"Olkaa'i", promoTitle:"🛍️ File Promotion", promoBtn:"Beeksisi", settingsTitle:"⚙️ Qindaa'ina", devicesTitle:"📱 Devices", lockTitle:"🔒 Profile Lock", lockLbl:"Lock Profile", blockTitle:"🚫 Block / Unblock", sideTitle:"Maaltu SM Adda Godha?", sideBody:"History sa'aatii 24, Voice-to-Text, Upload, Translate, TTS, Promotion, fi Live.", optOm:"Afaan Oromoo", optEn:"English", optAm:"አማርኛ", globalSearchPh:"🔍 Maqaa, Gmail ykn bilbilaan barbaadi...", storyTextPh:"Barreeffama...", storyMediaPh:"URL Suuraa", mediaPh:"URL Suuraa / Viidiyoo", postPh:"Maal yaadaa jirta?", searchUsersPh:"Filter godhi...", guestPh:"Maqaa guest...", msgSearchPh:"Barbaadi...", msgPinPh:"PIN", chatPh:"Ergaa barreessi...", sendBtn:"Ergi", editNamePh:"Maqaa", editPhonePh:"Bilbila", editLocPh:"Bakka", editPhotoPh:"URL Suuraa", editBioPh:"Bio", promoNamePh:"Omisha", promoPricePh:"Gatii", promoMediaPh:"URL", promoPhonePh:"Bilbila", promoDescPh:"Ibsa", blockPh:"email@example.com" },
+      en: { navHome:"🏠 Home", navFriends:"👥 Friends", navVideos:"🎬 Videos", navLive:"📡 Live", navMessages:"💬 Messages", navNotif:"Notifications", navProfile:"👤 Profile", navPromo:"🛍️ Promotion", navSettings:"⚙️ Settings", publishBtn:"Post", postsTitle:"Posts", logoutBtn:"Logout", onlineLbl:"● Online", menuProfile:"✏️ Edit Profile", menuPromo:"🛍️ File Promotion", menuReload:"🔄 Reload Feed", historyTitle:"⏱️ History (24 Hours)", createStoryLbl:"Create story", addStoryBtn:"+ History", pendingTitle:"Friend Requests", membersTitle:"Members (D1)", friendsTitle:"Friends", videosTitle:"🎬 Videos", liveTitle:"📡 Live", messagesTitle:"Messages", msgSecTitle:"🛡️ Message Security", msgLockLbl:"Lock with PIN", msgFriendsOnlyLbl:"Friends only", msgReceiptsLbl:"Hide read receipts", statPosts:"Posts", statFollowers:"Followers", statFollowing:"Following", saveBtn:"Save", promoTitle:"🛍️ File Promotion", promoBtn:"Promote", settingsTitle:"⚙️ Settings", devicesTitle:"📱 Devices", lockTitle:"🔒 Profile Lock", lockLbl:"Lock Profile", blockTitle:"🚫 Block / Unblock", sideTitle:"What Makes SM Special?", sideBody:"24h History, Voice-to-Text, Upload, Translate, TTS, Promotion, and Live.", optOm:"Afaan Oromoo", optEn:"English", optAm:"አማርኛ", globalSearchPh:"🔍 Search by name, Gmail or phone...", storyTextPh:"Short text...", storyMediaPh:"Photo URL", mediaPh:"Photo / Video URL", postPh:"What's on your mind?", searchUsersPh:"Filter...", guestPh:"Guest name...", msgSearchPh:"Search...", msgPinPh:"PIN", chatPh:"Write a message...", sendBtn:"Send", editNamePh:"Name", editPhonePh:"Phone", editLocPh:"Location", editPhotoPh:"Photo URL", editBioPh:"Bio", promoNamePh:"Product", promoPricePh:"Price", promoMediaPh:"URL", promoPhonePh:"Phone", promoDescPh:"Description", blockPh:"email@example.com" },
+      am: { navHome:"🏠 መነሻ", navFriends:"👥 ጓደኞች", navVideos:"🎬 ቪዲዮዎች", navLive:"📡 ቀጥታ", navMessages:"💬 መልዕክቶች", navNotif:"ማሳወቂያዎች", navProfile:"👤 መገለጫ", navPromo:"🛍️ ማስታወቂያ", navSettings:"⚙️ ቅንብሮች", publishBtn:"ለጥፍ", postsTitle:"ልጥፎች", logoutBtn:"ውጣ", onlineLbl:"● በመስመር ላይ", menuProfile:"✏️ መገለጫ", menuPromo:"🛍️ ማስታወቂያ", menuReload:"🔄 አድስ", historyTitle:"⏱️ ታሪክ (24 ሰዓት)", createStoryLbl:"Create story", addStoryBtn:"+ History", pendingTitle:"የጓደኝነት ጥያቄ", membersTitle:"አባላት (D1)", friendsTitle:"ጓደኞች", videosTitle:"🎬 ቪዲዮዎች", liveTitle:"📡 ቀጥታ", messagesTitle:"Messages", msgSecTitle:"🛡️ የመልዕክት ደህንነት", msgLockLbl:"በPIN ቆልፍ", msgFriendsOnlyLbl:"ጓደኞች ብቻ", msgReceiptsLbl:"ምልክት ደብቅ", statPosts:"ልጥፎች", statFollowers:"ተከታዮች", statFollowing:"የሚከተሉ", saveBtn:"አስቀምጥ", promoTitle:"🛍️ ማስታወቂያ", promoBtn:"አስተዋውቅ", settingsTitle:"⚙️ ቅንብሮች", devicesTitle:"📱 መሳሪያዎች", lockTitle:"🔒 Profile Lock", lockLbl:"Lock Profile", blockTitle:"🚫 አግድ / ክፈት", sideTitle:"SM ምን ይለያል?", sideBody:"የ24 ሰዓት ታሪክ፣ ድምፅ ወደ ጽሁፍ፣ Upload፣ ትርጉም፣ TTS፣ ማስታወቂያ እና ቀጥታ።", optOm:"Afaan Oromoo", optEn:"English", optAm:"አማርኛ", globalSearchPh:"🔍 በስም፣ Gmail ወይም ስልክ ይፈልጉ...", storyTextPh:"አጭር ጽሁፍ...", storyMediaPh:"የፎቶ URL", mediaPh:"የፎቶ / ቪዲዮ URL", postPh:"ምን እያሰቡ ነው?", searchUsersPh:"ያጣሩ...", guestPh:"የእንግዳ ስም...", msgSearchPh:"ይፈልጉ...", msgPinPh:"PIN", chatPh:"መልዕክት ይጻፉ...", sendBtn:"ላክ", editNamePh:"ስም", editPhonePh:"ስልክ", editLocPh:"አድራሻ", editPhotoPh:"የፎቶ URL", editBioPh:"ባዮ", promoNamePh:"ምርት", promoPricePh:"ዋጋ", promoMediaPh:"URL", promoPhonePh:"ስልክ", promoDescPh:"መግለጫ", blockPh:"email@example.com" }
     };
 
     function setLang(code) {
@@ -559,31 +398,15 @@
       localStorage.setItem(SM_LANG_KEY, currentLang);
       document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === currentLang));
       const d = I18N[currentLang];
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const k = el.getAttribute("data-i18n");
-        if (d[k]) el.textContent = d[k];
-      });
-      document.querySelectorAll("[data-i18n-ph]").forEach(el => {
-        const k = el.getAttribute("data-i18n-ph");
-        if (d[k]) el.placeholder = d[k];
-      });
+      document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.getAttribute("data-i18n"); if (d[k]) el.textContent = d[k]; });
+      document.querySelectorAll("[data-i18n-ph]").forEach(el => { const k = el.getAttribute("data-i18n-ph"); if (d[k]) el.placeholder = d[k]; });
       const sel = document.getElementById("postLangSelect");
-      if (sel) {
-        sel.options[0].textContent = d.optOm;
-        sel.options[1].textContent = d.optEn;
-        sel.options[2].textContent = d.optAm;
-        sel.value = currentLang;
-      }
+      if (sel) { sel.options[0].textContent = d.optOm; sel.options[1].textContent = d.optEn; sel.options[2].textContent = d.optAm; sel.value = currentLang; }
       loadStories();
     }
 
     const themeBtn = document.getElementById("themeBtn");
-    function applyTheme(mode) {
-      const isDark = mode === "dark";
-      document.body.classList.toggle("dark", isDark);
-      localStorage.setItem(SM_THEME_KEY, isDark ? "dark" : "light");
-      themeBtn.textContent = isDark ? "☀️ Light" : "🌙 Dark";
-    }
+    function applyTheme(mode) { const isDark = mode === "dark"; document.body.classList.toggle("dark", isDark); localStorage.setItem(SM_THEME_KEY, isDark ? "dark" : "light"); themeBtn.textContent = isDark ? "☀️ Light" : "🌙 Dark"; }
     applyTheme(localStorage.getItem(SM_THEME_KEY) || "light");
     themeBtn.addEventListener("click", () => applyTheme(document.body.classList.contains("dark") ? "light" : "dark"));
 
@@ -594,15 +417,13 @@
 
     function switchTab(tab) {
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-      ["home", "friends", "videos", "live", "messages", "notifications", "profile", "promotion", "settings"].forEach(t => {
-        document.getElementById(`tab-${t}`)?.classList.toggle("hidden", t !== tab);
-      });
+      ["home","friends","videos","live","messages","notifications","profile","promotion","settings"].forEach(t => document.getElementById(`tab-${t}`)?.classList.toggle("hidden", t !== tab));
       if (tab === "friends") { loadUsersD1(); loadFriendsAndPending(); }
       if (tab === "messages") { loadUsersD1(); loadFriendsAndPending(); if (activeFriend) loadChatMessages(); }
       if (tab === "home" || tab === "videos") { loadPostsFeed(); loadStories(); }
-      if (tab === "profile") { loadProfileFull(); }
-      if (tab === "promotion") { loadPromotions(); }
-      if (tab === "settings") { loadSessions(); }
+      if (tab === "profile") loadProfileFull();
+      if (tab === "promotion") loadPromotions();
+      if (tab === "settings") loadSessions();
     }
 
     function doLogout() { localStorage.removeItem(SM_AUTH_KEY); localStorage.removeItem(SM_PROFILE_KEY); window.location.replace("./index.html"); }
@@ -621,26 +442,90 @@
     }
     renderBasicUser();
 
-    // --- MESSAGE SECURITY SETTINGS ---
-    function loadMsgSecurity() {
-      try {
-        const s = JSON.parse(localStorage.getItem(SM_MSG_SEC_KEY) || "{}");
-        document.getElementById("msgLockToggle").checked = !!s.locked;
-        document.getElementById("msgPinInput").value = s.pin || "";
-        document.getElementById("msgFriendsOnlyToggle").checked = !!s.friendsOnly;
-        document.getElementById("msgHideReceiptsToggle").checked = !!s.hideReceipts;
-      } catch {}
+    // --- VOICE TO TEXT (Sound -> Text) ---
+    function focusTextComposer() {
+      document.getElementById("modeTextBtn").classList.add("primary");
+      document.getElementById("postInput").focus();
     }
-    function saveMsgSecurity() {
-      const s = {
-        locked: document.getElementById("msgLockToggle").checked,
-        pin: document.getElementById("msgPinInput").value.trim(),
-        friendsOnly: document.getElementById("msgFriendsOnlyToggle").checked,
-        hideReceipts: document.getElementById("msgHideReceiptsToggle").checked
+    function toggleVoiceToText() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) return setMsg("err", "Browser keessan Voice-to-Text hin deggeru (Chrome fayyadamaa).");
+      const btn = document.getElementById("modeSoundBtn");
+      if (isListening && recognition) { recognition.stop(); return; }
+      recognition = new SpeechRec();
+      recognition.lang = currentLang === "am" ? "am-ET" : (currentLang === "en" ? "en-US" : "om-ET");
+      recognition.interimResults = false;
+      recognition.onstart = () => { isListening = true; btn.classList.add("recording"); btn.textContent = "⏹️ Listening..."; };
+      recognition.onresult = (e) => {
+        const transcript = e.results?.[0]?.[0]?.transcript || "";
+        const inp = document.getElementById("postInput");
+        inp.value = (inp.value ? inp.value + " " : "") + transcript;
+        setMsg("ok", "Sagaleen gara barreeffamaatti jijjiirameera!");
       };
-      localStorage.setItem(SM_MSG_SEC_KEY, JSON.stringify(s));
-      setMsg("ok", "Message security settings saved.");
+      recognition.onerror = () => setMsg("err", "Sagalee hubachuun hin danda'amne.");
+      recognition.onend = () => { isListening = false; btn.classList.remove("recording"); btn.textContent = "🎤 Sound (Voice → Text)"; };
+      recognition.start();
     }
+
+    // --- FILE UPLOAD (Images, Videos, Audio, Docs) ---
+    function handleFilesSelected(e) {
+      const files = Array.from(e.target.files || []);
+      for (const file of files) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          selectedAttachments.push({ name: file.name, type: file.type || "file", dataUrl: String(reader.result || "") });
+          renderSelectedFiles();
+        };
+        reader.readAsDataURL(file);
+      }
+      e.target.value = "";
+    }
+    function removeAttachment(idx) { selectedAttachments.splice(idx, 1); renderSelectedFiles(); }
+    function renderSelectedFiles() {
+      const box = document.getElementById("selectedFilesBox");
+      box.innerHTML = selectedAttachments.map((f, i) => `<span class="file-chip">📎 ${esc(f.name)} <button type="button" onclick="removeAttachment(${i})" style="border:none;background:none;color:var(--danger);font-weight:900;cursor:pointer;">✕</button></span>`).join("");
+    }
+
+    // --- TRANSLATE & TTS ---
+    async function translatePost(postId, encodedText) {
+      const text = decodeURIComponent(encodedText);
+      const targetLang = document.getElementById(`tr-lang-${postId}`)?.value || "en";
+      const cacheKey = `${postId}_${targetLang}`;
+      const box = document.getElementById(`tr-box-${postId}`);
+      if (!box) return;
+      if (translatedCache.has(cacheKey)) {
+        box.textContent = translatedCache.get(cacheKey);
+        box.classList.remove("hidden");
+        return;
+      }
+      box.textContent = "Translating...";
+      box.classList.remove("hidden");
+      try {
+        const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=autodetect|${encodeURIComponent(targetLang)}`);
+        const data = await res.json();
+        const out = data?.responseData?.translatedText || text;
+        translatedCache.set(cacheKey, out);
+        box.textContent = `🌐 [${targetLang.toUpperCase()}] ${out}`;
+      } catch {
+        box.textContent = "Translation unavailable offline.";
+      }
+    }
+
+    function listenPost(postId, encodedText) {
+      const trBox = document.getElementById(`tr-box-${postId}`);
+      const useTranslated = trBox && !trBox.classList.contains("hidden") && trBox.textContent.trim();
+      const raw = useTranslated ? trBox.textContent.replace(/^🌐\s*\[[A-Z]+\]\s*/, "") : decodeURIComponent(encodedText);
+      if (!("speechSynthesis" in window)) return setMsg("err", "TTS not supported.");
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(raw);
+      const langSel = document.getElementById(`tr-lang-${postId}`)?.value || currentLang;
+      u.lang = langSel === "am" ? "am-ET" : (langSel === "en" ? "en-US" : "om-ET");
+      window.speechSynthesis.speak(u);
+    }
+
+    // --- MESSAGE SECURITY ---
+    function loadMsgSecurity() { try { const s = JSON.parse(localStorage.getItem(SM_MSG_SEC_KEY) || "{}"); document.getElementById("msgLockToggle").checked = !!s.locked; document.getElementById("msgPinInput").value = s.pin || ""; document.getElementById("msgFriendsOnlyToggle").checked = !!s.friendsOnly; document.getElementById("msgHideReceiptsToggle").checked = !!s.hideReceipts; } catch {} }
+    function saveMsgSecurity() { localStorage.setItem(SM_MSG_SEC_KEY, JSON.stringify({ locked: document.getElementById("msgLockToggle").checked, pin: document.getElementById("msgPinInput").value.trim(), friendsOnly: document.getElementById("msgFriendsOnlyToggle").checked, hideReceipts: document.getElementById("msgHideReceiptsToggle").checked })); setMsg("ok", "Message security saved."); }
     function toggleMsgSearchBar() { document.getElementById("msgSearchWrap").classList.toggle("hidden"); }
     function toggleMsgSettingsPanel() { document.getElementById("msgSettingsPanel").classList.toggle("hidden"); }
 
@@ -652,132 +537,60 @@
       const res = await fetch(`${API_BASE}/users?q=${encodeURIComponent(q)}&me=${encodeURIComponent(userEmail)}`, { headers: authHeaders() });
       const data = await res.json().catch(() => ({}));
       const list = (data.users || []).filter(u => normalizeEmail(u.email) !== userEmail);
-      box.innerHTML = list.length
-        ? list.map(u => `<div class="item"><div><strong>${esc(u.name)}</strong><div class="muted">${esc(u.email)}${u.phone ? " · " + esc(u.phone) : ""}</div></div><button type="button" class="btn ok" onclick="sendFriendRequest('${esc(u.email)}')">Add Friend</button></div>`).join("")
-        : `<div class="muted">No match.</div>`;
+      box.innerHTML = list.map(u => `<div class="item"><div><strong>${esc(u.name)}</strong><div class="muted">${esc(u.email)}</div></div><button type="button" class="btn ok" onclick="sendFriendRequest('${esc(u.email)}')">Add Friend</button></div>`).join("") || `<div class="muted">No match.</div>`;
     }
 
-    // --- STORIES / HISTORY (Image 2 style) ---
-    function toggleStoryComposer() {
-      document.getElementById("storyComposerBar").classList.toggle("hidden");
-      document.getElementById("storyTextInput")?.focus();
-    }
-
+    // --- STORIES ---
+    function toggleStoryComposer() { document.getElementById("storyComposerBar").classList.toggle("hidden"); }
     async function loadStories() {
       const res = await fetch(`${API_BASE}/stories`);
       const data = await res.json().catch(() => ({}));
-      const strip = document.getElementById("storiesStrip");
       const d = I18N[currentLang];
-      const list = data.stories || [];
-
-      const createCard = `
-        <div class="story-card story-create" onclick="toggleStoryComposer()">
-          <div class="story-create-top">
-            <span>+ 24h</span>
-            <div class="story-plus">+</div>
-          </div>
-          <div class="story-create-lbl">${esc(d.createStoryLbl)}</div>
-        </div>
-      `;
-
-      const storyCards = list.map((s, idx) => {
-        const imgHtml = s.media_url ? `<img class="story-bg-img" src="${esc(s.media_url)}" alt="story" />` : "";
-        return `
-          <div class="story-card" onclick='alert(${JSON.stringify((s.author_name || "") + ": " + (s.text || ""))})'>
-            <div class="story-badge-num">${idx + 1}</div>
-            ${imgHtml}
-            <div class="story-grad"></div>
-            <div class="story-caption">${esc(s.text || "")}<div style="font-size:10px;opacity:.85;margin-top:2px;">${esc(s.author_name || "Member")}</div></div>
-          </div>
-        `;
-      }).join("");
-
-      strip.innerHTML = createCard + storyCards;
+      const createCard = `<div class="story-card story-create" onclick="toggleStoryComposer()"><div class="story-create-top"><span>+ 24h</span><div class="story-plus">+</div></div><div class="story-create-lbl">${esc(d.createStoryLbl)}</div></div>`;
+      const cards = (data.stories || []).map((s, idx) => `<div class="story-card" onclick='alert(${JSON.stringify((s.author_name||"")+": "+(s.text||""))})'><div class="story-badge-num">${idx+1}</div>${s.media_url?`<img class="story-bg-img" src="${esc(s.media_url)}" />`:""}<div class="story-grad"></div><div class="story-caption">${esc(s.text||"")}<div style="font-size:10px;opacity:.85;">${esc(s.author_name||"Member")}</div></div></div>`).join("");
+      document.getElementById("storiesStrip").innerHTML = createCard + cards;
     }
-
     async function submitStory() {
-      const text = document.getElementById("storyTextInput").value.trim();
-      const mediaUrl = document.getElementById("storyMediaInput").value.trim();
-      if (!text && !mediaUrl) return setMsg("err", "Text or photo URL required.");
-      const res = await fetch(`${API_BASE}/stories`, {
-        method: "POST", headers: authHeaders(),
-        body: JSON.stringify({ authorEmail: userEmail, authorName: userName, text, mediaUrl })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) return setMsg("err", data.error || "Failed.");
-      document.getElementById("storyTextInput").value = "";
-      document.getElementById("storyMediaInput").value = "";
-      document.getElementById("storyComposerBar").classList.add("hidden");
-      loadStories();
+      const text = document.getElementById("storyTextInput").value.trim(), mediaUrl = document.getElementById("storyMediaInput").value.trim();
+      if (!text && !mediaUrl) return;
+      const res = await fetch(`${API_BASE}/stories`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ authorEmail: userEmail, authorName: userName, text, mediaUrl }) });
+      if (res.ok) { document.getElementById("storyTextInput").value = ""; document.getElementById("storyMediaInput").value = ""; document.getElementById("storyComposerBar").classList.add("hidden"); loadStories(); }
     }
 
     // --- PROMOTIONS ---
     async function loadPromotions() {
-      const res = await fetch(`${API_BASE}/promotions`);
-      const data = await res.json().catch(() => ({}));
-      const grid = document.getElementById("promotionsGrid");
-      const list = data.promotions || [];
-      grid.innerHTML = list.length ? list.map(p => `
-        <div class="promo-card">
-          ${p.media_url ? `<img src="${esc(p.media_url)}" alt="${esc(p.title)}" />` : ""}
-          <div class="promo-body">
-            <strong>${esc(p.title)}</strong>
-            <div style="color:var(--ok);font-weight:900;">${esc(p.price)}</div>
-            <div class="muted" style="font-size:12px;">${esc(p.description || "")}</div>
-            <div class="muted" style="font-size:12px;">👤 ${esc(p.seller_name || p.seller_email)}</div>
-            <button type="button" class="btn ok" style="margin-top:6px;" onclick="openChat('${esc(p.seller_email)}','${esc(p.seller_name || p.seller_email)}')">Chat / Buy</button>
-          </div>
-        </div>
-      `).join("") : `<div class="muted">No promotions yet.</div>`;
+      const res = await fetch(`${API_BASE}/promotions`); const data = await res.json().catch(() => ({}));
+      document.getElementById("promotionsGrid").innerHTML = (data.promotions || []).map(p => `<div class="promo-card">${p.media_url?`<img src="${esc(p.media_url)}" />`:""}<div class="promo-body"><strong>${esc(p.title)}</strong><div style="color:var(--ok);font-weight:900;">${esc(p.price)}</div><div class="muted">${esc(p.description||"")}</div><button type="button" class="btn ok" onclick="openChat('${esc(p.seller_email)}','${esc(p.seller_name||p.seller_email)}')">Buy / Chat</button></div></div>`).join("") || `<div class="muted">No promotions.</div>`;
     }
-
     async function submitPromotion() {
-      const payload = {
-        sellerEmail: userEmail, sellerName: userName,
-        title: document.getElementById("promoTitle").value.trim(),
-        price: document.getElementById("promoPrice").value.trim(),
-        mediaUrl: document.getElementById("promoMedia").value.trim(),
-        phone: document.getElementById("promoPhone").value.trim(),
-        description: document.getElementById("promoDesc").value.trim()
-      };
-      if (!payload.title || !payload.price) return setMsg("err", "Title and price required.");
+      const payload = { sellerEmail: userEmail, sellerName: userName, title: document.getElementById("promoTitle").value.trim(), price: document.getElementById("promoPrice").value.trim(), mediaUrl: document.getElementById("promoMedia").value.trim(), phone: document.getElementById("promoPhone").value.trim(), description: document.getElementById("promoDesc").value.trim() };
+      if (!payload.title || !payload.price) return;
       const res = await fetch(`${API_BASE}/promotions`, { method: "POST", headers: authHeaders(), body: JSON.stringify(payload) });
       if (res.ok) { ["promoTitle","promoPrice","promoMedia","promoPhone","promoDesc"].forEach(id => document.getElementById(id).value = ""); loadPromotions(); }
     }
 
     // --- LIVE ---
     function startLive(mode) { liveMode = mode; document.getElementById("liveModeBadge").textContent = `🔴 ${mode}`; document.getElementById("liveCanvasMsg").textContent = `${mode} LIVE`; }
-    function toggleLiveVideo() { liveVideoOn = !liveVideoOn; document.getElementById("btnToggleVideo").textContent = `📹 Video: ${liveVideoOn ? "ON" : "OFF"}`; updateLiveStatusText(); }
-    function toggleLiveMute() { liveMuted = !liveMuted; document.getElementById("btnToggleMute").textContent = `🔇 Mute: ${liveMuted ? "ON" : "OFF"}`; updateLiveStatusText(); }
-    function updateLiveStatusText() { document.getElementById("liveStatusText").textContent = `${liveVideoOn ? "Video ON" : "Audio Only"} • ${liveMuted ? "Muted" : "Unmuted"}`; }
-    function addLiveGuest() { const inp = document.getElementById("guestNameInput"); const name = inp.value.trim(); if (!name) return; liveGuests.push({ id: Date.now(), name, muted: false }); inp.value = ""; renderLiveGuests(); }
+    function toggleLiveVideo() { liveVideoOn = !liveVideoOn; document.getElementById("btnToggleVideo").textContent = `📹 Video: ${liveVideoOn?"ON":"OFF"}`; updateLiveStatusText(); }
+    function toggleLiveMute() { liveMuted = !liveMuted; document.getElementById("btnToggleMute").textContent = `🔇 Mute: ${liveMuted?"ON":"OFF"}`; updateLiveStatusText(); }
+    function updateLiveStatusText() { document.getElementById("liveStatusText").textContent = `${liveVideoOn?"Video ON":"Audio Only"} • ${liveMuted?"Muted":"Unmuted"}`; }
+    function addLiveGuest() { const inp = document.getElementById("guestNameInput"); if (!inp.value.trim()) return; liveGuests.push({ id: Date.now(), name: inp.value.trim(), muted: false }); inp.value = ""; renderLiveGuests(); }
     function removeLiveGuest(id) { liveGuests = liveGuests.filter(g => g.id !== id); renderLiveGuests(); }
     function toggleGuestMute(id) { liveGuests = liveGuests.map(g => g.id === id ? { ...g, muted: !g.muted } : g); renderLiveGuests(); }
     function renderLiveGuests() {
-      document.getElementById("liveGuestsStage").innerHTML = liveGuests.map(g => `<span class="pill" style="color:#0f172a;">${g.muted ? "🔇" : "🎤"} ${esc(g.name)}</span>`).join("");
-      document.getElementById("liveGuestsList").innerHTML = liveGuests.map(g => `<div class="item"><strong>${esc(g.name)}</strong><div style="display:flex;gap:6px;"><button type="button" class="btn" onclick="toggleGuestMute(${g.id})">${g.muted ? "Unmute" : "Mute"}</button><button type="button" class="btn danger" onclick="removeLiveGuest(${g.id})">Remove</button></div></div>`).join("");
+      document.getElementById("liveGuestsStage").innerHTML = liveGuests.map(g => `<span class="pill" style="color:#0f172a;">${g.muted?"🔇":"🎤"} ${esc(g.name)}</span>`).join("");
+      document.getElementById("liveGuestsList").innerHTML = liveGuests.map(g => `<div class="item"><strong>${esc(g.name)}</strong><div style="display:flex;gap:6px;"><button type="button" class="btn" onclick="toggleGuestMute(${g.id})">${g.muted?"Unmute":"Mute"}</button><button type="button" class="btn danger" onclick="removeLiveGuest(${g.id})">Remove</button></div></div>`).join("");
     }
 
     // --- PROFILE & SETTINGS ---
     async function loadProfileFull() {
-      const res = await fetch(`${API_BASE}/profile?email=${encodeURIComponent(userEmail)}`, { headers: authHeaders() });
-      const data = await res.json().catch(() => ({}));
-      if (!data.ok) return;
-      const u = data.user || {};
-      userName = u.name || userName;
-      document.getElementById("profPhone").textContent = u.phone || "";
-      document.getElementById("profBio").textContent = u.bio || "";
-      document.getElementById("editNameInput").value = userName;
-      document.getElementById("editPhoneInput").value = u.phone || "";
-      document.getElementById("editLocationInput").value = u.location || "";
-      document.getElementById("editPhotoInput").value = u.avatar_url || "";
-      document.getElementById("editBioInput").value = u.bio || "";
+      const res = await fetch(`${API_BASE}/profile?email=${encodeURIComponent(userEmail)}`, { headers: authHeaders() }); const data = await res.json().catch(() => ({})); if (!data.ok) return;
+      const u = data.user || {}; userName = u.name || userName;
+      document.getElementById("profPhone").textContent = u.phone || ""; document.getElementById("profBio").textContent = u.bio || "";
+      document.getElementById("editNameInput").value = userName; document.getElementById("editPhoneInput").value = u.phone || ""; document.getElementById("editLocationInput").value = u.location || ""; document.getElementById("editPhotoInput").value = u.avatar_url || ""; document.getElementById("editBioInput").value = u.bio || "";
       document.getElementById("profileLockToggle").checked = !!u.profile_locked;
       if (u.avatar_url) { const img = document.getElementById("profAvatarImg"); img.src = u.avatar_url; img.classList.remove("hidden"); document.getElementById("profAvatar").classList.add("hidden"); }
-      const st = data.stats || {};
-      document.getElementById("statPosts").textContent = st.posts || 0;
-      document.getElementById("statFollowers").textContent = st.followers || 0;
-      document.getElementById("statFollowing").textContent = st.following || 0;
+      document.getElementById("statPosts").textContent = data.stats?.posts || 0; document.getElementById("statFollowers").textContent = data.stats?.followers || 0; document.getElementById("statFollowing").textContent = data.stats?.following || 0;
       renderBasicUser();
     }
     async function saveProfileFull() {
@@ -786,23 +599,20 @@
       if (res.ok) { userName = payload.name || userName; localStorage.setItem(SM_PROFILE_KEY, JSON.stringify({ ...profile, name: userName, phone: payload.phone })); setMsg("ok", "Saved!"); loadProfileFull(); }
     }
     async function loadSessions() {
-      const res = await fetch(`${API_BASE}/sessions?email=${encodeURIComponent(userEmail)}`, { headers: authHeaders() });
-      const data = await res.json().catch(() => ({}));
-      const list = data.sessions || [];
-      document.getElementById("deviceCountText").textContent = `Devices: ${list.length}`;
-      document.getElementById("sessionsListBox").innerHTML = list.map(s => `<div class="item"><div><strong>${esc(s.device_name || "Device")}${s.id === data.currentSessionId ? " (Current)" : ""}</strong><div class="muted" style="font-size:11px;">${esc((s.user_agent || "").slice(0, 70))}</div></div><button type="button" class="btn danger" onclick="removeSession('${esc(s.id)}')">Remove</button></div>`).join("");
+      const res = await fetch(`${API_BASE}/sessions?email=${encodeURIComponent(userEmail)}`, { headers: authHeaders() }); const data = await res.json().catch(() => ({}));
+      const list = data.sessions || []; document.getElementById("deviceCountText").textContent = `Devices: ${list.length}`;
+      document.getElementById("sessionsListBox").innerHTML = list.map(s => `<div class="item"><div><strong>${esc(s.device_name||"Device")}${s.id===data.currentSessionId?" (Current)":""}</strong><div class="muted" style="font-size:11px;">${esc((s.user_agent||"").slice(0,70))}</div></div><button type="button" class="btn danger" onclick="removeSession('${esc(s.id)}')">Remove</button></div>`).join("");
     }
     async function removeSession(sid) { await fetch(`${API_BASE}/sessions/remove`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ email: userEmail, sessionId: sid }) }); loadSessions(); }
-    async function toggleProfileLock() { const locked = document.getElementById("profileLockToggle").checked ? 1 : 0; await fetch(`${API_BASE}/profile/update`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ email: userEmail, name: userName, profile_locked: locked }) }); }
+    async function toggleProfileLock() { await fetch(`${API_BASE}/profile/update`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ email: userEmail, name: userName, profile_locked: document.getElementById("profileLockToggle").checked?1:0 }) }); }
     async function blockUserAction() { const target = document.getElementById("blockEmailInput").value.trim(); if (!target) return; await fetch(`${API_BASE}/users/block`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ blockerEmail: userEmail, blockedEmail: target }) }); setMsg("ok", "Blocked."); }
     async function unblockUserAction() { const target = document.getElementById("blockEmailInput").value.trim(); if (!target) return; await fetch(`${API_BASE}/users/unblock`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ blockerEmail: userEmail, blockedEmail: target }) }); setMsg("ok", "Unblocked."); }
     async function deleteMyAccount() { if (!confirm("Delete account?")) return; await fetch(`${API_BASE}/account/delete`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ email: userEmail }) }); doLogout(); }
 
-    // --- FRIENDS & ONLINE STRIP (Image 3 style) ---
+    // --- FRIENDS & CHAT ---
     async function loadUsersD1() {
       const q = encodeURIComponent(document.getElementById("searchUsersInput").value.trim());
-      const res = await fetch(`${API_BASE}/users?q=${q}&me=${encodeURIComponent(userEmail)}`, { headers: authHeaders() });
-      const data = await res.json().catch(() => ({}));
+      const res = await fetch(`${API_BASE}/users?q=${q}&me=${encodeURIComponent(userEmail)}`, { headers: authHeaders() }); const data = await res.json().catch(() => ({}));
       const users = (data.users || []).filter(u => normalizeEmail(u.email) !== userEmail);
       document.getElementById("usersSearchBox").innerHTML = users.map(u => {
         const em = esc(u.email), nm = esc(u.name || u.email);
@@ -812,101 +622,113 @@
         if (u.relation === "friends") btn = `<button type="button" class="btn" onclick="openChat('${em}','${nm}')">Chat</button>`;
         return `<div class="item"><div><strong>${nm}</strong><div class="muted">${em}</div></div><div>${btn}</div></div>`;
       }).join("") || `<div class="muted">No users.</div>`;
-
       const noteChip = `<div class="online-chip" onclick="toggleStoryComposer()"><div class="online-avatar note-ring">Share a<br/>note...</div><span>Your note</span></div>`;
-      const onlineChips = users.filter(u => u.online).map(u => `<div class="online-chip" onclick="openChat('${esc(u.email)}','${esc(u.name || u.email)}')"><div class="online-avatar">${esc((u.name || "S").slice(0,2).toUpperCase())}</div><span>${esc((u.name || "").split(" ")[0])}</span></div>`).join("");
+      const onlineChips = users.filter(u => u.online).map(u => `<div class="online-chip" onclick="openChat('${esc(u.email)}','${esc(u.name||u.email)}')"><div class="online-avatar">${esc((u.name||"S").slice(0,2).toUpperCase())}</div><span>${esc((u.name||"").split(" ")[0])}</span></div>`).join("");
       document.getElementById("onlineUsersStrip").innerHTML = noteChip + onlineChips;
     }
-
     async function loadFriendsAndPending() {
-      const res = await fetch(`${API_BASE}/friends/requests?email=${encodeURIComponent(userEmail)}`, { headers: authHeaders() });
-      const data = await res.json().catch(() => ({}));
-      if (!data.ok) return;
-      const incoming = data.incoming || [];
-      const badge = document.getElementById("notifBadge");
+      const res = await fetch(`${API_BASE}/friends/requests?email=${encodeURIComponent(userEmail)}`, { headers: authHeaders() }); const data = await res.json().catch(() => ({})); if (!data.ok) return;
+      const incoming = data.incoming || [], badge = document.getElementById("notifBadge");
       if (incoming.length > 0) { badge.textContent = incoming.length; badge.classList.remove("hidden"); } else badge.classList.add("hidden");
-      const pendingHtml = incoming.length ? incoming.map(r => `<div class="item"><div><strong>${esc(r.from_name || r.from_email)}</strong></div><div style="display:flex;gap:6px;"><button type="button" class="btn ok" onclick="confirmFriend('${esc(r.from_email)}')">Confirm</button><button type="button" class="btn danger" onclick="rejectFriend('${esc(r.from_email)}')">Reject</button></div></div>`).join("") : `<div class="muted">No pending requests.</div>`;
-      document.getElementById("pendingRequestsBox").innerHTML = pendingHtml;
-      document.getElementById("notificationsBox").innerHTML = pendingHtml;
-      cachedFriends = data.friends || [];
-      renderMessageFriends(cachedFriends);
+      const pendingHtml = incoming.map(r => `<div class="item"><div><strong>${esc(r.from_name||r.from_email)}</strong></div><div style="display:flex;gap:6px;"><button type="button" class="btn ok" onclick="confirmFriend('${esc(r.from_email)}')">Confirm</button><button type="button" class="btn danger" onclick="rejectFriend('${esc(r.from_email)}')">Reject</button></div></div>`).join("") || `<div class="muted">No pending requests.</div>`;
+      document.getElementById("pendingRequestsBox").innerHTML = pendingHtml; document.getElementById("notificationsBox").innerHTML = pendingHtml;
+      cachedFriends = data.friends || []; renderMessageFriends(cachedFriends);
     }
-
     function renderMessageFriends(list) {
-      document.getElementById("friendsListBox").innerHTML = list.length ? list.map(f => `<button type="button" class="pill" onclick="openChat('${esc(f.email)}','${esc(f.name)}')">💬 ${esc(f.name)}</button>`).join("") : `<div class="muted">No friends yet.</div>`;
-      document.getElementById("friendsChatPills").innerHTML = list.length ? list.map(f => {
-        const active = activeFriend && activeFriend.email === f.email ? "active" : "";
-        return `<div class="thread-row ${active}" onclick="openChat('${esc(f.email)}','${esc(f.name)}')"><div class="thread-avatar">${esc((f.name || "S").slice(0,2).toUpperCase())}</div><div><strong>${esc(f.name)}</strong><div class="muted">${esc(f.email)}</div></div></div>`;
-      }).join("") : `<div class="muted">No friends yet.</div>`;
+      document.getElementById("friendsListBox").innerHTML = list.map(f => `<button type="button" class="pill" onclick="openChat('${esc(f.email)}','${esc(f.name)}')">💬 ${esc(f.name)}</button>`).join("") || `<div class="muted">No friends.</div>`;
+      document.getElementById("friendsChatPills").innerHTML = list.map(f => `<div class="thread-row ${activeFriend?.email===f.email?"active":""}" onclick="openChat('${esc(f.email)}','${esc(f.name)}')"><div class="thread-avatar">${esc((f.name||"S").slice(0,2).toUpperCase())}</div><div><strong>${esc(f.name)}</strong><div class="muted">${esc(f.email)}</div></div></div>`).join("") || `<div class="muted">No friends.</div>`;
     }
-
-    function filterMessageFriends() {
-      const q = document.getElementById("msgSearchInput").value.trim().toLowerCase();
-      renderMessageFriends(!q ? cachedFriends : cachedFriends.filter(f => (f.name || "").toLowerCase().includes(q) || (f.email || "").toLowerCase().includes(q)));
-    }
-
+    function filterMessageFriends() { const q = document.getElementById("msgSearchInput").value.trim().toLowerCase(); renderMessageFriends(!q ? cachedFriends : cachedFriends.filter(f => (f.name||"").toLowerCase().includes(q) || (f.email||"").toLowerCase().includes(q))); }
     async function sendFriendRequest(toEmail) { await fetch(`${API_BASE}/friends/request`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ fromEmail: userEmail, toEmail }) }); loadUsersD1(); loadFriendsAndPending(); }
     async function confirmFriend(fromEmail) { await fetch(`${API_BASE}/friends/confirm`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ email: userEmail, fromEmail }) }); loadUsersD1(); loadFriendsAndPending(); }
     async function rejectFriend(otherEmail) { await fetch(`${API_BASE}/friends/reject`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ email: userEmail, otherEmail }) }); loadUsersD1(); loadFriendsAndPending(); }
-
     function openChat(email, name) {
       const sec = JSON.parse(localStorage.getItem(SM_MSG_SEC_KEY) || "{}");
-      if (sec.locked && sec.pin) {
-        const entered = prompt("Enter Message PIN:");
-        if (entered !== sec.pin) return setMsg("err", "Wrong PIN.");
-      }
-      activeFriend = { email, name };
-      switchTab("messages");
-      document.getElementById("chatTitle").textContent = `${name} (${email})`;
-      document.getElementById("chatInput").disabled = false;
-      document.getElementById("sendChatBtn").disabled = false;
+      if (sec.locked && sec.pin && prompt("Enter Message PIN:") !== sec.pin) return setMsg("err", "Wrong PIN.");
+      activeFriend = { email, name }; switchTab("messages");
+      document.getElementById("chatTitle").textContent = `${name} (${email})`; document.getElementById("chatInput").disabled = false; document.getElementById("sendChatBtn").disabled = false;
       loadChatMessages();
     }
     async function loadChatMessages() {
       if (!activeFriend) return;
-      const res = await fetch(`${API_BASE}/messages?me=${encodeURIComponent(userEmail)}&with=${encodeURIComponent(activeFriend.email)}`, { headers: authHeaders() });
-      const data = await res.json().catch(() => ({}));
+      const res = await fetch(`${API_BASE}/messages?me=${encodeURIComponent(userEmail)}&with=${encodeURIComponent(activeFriend.email)}`, { headers: authHeaders() }); const data = await res.json().catch(() => ({}));
       const box = document.getElementById("chatBox");
       if (data.isFriend === false) { box.innerHTML = `<div class="muted">Confirm friend first.</div>`; return; }
-      const msgs = data.messages || [];
-      box.innerHTML = msgs.map(m => `<div class="bubble ${normalizeEmail(m.sender_email) === userEmail ? "me" : "them"}"><div>${esc(m.text)}</div><div style="font-size:11px;opacity:.75;margin-top:3px;">${new Date(m.created_at).toLocaleTimeString()}</div></div>`).join("");
+      box.innerHTML = (data.messages || []).map(m => `<div class="bubble ${normalizeEmail(m.sender_email)===userEmail?"me":"them"}"><div>${esc(m.text)}</div><div style="font-size:11px;opacity:.75;margin-top:3px;">${new Date(m.created_at).toLocaleTimeString()}</div></div>`).join("");
       box.scrollTop = box.scrollHeight;
     }
     async function sendChatMessage() {
-      if (!activeFriend) return;
-      const inp = document.getElementById("chatInput");
-      const text = inp.value.trim();
-      if (!text) return;
+      if (!activeFriend) return; const inp = document.getElementById("chatInput"), text = inp.value.trim(); if (!text) return;
       const res = await fetch(`${API_BASE}/messages`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ senderEmail: userEmail, recipientEmail: activeFriend.email, text }) });
       if (res.ok) { inp.value = ""; loadChatMessages(); }
     }
 
-    function isVideoUrl(url) { return !!url && (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url) || /youtube\.com|youtu\.be/i.test(url)); }
+    // --- POSTS, UPLOAD ATTACHMENTS, TRANSLATE, TTS ---
+    function isVideoUrl(url) { return !!url && (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url) || /youtube\.com|youtu\.be/i.test(url) || url.startsWith("data:video/")); }
     function renderMediaHtml(url) {
       if (!url) return "";
-      if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url)) return `<video class="post-media" controls src="${esc(url)}"></video>`;
+      if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url) || url.startsWith("data:video/")) return `<video class="post-media" controls src="${esc(url)}"></video>`;
+      if (url.startsWith("data:audio/")) return `<audio controls style="width:100%;margin-bottom:10px;" src="${esc(url)}"></audio>`;
       if (/youtu\.be\/([a-zA-Z0-9_-]+)/i.test(url)) return `<iframe class="post-media" height="280" src="https://www.youtube.com/embed/${url.match(/youtu\.be\/([a-zA-Z0-9_-]+)/i)[1]}" frameborder="0" allowfullscreen></iframe>`;
-      return `<img class="post-media" src="${esc(url)}" alt="media" />`;
+      if (url.startsWith("data:image/") || /^https?:\/\//i.test(url)) return `<img class="post-media" src="${esc(url)}" alt="media" />`;
+      return `<div class="file-chip">📎 ${esc(url)}</div>`;
     }
+
     async function loadPostsFeed() {
       const box = document.getElementById("postsFeedBox"), vBox = document.getElementById("videosFeedBox");
-      const res = await fetch(`${API_BASE}/posts`);
-      const data = await res.json().catch(() => ({}));
+      const res = await fetch(`${API_BASE}/posts`); const data = await res.json().catch(() => ({}));
       const posts = data.posts || [];
       const renderPost = (p) => {
-        const comments = p.comments || [], isOpen = openCommentPanels.has(p.id);
-        return `<div class="post-card" id="post-${p.id}"><div class="post-meta"><strong>${esc(p.author_name || p.author_email)}</strong><span>${new Date(p.created_at).toLocaleString()}</span></div><div class="post-body">${esc(p.text || "")}</div>${renderMediaHtml(p.media_url)}<div class="post-actions"><button type="button" class="act-btn" onclick="reactPost(${p.id},'like')">👍 (${p.likes||0})</button><button type="button" class="act-btn" onclick="reactPost(${p.id},'love')">❤️ (${p.loves||0})</button><button type="button" class="act-btn" onclick="toggleComments(${p.id})">💬 (${comments.length})</button><button type="button" class="act-btn" onclick="sharePost(${p.id})">↗️ (${p.shares||0})</button><button type="button" class="act-btn" onclick="repostPost(${p.id})">🔁 (${p.reposts||0})</button><button type="button" class="act-btn" onclick="copyPostLink(${p.id})">🔗</button></div><div class="comments-panel ${isOpen?"":"hidden"}" id="comments-panel-${p.id}"><div>${comments.map(c=>`<div class="comment-row"><strong>${esc(c.author_name||c.author_email)}:</strong> ${esc(c.text)}</div>`).join("")}</div><div style="display:flex;gap:6px;margin-top:6px;"><input id="comment-input-${p.id}" type="text" style="flex:1;" onkeydown="if(event.key==='Enter')submitComment(${p.id})" /><button type="button" class="btn ok" onclick="submitComment(${p.id})">Send</button></div></div></div>`;
+        const comments = p.comments || [], isOpen = openCommentPanels.has(p.id), encTxt = encodeURIComponent(p.text || "");
+        return `
+          <div class="post-card" id="post-${p.id}">
+            <div class="post-meta"><strong>${esc(p.author_name||p.author_email)}</strong><span>${new Date(p.created_at).toLocaleString()}</span></div>
+            <div class="post-body">${esc(p.text||"")}</div>
+            <div id="tr-box-${p.id}" class="translated-box hidden"></div>
+            ${renderMediaHtml(p.media_url)}
+            <div class="post-tools">
+              <select id="tr-lang-${p.id}">
+                <option value="om">Afaan Oromoo</option>
+                <option value="en">English</option>
+                <option value="am">አማርኛ</option>
+                <option value="ar">العربية</option>
+                <option value="fr">Français</option>
+              </select>
+              <button type="button" class="btn" style="padding:4px 10px;font-size:12px;" onclick="translatePost(${p.id},'${encTxt}')">🌐 Translate</button>
+              <button type="button" class="btn" style="padding:4px 10px;font-size:12px;" onclick="listenPost(${p.id},'${encTxt}')">🔊 Listen</button>
+            </div>
+            <div class="post-actions">
+              <button type="button" class="act-btn" onclick="reactPost(${p.id},'like')">👍 (${p.likes||0})</button>
+              <button type="button" class="act-btn" onclick="reactPost(${p.id},'love')">❤️ (${p.loves||0})</button>
+              <button type="button" class="act-btn" onclick="toggleComments(${p.id})">💬 (${comments.length})</button>
+              <button type="button" class="act-btn" onclick="sharePost(${p.id})">↗️ (${p.shares||0})</button>
+              <button type="button" class="act-btn" onclick="repostPost(${p.id})">🔁 (${p.reposts||0})</button>
+              <button type="button" class="act-btn" onclick="copyPostLink(${p.id})">🔗</button>
+            </div>
+            <div class="comments-panel ${isOpen?"":"hidden"}" id="comments-panel-${p.id}">
+              <div>${comments.map(c=>`<div class="comment-row"><strong>${esc(c.author_name||c.author_email)}:</strong> ${esc(c.text)}</div>`).join("")}</div>
+              <div style="display:flex;gap:6px;margin-top:6px;"><input id="comment-input-${p.id}" type="text" style="flex:1;" onkeydown="if(event.key==='Enter')submitComment(${p.id})" /><button type="button" class="btn ok" onclick="submitComment(${p.id})">Send</button></div>
+            </div>
+          </div>`;
       };
       box.innerHTML = posts.map(renderPost).join("") || `<div class="muted">No posts.</div>`;
       const vids = posts.filter(p => isVideoUrl(p.media_url) || isVideoUrl(p.text));
       vBox.innerHTML = vids.map(renderPost).join("") || `<div class="muted">No videos.</div>`;
     }
+
     function toggleComments(id) { if (openCommentPanels.has(id)) openCommentPanels.delete(id); else openCommentPanels.add(id); document.getElementById(`comments-panel-${id}`)?.classList.toggle("hidden"); }
     async function submitPost() {
-      const inp = document.getElementById("postInput"), mediaUrl = document.getElementById("postMediaUrl").value.trim(), text = inp.value.trim();
-      if (!text && !mediaUrl) return;
-      const res = await fetch(`${API_BASE}/posts`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ text, mediaUrl, authorEmail: userEmail, authorName: userName }) });
-      if (res.ok) { inp.value = ""; document.getElementById("postMediaUrl").value = ""; loadPostsFeed(); }
+      const inp = document.getElementById("postInput");
+      let mediaUrl = document.getElementById("postMediaUrl").value.trim();
+      const text = inp.value.trim();
+      const fileNames = selectedAttachments.map(f => f.name);
+      if (!mediaUrl && selectedAttachments.length) {
+        mediaUrl = selectedAttachments[0].dataUrl.length < 350000 ? selectedAttachments[0].dataUrl : fileNames.join(", ");
+      }
+      const finalText = fileNames.length && mediaUrl && !mediaUrl.startsWith("data:") ? `${text}\nFiles: ${fileNames.join(", ")}`.trim() : text;
+      if (!finalText && !mediaUrl) return;
+      const res = await fetch(`${API_BASE}/posts`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ text: finalText, mediaUrl, authorEmail: userEmail, authorName: userName }) });
+      if (res.ok) { inp.value = ""; document.getElementById("postMediaUrl").value = ""; selectedAttachments = []; renderSelectedFiles(); loadPostsFeed(); }
     }
     async function reactPost(id, kind) { await fetch(`${API_BASE}/posts/${id}/react`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ kind, userEmail }) }); loadPostsFeed(); }
     async function submitComment(id) { const inp = document.getElementById(`comment-input-${id}`), text = (inp?.value||"").trim(); if (!text) return; openCommentPanels.add(id); await fetch(`${API_BASE}/posts/${id}/comments`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ text, authorEmail: userEmail, authorName: userName }) }); inp.value = ""; loadPostsFeed(); }
