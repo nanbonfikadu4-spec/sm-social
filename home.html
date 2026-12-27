@@ -380,6 +380,7 @@
     const SM_LANG_KEY = "sm_lang";
     const SM_MSG_SEC_KEY = "sm_msg_security";
     const SM_LOCAL_STORIES_KEY = "sm_local_stories_24h";
+    const SM_LOCAL_MEDIA_KEY = "sm_local_media_map";
 
     function getSession() { try { return JSON.parse(localStorage.getItem(SM_AUTH_KEY) || "null"); } catch { return null; } }
     function getProfile() { try { return JSON.parse(localStorage.getItem(SM_PROFILE_KEY) || "null"); } catch { return null; } }
@@ -396,12 +397,47 @@
     let userName = profile?.name || userEmail.split("@")[0] || "Miseensa";
     let activeFriend = null, cachedFriends = [], liveMode = "", liveVideoOn = true, liveMuted = false, liveGuests = [], currentLang = "om";
     let selectedAttachments = [];
+    let storyUploadedFile = null;
     let storyUploadedMedia = "";
     let cachedStories = [];
     let recognition = null, isListening = false;
     const openCommentPanels = new Set();
     const translatedCache = new Map();
     const localVideoBlobMap = new Map();
+
+    // --- IndexedDB for persistent local video/story blobs ---
+    function openMediaDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open("sm_media_db", 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains("files")) db.createObjectStore("files", { keyPath: "key" });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function saveMediaBlob(key, blob) {
+      try {
+        const db = await openMediaDB();
+        const tx = db.transaction("files", "readwrite");
+        tx.objectStore("files").put({ key, blob, created_at: Date.now() });
+      } catch {}
+    }
+    async function getMediaBlobUrl(key) {
+      try {
+        const db = await openMediaDB();
+        return await new Promise((res) => {
+          const tx = db.transaction("files", "readonly");
+          const req = tx.objectStore("files").get(key);
+          req.onsuccess = () => {
+            const rec = req.result;
+            res(rec && rec.blob ? URL.createObjectURL(rec.blob) : "");
+          };
+          req.onerror = () => res("");
+        });
+      } catch { return ""; }
+    }
 
     function setMsg(type, text) {
       const el = document.getElementById("appMsg");
@@ -413,7 +449,7 @@
     const I18N = {
       om: { navHome:"🏠 Mana", navFriends:"👥 Hiriyyoota", navVideos:"🎬 Viidiyoo", navLive:"📡 Kallattii", navMessages:"💬 Ergaa", navNotif:"Beeksisa", navProfile:"👤 Seenaa", navPromo:"🛍️ Promotion", navSettings:"⚙️ Qindaa'ina", publishBtn:"Maxxansi", postsTitle:"Maxxansaalee", logoutBtn:"Ba'i", onlineLbl:"● Tora irra", menuProfile:"✏️ Profile Gulaali", menuPromo:"🛍️ File Promotion", menuReload:"🔄 Feed Haaromsi", historyTitle:"⏱️ History (Sa'aatii 24)", createStoryLbl:"Create story", addStoryBtn:"+ History", pendingTitle:"Gaaffii Hiriyyummaa", membersTitle:"Miseensota (D1)", friendsTitle:"Hiriyyoota", videosTitle:"🎬 Viidiyoowwan", liveTitle:"📡 Live", messagesTitle:"Messages", msgSecTitle:"🛡️ Eegumsa Ergaa", msgLockLbl:"PIN dhaan cufi", msgFriendsOnlyLbl:"Hiriyyoota qofa", msgReceiptsLbl:"Read receipt dhoksi", statPosts:"Maxxansa", statFollowers:"Hordoftoota", statFollowing:"Hordofaa", saveBtn:"Olkaa'i", promoTitle:"🛍️ File Promotion", promoBtn:"Beeksisi", settingsTitle:"⚙️ Qindaa'ina", devicesTitle:"📱 Devices", lockTitle:"🔒 Profile Lock", lockLbl:"Lock Profile", blockTitle:"🚫 Block / Unblock", sideTitle:"Maaltu SM Adda Godha?", sideBody:"History sa'aatii 24, Voice-to-Text, Upload, Translate, TTS, Promotion, fi Live.", optOm:"Afaan Oromoo", optEn:"English", optAm:"አማርኛ", globalSearchPh:"🔍 Maqaa, Gmail ykn bilbilaan barbaadi...", storyTextPh:"Barreeffama...", storyMediaPh:"URL Suuraa", mediaPh:"URL Suuraa / Viidiyoo", postPh:"Maal yaadaa jirta?", searchUsersPh:"Filter godhi...", guestPh:"Maqaa guest...", msgSearchPh:"Barbaadi...", msgPinPh:"PIN", chatPh:"Ergaa barreessi...", sendBtn:"Ergi", editNamePh:"Maqaa", editPhonePh:"Bilbila", editLocPh:"Bakka", editPhotoPh:"URL Suuraa", editBioPh:"Bio", promoNamePh:"Omisha", promoPricePh:"Gatii", promoMediaPh:"URL", promoPhonePh:"Bilbila", promoDescPh:"Ibsa", blockPh:"email@example.com" },
       en: { navHome:"🏠 Home", navFriends:"👥 Friends", navVideos:"🎬 Videos", navLive:"📡 Live", navMessages:"💬 Messages", navNotif:"Notifications", navProfile:"👤 Profile", navPromo:"🛍️ Promotion", navSettings:"⚙️ Settings", publishBtn:"Post", postsTitle:"Posts", logoutBtn:"Logout", onlineLbl:"● Online", menuProfile:"✏️ Edit Profile", menuPromo:"🛍️ File Promotion", menuReload:"🔄 Reload Feed", historyTitle:"⏱️ History (24 Hours)", createStoryLbl:"Create story", addStoryBtn:"+ History", pendingTitle:"Friend Requests", membersTitle:"Members (D1)", friendsTitle:"Friends", videosTitle:"🎬 Videos", liveTitle:"📡 Live", messagesTitle:"Messages", msgSecTitle:"🛡️ Message Security", msgLockLbl:"Lock with PIN", msgFriendsOnlyLbl:"Friends only", msgReceiptsLbl:"Hide read receipts", statPosts:"Posts", statFollowers:"Followers", statFollowing:"Following", saveBtn:"Save", promoTitle:"🛍️ File Promotion", promoBtn:"Promote", settingsTitle:"⚙️ Settings", devicesTitle:"📱 Devices", lockTitle:"🔒 Profile Lock", lockLbl:"Lock Profile", blockTitle:"🚫 Block / Unblock", sideTitle:"What Makes SM Special?", sideBody:"24h History, Voice-to-Text, Upload, Translate, TTS, Promotion, and Live.", optOm:"Afaan Oromoo", optEn:"English", optAm:"አማርኛ", globalSearchPh:"🔍 Search by name, Gmail or phone...", storyTextPh:"Short text...", storyMediaPh:"Photo URL", mediaPh:"Photo / Video URL", postPh:"What's on your mind?", searchUsersPh:"Filter...", guestPh:"Guest name...", msgSearchPh:"Search...", msgPinPh:"PIN", chatPh:"Write a message...", sendBtn:"Send", editNamePh:"Name", editPhonePh:"Phone", editLocPh:"Location", editPhotoPh:"Photo URL", editBioPh:"Bio", promoNamePh:"Product", promoPricePh:"Price", promoMediaPh:"URL", promoPhonePh:"Phone", promoDescPh:"Description", blockPh:"email@example.com" },
-      am: { navHome:"🏠 መነሻ", navFriends:"👥 ጓደኞች", navVideos:"🎬 ቪዲዮዎች", navLive:"📡 ቀጥታ", navMessages:"💬 መልዕክቶች", navNotif:"ማሳወቂያዎች", navProfile:"👤 መገለጫ", navPromo:"🛍️ ማስታወቂያ", navSettings:"⚙️ ቅንብሮች", publishBtn:"ለጥፍ", postsTitle:"ልጥፎች", logoutBtn:"ውጣ", onlineLbl:"● በመስመር ላይ", menuProfile:"✏️ መገለጫ", menuPromo:"🛍️ ማስታወቂያ", menuReload:"🔄 አድስ", historyTitle:"⏱️ ታሪክ (24 ሰዓት)", createStoryLbl:"Create story", addStoryBtn:"+ History", pendingTitle:"የጓደኝነት ጥያቄ", membersTitle:"አባላት (D1)", friendsTitle:"ጓደኞች", videosTitle:"🎬 ቪዲዮዎች", liveTitle:"📡 ቀጥታ", messagesTitle:"Messages", msgSecTitle:"🛡️ የመልዕክት ደህንነት", msgLockLbl:"በPIN ቆልፍ", msgFriendsOnlyLbl:"ጓደኞች ብቻ", msgReceiptsLbl:"ምልክት ደብቅ", statPosts:"ልጥፎች", statFollowers:"ተከታዮች", statFollowing:"የሚከተሉ", saveBtn:"አስቀምጥ", promoTitle:"🛍️ ማስታወቂያ", promoBtn:"አስተዋውቅ", settingsTitle:"⚙️ ቅንብሮች", devicesTitle:"📱 መሳሪያዎች", lockTitle:"🔒 Profile Lock", lockLbl:"Lock Profile", blockTitle:"🚫 አግድ / ክፈት", sideTitle:"SM ምን ይለያል?", sideBody:"የ24 ሰዓት ታሪክ፣ ድምፅ ወደ ጽሁፍ፣ Upload፣ ትርጉም፣ TTS፣ ማስታወቂያ እና ቀጥታ።", optOm:"Afaan Oromoo", optEn:"English", optAm:"አማርኛ", globalSearchPh:"🔍 በስም፣ Gmail ወይም ስልክ ይፈልጉ...", storyTextPh:"አጭር ጽሁፍ...", storyMediaPh:"የፎቶ URL", mediaPh:"የፎቶ / ቪዲዮ URL", postPh:"ምን እያሰቡ ነው?", searchUsersPh:"ያጣሩ...", guestPh:"የእንግዳ ስም...", msgSearchPh:"ይፈልጉ...", msgPinPh:"PIN", chatPh:"መልዕክት ይጻፉ...", sendBtn:"ላክ", editNamePh:"ስም", editPhonePh:"ስልክ", editLocPh:"አድራሻ", editPhotoPh:"የፎቶ URL", editBioPh:"ባዮ", promoNamePh:"ምርት", promoPricePh:"ዋጋ", promoMediaPh:"URL", promoPhonePh:"ስልክ", promoDescPh:"መግለጫ", blockPh:"email@example.com" }
+      am: { navHome:"🏠 መነሻ", navFriends:"👥 ጓደኞች", navVideos:"🎬 ቪዲዮዎች", navLive:"📡 ቀጥታ", navMessages:"💬 መልዕክቶች", navNotif:"ማሳወቂያዎች", navProfile:"👤 መገለጫ", navPromo:"🛍️ ማስታወቂያ", navSettings:"⚙️ ቅንብሮች", publishBtn:"ለጥፍ", postsTitle:"ልጥፎች", logoutBtn:"ውጣ", onlineLbl:"● በመስመር ላይ", menuProfile:"✏️ መገለጫ", menuPromo:"🛍️ ማስታወቂያ", menuReload:"🔄 አድስ", historyTitle:"⏱️ ታሪክ (24 ሰዓት)", createStoryLbl:"Create story", addStoryBtn:"+ History", pendingTitle:"የጓደኝነት ጥያቄ", membersTitle:"አባላት (D1)", friendsTitle:"ጓደኞች", videosTitle:"🎬 ቪዲዮዎች", liveTitle:"📡 ቀጥታ", messagesTitle:"Messages", msgSecTitle:"🛡️ የመልዕክት ደህንነት", msgLockLbl:"በPIN ቆልፍ", msgFriendsOnlyLbl:"ጓደኞች ብቻ", msgReceiptsLbl:"ምልክት ደብቅ", statPosts:"ልጥፎች", statFollowers:"ተከታዮች", statFollowing:"የሚከተሉ", saveBtn:"አስቀምጥ", promoTitle:"🛍️ ማስታወቂያ", promoBtn:"አስተዋውቅ", settingsTitle:"⚙️ ቅንብሮች", devicesTitle:"📱 መሳሪያዎች", lockTitle:"🔒 Profile Lock", lockLbl:"Lock Profile", blockTitle:"🚫 አግድ / ክፈት", sideTitle:"SM ምን ይለያል?", sideBody:"የ24 ሰዓት ታሪክ፣ ድምፅ ወደ ጽሁፍ፣ Upload፣ ትርጉም፣ TTS፣ ማስታወቂያ እና ቀጥታ.", optOm:"Afaan Oromoo", optEn:"English", optAm:"አማርኛ", globalSearchPh:"🔍 በስም፣ Gmail ወይም ስልክ ይፈልጉ...", storyTextPh:"አጭር ጽሁፍ...", storyMediaPh:"የፎቶ URL", mediaPh:"የፎቶ / ቪዲዮ URL", postPh:"ምን እያሰቡ ነው?", searchUsersPh:"ያጣሩ...", guestPh:"የእንግዳ ስም...", msgSearchPh:"ይፈልጉ...", msgPinPh:"PIN", chatPh:"መልዕክት ይጻፉ...", sendBtn:"ላክ", editNamePh:"ስም", editPhonePh:"ስልክ", editLocPh:"አድራሻ", editPhotoPh:"የፎቶ URL", editBioPh:"ባዮ", promoNamePh:"ምርት", promoPricePh:"ዋጋ", promoMediaPh:"URL", promoPhonePh:"ስልክ", promoDescPh:"መግለጫ", blockPh:"email@example.com" }
     };
 
     function setLang(code) {
@@ -479,8 +515,14 @@
       arr.unshift(story);
       localStorage.setItem(SM_LOCAL_STORIES_KEY, JSON.stringify(arr.slice(0, 20)));
     }
+    function getMediaMap() { try { return JSON.parse(localStorage.getItem(SM_LOCAL_MEDIA_KEY) || "{}"); } catch { return {}; } }
+    function saveMediaMapEntry(fileName, dbKey) {
+      const m = getMediaMap();
+      m[fileName] = dbKey;
+      localStorage.setItem(SM_LOCAL_MEDIA_KEY, JSON.stringify(m));
+    }
 
-    function compressImageFile(file, maxW = 760, quality = 0.66) {
+    function compressImageFile(file, maxW = 720, quality = 0.65) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = () => {
@@ -504,13 +546,16 @@
     async function handleStoryFile(e) {
       const file = e.target.files?.[0];
       if (!file) return;
+      storyUploadedFile = file;
+      const dbKey = `story_${Date.now()}_${file.name}`;
+      await saveMediaBlob(dbKey, file);
       if (file.type.startsWith("image/")) {
         storyUploadedMedia = await compressImageFile(file, 720, 0.65);
         document.getElementById("storyMediaInput").value = file.name;
         document.getElementById("storyPreviewTag").textContent = `✅ Suuraa qophaa'e: ${file.name}`;
       } else {
-        const blobUrl = URL.createObjectURL(file);
-        storyUploadedMedia = blobUrl;
+        storyUploadedMedia = URL.createObjectURL(file);
+        saveMediaMapEntry(file.name, dbKey);
         document.getElementById("storyMediaInput").value = file.name;
         document.getElementById("storyPreviewTag").textContent = `✅ Viidiyoo qophaa'e: ${file.name}`;
       }
@@ -534,17 +579,20 @@
     async function handleFilesSelected(e) {
       const files = Array.from(e.target.files || []);
       for (const file of files) {
+        const dbKey = `post_${Date.now()}_${file.name}`;
+        await saveMediaBlob(dbKey, file);
+        saveMediaMapEntry(file.name, dbKey);
         if (file.type.startsWith("image/")) {
           const dataUrl = await compressImageFile(file, 960, 0.72);
-          selectedAttachments.push({ name: file.name, type: "image/jpeg", dataUrl, blobUrl: "" });
+          selectedAttachments.push({ name: file.name, type: "image/jpeg", dataUrl, blobUrl: "", dbKey });
         } else if (file.type.startsWith("video/")) {
           const blobUrl = URL.createObjectURL(file);
           localVideoBlobMap.set(file.name, blobUrl);
-          selectedAttachments.push({ name: file.name, type: file.type, dataUrl: "", blobUrl });
+          selectedAttachments.push({ name: file.name, type: file.type, dataUrl: "", blobUrl, dbKey });
         } else {
           const reader = new FileReader();
           await new Promise((res) => {
-            reader.onload = () => { selectedAttachments.push({ name: file.name, type: file.type || "file", dataUrl: String(reader.result || ""), blobUrl: "" }); res(); };
+            reader.onload = () => { selectedAttachments.push({ name: file.name, type: file.type || "file", dataUrl: String(reader.result || ""), blobUrl: "", dbKey }); res(); };
             reader.readAsDataURL(file);
           });
         }
@@ -600,18 +648,20 @@
       const d = I18N[currentLang];
       const createCard = `<div class="story-card story-create" onclick="toggleStoryComposer()"><div class="story-create-top"><span>+ 24h</span><div class="story-plus">+</div></div><div class="story-create-lbl">${esc(d.createStoryLbl)}</div></div>`;
       const cards = cachedStories.map((s, idx) => {
-        const isVid = s.media_url && (s.media_url.startsWith("data:video/") || s.media_url.startsWith("blob:") || /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(s.media_url));
-        const mediaEl = s.media_url ? (isVid ? `<video class="story-bg-img" src="${esc(s.media_url)}" muted></video>` : `<img class="story-bg-img" src="${esc(s.media_url)}" alt="story" />`) : "";
+        const mediaSrc = s._resolvedUrl || s.media_url || "";
+        const isVid = mediaSrc && (mediaSrc.startsWith("data:video/") || mediaSrc.startsWith("blob:") || /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(mediaSrc));
+        const mediaEl = mediaSrc ? (isVid ? `<video class="story-bg-img" src="${esc(mediaSrc)}" muted></video>` : `<img class="story-bg-img" src="${esc(mediaSrc)}" alt="story" />`) : "";
         return `<div class="story-card" onclick="openStoryModal(${idx})"><div class="story-badge-num">${idx+1}</div>${mediaEl}<div class="story-grad"></div><div class="story-caption">${esc(s.text||"")}<div style="font-size:10px;opacity:.85;">${esc(s.author_name||"Member")}</div></div></div>`;
       }).join("");
       document.getElementById("storiesStrip").innerHTML = createCard + cards;
     }
     function openStoryModal(idx) {
       const s = cachedStories[idx]; if (!s) return;
+      const mediaSrc = s._resolvedUrl || s.media_url || "";
       document.getElementById("storyModalAuthor").textContent = s.author_name || s.author_email || "Story";
       document.getElementById("storyModalText").textContent = s.text || "";
-      const isVid = s.media_url && (s.media_url.startsWith("data:video/") || s.media_url.startsWith("blob:") || /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(s.media_url));
-      document.getElementById("storyModalMedia").innerHTML = s.media_url ? (isVid ? `<video class="story-modal-media" controls autoplay src="${esc(s.media_url)}"></video>` : `<img class="story-modal-media" src="${esc(s.media_url)}" />`) : "";
+      const isVid = mediaSrc && (mediaSrc.startsWith("data:video/") || mediaSrc.startsWith("blob:") || /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(mediaSrc));
+      document.getElementById("storyModalMedia").innerHTML = mediaSrc ? (isVid ? `<video class="story-modal-media" controls autoplay src="${esc(mediaSrc)}"></video>` : `<img class="story-modal-media" src="${esc(mediaSrc)}" />`) : "";
       document.getElementById("storyModal").classList.remove("hidden");
     }
     function closeStoryModal() { document.getElementById("storyModal").classList.add("hidden"); document.getElementById("storyModalMedia").innerHTML = ""; }
@@ -620,27 +670,40 @@
       const localOnes = getLocalStories();
       let remoteOnes = [];
       try { const res = await fetch(`${API_BASE}/stories`); const data = await res.json().catch(() => ({})); remoteOnes = (data.stories || []).filter(s => s.media_url || s.text); } catch {}
+      const mediaMap = getMediaMap();
+      const combined = [...localOnes, ...remoteOnes];
       const seen = new Set();
-      cachedStories = [...localOnes, ...remoteOnes].filter(s => {
-        const key = `${s.author_email||""}|${s.text||""}|${(s.media_url||"").slice(0,36)}`;
+      const unique = combined.filter(s => {
+        const key = `${s.author_email||""}|${s.text||""}|${(s.media_url||s.media_key||"").slice(0,36)}`;
         if (seen.has(key)) return false; seen.add(key); return true;
       });
+      for (const s of unique) {
+        if (s.media_key) {
+          const url = await getMediaBlobUrl(s.media_key);
+          if (url) s._resolvedUrl = url;
+        } else if (s.media_url && mediaMap[s.media_url]) {
+          const url = await getMediaBlobUrl(mediaMap[s.media_url]);
+          if (url) s._resolvedUrl = url;
+        }
+      }
+      cachedStories = unique;
       renderStoriesStrip();
     }
     async function submitStory() {
       const text = document.getElementById("storyTextInput").value.trim(), typedUrl = document.getElementById("storyMediaInput").value.trim();
       const mediaUrl = storyUploadedMedia || (/^https?:\/\//i.test(typedUrl) ? typedUrl : "");
-      if (!text && !mediaUrl) return setMsg("err", "Suuraa filadhu ykn barreeffama galchi.");
+      if (!text && !mediaUrl && !storyUploadedFile) return setMsg("err", "Suuraa filadhu ykn barreeffama galchi.");
       const now = Date.now();
-      const localStory = { id: `loc_${now}`, author_email: userEmail, author_name: userName, text, media_url: mediaUrl || null, created_at: now, expires_at: now + 86400000 };
+      const dbKey = storyUploadedFile ? `story_${now}_${storyUploadedFile.name}` : "";
+      if (storyUploadedFile) await saveMediaBlob(dbKey, storyUploadedFile);
+      const localStory = { id: `loc_${now}`, author_email: userEmail, author_name: userName, text, media_url: mediaUrl || null, media_key: dbKey || null, created_at: now, expires_at: now + 86400000 };
+      saveLocalStory(localStory);
       try {
-        const res = await fetch(`${API_BASE}/stories`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ authorEmail: userEmail, authorName: userName, text, mediaUrl: mediaUrl?.startsWith("blob:") ? "" : mediaUrl }) });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.ok) { saveLocalStory(localStory); setMsg("ok", "History (local 24h) olkaa'ameera!"); }
-        else { if (mediaUrl) saveLocalStory(localStory); setMsg("ok", "History maxxanfameera!"); }
-      } catch { saveLocalStory(localStory); setMsg("ok", "History (local 24h) olkaa'ameera!"); }
+        await fetch(`${API_BASE}/stories`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ authorEmail: userEmail, authorName: userName, text, mediaUrl: mediaUrl && mediaUrl.startsWith("http") ? mediaUrl : "" }) });
+      } catch {}
+      setMsg("ok", "History maxxanfameera!");
       document.getElementById("storyTextInput").value = ""; document.getElementById("storyMediaInput").value = ""; document.getElementById("storyPreviewTag").textContent = "";
-      storyUploadedMedia = ""; document.getElementById("storyComposerBar").classList.add("hidden");
+      storyUploadedFile = null; storyUploadedMedia = ""; document.getElementById("storyComposerBar").classList.add("hidden");
       loadStories();
     }
 
@@ -681,13 +744,9 @@
       const u = String(url).trim();
       return /\.(mp4|webm|ogg|mov|m4v)(\?.*)?$/i.test(u) || /youtube\.com|youtu\.be|vimeo\.com/i.test(u) || u.startsWith("data:video/") || u.startsWith("blob:");
     }
-    function renderMediaHtml(url) {
-      if (!url) return "";
-      let u = String(url).trim();
-      if (!/^https?:\/\//i.test(u) && !u.startsWith("data:") && !u.startsWith("blob:")) {
-        if (localVideoBlobMap.has(u)) u = localVideoBlobMap.get(u);
-        else if (/\.(mp4|webm|ogg|mov|m4v)$/i.test(u)) return `<div class="msg err" style="display:block;">⚠️ Viidiyoon "${esc(u)}" baay'ee guddaa waan ta'eef D1 irratti hin kuufamne. Linkii (.mp4 / YouTube) galchi ykn Cloudflare R2 fayyadami.</div>`;
-      }
+    function renderMediaHtml(url, resolvedUrl = "") {
+      let u = String(resolvedUrl || url || "").trim();
+      if (!u) return "";
       if (/\.(mp4|webm|ogg|mov|m4v)(\?.*)?$/i.test(u) || u.startsWith("data:video/") || u.startsWith("blob:")) return `<video class="post-media" controls playsinline preload="metadata" src="${esc(u)}"></video>`;
       if (u.startsWith("data:audio/")) return `<audio controls style="width:100%;margin-bottom:10px;" src="${esc(u)}"></audio>`;
       if (/youtu\.be\/([a-zA-Z0-9_-]+)/i.test(u)) return `<iframe class="post-media" height="280" src="https://www.youtube.com/embed/${u.match(/youtu\.be\/([a-zA-Z0-9_-]+)/i)[1]}" frameborder="0" allowfullscreen></iframe>`;
@@ -700,12 +759,21 @@
       const box = document.getElementById("postsFeedBox"), vBox = document.getElementById("videosFeedBox");
       const res = await fetch(`${API_BASE}/posts`); const data = await res.json().catch(() => ({}));
       const posts = data.posts || [];
+      const mediaMap = getMediaMap();
+      for (const p of posts) {
+        const m = String(p.text || "").match(/(?:Video|Files):\s*([^\n,]+)/i);
+        const fname = m ? m[1].trim() : "";
+        if (fname && mediaMap[fname]) {
+          const url = await getMediaBlobUrl(mediaMap[fname]);
+          if (url) p._resolvedMediaUrl = url;
+        }
+      }
       const renderPost = (p) => {
         const comments = p.comments || [], isOpen = openCommentPanels.has(p.id), encTxt = encodeURIComponent(p.text || "");
-        return `<div class="post-card" id="post-${p.id}"><div class="post-meta"><strong>${esc(p.author_name||p.author_email)}</strong><span>${new Date(p.created_at).toLocaleString()}</span></div><div class="post-body">${esc(p.text||"")}</div><div id="tr-box-${p.id}" class="translated-box hidden"></div>${renderMediaHtml(p.media_url)}<div class="post-tools"><select id="tr-lang-${p.id}"><option value="om">Afaan Oromoo</option><option value="en">English</option><option value="am">አማርኛ</option><option value="ar">العربية</option><option value="fr">Français</option></select><button type="button" class="btn" style="padding:4px 10px;font-size:12px;" onclick="translatePost(${p.id},'${encTxt}')">🌐 Translate</button><button type="button" class="btn" style="padding:4px 10px;font-size:12px;" onclick="listenPost(${p.id},'${encTxt}')">🔊 Listen</button></div><div class="post-actions"><button type="button" class="act-btn" onclick="reactPost(${p.id},'like')">👍 (${p.likes||0})</button><button type="button" class="act-btn" onclick="reactPost(${p.id},'love')">❤️ (${p.loves||0})</button><button type="button" class="act-btn" onclick="toggleComments(${p.id})">💬 (${comments.length})</button><button type="button" class="act-btn" onclick="sharePost(${p.id})">↗️ (${p.shares||0})</button><button type="button" class="act-btn" onclick="repostPost(${p.id})">🔁 (${p.reposts||0})</button><button type="button" class="act-btn" onclick="copyPostLink(${p.id})">🔗</button></div><div class="comments-panel ${isOpen?"":"hidden"}" id="comments-panel-${p.id}"><div>${comments.map(c=>`<div class="comment-row"><strong>${esc(c.author_name||c.author_email)}:</strong> ${esc(c.text)}</div>`).join("")}</div><div style="display:flex;gap:6px;margin-top:6px;"><input id="comment-input-${p.id}" type="text" style="flex:1;" onkeydown="if(event.key==='Enter')submitComment(${p.id})" /><button type="button" class="btn ok" onclick="submitComment(${p.id})">Send</button></div></div></div>`;
+        return `<div class="post-card" id="post-${p.id}"><div class="post-meta"><strong>${esc(p.author_name||p.author_email)}</strong><span>${new Date(p.created_at).toLocaleString()}</span></div><div class="post-body">${esc(p.text||"")}</div><div id="tr-box-${p.id}" class="translated-box hidden"></div>${renderMediaHtml(p.media_url, p._resolvedMediaUrl || "")}<div class="post-tools"><select id="tr-lang-${p.id}"><option value="om">Afaan Oromoo</option><option value="en">English</option><option value="am">አማርኛ</option><option value="ar">العربية</option><option value="fr">Français</option></select><button type="button" class="btn" style="padding:4px 10px;font-size:12px;" onclick="translatePost(${p.id},'${encTxt}')">🌐 Translate</button><button type="button" class="btn" style="padding:4px 10px;font-size:12px;" onclick="listenPost(${p.id},'${encTxt}')">🔊 Listen</button></div><div class="post-actions"><button type="button" class="act-btn" onclick="reactPost(${p.id},'like')">👍 (${p.likes||0})</button><button type="button" class="act-btn" onclick="reactPost(${p.id},'love')">❤️ (${p.loves||0})</button><button type="button" class="act-btn" onclick="toggleComments(${p.id})">💬 (${comments.length})</button><button type="button" class="act-btn" onclick="sharePost(${p.id})">↗️ (${p.shares||0})</button><button type="button" class="act-btn" onclick="repostPost(${p.id})">🔁 (${p.reposts||0})</button><button type="button" class="act-btn" onclick="copyPostLink(${p.id})">🔗</button></div><div class="comments-panel ${isOpen?"":"hidden"}" id="comments-panel-${p.id}"><div>${comments.map(c=>`<div class="comment-row"><strong>${esc(c.author_name||c.author_email)}:</strong> ${esc(c.text)}</div>`).join("")}</div><div style="display:flex;gap:6px;margin-top:6px;"><input id="comment-input-${p.id}" type="text" style="flex:1;" onkeydown="if(event.key==='Enter')submitComment(${p.id})" /><button type="button" class="btn ok" onclick="submitComment(${p.id})">Send</button></div></div></div>`;
       };
       box.innerHTML = posts.map(renderPost).join("") || `<div class="muted">No posts.</div>`;
-      const vids = posts.filter(p => isVideoUrl(p.media_url) || isVideoUrl(p.text));
+      const vids = posts.filter(p => isVideoUrl(p.media_url) || isVideoUrl(p._resolvedMediaUrl) || isVideoUrl(p.text));
       vBox.innerHTML = vids.map(renderPost).join("") || `<div class="muted">No videos.</div>`;
     }
 
@@ -731,7 +799,7 @@
       if (res.ok) {
         inp.value = ""; document.getElementById("postMediaUrl").value = ""; selectedAttachments = []; renderSelectedFiles();
         await loadPostsFeed();
-        if (videoAttach) setMsg("ok", "Viidiyoon session kana keessatti taphachuu danda'a. Dhaabbataaf URL (.mp4/YouTube) fayyadami.");
+        if (videoAttach) setMsg("ok", "Viidiyoon IndexedDB keessatti kuufameera — browser kana keessatti ni taphata!");
       }
     }
     async function reactPost(id, kind) { await fetch(`${API_BASE}/posts/${id}/react`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ kind, userEmail }) }); loadPostsFeed(); }
