@@ -44,7 +44,7 @@
 
     .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; position: relative; }
     .lang-group { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface-2); }
-    .lang-btn { border: none; background: transparent; color: var(--text); padding: 6px 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .lang-btn { border: none; background: transparent; color: var(--text); padding: 6px 11px; font-size: 12px; font-weight: 800; cursor: pointer; }
     .lang-btn.active { background: var(--primary); color: #fff; }
 
     .btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
@@ -55,17 +55,9 @@
     .btn.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
     .btn.outline-danger { color: var(--danger); background: var(--surface); }
 
-    /* Three-dots menu */
     .menu-wrap { position: relative; }
-    .menu-pop {
-      position: absolute; right: 0; top: 42px; min-width: 210px;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      box-shadow: 0 12px 28px rgba(2, 6, 23, 0.16); padding: 6px; z-index: 60;
-    }
-    .menu-item {
-      width: 100%; border: none; background: transparent; color: var(--text);
-      text-align: left; padding: 9px 11px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
-    }
+    .menu-pop { position: absolute; right: 0; top: 42px; min-width: 210px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 12px 28px rgba(2, 6, 23, 0.16); padding: 6px; z-index: 60; }
+    .menu-item { width: 100%; border: none; background: transparent; color: var(--text); text-align: left; padding: 9px 11px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
     .menu-item:hover { background: var(--surface-2); }
 
     .nav-row { max-width: 1120px; margin: 10px auto 0; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
@@ -136,13 +128,13 @@
         <div class="menu-wrap">
           <button type="button" class="btn" id="moreMenuBtn" title="More">⋮</button>
           <div class="menu-pop hidden" id="moreMenuPop">
-            <button type="button" class="menu-item" onclick="openProfileEdit()">✏️ Edit Name / Profile</button>
-            <button type="button" class="menu-item" onclick="copyProfileLink()">🔗 Copy Profile Link</button>
-            <button type="button" class="menu-item" onclick="loadPostsFeed(); closeMoreMenu();">🔄 Reload Feed</button>
-            <button type="button" class="menu-item" onclick="resetLocalLangAndTheme(); closeMoreMenu();">🧹 Reset Lang &amp; Theme</button>
+            <button type="button" class="menu-item" onclick="openProfileEdit()" data-i18n="menuEdit">✏️ Edit Name / Profile</button>
+            <button type="button" class="menu-item" onclick="copyProfileLink()" data-i18n="menuCopy">🔗 Copy Profile Link</button>
+            <button type="button" class="menu-item" onclick="loadPostsFeed(); closeMoreMenu();" data-i18n="menuReload">🔄 Reload Feed</button>
+            <button type="button" class="menu-item" onclick="resetLocalLangAndTheme(); closeMoreMenu();" data-i18n="menuReset">🧹 Reset Lang &amp; Theme</button>
           </div>
         </div>
-        <button type="button" class="btn outline-danger" id="logoutBtn">Logout</button>
+        <button type="button" class="btn outline-danger" id="logoutBtn" data-i18n="logoutBtn">Logout</button>
       </div>
     </div>
 
@@ -178,7 +170,7 @@
               </div>
             </div>
             <div style="display:flex;align-items:center;gap:10px;">
-              <span style="color:var(--ok);font-size:13px;font-weight:700;">● Online</span>
+              <span style="color:var(--ok);font-size:13px;font-weight:700;" data-i18n="onlineText">● Online</span>
               <button type="button" class="btn" onclick="switchTab('profile')" data-i18n="navProfile">👤 Profile</button>
             </div>
           </div>
@@ -198,7 +190,7 @@
               <option value="en">English</option>
               <option value="am">አማርኛ</option>
             </select>
-            <input id="postMediaUrl" type="url" placeholder="Photo / Video URL (Optional)" />
+            <input id="postMediaUrl" type="url" placeholder="Photo / Video URL (Optional)" data-i18n-ph="mediaPlaceholder" />
           </div>
           <textarea id="postInput" rows="3" placeholder="Maal yaadaa jirta?"></textarea>
           <div style="display:flex;justify-content:flex-end;margin-top:10px;">
@@ -208,65 +200,65 @@
 
         <div class="card">
           <h3 style="margin:0 0 12px;" data-i18n="postsTitle">Maxxansaalee</h3>
-          <div id="postsFeedBox" class="muted">Fe'amaa jira...</div>
+          <div id="postsFeedBox" class="muted" data-i18n="loadingText">Fe'amaa jira...</div>
         </div>
       </div>
 
       <div id="tab-friends" class="hidden">
         <div class="card">
-          <h3 style="margin:0 0 10px;">Friend Requests (Pending) — Confirm</h3>
-          <div id="pendingRequestsBox" class="muted">Gaaffii eegamaa jiru hin jiru.</div>
+          <h3 style="margin:0 0 10px;" data-i18n="pendingTitle">Friend Requests (Pending) — Confirm</h3>
+          <div id="pendingRequestsBox" class="muted" data-i18n="noPendingText">Gaaffii eegamaa jiru hin jiru.</div>
         </div>
         <div class="card">
-          <h3 style="margin:0 0 10px;">Miseensota Barbaadi (D1)</h3>
+          <h3 style="margin:0 0 10px;" data-i18n="findMembersTitle">Miseensota Barbaadi (D1)</h3>
           <div style="margin-bottom:10px;">
-            <input id="searchUsersInput" type="text" placeholder="Maqaa, email ykn bilbilaan filter godhi..." />
+            <input id="searchUsersInput" type="text" placeholder="Maqaa, email ykn bilbilaan filter godhi..." data-i18n-ph="searchPlaceholder" />
           </div>
-          <div id="usersSearchBox" class="muted">Fe'amaa jira...</div>
+          <div id="usersSearchBox" class="muted" data-i18n="loadingText">Fe'amaa jira...</div>
         </div>
         <div class="card">
-          <h3 style="margin:0 0 8px;">Hiriyyoota Confirm Ta'an</h3>
-          <div id="friendsListBox" class="muted">Ammaaf hiriyyaa Confirm ta'e hin qabdu.</div>
+          <h3 style="margin:0 0 8px;" data-i18n="friendsTitle">Hiriyyoota Confirm Ta'an</h3>
+          <div id="friendsListBox" class="muted" data-i18n="noFriendsText">Ammaaf hiriyyaa Confirm ta'e hin qabdu.</div>
         </div>
       </div>
 
       <div id="tab-videos" class="hidden">
         <div class="card">
-          <h3 style="margin:0 0 10px;">Videos</h3>
-          <div id="videosFeedBox" class="muted">Viidiyoon hin jiru.</div>
+          <h3 style="margin:0 0 10px;" data-i18n="navVideos">🎬 Videos</h3>
+          <div id="videosFeedBox" class="muted" data-i18n="noVideosText">Viidiyoon hin jiru.</div>
         </div>
       </div>
 
       <div id="tab-live" class="hidden">
         <div class="card">
-          <h3 style="margin:0 0 8px;">Live</h3>
-          <p class="muted" style="margin:0;">Tamsaasa kallattii yeroo dhiyootti asirratti banama.</p>
+          <h3 style="margin:0 0 8px;" data-i18n="navLive">📡 Live</h3>
+          <p class="muted" style="margin:0;" data-i18n="liveText">Tamsaasa kallattii yeroo dhiyootti asirratti banama.</p>
         </div>
       </div>
 
       <div id="tab-messages" class="hidden">
         <div class="card">
-          <h3 style="margin:0 0 8px;">Messages &amp; Chat</h3>
-          <div id="friendsChatPills" style="margin-bottom:10px;" class="muted">Ammaaf hiriyyaa Confirm ta'e hin qabdu.</div>
-          <div id="chatTitle" class="muted" style="margin-bottom:6px;">Hiriyyaa filadhuutii ergaa ergi.</div>
+          <h3 style="margin:0 0 8px;" data-i18n="messagesTitle">Messages &amp; Chat</h3>
+          <div id="friendsChatPills" style="margin-bottom:10px;" class="muted" data-i18n="noFriendsText">Ammaaf hiriyyaa Confirm ta'e hin qabdu.</div>
+          <div id="chatTitle" class="muted" style="margin-bottom:6px;" data-i18n="selectFriendText">Hiriyyaa filadhuutii ergaa ergi.</div>
           <div id="chatBox" class="chat-box"></div>
           <div style="display:flex;gap:8px;">
-            <input id="chatInput" type="text" placeholder="Ergaa barreessi..." style="flex:1;" disabled />
-            <button type="button" class="btn ok" id="sendChatBtn" disabled>Ergi</button>
+            <input id="chatInput" type="text" placeholder="Ergaa barreessi..." data-i18n-ph="chatPlaceholder" style="flex:1;" disabled />
+            <button type="button" class="btn ok" id="sendChatBtn" disabled data-i18n="sendBtn">Ergi</button>
           </div>
         </div>
       </div>
 
       <div id="tab-notifications" class="hidden">
         <div class="card">
-          <h3 style="margin:0 0 10px;">Notifications</h3>
-          <div id="notificationsBox" class="muted">Beeksisni haaraan hin jiru.</div>
+          <h3 style="margin:0 0 10px;" data-i18n="navNotif">Notifications</h3>
+          <div id="notificationsBox" class="muted" data-i18n="noNotifText">Beeksisni haaraan hin jiru.</div>
         </div>
       </div>
 
       <div id="tab-profile" class="hidden">
         <div class="card">
-          <h3 style="margin:0 0 10px;">Profile</h3>
+          <h3 style="margin:0 0 10px;" data-i18n="navProfile">👤 Profile</h3>
           <div class="profile-left" style="margin-bottom:12px;">
             <div class="avatar" id="profAvatar" style="width:62px;height:62px;font-size:22px;">SM</div>
             <div>
@@ -276,16 +268,16 @@
             </div>
           </div>
           <div style="display:grid;gap:8px;max-width:420px;">
-            <input id="editNameInput" type="text" placeholder="Maqaa haaraa galchi..." />
-            <button type="button" class="btn primary" onclick="saveProfileName()">Maqaa Olkaa'i (D1 + Local)</button>
+            <input id="editNameInput" type="text" placeholder="Maqaa haaraa galchi..." data-i18n-ph="editNamePlaceholder" />
+            <button type="button" class="btn primary" onclick="saveProfileName()" data-i18n="saveNameBtn">Maqaa Olkaa'i (D1 + Local)</button>
           </div>
         </div>
       </div>
 
       <div id="tab-settings" class="hidden">
         <div class="card">
-          <h3 style="margin:0 0 10px;">Settings</h3>
-          <button type="button" class="btn danger" onclick="doLogout()">Logout</button>
+          <h3 style="margin:0 0 10px;" data-i18n="navSettings">⚙️ Settings</h3>
+          <button type="button" class="btn danger" onclick="doLogout()" data-i18n="logoutBtn">Logout</button>
         </div>
       </div>
     </section>
@@ -300,7 +292,7 @@
               <div class="muted" id="sideEmail" style="font-size:12px;"></div>
             </div>
           </div>
-          <span style="color:var(--ok);font-size:12px;font-weight:700;">● Online</span>
+          <span style="color:var(--ok);font-size:12px;font-weight:700;" data-i18n="onlineText">● Online</span>
         </div>
       </div>
       <div class="card">
@@ -345,16 +337,29 @@
       setTimeout(() => { if (el.textContent === text) el.className = "msg"; }, 5000);
     }
 
-    // Translations (OM / EN / AM)
     const I18N = {
       om: {
         label: "Afaan Oromoo",
-        navHome: "🏠 Home", navFriends: "👥 Friends", navVideos: "🎬 Videos", navLive: "📡 Live",
-        navMessages: "💬 Messages", navNotif: "Notifications", navProfile: "👤 Profile", navSettings: "⚙️ Settings",
-        bannerText: "AI Translate & Voice (Text-to-Speech) qophii dha",
-        communityTitle: "Community", communitySub: "Ilaaluu, like gochuu ykn dhaggeeffachuu cuqaasi",
+        navHome: "🏠 Mana", navFriends: "👥 Hiriyyoota", navVideos: "🎬 Viidiyoo", navLive: "📡 Kallattii",
+        navMessages: "💬 Ergaa", navNotif: "Beeksisa", navProfile: "👤 Seenaa", navSettings: "⚙️ Qindaa'ina",
+        bannerText: "AI Hiikkaa fi Sagalee (Text-to-Speech) qophii dha",
+        communityTitle: "Hawaasa", communitySub: "Ilaaluu, like gochuu ykn dhaggeeffachuu cuqaasi",
         publishBtn: "Maxxansi", postsTitle: "Maxxansaalee",
         postPlaceholder: "Maal yaadaa jirta?",
+        mediaPlaceholder: "URL Suuraa / Viidiyoo (Dirqama miti)",
+        searchPlaceholder: "Maqaa, email ykn bilbilaan filter godhi...",
+        chatPlaceholder: "Ergaa barreessi...",
+        editNamePlaceholder: "Maqaa haaraa galchi...",
+        saveNameBtn: "Maqaa Olkaa'i (D1 + Local)",
+        sendBtn: "Ergi", logoutBtn: "Ba'i", onlineText: "● Tora irra",
+        loadingText: "Fe'amaa jira...", pendingTitle: "Gaaffii Hiriyyummaa (Eegamaa) — Mirkaneessi",
+        noPendingText: "Gaaffii eegamaa jiru hin jiru.", findMembersTitle: "Miseensota Barbaadi (D1)",
+        friendsTitle: "Hiriyyoota Mirkanaa'an", noFriendsText: "Ammaaf hiriyyaa mirkanaa'e hin qabdu.",
+        noVideosText: "Viidiyoon hin jiru.", liveText: "Tamsaasa kallattii yeroo dhiyootti asirratti banama.",
+        messagesTitle: "Ergaa fi Chat", selectFriendText: "Hiriyyaa filadhuutii ergaa ergi.",
+        noNotifText: "Beeksisni haaraan hin jiru.",
+        menuEdit: "✏️ Maqaa / Seenaa Gulaali", menuCopy: "🔗 Linkii Seenaa Garagalchi",
+        menuReload: "🔄 Feed Haaromsi", menuReset: "🧹 Afaan fi Bifa Deebisi",
         sideTitle: "Maaltu SM Adda Godha?",
         sideBody: "Dubbisaa sagalee (Text-to-Speech) afaan filatameen, OTP email (Resend) fi kuusaa deetaa D1 waliin."
       },
@@ -366,6 +371,20 @@
         communityTitle: "Community", communitySub: "Tap to view, like, or listen",
         publishBtn: "Post", postsTitle: "Posts",
         postPlaceholder: "What's on your mind?",
+        mediaPlaceholder: "Photo / Video URL (Optional)",
+        searchPlaceholder: "Filter by name, email or phone...",
+        chatPlaceholder: "Write a message...",
+        editNamePlaceholder: "Enter new name...",
+        saveNameBtn: "Save Name (D1 + Local)",
+        sendBtn: "Send", logoutBtn: "Logout", onlineText: "● Online",
+        loadingText: "Loading...", pendingTitle: "Friend Requests (Pending) — Confirm",
+        noPendingText: "No pending requests.", findMembersTitle: "Find Members (D1)",
+        friendsTitle: "Confirmed Friends", noFriendsText: "No confirmed friends yet.",
+        noVideosText: "No videos yet.", liveText: "Live streaming will open here soon.",
+        messagesTitle: "Messages & Chat", selectFriendText: "Select a friend to send a message.",
+        noNotifText: "No new notifications.",
+        menuEdit: "✏️ Edit Name / Profile", menuCopy: "🔗 Copy Profile Link",
+        menuReload: "🔄 Reload Feed", menuReset: "🧹 Reset Lang & Theme",
         sideTitle: "What Makes SM Special?",
         sideBody: "Voice reader (Text-to-Speech) in selected language, with email OTP (Resend) and D1 database."
       },
@@ -377,6 +396,20 @@
         communityTitle: "ማህበረሰብ", communitySub: "ለማየት፣ ላይክ ለማድረግ ወይም ለማዳመጥ ይጫኑ",
         publishBtn: "ለጥፍ", postsTitle: "ልጥፎች",
         postPlaceholder: "ምን እያሰቡ ነው?",
+        mediaPlaceholder: "የፎቶ / ቪዲዮ URL (አማራጭ)",
+        searchPlaceholder: "በስም፣ በኢሜይል ወይም በስልክ ይፈልጉ...",
+        chatPlaceholder: "መልዕክት ይጻፉ...",
+        editNamePlaceholder: "አዲስ ስም ያስገቡ...",
+        saveNameBtn: "ስም አስቀምጥ (D1 + Local)",
+        sendBtn: "ላክ", logoutBtn: "ውጣ", onlineText: "● በመስመር ላይ",
+        loadingText: "በመጫን ላይ...", pendingTitle: "የጓደኝነት ጥያቄዎች (በመጠባበቅ ላይ) — አረጋግጥ",
+        noPendingText: "የሚጠበቅ ጥያቄ የለም።", findMembersTitle: "አባላትን ፈልግ (D1)",
+        friendsTitle: "የተረጋገጡ ጓደኞች", noFriendsText: "እስካሁን የተረጋገጠ ጓደኛ የለም።",
+        noVideosText: "ምንም ቪዲዮ የለም።", liveText: "የቀጥታ ስርጭት በቅርቡ ይጀምራል።",
+        messagesTitle: "መልዕክቶች እና ቻት", selectFriendText: "መልዕክት ለመላክ ጓደኛ ይምረጡ።",
+        noNotifText: "አዲስ ማሳወቂያ የለም።",
+        menuEdit: "✏️ ስም / መገለጫ አስተካክል", menuCopy: "🔗 የመገለጫ ሊንክ ቅዳ",
+        menuReload: "🔄 ፊድ አድስ", menuReset: "🧹 ቋንቋ እና ገጽታ ዳግም አስጀምር",
         sideTitle: "SM ምን ይለያል?",
         sideBody: "በተመረጠው ቋንቋ የድምፅ አንባቢ፣ የኢሜይል OTP (Resend) እና የD1 ዳታቤዝ።"
       }
@@ -385,6 +418,7 @@
     function setLang(code) {
       const lang = I18N[code] ? code : "om";
       localStorage.setItem(SM_LANG_KEY, lang);
+      document.documentElement.lang = lang;
       document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
       document.getElementById("langLabel").textContent = I18N[lang].label;
       document.getElementById("postLangSelect").value = lang;
@@ -393,9 +427,12 @@
         const key = el.getAttribute("data-i18n");
         if (I18N[lang][key]) el.textContent = I18N[lang][key];
       });
+      document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+        const key = el.getAttribute("data-i18n-ph");
+        if (I18N[lang][key]) el.placeholder = I18N[lang][key];
+      });
     }
 
-    // Theme
     const themeBtn = document.getElementById("themeBtn");
     function applyTheme(mode) {
       const isDark = mode === "dark";
@@ -406,7 +443,6 @@
     applyTheme(localStorage.getItem(SM_THEME_KEY) || "light");
     themeBtn.addEventListener("click", () => applyTheme(document.body.classList.contains("dark") ? "light" : "dark"));
 
-    // Three-dots menu
     const moreMenuPop = document.getElementById("moreMenuPop");
     document.getElementById("moreMenuBtn").addEventListener("click", (e) => {
       e.stopPropagation();
@@ -415,25 +451,10 @@
     document.addEventListener("click", () => moreMenuPop.classList.add("hidden"));
     function closeMoreMenu() { moreMenuPop.classList.add("hidden"); }
 
-    function openProfileEdit() {
-      closeMoreMenu();
-      switchTab("profile");
-      document.getElementById("editNameInput").focus();
-    }
-    function copyProfileLink() {
-      closeMoreMenu();
-      navigator.clipboard?.writeText(window.location.href).catch(() => {});
-      setMsg("ok", "Linkiin profile copy ta'eera.");
-    }
-    function resetLocalLangAndTheme() {
-      localStorage.removeItem(SM_LANG_KEY);
-      localStorage.removeItem(SM_THEME_KEY);
-      applyTheme("light");
-      setLang("om");
-      setMsg("ok", "Afaan fi theme gara jalqabaatti deebi'aniiru.");
-    }
+    function openProfileEdit() { closeMoreMenu(); switchTab("profile"); document.getElementById("editNameInput").focus(); }
+    function copyProfileLink() { closeMoreMenu(); navigator.clipboard?.writeText(window.location.href).catch(() => {}); setMsg("ok", "Linkiin profile copy ta'eera."); }
+    function resetLocalLangAndTheme() { localStorage.removeItem(SM_LANG_KEY); localStorage.removeItem(SM_THEME_KEY); applyTheme("light"); setLang("om"); setMsg("ok", "Afaan fi bifa gara jalqabaatti deebi'aniiru."); }
 
-    // Render user profile
     let userEmail = normalizeEmail(profile?.email || "");
     let userName = profile?.name || userEmail.split("@")[0] || "Miseensa";
     function renderUserInfo() {
@@ -477,14 +498,9 @@
       if (tab === "home" || tab === "videos") { loadPostsFeed(); }
     }
 
-    function doLogout() {
-      localStorage.removeItem(SM_AUTH_KEY);
-      localStorage.removeItem(SM_PROFILE_KEY);
-      window.location.replace("./index.html");
-    }
+    function doLogout() { localStorage.removeItem(SM_AUTH_KEY); localStorage.removeItem(SM_PROFILE_KEY); window.location.replace("./index.html"); }
     document.getElementById("logoutBtn").addEventListener("click", doLogout);
 
-    // D1 Users & Friends
     async function loadUsersD1() {
       const q = encodeURIComponent(document.getElementById("searchUsersInput").value.trim());
       const res = await fetch(`${API_BASE}/users?q=${q}&me=${encodeURIComponent(userEmail)}`, { headers: authHeaders() });
@@ -522,7 +538,7 @@
       const friends = data.friends || [];
       const pillsHtml = friends.length
         ? friends.map(f => `<button type="button" class="pill" onclick="openChat('${esc(f.email)}','${esc(f.name)}')">💬 ${esc(f.name)}</button>`).join("")
-        : `<div class="muted">Ammaaf hiriyyaa Confirm ta'e hin qabdu.</div>`;
+        : `<div class="muted">Ammaaf hiriyyaa mirkanaa'e hin qabdu.</div>`;
       document.getElementById("friendsListBox").innerHTML = pillsHtml;
       document.getElementById("friendsChatPills").innerHTML = pillsHtml;
     }
@@ -544,7 +560,6 @@
       loadUsersD1(); loadFriendsAndPending();
     }
 
-    // Chat
     function openChat(email, name) {
       activeFriend = { email, name };
       switchTab("messages");
@@ -582,7 +597,6 @@
       loadChatMessages();
     }
 
-    // Posts
     function getPostShareUrl(postId) { const u = new URL(window.location.href); u.hash = `post-${postId}`; return u.toString(); }
     function speakText(text) {
       if (!("speechSynthesis" in window)) return setMsg("err", "TTS hin deggeramu.");
