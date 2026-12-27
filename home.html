@@ -56,12 +56,12 @@
     .btn.outline-danger { color: var(--danger); background: var(--surface); }
 
     .menu-wrap { position: relative; }
-    .menu-pop { position: absolute; right: 0; top: 42px; min-width: 210px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 12px 28px rgba(2, 6, 23, 0.16); padding: 6px; z-index: 60; }
+    .menu-pop { position: absolute; right: 0; top: 42px; min-width: 220px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 12px 28px rgba(2, 6, 23, 0.16); padding: 6px; z-index: 60; }
     .menu-item { width: 100%; border: none; background: transparent; color: var(--text); text-align: left; padding: 9px 11px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
     .menu-item:hover { background: var(--surface-2); }
 
     .nav-row { max-width: 1120px; margin: 10px auto 0; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .nav-btn { border: 1px solid transparent; background: transparent; color: var(--muted); padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .nav-btn { border: 1px solid transparent; background: transparent; color: var(--muted); padding: 8px 11px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
     .nav-btn.active { background: rgba(37, 99, 235, 0.12); color: var(--primary); border-color: rgba(37, 99, 235, 0.2); }
     .badge { background: var(--danger); color: #fff; border-radius: 999px; padding: 1px 7px; font-size: 11px; font-weight: 800; }
 
@@ -69,17 +69,44 @@
     @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
 
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(2, 6, 23, 0.04); }
-    .banner { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: rgba(37, 99, 235, 0.08); border: 1px solid rgba(37, 99, 235, 0.22); border-radius: 14px; padding: 11px 14px; margin-bottom: 14px; font-size: 13px; font-weight: 600; }
     .muted { color: var(--muted); font-size: 13px; }
     .hidden { display: none !important; }
 
-    .avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff; font-weight: 900; display: grid; place-items: center; font-size: 18px; flex-shrink: 0; }
+    /* Horizontal strips (Stories & Online Users) */
+    .h-strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; }
+    .story-card {
+      min-width: 120px; max-width: 120px; height: 150px; border-radius: 14px;
+      background: linear-gradient(160deg, #1d4ed8, #0ea5e9); color: #fff;
+      padding: 10px; display: flex; flex-direction: column; justify-content: space-between;
+      flex-shrink: 0; font-size: 12px; font-weight: 700; position: relative; overflow: hidden;
+      background-size: cover; background-position: center;
+    }
+    .story-card .story-bg { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.68), rgba(0,0,0,0.12)); }
+    .story-card > * { position: relative; z-index: 1; }
+    .online-chip {
+      display: inline-flex; flex-direction: column; align-items: center; gap: 4px;
+      min-width: 70px; cursor: pointer; flex-shrink: 0; font-size: 12px; font-weight: 700;
+    }
+    .online-avatar {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff;
+      display: grid; place-items: center; font-weight: 900; position: relative;
+    }
+    .online-avatar::after {
+      content: ""; position: absolute; right: 1px; bottom: 1px; width: 11px; height: 11px;
+      border-radius: 50%; background: var(--ok); border: 2px solid var(--surface);
+    }
+
+    .avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff; font-weight: 900; display: grid; place-items: center; font-size: 18px; flex-shrink: 0; object-fit: cover; }
     .profile-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .profile-left { display: flex; align-items: center; gap: 12px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+    .stat-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
+    .stat-num { font-size: 20px; font-weight: 900; }
 
     input, textarea, select { width: 100%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 12px; padding: 10px 12px; font-size: 14px; outline: none; }
     input:focus, textarea:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--ring); }
-    .composer-top { display: grid; grid-template-columns: 160px 1fr; gap: 10px; margin-bottom: 10px; }
+    .composer-top { display: grid; grid-template-columns: 150px 1fr; gap: 10px; margin-bottom: 10px; }
     @media (max-width: 560px) { .composer-top { grid-template-columns: 1fr; } }
 
     .msg { padding: 10px 12px; border-radius: 12px; font-size: 13px; margin-bottom: 12px; display: none; }
@@ -88,14 +115,12 @@
     body.dark .msg.ok { color: #86efac; }
 
     .item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); margin-bottom: 8px; flex-wrap: wrap; }
-
     .post-card { border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: var(--surface-2); margin-bottom: 12px; }
     .post-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; gap: 8px; flex-wrap: wrap; }
     .post-body { font-size: 15px; white-space: pre-wrap; margin-bottom: 10px; line-height: 1.5; }
-    .repost-tag { font-size: 12px; color: var(--primary); font-weight: 700; margin-bottom: 6px; }
+    .post-media { width: 100%; max-height: 360px; object-fit: cover; border-radius: 12px; margin-bottom: 10px; display: block; }
     .post-actions { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; border-top: 1px solid var(--border); padding-top: 8px; }
     .act-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 8px; padding: 7px 6px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; }
-    .act-btn:hover { border-color: var(--primary); }
     .comments-panel { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); }
     .comment-row { font-size: 13px; padding: 6px 8px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 6px; }
     @media (max-width: 600px) { .post-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -105,6 +130,17 @@
     .bubble.me { background: var(--primary); color: #fff; margin-left: auto; }
     .bubble.them { background: var(--surface); border: 1px solid var(--border); }
     .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); font-size: 13px; font-weight: 700; cursor: pointer; margin: 0 6px 6px 0; }
+
+    /* Live stage */
+    .live-stage { background: #0f172a; color: #fff; border-radius: 16px; padding: 16px; min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; margin-bottom: 12px; }
+    .promo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .promo-card { border: 1px solid var(--border); border-radius: 14px; background: var(--surface-2); overflow: hidden; display: flex; flex-direction: column; }
+    .promo-card img { width: 100%; height: 140px; object-fit: cover; }
+    .promo-body { padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+
+    /* Settings accordion */
+    .setting-row { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: var(--surface-2); margin-bottom: 10px; }
+    .setting-title { font-weight: 800; font-size: 14px; margin-bottom: 4px; }
   </style>
 </head>
 <body>
@@ -128,10 +164,10 @@
         <div class="menu-wrap">
           <button type="button" class="btn" id="moreMenuBtn" title="More">⋮</button>
           <div class="menu-pop hidden" id="moreMenuPop">
-            <button type="button" class="menu-item" onclick="openProfileEdit()" data-i18n="menuEdit">✏️ Maqaa / Seenaa Gulaali</button>
-            <button type="button" class="menu-item" onclick="copyProfileLink()" data-i18n="menuCopy">🔗 Linkii Seenaa Garagalchi</button>
-            <button type="button" class="menu-item" onclick="loadPostsFeed(); closeMoreMenu();" data-i18n="menuReload">🔄 Feed Haaromsi</button>
-            <button type="button" class="menu-item" onclick="resetLocalLangAndTheme(); closeMoreMenu();" data-i18n="menuReset">🧹 Afaan fi Bifa Deebisi</button>
+            <button type="button" class="menu-item" onclick="switchTab('profile'); closeMoreMenu();">✏️ Profile Gulaali</button>
+            <button type="button" class="menu-item" onclick="switchTab('promotion'); closeMoreMenu();">🛍️ File Promotion</button>
+            <button type="button" class="menu-item" onclick="loadPostsFeed(); closeMoreMenu();">🔄 Feed Haaromsi</button>
+            <button type="button" class="menu-item" onclick="doLogout(); closeMoreMenu();">🚪 Logout</button>
           </div>
         </div>
         <button type="button" class="btn outline-danger" id="logoutBtn" data-i18n="logoutBtn">Ba'i</button>
@@ -146,6 +182,7 @@
       <button type="button" class="nav-btn" data-tab="messages" onclick="switchTab('messages')" data-i18n="navMessages">💬 Ergaa</button>
       <button type="button" class="nav-btn" data-tab="notifications" onclick="switchTab('notifications')">🔔 <span data-i18n="navNotif">Beeksisa</span> <span class="badge hidden" id="notifBadge">0</span></button>
       <button type="button" class="nav-btn" data-tab="profile" onclick="switchTab('profile')" data-i18n="navProfile">👤 Seenaa</button>
+      <button type="button" class="nav-btn" data-tab="promotion" onclick="switchTab('promotion')" data-i18n="navPromo">🛍️ Promotion</button>
       <button type="button" class="nav-btn" data-tab="settings" onclick="switchTab('settings')" data-i18n="navSettings">⚙️ Qindaa'ina</button>
     </nav>
   </header>
@@ -154,35 +191,28 @@
     <section>
       <div id="appMsg" class="msg"></div>
 
+      <!-- TAB: HOME (History 24h + Global Search + Post Composer + Feed) -->
       <div id="tab-home">
-        <div class="banner">
-          <span>✨ <span data-i18n="bannerText">AI Hiikkaa fi Sagalee (Text-to-Speech) qophii dha</span> • <strong id="langLabel">Afaan Oromoo</strong></span>
-          <span class="muted">1x</span>
+        <!-- Global Search -->
+        <div class="card" style="padding:12px;">
+          <input id="globalSearchInput" type="text" placeholder="🔍 Maqaa, Gmail ykn lakkoofsa bilbilaan miseensa barbaadi..." oninput="runGlobalSearch()" />
+          <div id="globalSearchResults" style="margin-top:8px;"></div>
         </div>
 
+        <!-- History / Stories (24h horizontal) -->
         <div class="card">
-          <div class="profile-row">
-            <div class="profile-left">
-              <div class="avatar" id="mainAvatar">SM</div>
-              <div>
-                <div style="font-weight:900;font-size:17px;" id="mainName">Miseensa</div>
-                <div class="muted" id="mainEmail"></div>
-              </div>
-            </div>
-            <div style="display:flex;align-items:center;gap:10px;">
-              <span style="color:var(--ok);font-size:13px;font-weight:700;" data-i18n="onlineText">● Tora irra</span>
-              <button type="button" class="btn" onclick="switchTab('profile')" data-i18n="navProfile">👤 Seenaa</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+            <h3 style="margin:0;">⏱️ History (Sa'aatii 24)</h3>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <input id="storyTextInput" type="text" placeholder="Barreeffama gabaabaa..." style="width:170px;padding:6px 10px;font-size:13px;" />
+              <input id="storyMediaInput" type="url" placeholder="URL Suuraa (opt)" style="width:150px;padding:6px 10px;font-size:13px;" />
+              <button type="button" class="btn primary" onclick="submitStory()">+ History</button>
             </div>
           </div>
+          <div id="storiesStrip" class="h-strip"></div>
         </div>
 
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-            <h3 style="margin:0;" data-i18n="communityTitle">Hawaasa</h3>
-            <span class="muted" data-i18n="communitySub">Ilaaluu, like gochuu ykn dhaggeeffachuu cuqaasi</span>
-          </div>
-        </div>
-
+        <!-- Post Composer -->
         <div class="card">
           <div class="composer-top">
             <select id="postLangSelect">
@@ -190,7 +220,7 @@
               <option value="en">English</option>
               <option value="am">አማርኛ</option>
             </select>
-            <input id="postMediaUrl" type="url" placeholder="URL Suuraa / Viidiyoo (Dirqama miti)" data-i18n-ph="mediaPlaceholder" />
+            <input id="postMediaUrl" type="url" placeholder="URL Suuraa / Viidiyoo (.mp4, YouTube, kkf)" />
           </div>
           <textarea id="postInput" rows="3" placeholder="Maal yaadaa jirta?"></textarea>
           <div style="display:flex;justify-content:flex-end;margin-top:10px;">
@@ -198,90 +228,203 @@
           </div>
         </div>
 
+        <!-- Feed -->
         <div class="card">
           <h3 style="margin:0 0 12px;" data-i18n="postsTitle">Maxxansaalee</h3>
-          <div id="postsFeedBox" class="muted" data-i18n="loadingText">Fe'amaa jira...</div>
+          <div id="postsFeedBox" class="muted">Fe'amaa jira...</div>
         </div>
       </div>
 
+      <!-- TAB: FRIENDS -->
       <div id="tab-friends" class="hidden">
         <div class="card">
-          <h3 style="margin:0 0 10px;" data-i18n="pendingTitle">Gaaffii Hiriyyummaa (Eegamaa) — Mirkaneessi</h3>
-          <div id="pendingRequestsBox" class="muted" data-i18n="noPendingText">Gaaffii eegamaa jiru hin jiru.</div>
+          <h3 style="margin:0 0 10px;">Friend Requests (Pending) — Confirm / Didi</h3>
+          <div id="pendingRequestsBox" class="muted">Gaaffii eegamaa jiru hin jiru.</div>
         </div>
         <div class="card">
-          <h3 style="margin:0 0 10px;" data-i18n="findMembersTitle">Miseensota Barbaadi (D1)</h3>
-          <div style="margin-bottom:10px;">
-            <input id="searchUsersInput" type="text" placeholder="Maqaa, email ykn bilbilaan filter godhi..." data-i18n-ph="searchPlaceholder" />
-          </div>
-          <div id="usersSearchBox" class="muted" data-i18n="loadingText">Fe'amaa jira...</div>
+          <h3 style="margin:0 0 10px;">Miseensota App Irratti Galmaa'an (D1)</h3>
+          <input id="searchUsersInput" type="text" placeholder="Maqaa, email ykn bilbilaan filter godhi..." style="margin-bottom:10px;" />
+          <div id="usersSearchBox" class="muted">Fe'amaa jira...</div>
         </div>
         <div class="card">
-          <h3 style="margin:0 0 8px;" data-i18n="friendsTitle">Hiriyyoota Mirkanaa'an</h3>
-          <div id="friendsListBox" class="muted" data-i18n="noFriendsText">Ammaaf hiriyyaa mirkanaa'e hin qabdu.</div>
+          <h3 style="margin:0 0 8px;">Hiriyyoota Mirkanaa'an</h3>
+          <div id="friendsListBox" class="muted">Ammaaf hiriyyaa mirkanaa'e hin qabdu.</div>
         </div>
       </div>
 
+      <!-- TAB: VIDEOS (Auto-populated from video posts) -->
       <div id="tab-videos" class="hidden">
         <div class="card">
-          <h3 style="margin:0 0 10px;" data-i18n="navVideos">🎬 Viidiyoo</h3>
-          <div id="videosFeedBox" class="muted" data-i18n="noVideosText">Viidiyoon hin jiru.</div>
+          <h3 style="margin:0 0 10px;">🎬 Viidiyoowwan (Scroll godhii ilaali)</h3>
+          <div id="videosFeedBox" class="muted">Fe'amaa jira...</div>
         </div>
       </div>
 
+      <!-- TAB: LIVE (Group Live & Game Live, Guests Add/Remove, Video/Audio, Mute) -->
       <div id="tab-live" class="hidden">
         <div class="card">
-          <h3 style="margin:0 0 8px;" data-i18n="navLive">📡 Kallattii</h3>
-          <p class="muted" style="margin:0;" data-i18n="liveText">Tamsaasa kallattii yeroo dhiyootti asirratti banama.</p>
+          <h3 style="margin:0 0 10px;">📡 Live (Group Live &amp; Game Live)</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <button type="button" class="btn primary" id="btnGroupLive" onclick="startLive('Group Live')">👥 Group Live</button>
+            <button type="button" class="btn ok" id="btnGameLive" onclick="startLive('Game Live')">🎮 Game Live</button>
+            <button type="button" class="btn" id="btnToggleVideo" onclick="toggleLiveVideo()">📹 Video: ON</button>
+            <button type="button" class="btn" id="btnToggleMute" onclick="toggleLiveMute()">🔊 Mute: OFF</button>
+          </div>
+
+          <div class="live-stage" id="liveStage">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong id="liveModeBadge">⚪ Live hin eegalle</strong>
+              <span id="liveStatusText" style="font-size:12px;opacity:.85;">Video ON • Unmuted</span>
+            </div>
+            <div id="liveCanvasMsg" style="text-align:center;font-size:18px;font-weight:800;margin:28px 0;">
+              Group Live ykn Game Live filadhuutii tamsaasa eegali
+            </div>
+            <div id="liveGuestsStage" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+          </div>
+
+          <h4 style="margin:12px 0 6px;">Guests (Galchuu / Buusuu)</h4>
+          <div style="display:flex;gap:8px;margin-bottom:10px;">
+            <input id="guestNameInput" type="text" placeholder="Maqaa guest galchuuf..." style="flex:1;" />
+            <button type="button" class="btn ok" onclick="addLiveGuest()">+ Guest Galchi</button>
+          </div>
+          <div id="liveGuestsList" class="muted">Ammaaf guest hin jiru.</div>
         </div>
       </div>
 
+      <!-- TAB: MESSAGES (Online Users Horizontal + Search + Chat) -->
       <div id="tab-messages" class="hidden">
         <div class="card">
-          <h3 style="margin:0 0 8px;" data-i18n="messagesTitle">Ergaa fi Chat</h3>
-          <div id="friendsChatPills" style="margin-bottom:10px;" class="muted" data-i18n="noFriendsText">Ammaaf hiriyyaa mirkanaa'e hin qabdu.</div>
-          <div id="chatTitle" class="muted" style="margin-bottom:6px;" data-i18n="selectFriendText">Hiriyyaa filadhuutii ergaa ergi.</div>
+          <h3 style="margin:0 0 8px;">🟢 Online Irra Jiran</h3>
+          <div id="onlineUsersStrip" class="h-strip"><span class="muted">Fe'amaa jira...</span></div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px;">💬 Messages &amp; Chat</h3>
+          <input id="msgSearchInput" type="text" placeholder="🔍 Chat ykn hiriyyaa barbaadi..." oninput="filterMessageFriends()" style="margin-bottom:10px;" />
+          <div id="friendsChatPills" style="margin-bottom:10px;" class="muted">Ammaaf hiriyyaa mirkanaa'e hin qabdu.</div>
+          <div id="chatTitle" class="muted" style="margin-bottom:6px;">Hiriyyaa filadhuutii ergaa ergi.</div>
           <div id="chatBox" class="chat-box"></div>
           <div style="display:flex;gap:8px;">
-            <input id="chatInput" type="text" placeholder="Ergaa barreessi..." data-i18n-ph="chatPlaceholder" style="flex:1;" disabled />
-            <button type="button" class="btn ok" id="sendChatBtn" disabled data-i18n="sendBtn">Ergi</button>
+            <input id="chatInput" type="text" placeholder="Ergaa barreessi..." style="flex:1;" disabled />
+            <button type="button" class="btn ok" id="sendChatBtn" disabled>Ergi</button>
           </div>
         </div>
       </div>
 
+      <!-- TAB: NOTIFICATIONS -->
       <div id="tab-notifications" class="hidden">
         <div class="card">
-          <h3 style="margin:0 0 10px;" data-i18n="navNotif">Beeksisa</h3>
-          <div id="notificationsBox" class="muted" data-i18n="noNotifText">Beeksisni haaraan hin jiru.</div>
+          <h3 style="margin:0 0 10px;">🔔 Notifications</h3>
+          <div id="notificationsBox" class="muted">Beeksisni haaraan hin jiru.</div>
         </div>
       </div>
 
+      <!-- TAB: PROFILE (Full Info, Stats, Edit Name/Bio/Photo) -->
       <div id="tab-profile" class="hidden">
         <div class="card">
-          <h3 style="margin:0 0 10px;" data-i18n="navProfile">👤 Seenaa</h3>
-          <div class="profile-left" style="margin-bottom:12px;">
-            <div class="avatar" id="profAvatar" style="width:62px;height:62px;font-size:22px;">SM</div>
+          <div class="profile-left" style="margin-bottom:10px;">
+            <img id="profAvatarImg" class="avatar hidden" style="width:72px;height:72px;" alt="Avatar" />
+            <div class="avatar" id="profAvatar" style="width:72px;height:72px;font-size:24px;">SM</div>
             <div>
-              <div style="font-weight:900;font-size:19px;" id="profName">Miseensa</div>
+              <div style="font-weight:900;font-size:20px;" id="profName">Miseensa</div>
               <div class="muted" id="profEmail"></div>
               <div class="muted" id="profPhone"></div>
+              <div class="muted" id="profBio" style="margin-top:4px;font-style:italic;"></div>
             </div>
           </div>
-          <div style="display:grid;gap:8px;max-width:420px;">
-            <input id="editNameInput" type="text" placeholder="Maqaa haaraa galchi..." data-i18n-ph="editNamePlaceholder" />
-            <button type="button" class="btn primary" onclick="saveProfileName()" data-i18n="saveNameBtn">Maqaa Olkaa'i (D1 + Local)</button>
+
+          <div class="stats-grid">
+            <div class="stat-box"><div class="stat-num" id="statPosts">0</div><div class="muted">Posts</div></div>
+            <div class="stat-box"><div class="stat-num" id="statFollowers">0</div><div class="muted">Hordoftoota</div></div>
+            <div class="stat-box"><div class="stat-num" id="statFollowing">0</div><div class="muted">Following</div></div>
+          </div>
+
+          <h4 style="margin:12px 0 8px;">✏️ Edit Profile / Information</h4>
+          <div style="display:grid;gap:8px;max-width:480px;">
+            <input id="editNameInput" type="text" placeholder="Maqaa haaraa" />
+            <input id="editPhoneInput" type="text" placeholder="Lakkoofsa bilbilaa" />
+            <input id="editLocationInput" type="text" placeholder="Bakka jireenyaa (Location)" />
+            <input id="editPhotoInput" type="url" placeholder="URL Suuraa Profile (Photo)" />
+            <textarea id="editBioInput" rows="2" placeholder="Waa'ee kee (Bio)"></textarea>
+            <button type="button" class="btn primary" onclick="saveProfileFull()">Jijjiirama Olkaa'i</button>
           </div>
         </div>
       </div>
 
+      <!-- TAB: PROMOTION (File Promotion — Buy & Sell Online) -->
+      <div id="tab-promotion" class="hidden">
+        <div class="card">
+          <h3 style="margin:0 0 10px;">🛍️ File Promotion — Online Gurgurtaa &amp; Bittaa</h3>
+          <div style="display:grid;gap:8px;margin-bottom:14px;">
+            <div style="display:grid;grid-template-columns:1fr 140px;gap:8px;">
+              <input id="promoTitle" type="text" placeholder="Maqaa omishaa (Product title)" />
+              <input id="promoPrice" type="text" placeholder="Gatii (ETB)" />
+            </div>
+            <input id="promoMedia" type="url" placeholder="URL Suuraa Omishaa (Optional)" />
+            <input id="promoPhone" type="text" placeholder="Bilbila qunnamtii" />
+            <textarea id="promoDesc" rows="2" placeholder="Ibsa omishaa..."></textarea>
+            <button type="button" class="btn primary" onclick="submitPromotion()">Omisha Beeksisi</button>
+          </div>
+          <div id="promotionsGrid" class="promo-grid"></div>
+        </div>
+      </div>
+
+      <!-- TAB: SETTINGS (All requested options + Active Devices & Remove) -->
       <div id="tab-settings" class="hidden">
         <div class="card">
-          <h3 style="margin:0 0 10px;" data-i18n="navSettings">⚙️ Qindaa'ina</h3>
-          <button type="button" class="btn danger" onclick="doLogout()" data-i18n="logoutBtn">Ba'i</button>
+          <h3 style="margin:0 0 12px;">⚙️ Settings Guutuu</h3>
+
+          <div class="setting-row">
+            <div class="setting-title">📱 Active Devices / Sessions (Account kee eessa akka baname)</div>
+            <div class="muted" id="deviceCountText" style="margin-bottom:8px;">Fe'amaa jira...</div>
+            <div id="sessionsListBox"></div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-title">🔒 Profile Lock &amp; Privacy</div>
+            <label style="display:flex;align-items:center;gap:8px;margin-top:6px;cursor:pointer;">
+              <input type="checkbox" id="profileLockToggle" style="width:auto;" onchange="toggleProfileLock()" />
+              <span>Profile koo cufi (Lock Profile)</span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-title">🚫 Block &amp; Unblock Users</div>
+            <div style="display:flex;gap:8px;margin-top:6px;">
+              <input id="blockEmailInput" type="email" placeholder="Email nama block gochuu barbaadduu..." />
+              <button type="button" class="btn danger" onclick="blockUserAction()">Block</button>
+              <button type="button" class="btn ok" onclick="unblockUserAction()">Unblock</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-title">🌍 Language &amp; Region</div>
+            <div style="display:flex;gap:8px;margin-top:6px;">
+              <button type="button" class="btn" onclick="setLang('om')">Afaan Oromoo</button>
+              <button type="button" class="btn" onclick="setLang('en')">English</button>
+              <button type="button" class="btn" onclick="setLang('am')">አማርኛ</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-title">🔑 Password &amp; Security • Personal Details • Account Status</div>
+            <p class="muted" style="margin:4px 0 0;">Account Status: <strong style="color:var(--ok);">Active (Verified via OTP)</strong> • Authentication: Resend Email OTP.</p>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-title">♿ Accessibility &amp; Media • Privacy Policy</div>
+            <p class="muted" style="margin:4px 0 0;">Text-to-Speech (Dubbisaa sagalee) fi Dark/Light Mode banaa dha. Deetaan kee D1 keessatti eegama.</p>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+            <button type="button" class="btn primary" onclick="addOtherAccount()">➕ Add Other Account</button>
+            <button type="button" class="btn" onclick="doLogout()">Logout</button>
+            <button type="button" class="btn danger" onclick="deleteMyAccount()">🗑️ Delete Account</button>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- Right Sidebar -->
     <aside>
       <div class="card">
         <div class="profile-row">
@@ -292,13 +435,13 @@
               <div class="muted" id="sideEmail" style="font-size:12px;"></div>
             </div>
           </div>
-          <span style="color:var(--ok);font-size:12px;font-weight:700;" data-i18n="onlineText">● Tora irra</span>
+          <span style="color:var(--ok);font-size:12px;font-weight:700;">● Online</span>
         </div>
       </div>
       <div class="card">
-        <h3 style="margin:0 0 8px;" data-i18n="sideTitle">Maaltu SM Adda Godha?</h3>
-        <p class="muted" style="margin:0;line-height:1.5;" data-i18n="sideBody">
-          Dubbisaa sagalee (Text-to-Speech) afaan filatameen, OTP email (Resend) fi kuusaa deetaa D1 waliin.
+        <h3 style="margin:0 0 8px;">Maaltu SM Adda Godha?</h3>
+        <p class="muted" style="margin:0;line-height:1.5;">
+          History sa'aatii 24, Promotion (Online Gurgurtaa/Bittaa), Group/Game Live, D1 Search, fi Active Device Control waliin.
         </p>
       </div>
     </aside>
@@ -327,7 +470,14 @@
     function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
     function normalizeEmail(v) { return String(v || "").trim().toLowerCase(); }
 
+    let userEmail = normalizeEmail(profile?.email || "");
+    let userName = profile?.name || userEmail.split("@")[0] || "Miseensa";
     let activeFriend = null;
+    let cachedFriends = [];
+    let liveMode = "";
+    let liveVideoOn = true;
+    let liveMuted = false;
+    let liveGuests = [];
     const openCommentPanels = new Set();
 
     function setMsg(type, text) {
@@ -338,98 +488,18 @@
     }
 
     const I18N = {
-      om: {
-        label: "Afaan Oromoo",
-        navHome: "🏠 Mana", navFriends: "👥 Hiriyyoota", navVideos: "🎬 Viidiyoo", navLive: "📡 Kallattii",
-        navMessages: "💬 Ergaa", navNotif: "Beeksisa", navProfile: "👤 Seenaa", navSettings: "⚙️ Qindaa'ina",
-        bannerText: "AI Hiikkaa fi Sagalee (Text-to-Speech) qophii dha",
-        communityTitle: "Hawaasa", communitySub: "Ilaaluu, like gochuu ykn dhaggeeffachuu cuqaasi",
-        publishBtn: "Maxxansi", postsTitle: "Maxxansaalee",
-        postPlaceholder: "Maal yaadaa jirta?",
-        mediaPlaceholder: "URL Suuraa / Viidiyoo (Dirqama miti)",
-        searchPlaceholder: "Maqaa, email ykn bilbilaan filter godhi...",
-        chatPlaceholder: "Ergaa barreessi...",
-        editNamePlaceholder: "Maqaa haaraa galchi...",
-        saveNameBtn: "Maqaa Olkaa'i (D1 + Local)",
-        sendBtn: "Ergi", logoutBtn: "Ba'i", onlineText: "● Tora irra",
-        loadingText: "Fe'amaa jira...", pendingTitle: "Gaaffii Hiriyyummaa (Eegamaa) — Mirkaneessi",
-        noPendingText: "Gaaffii eegamaa jiru hin jiru.", findMembersTitle: "Miseensota Barbaadi (D1)",
-        friendsTitle: "Hiriyyoota Mirkanaa'an", noFriendsText: "Ammaaf hiriyyaa mirkanaa'e hin qabdu.",
-        noVideosText: "Viidiyoon hin jiru.", liveText: "Tamsaasa kallattii yeroo dhiyootti asirratti banama.",
-        messagesTitle: "Ergaa fi Chat", selectFriendText: "Hiriyyaa filadhuutii ergaa ergi.",
-        noNotifText: "Beeksisni haaraan hin jiru.",
-        menuEdit: "✏️ Maqaa / Seenaa Gulaali", menuCopy: "🔗 Linkii Seenaa Garagalchi",
-        menuReload: "🔄 Feed Haaromsi", menuReset: "🧹 Afaan fi Bifa Deebisi",
-        sideTitle: "Maaltu SM Adda Godha?",
-        sideBody: "Dubbisaa sagalee (Text-to-Speech) afaan filatameen, OTP email (Resend) fi kuusaa deetaa D1 waliin."
-      },
-      en: {
-        label: "English",
-        navHome: "🏠 Home", navFriends: "👥 Friends", navVideos: "🎬 Videos", navLive: "📡 Live",
-        navMessages: "💬 Messages", navNotif: "Notifications", navProfile: "👤 Profile", navSettings: "⚙️ Settings",
-        bannerText: "AI Translate & Voice (Text-to-Speech) is ready",
-        communityTitle: "Community", communitySub: "Tap to view, like, or listen",
-        publishBtn: "Post", postsTitle: "Posts",
-        postPlaceholder: "What's on your mind?",
-        mediaPlaceholder: "Photo / Video URL (Optional)",
-        searchPlaceholder: "Filter by name, email or phone...",
-        chatPlaceholder: "Write a message...",
-        editNamePlaceholder: "Enter new name...",
-        saveNameBtn: "Save Name (D1 + Local)",
-        sendBtn: "Send", logoutBtn: "Logout", onlineText: "● Online",
-        loadingText: "Loading...", pendingTitle: "Friend Requests (Pending) — Confirm",
-        noPendingText: "No pending requests.", findMembersTitle: "Find Members (D1)",
-        friendsTitle: "Confirmed Friends", noFriendsText: "No confirmed friends yet.",
-        noVideosText: "No videos yet.", liveText: "Live streaming will open here soon.",
-        messagesTitle: "Messages & Chat", selectFriendText: "Select a friend to send a message.",
-        noNotifText: "No new notifications.",
-        menuEdit: "✏️ Edit Name / Profile", menuCopy: "🔗 Copy Profile Link",
-        menuReload: "🔄 Reload Feed", menuReset: "🧹 Reset Lang & Theme",
-        sideTitle: "What Makes SM Special?",
-        sideBody: "Voice reader (Text-to-Speech) in selected language, with email OTP (Resend) and D1 database."
-      },
-      am: {
-        label: "አማርኛ",
-        navHome: "🏠 መነሻ", navFriends: "👥 ጓደኞች", navVideos: "🎬 ቪዲዮዎች", navLive: "📡 ቀጥታ",
-        navMessages: "💬 መልዕክቶች", navNotif: "ማሳወቂያዎች", navProfile: "👤 መገለጫ", navSettings: "⚙️ ቅንብሮች",
-        bannerText: "AI ትርጉም እና ድምፅ (Text-to-Speech) ዝግጁ ነው",
-        communityTitle: "ማህበረሰብ", communitySub: "ለማየት፣ ላይክ ለማድረግ ወይም ለማዳመጥ ይጫኑ",
-        publishBtn: "ለጥፍ", postsTitle: "ልጥፎች",
-        postPlaceholder: "ምን እያሰቡ ነው?",
-        mediaPlaceholder: "የፎቶ / ቪዲዮ URL (አማራጭ)",
-        searchPlaceholder: "በስም፣ በኢሜይል ወይም በስልክ ይፈልጉ...",
-        chatPlaceholder: "መልዕክት ይጻፉ...",
-        editNamePlaceholder: "አዲስ ስም ያስገቡ...",
-        saveNameBtn: "ስም አስቀምጥ (D1 + Local)",
-        sendBtn: "ላክ", logoutBtn: "ውጣ", onlineText: "● በመስመር ላይ",
-        loadingText: "በመጫን ላይ...", pendingTitle: "የጓደኝነት ጥያቄዎች (በመጠባበቅ ላይ) — አረጋግጥ",
-        noPendingText: "የሚጠበቅ ጥያቄ የለም።", findMembersTitle: "አባላትን ፈልግ (D1)",
-        friendsTitle: "የተረጋገጡ ጓደኞች", noFriendsText: "እስካሁን የተረጋገጠ ጓደኛ የለም።",
-        noVideosText: "ምንም ቪዲዮ የለም።", liveText: "የቀጥታ ስርጭት በቅርቡ ይጀምራል።",
-        messagesTitle: "መልዕክቶች እና ቻት", selectFriendText: "መልዕክት ለመላክ ጓደኛ ይምረጡ።",
-        noNotifText: "አዲስ ማሳወቂያ የለም።",
-        menuEdit: "✏️ ስም / መገለጫ አስተካክል", menuCopy: "🔗 የመገለጫ ሊንክ ቅዳ",
-        menuReload: "🔄 ፊድ አድስ", menuReset: "🧹 ቋንቋ እና ገጽታ ዳግም አስጀምር",
-        sideTitle: "SM ምን ይለያል?",
-        sideBody: "በተመረጠው ቋንቋ የድምፅ አንባቢ፣ የኢሜይል OTP (Resend) እና የD1 ዳታቤዝ።"
-      }
+      om: { navHome:"🏠 Mana", navFriends:"👥 Hiriyyoota", navVideos:"🎬 Viidiyoo", navLive:"📡 Kallattii", navMessages:"💬 Ergaa", navNotif:"Beeksisa", navProfile:"👤 Seenaa", navPromo:"🛍️ Promotion", navSettings:"⚙️ Qindaa'ina", publishBtn:"Maxxansi", postsTitle:"Maxxansaalee", logoutBtn:"Ba'i" },
+      en: { navHome:"🏠 Home", navFriends:"👥 Friends", navVideos:"🎬 Videos", navLive:"📡 Live", navMessages:"💬 Messages", navNotif:"Notifications", navProfile:"👤 Profile", navPromo:"🛍️ Promotion", navSettings:"⚙️ Settings", publishBtn:"Post", postsTitle:"Posts", logoutBtn:"Logout" },
+      am: { navHome:"🏠 መነሻ", navFriends:"👥 ጓደኞች", navVideos:"🎬 ቪዲዮዎች", navLive:"📡 ቀጥታ", navMessages:"💬 መልዕክቶች", navNotif:"ማሳወቂያዎች", navProfile:"👤 መገለጫ", navPromo:"🛍️ ማስታወቂያ", navSettings:"⚙️ ቅንብሮች", publishBtn:"ለጥፍ", postsTitle:"ልጥፎች", logoutBtn:"ውጣ" }
     };
 
     function setLang(code) {
       const lang = I18N[code] ? code : "om";
       localStorage.setItem(SM_LANG_KEY, lang);
-      document.documentElement.lang = lang;
       document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
-      document.getElementById("langLabel").textContent = I18N[lang].label;
-      document.getElementById("postLangSelect").value = lang;
-      document.getElementById("postInput").placeholder = I18N[lang].postPlaceholder;
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
         if (I18N[lang][key]) el.textContent = I18N[lang][key];
-      });
-      document.querySelectorAll("[data-i18n-ph]").forEach(el => {
-        const key = el.getAttribute("data-i18n-ph");
-        if (I18N[lang][key]) el.placeholder = I18N[lang][key];
       });
     }
 
@@ -444,63 +514,268 @@
     themeBtn.addEventListener("click", () => applyTheme(document.body.classList.contains("dark") ? "light" : "dark"));
 
     const moreMenuPop = document.getElementById("moreMenuPop");
-    document.getElementById("moreMenuBtn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      moreMenuPop.classList.toggle("hidden");
-    });
+    document.getElementById("moreMenuBtn").addEventListener("click", (e) => { e.stopPropagation(); moreMenuPop.classList.toggle("hidden"); });
     document.addEventListener("click", () => moreMenuPop.classList.add("hidden"));
     function closeMoreMenu() { moreMenuPop.classList.add("hidden"); }
 
-    function openProfileEdit() { closeMoreMenu(); switchTab("profile"); document.getElementById("editNameInput").focus(); }
-    function copyProfileLink() { closeMoreMenu(); navigator.clipboard?.writeText(window.location.href).catch(() => {}); setMsg("ok", "Linkiin profile copy ta'eera."); }
-    function resetLocalLangAndTheme() { localStorage.removeItem(SM_LANG_KEY); localStorage.removeItem(SM_THEME_KEY); applyTheme("light"); setLang("om"); setMsg("ok", "Afaan fi bifa gara jalqabaatti deebi'aniiru."); }
-
-    let userEmail = normalizeEmail(profile?.email || "");
-    let userName = profile?.name || userEmail.split("@")[0] || "Miseensa";
-    function renderUserInfo() {
-      const initials = userName.split(/\s+/).map(p => p[0] || "").join("").slice(0, 2).toUpperCase() || "SM";
-      document.getElementById("headerName").textContent = userName;
-      document.getElementById("mainName").textContent = userName;
-      document.getElementById("mainEmail").textContent = userEmail;
-      document.getElementById("sideName").textContent = userName;
-      document.getElementById("sideEmail").textContent = userEmail;
-      document.getElementById("profName").textContent = userName;
-      document.getElementById("profEmail").textContent = userEmail;
-      document.getElementById("profPhone").textContent = profile?.phone || "";
-      document.getElementById("editNameInput").value = userName;
-      ["mainAvatar", "sideAvatar", "profAvatar"].forEach(id => { document.getElementById(id).textContent = initials; });
-    }
-    renderUserInfo();
-    setLang(localStorage.getItem(SM_LANG_KEY) || "om");
-
-    async function saveProfileName() {
-      const nextName = document.getElementById("editNameInput").value.trim();
-      if (!nextName) return;
-      userName = nextName;
-      profile = { ...(profile || {}), name: nextName };
-      localStorage.setItem(SM_PROFILE_KEY, JSON.stringify(profile));
-      renderUserInfo();
-      await fetch(`${API_BASE}/profile/update`, {
-        method: "POST",
-        headers: authHeaders(),
-        body: JSON.stringify({ email: userEmail, name: nextName, phone: profile.phone || "" })
-      }).catch(() => {});
-      setMsg("ok", "Maqaan kee ni haaromfame!");
-    }
-
     function switchTab(tab) {
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-      ["home", "friends", "videos", "live", "messages", "notifications", "profile", "settings"].forEach(t => {
+      ["home", "friends", "videos", "live", "messages", "notifications", "profile", "promotion", "settings"].forEach(t => {
         document.getElementById(`tab-${t}`)?.classList.toggle("hidden", t !== tab);
       });
       if (tab === "friends") { loadUsersD1(); loadFriendsAndPending(); }
       if (tab === "messages") { loadFriendsAndPending(); if (activeFriend) loadChatMessages(); }
-      if (tab === "home" || tab === "videos") { loadPostsFeed(); }
+      if (tab === "home" || tab === "videos") { loadPostsFeed(); loadStories(); }
+      if (tab === "profile") { loadProfileFull(); }
+      if (tab === "promotion") { loadPromotions(); }
+      if (tab === "settings") { loadSessions(); }
     }
 
     function doLogout() { localStorage.removeItem(SM_AUTH_KEY); localStorage.removeItem(SM_PROFILE_KEY); window.location.replace("./index.html"); }
+    function addOtherAccount() { doLogout(); }
     document.getElementById("logoutBtn").addEventListener("click", doLogout);
 
+    function renderBasicUser() {
+      const initials = userName.split(/\s+/).map(p => p[0] || "").join("").slice(0, 2).toUpperCase() || "SM";
+      document.getElementById("headerName").textContent = userName;
+      document.getElementById("sideName").textContent = userName;
+      document.getElementById("sideEmail").textContent = userEmail;
+      document.getElementById("profName").textContent = userName;
+      document.getElementById("profEmail").textContent = userEmail;
+      document.getElementById("sideAvatar").textContent = initials;
+      document.getElementById("profAvatar").textContent = initials;
+    }
+    renderBasicUser();
+    setLang(localStorage.getItem(SM_LANG_KEY) || "om");
+
+    // --- GLOBAL SEARCH ---
+    async function runGlobalSearch() {
+      const q = document.getElementById("globalSearchInput").value.trim();
+      const box = document.getElementById("globalSearchResults");
+      if (!q) { box.innerHTML = ""; return; }
+      const res = await fetch(`${API_BASE}/users?q=${encodeURIComponent(q)}&me=${encodeURIComponent(userEmail)}`, { headers: authHeaders() });
+      const data = await res.json().catch(() => ({}));
+      const list = (data.users || []).filter(u => normalizeEmail(u.email) !== userEmail);
+      box.innerHTML = list.length
+        ? list.map(u => `<div class="item"><div><strong>${esc(u.name)}</strong><div class="muted">${esc(u.email)}${u.phone ? " · " + esc(u.phone) : ""}</div></div><button type="button" class="btn ok" onclick="sendFriendRequest('${esc(u.email)}')">Add Friend</button></div>`).join("")
+        : `<div class="muted">Namni hin argamne.</div>`;
+    }
+
+    // --- STORIES / HISTORY (24h) ---
+    async function loadStories() {
+      const res = await fetch(`${API_BASE}/stories`);
+      const data = await res.json().catch(() => ({}));
+      const strip = document.getElementById("storiesStrip");
+      const list = data.stories || [];
+      if (!list.length) {
+        strip.innerHTML = `<div class="muted">History haaraan hin jiru. Gubbaa irratti + History cuqaasii maxxansi!</div>`;
+        return;
+      }
+      strip.innerHTML = list.map(s => {
+        const bg = s.media_url ? `style="background-image:url('${esc(s.media_url)}')"` : "";
+        return `<div class="story-card" ${bg}><div class="story-bg"></div><div style="font-size:11px;opacity:.9;">${esc(s.author_name || "Miseensa")}</div><div>${esc(s.text || "")}</div></div>`;
+      }).join("");
+    }
+
+    async function submitStory() {
+      const text = document.getElementById("storyTextInput").value.trim();
+      const mediaUrl = document.getElementById("storyMediaInput").value.trim();
+      if (!text && !mediaUrl) return setMsg("err", "Barreeffama ykn URL suuraa galchi.");
+      const res = await fetch(`${API_BASE}/stories`, {
+        method: "POST", headers: authHeaders(),
+        body: JSON.stringify({ authorEmail: userEmail, authorName: userName, text, mediaUrl })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) return setMsg("err", data.error || "History hin maxxanfamne.");
+      document.getElementById("storyTextInput").value = "";
+      document.getElementById("storyMediaInput").value = "";
+      setMsg("ok", "History sa'aatii 24f maxxanfameera!");
+      loadStories();
+    }
+
+    // --- PROMOTIONS ---
+    async function loadPromotions() {
+      const res = await fetch(`${API_BASE}/promotions`);
+      const data = await res.json().catch(() => ({}));
+      const grid = document.getElementById("promotionsGrid");
+      const list = data.promotions || [];
+      if (!list.length) { grid.innerHTML = `<div class="muted">Omishni beeksifame hin jiru.</div>`; return; }
+      grid.innerHTML = list.map(p => `
+        <div class="promo-card">
+          ${p.media_url ? `<img src="${esc(p.media_url)}" alt="${esc(p.title)}" />` : ""}
+          <div class="promo-body">
+            <strong>${esc(p.title)}</strong>
+            <div style="color:var(--ok);font-weight:900;">${esc(p.price)}</div>
+            <div class="muted" style="font-size:12px;">${esc(p.description || "")}</div>
+            <div class="muted" style="font-size:12px;">👤 ${esc(p.seller_name || p.seller_email)}${p.phone ? " · 📞 " + esc(p.phone) : ""}</div>
+            <button type="button" class="btn ok" style="margin-top:6px;" onclick="openChat('${esc(p.seller_email)}','${esc(p.seller_name || p.seller_email)}')">Biti / Qunnami</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function submitPromotion() {
+      const title = document.getElementById("promoTitle").value.trim();
+      const price = document.getElementById("promoPrice").value.trim();
+      const mediaUrl = document.getElementById("promoMedia").value.trim();
+      const phone = document.getElementById("promoPhone").value.trim();
+      const description = document.getElementById("promoDesc").value.trim();
+      if (!title || !price) return setMsg("err", "Maqaa omishaa fi gatii galchi.");
+      const res = await fetch(`${API_BASE}/promotions`, {
+        method: "POST", headers: authHeaders(),
+        body: JSON.stringify({ sellerEmail: userEmail, sellerName: userName, title, price, mediaUrl, phone, description })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) return setMsg("err", data.error || "Hin maxxanfamne.");
+      ["promoTitle","promoPrice","promoMedia","promoPhone","promoDesc"].forEach(id => document.getElementById(id).value = "");
+      setMsg("ok", "Omishni kee beeksifameera!");
+      loadPromotions();
+    }
+
+    // --- LIVE (Group Live / Game Live, Guests, Video/Audio, Mute) ---
+    function startLive(mode) {
+      liveMode = mode;
+      document.getElementById("liveModeBadge").textContent = `🔴 LIVE: ${mode}`;
+      document.getElementById("liveCanvasMsg").textContent = `${mode} tamsaasa irra jira!`;
+      updateLiveStatusText();
+    }
+    function toggleLiveVideo() {
+      liveVideoOn = !liveVideoOn;
+      document.getElementById("btnToggleVideo").textContent = `📹 Video: ${liveVideoOn ? "ON" : "OFF (Audio Only)"}`;
+      updateLiveStatusText();
+    }
+    function toggleLiveMute() {
+      liveMuted = !liveMuted;
+      document.getElementById("btnToggleMute").textContent = `🔇 Mute: ${liveMuted ? "ON" : "OFF"}`;
+      updateLiveStatusText();
+    }
+    function updateLiveStatusText() {
+      document.getElementById("liveStatusText").textContent = `${liveVideoOn ? "Video ON" : "Audio Only"} • ${liveMuted ? "Muted" : "Unmuted"}`;
+    }
+    function addLiveGuest() {
+      const inp = document.getElementById("guestNameInput");
+      const name = inp.value.trim();
+      if (!name) return;
+      liveGuests.push({ id: Date.now(), name, muted: false });
+      inp.value = "";
+      renderLiveGuests();
+    }
+    function removeLiveGuest(id) {
+      liveGuests = liveGuests.filter(g => g.id !== id);
+      renderLiveGuests();
+    }
+    function toggleGuestMute(id) {
+      liveGuests = liveGuests.map(g => g.id === id ? { ...g, muted: !g.muted } : g);
+      renderLiveGuests();
+    }
+    function renderLiveGuests() {
+      const stage = document.getElementById("liveGuestsStage");
+      const list = document.getElementById("liveGuestsList");
+      stage.innerHTML = liveGuests.map(g => `<span class="pill" style="color:#0f172a;">${g.muted ? "🔇" : "🎤"} ${esc(g.name)}</span>`).join("");
+      list.innerHTML = liveGuests.length
+        ? liveGuests.map(g => `<div class="item"><strong>${esc(g.name)}</strong><div style="display:flex;gap:6px;"><button type="button" class="btn" onclick="toggleGuestMute(${g.id})">${g.muted ? "Unmute" : "Mute"}</button><button type="button" class="btn danger" onclick="removeLiveGuest(${g.id})">Guest irraa buusi</button></div></div>`).join("")
+        : `<div class="muted">Ammaaf guest hin jiru.</div>`;
+    }
+
+    // --- PROFILE FULL & STATS ---
+    async function loadProfileFull() {
+      const res = await fetch(`${API_BASE}/profile?email=${encodeURIComponent(userEmail)}`, { headers: authHeaders() });
+      const data = await res.json().catch(() => ({}));
+      if (!data.ok) return;
+      const u = data.user || {};
+      userName = u.name || userName;
+      document.getElementById("profPhone").textContent = u.phone || "";
+      document.getElementById("profBio").textContent = u.bio || "";
+      document.getElementById("editNameInput").value = userName;
+      document.getElementById("editPhoneInput").value = u.phone || "";
+      document.getElementById("editLocationInput").value = u.location || "";
+      document.getElementById("editPhotoInput").value = u.avatar_url || "";
+      document.getElementById("editBioInput").value = u.bio || "";
+      document.getElementById("profileLockToggle").checked = !!u.profile_locked;
+
+      if (u.avatar_url) {
+        const img = document.getElementById("profAvatarImg");
+        img.src = u.avatar_url;
+        img.classList.remove("hidden");
+        document.getElementById("profAvatar").classList.add("hidden");
+      }
+      const st = data.stats || {};
+      document.getElementById("statPosts").textContent = st.posts || 0;
+      document.getElementById("statFollowers").textContent = st.followers || 0;
+      document.getElementById("statFollowing").textContent = st.following || 0;
+      renderBasicUser();
+    }
+
+    async function saveProfileFull() {
+      const payload = {
+        email: userEmail,
+        name: document.getElementById("editNameInput").value.trim(),
+        phone: document.getElementById("editPhoneInput").value.trim(),
+        location: document.getElementById("editLocationInput").value.trim(),
+        avatar_url: document.getElementById("editPhotoInput").value.trim(),
+        bio: document.getElementById("editBioInput").value.trim()
+      };
+      const res = await fetch(`${API_BASE}/profile/update`, { method: "POST", headers: authHeaders(), body: JSON.stringify(payload) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) return setMsg("err", data.error || "Hin olkaa'amne.");
+      userName = payload.name || userName;
+      localStorage.setItem(SM_PROFILE_KEY, JSON.stringify({ ...profile, name: userName, phone: payload.phone }));
+      setMsg("ok", "Profile kee guutummaatti haaromfameera!");
+      loadProfileFull();
+    }
+
+    // --- SETTINGS: SESSIONS, BLOCK, LOCK, DELETE ---
+    async function loadSessions() {
+      const res = await fetch(`${API_BASE}/sessions?email=${encodeURIComponent(userEmail)}`, { headers: authHeaders() });
+      const data = await res.json().catch(() => ({}));
+      const list = data.sessions || [];
+      document.getElementById("deviceCountText").textContent = `Account kee device ${list.length} irratti banamee jira.`;
+      document.getElementById("sessionsListBox").innerHTML = list.length
+        ? list.map(s => `
+            <div class="item">
+              <div>
+                <strong>${esc(s.device_name || "Device")}${s.id === data.currentSessionId ? " (Amma)" : ""}</strong>
+                <div class="muted" style="font-size:11px;">${esc((s.user_agent || "").slice(0, 70))}</div>
+              </div>
+              <button type="button" class="btn danger" onclick="removeSession('${esc(s.id)}')">Remove</button>
+            </div>
+          `).join("")
+        : `<div class="muted">Device galmaa'e hin jiru.</div>`;
+    }
+
+    async function removeSession(sid) {
+      await fetch(`${API_BASE}/sessions/remove`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ email: userEmail, sessionId: sid }) });
+      setMsg("ok", "Device sun account irraa baafameera.");
+      loadSessions();
+    }
+
+    async function toggleProfileLock() {
+      const locked = document.getElementById("profileLockToggle").checked ? 1 : 0;
+      await fetch(`${API_BASE}/profile/update`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ email: userEmail, name: userName, profile_locked: locked }) });
+      setMsg("ok", locked ? "Profile kee cufameera (Locked)." : "Profile kee banameera.");
+    }
+
+    async function blockUserAction() {
+      const target = document.getElementById("blockEmailInput").value.trim();
+      if (!target) return;
+      await fetch(`${API_BASE}/users/block`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ blockerEmail: userEmail, blockedEmail: target }) });
+      setMsg("ok", `${target} block godhameera.`);
+    }
+
+    async function unblockUserAction() {
+      const target = document.getElementById("blockEmailInput").value.trim();
+      if (!target) return;
+      await fetch(`${API_BASE}/users/unblock`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ blockerEmail: userEmail, blockedEmail: target }) });
+      setMsg("ok", `${target} unblock godhameera.`);
+    }
+
+    async function deleteMyAccount() {
+      if (!confirm("Account kee dhugumaan haquu barbaaddaa?")) return;
+      await fetch(`${API_BASE}/account/delete`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ email: userEmail }) });
+      doLogout();
+    }
+
+    // --- FRIENDS & ONLINE USERS ---
     async function loadUsersD1() {
       const q = encodeURIComponent(document.getElementById("searchUsersInput").value.trim());
       const res = await fetch(`${API_BASE}/users?q=${q}&me=${encodeURIComponent(userEmail)}`, { headers: authHeaders() });
@@ -517,6 +792,12 @@
         if (u.relation === "friends") btn = `<button type="button" class="btn" onclick="openChat('${em}','${nm}')">Chat</button>`;
         return `<div class="item"><div><strong>${nm}</strong><div class="muted">${em}${u.phone ? " · " + esc(u.phone) : ""}</div></div><div>${btn}</div></div>`;
       }).join("");
+
+      const onlineStrip = document.getElementById("onlineUsersStrip");
+      const online = users.filter(u => u.online);
+      onlineStrip.innerHTML = online.length
+        ? online.map(u => `<div class="online-chip" onclick="openChat('${esc(u.email)}','${esc(u.name || u.email)}')"><div class="online-avatar">${esc((u.name || "S").slice(0,2).toUpperCase())}</div><span>${esc((u.name || "").split(" ")[0])}</span></div>`).join("")
+        : `<span class="muted">Ammaaf namni online hin jiru.</span>`;
     }
 
     async function loadFriendsAndPending() {
@@ -535,12 +816,22 @@
       document.getElementById("pendingRequestsBox").innerHTML = pendingHtml;
       document.getElementById("notificationsBox").innerHTML = pendingHtml;
 
-      const friends = data.friends || [];
-      const pillsHtml = friends.length
-        ? friends.map(f => `<button type="button" class="pill" onclick="openChat('${esc(f.email)}','${esc(f.name)}')">💬 ${esc(f.name)}</button>`).join("")
+      cachedFriends = data.friends || [];
+      renderMessageFriends(cachedFriends);
+    }
+
+    function renderMessageFriends(list) {
+      const pillsHtml = list.length
+        ? list.map(f => `<button type="button" class="pill" onclick="openChat('${esc(f.email)}','${esc(f.name)}')">💬 ${esc(f.name)}</button>`).join("")
         : `<div class="muted">Ammaaf hiriyyaa mirkanaa'e hin qabdu.</div>`;
       document.getElementById("friendsListBox").innerHTML = pillsHtml;
       document.getElementById("friendsChatPills").innerHTML = pillsHtml;
+    }
+
+    function filterMessageFriends() {
+      const q = document.getElementById("msgSearchInput").value.trim().toLowerCase();
+      if (!q) return renderMessageFriends(cachedFriends);
+      renderMessageFriends(cachedFriends.filter(f => (f.name || "").toLowerCase().includes(q) || (f.email || "").toLowerCase().includes(q)));
     }
 
     async function sendFriendRequest(toEmail) {
@@ -560,6 +851,7 @@
       loadUsersD1(); loadFriendsAndPending();
     }
 
+    // --- CHAT ---
     function openChat(email, name) {
       activeFriend = { email, name };
       switchTab("messages");
@@ -597,32 +889,50 @@
       loadChatMessages();
     }
 
-    function getPostShareUrl(postId) { const u = new URL(window.location.href); u.hash = `post-${postId}`; return u.toString(); }
-    function speakText(text) {
-      if (!("speechSynthesis" in window)) return setMsg("err", "TTS hin deggeramu.");
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(new SpeechSynthesisUtterance(String(text || "")));
+    // --- POSTS & AUTO-VIDEO FEED ---
+    function isVideoUrl(url) {
+      if (!url) return false;
+      return /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url) || /youtube\.com|youtu\.be/i.test(url);
+    }
+
+    function renderMediaHtml(url) {
+      if (!url) return "";
+      if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url)) {
+        return `<video class="post-media" controls src="${esc(url)}"></video>`;
+      }
+      if (/youtu\.be\/([a-zA-Z0-9_-]+)/i.test(url)) {
+        const id = url.match(/youtu\.be\/([a-zA-Z0-9_-]+)/i)[1];
+        return `<iframe class="post-media" height="280" src="https://www.youtube.com/embed/${id}" frameborder="0" allowfullscreen></iframe>`;
+      }
+      if (/youtube\.com\/watch\?v=([a-zA-Z0-9_-]+)/i.test(url)) {
+        const id = url.match(/v=([a-zA-Z0-9_-]+)/i)[1];
+        return `<iframe class="post-media" height="280" src="https://www.youtube.com/embed/${id}" frameborder="0" allowfullscreen></iframe>`;
+      }
+      return `<img class="post-media" src="${esc(url)}" alt="media" />`;
     }
 
     async function loadPostsFeed() {
       const box = document.getElementById("postsFeedBox");
+      const vBox = document.getElementById("videosFeedBox");
       try {
         const res = await fetch(`${API_BASE}/posts`);
         const data = await res.json().catch(() => ({}));
         if (!res.ok || data.ok === false) return setMsg("err", data.error || "D1 Error");
         const posts = data.posts || [];
-        if (!posts.length) { box.innerHTML = `<div class="muted">Maxxansi hin jiru.</div>`; return; }
+        if (!posts.length) {
+          box.innerHTML = `<div class="muted">Maxxansi hin jiru.</div>`;
+          vBox.innerHTML = `<div class="muted">Viidiyoon hin jiru.</div>`;
+          return;
+        }
 
-        box.innerHTML = posts.map(p => {
+        const renderPost = (p) => {
           const comments = p.comments || [];
           const isOpen = openCommentPanels.has(p.id);
-          const repostBadge = p.repost_of_id ? `<div class="repost-tag">🔁 Reposted from ${esc(p.repost_author || "Miseensa")}</div>` : "";
           return `
             <div class="post-card" id="post-${p.id}">
-              ${repostBadge}
               <div class="post-meta"><strong style="color:var(--text);">${esc(p.author_name || p.author_email || "Miseensa")}</strong><span>${new Date(p.created_at).toLocaleString()}</span></div>
               <div class="post-body">${esc(p.text || "")}</div>
-              <div style="margin-bottom:8px;"><button type="button" class="btn" style="padding:4px 10px;font-size:12px;" onclick='speakText(${JSON.stringify(p.text || "")})'>🔊 Listen</button></div>
+              ${renderMediaHtml(p.media_url)}
               <div class="post-actions">
                 <button type="button" class="act-btn" onclick="reactPost(${p.id}, 'like')">👍 Like (${p.likes || 0})</button>
                 <button type="button" class="act-btn" onclick="reactPost(${p.id}, 'love')">❤️ Love (${p.loves || 0})</button>
@@ -632,9 +942,7 @@
                 <button type="button" class="act-btn" onclick="copyPostLink(${p.id})">🔗 Copy</button>
               </div>
               <div class="comments-panel ${isOpen ? "" : "hidden"}" id="comments-panel-${p.id}">
-                <div id="comments-list-${p.id}">
-                  ${comments.length ? comments.map(c => `<div class="comment-row"><strong>${esc(c.author_name || c.author_email || "Miseensa")}:</strong> ${esc(c.text)}</div>`).join("") : `<div class="muted" style="margin-bottom:6px;">Comment hin jiru.</div>`}
-                </div>
+                <div>${comments.length ? comments.map(c => `<div class="comment-row"><strong>${esc(c.author_name || c.author_email || "Miseensa")}:</strong> ${esc(c.text)}</div>`).join("") : `<div class="muted" style="margin-bottom:6px;">Comment hin jiru.</div>`}</div>
                 <div style="display:flex;gap:6px;margin-top:6px;">
                   <input id="comment-input-${p.id}" type="text" placeholder="Comment barreessi..." style="flex:1;" onkeydown="if(event.key==='Enter')submitComment(${p.id})" />
                   <button type="button" class="btn ok" onclick="submitComment(${p.id})">Ergi</button>
@@ -642,7 +950,11 @@
               </div>
             </div>
           `;
-        }).join("");
+        };
+
+        box.innerHTML = posts.map(renderPost).join("");
+        const videoPosts = posts.filter(p => isVideoUrl(p.media_url) || isVideoUrl(p.text));
+        vBox.innerHTML = videoPosts.length ? videoPosts.map(renderPost).join("") : `<div class="muted">Ammaaf viidiyoon maxxanfame hin jiru.</div>`;
       } catch {
         box.innerHTML = `<div class="muted">Maxxansaalee fe'uun hin danda'amne.</div>`;
       }
@@ -654,10 +966,10 @@
     }
     async function submitPost() {
       const inp = document.getElementById("postInput");
-      const media = document.getElementById("postMediaUrl").value.trim();
-      const text = media ? `${inp.value.trim()}\n${media}` : inp.value.trim();
-      if (!text) return;
-      const res = await fetch(`${API_BASE}/posts`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ text, authorEmail: userEmail, authorName: userName }) });
+      const mediaUrl = document.getElementById("postMediaUrl").value.trim();
+      const text = inp.value.trim();
+      if (!text && !mediaUrl) return;
+      const res = await fetch(`${API_BASE}/posts`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ text, mediaUrl, authorEmail: userEmail, authorName: userName }) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) return setMsg("err", data.error || "Maxxansuun hin danda'amne.");
       inp.value = ""; document.getElementById("postMediaUrl").value = "";
@@ -665,53 +977,32 @@
     }
     async function reactPost(postId, kind) {
       const res = await fetch(`${API_BASE}/posts/${postId}/react`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ kind, userEmail }) });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok && data.ok) loadPostsFeed();
+      if (res.ok) loadPostsFeed();
     }
     async function submitComment(postId) {
       const inp = document.getElementById(`comment-input-${postId}`);
       const text = (inp?.value || "").trim();
       if (!text) return;
       openCommentPanels.add(postId);
-      try {
-        const res = await fetch(`${API_BASE}/posts/${postId}/comments`, {
-          method: "POST",
-          headers: authHeaders(),
-          body: JSON.stringify({
-            text,
-            authorEmail: userEmail,
-            authorName: userName
-          })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || data.ok === false) {
-          return setMsg("err", data.error || `Comment hin galmoofne (HTTP ${res.status}).`);
-        }
-        inp.value = "";
-        setMsg("ok", "Comment ni galmaa'e!");
-        await loadPostsFeed();
-      } catch (err) {
-        setMsg("err", "Network error: " + (err.message || err));
-      }
+      const res = await fetch(`${API_BASE}/posts/${postId}/comments`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ text, authorEmail: userEmail, authorName: userName }) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) return setMsg("err", data.error || "Comment hin galmoofne.");
+      inp.value = "";
+      loadPostsFeed();
     }
     async function sharePost(postId) {
-      const link = getPostShareUrl(postId);
       await fetch(`${API_BASE}/posts/${postId}/share`, { method: "POST" }).catch(() => {});
-      if (navigator.share) { try { await navigator.share({ title: "SM Post", url: link }); } catch {} }
-      else { navigator.clipboard?.writeText(link).catch(() => {}); }
       setMsg("ok", "Share ta'eera.");
       loadPostsFeed();
     }
     async function repostPost(postId) {
-      const res = await fetch(`${API_BASE}/posts/${postId}/repost`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ authorEmail: userEmail, authorName: userName }) });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) return setMsg("err", data.error || "Repost hin danda'amne.");
+      await fetch(`${API_BASE}/posts/${postId}/repost`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ authorEmail: userEmail, authorName: userName }) });
       setMsg("ok", "Repost godhameera!");
       loadPostsFeed();
     }
     async function copyPostLink(postId) {
-      const link = getPostShareUrl(postId);
-      try { await navigator.clipboard.writeText(link); setMsg("ok", "Linkiin copy ta'eera: " + link); }
+      const link = `${location.origin}${location.pathname}#post-${postId}`;
+      try { await navigator.clipboard.writeText(link); setMsg("ok", "Linkiin copy ta'eera!"); }
       catch { prompt("Copy:", link); }
     }
 
@@ -720,10 +1011,11 @@
     document.getElementById("sendChatBtn").addEventListener("click", sendChatMessage);
     document.getElementById("chatInput").addEventListener("keydown", e => { if (e.key === "Enter") sendChatMessage(); });
 
+    loadStories();
     loadUsersD1();
     loadFriendsAndPending();
     loadPostsFeed();
-    setInterval(() => { loadFriendsAndPending(); if (activeFriend) loadChatMessages(); }, 4000);
+    setInterval(() => { loadFriendsAndPending(); if (activeFriend) loadChatMessages(); }, 5000);
   </script>
 </body>
 </html>
