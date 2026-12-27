@@ -128,25 +128,25 @@
         <div class="menu-wrap">
           <button type="button" class="btn" id="moreMenuBtn" title="More">⋮</button>
           <div class="menu-pop hidden" id="moreMenuPop">
-            <button type="button" class="menu-item" onclick="openProfileEdit()" data-i18n="menuEdit">✏️ Edit Name / Profile</button>
-            <button type="button" class="menu-item" onclick="copyProfileLink()" data-i18n="menuCopy">🔗 Copy Profile Link</button>
-            <button type="button" class="menu-item" onclick="loadPostsFeed(); closeMoreMenu();" data-i18n="menuReload">🔄 Reload Feed</button>
-            <button type="button" class="menu-item" onclick="resetLocalLangAndTheme(); closeMoreMenu();" data-i18n="menuReset">🧹 Reset Lang &amp; Theme</button>
+            <button type="button" class="menu-item" onclick="openProfileEdit()" data-i18n="menuEdit">✏️ Maqaa / Seenaa Gulaali</button>
+            <button type="button" class="menu-item" onclick="copyProfileLink()" data-i18n="menuCopy">🔗 Linkii Seenaa Garagalchi</button>
+            <button type="button" class="menu-item" onclick="loadPostsFeed(); closeMoreMenu();" data-i18n="menuReload">🔄 Feed Haaromsi</button>
+            <button type="button" class="menu-item" onclick="resetLocalLangAndTheme(); closeMoreMenu();" data-i18n="menuReset">🧹 Afaan fi Bifa Deebisi</button>
           </div>
         </div>
-        <button type="button" class="btn outline-danger" id="logoutBtn" data-i18n="logoutBtn">Logout</button>
+        <button type="button" class="btn outline-danger" id="logoutBtn" data-i18n="logoutBtn">Ba'i</button>
       </div>
     </div>
 
     <nav class="nav-row">
-      <button type="button" class="nav-btn active" data-tab="home" onclick="switchTab('home')" data-i18n="navHome">🏠 Home</button>
-      <button type="button" class="nav-btn" data-tab="friends" onclick="switchTab('friends')" data-i18n="navFriends">👥 Friends</button>
-      <button type="button" class="nav-btn" data-tab="videos" onclick="switchTab('videos')" data-i18n="navVideos">🎬 Videos</button>
-      <button type="button" class="nav-btn" data-tab="live" onclick="switchTab('live')" data-i18n="navLive">📡 Live</button>
-      <button type="button" class="nav-btn" data-tab="messages" onclick="switchTab('messages')" data-i18n="navMessages">💬 Messages</button>
-      <button type="button" class="nav-btn" data-tab="notifications" onclick="switchTab('notifications')">🔔 <span data-i18n="navNotif">Notifications</span> <span class="badge hidden" id="notifBadge">0</span></button>
-      <button type="button" class="nav-btn" data-tab="profile" onclick="switchTab('profile')" data-i18n="navProfile">👤 Profile</button>
-      <button type="button" class="nav-btn" data-tab="settings" onclick="switchTab('settings')" data-i18n="navSettings">⚙️ Settings</button>
+      <button type="button" class="nav-btn active" data-tab="home" onclick="switchTab('home')" data-i18n="navHome">🏠 Mana</button>
+      <button type="button" class="nav-btn" data-tab="friends" onclick="switchTab('friends')" data-i18n="navFriends">👥 Hiriyyoota</button>
+      <button type="button" class="nav-btn" data-tab="videos" onclick="switchTab('videos')" data-i18n="navVideos">🎬 Viidiyoo</button>
+      <button type="button" class="nav-btn" data-tab="live" onclick="switchTab('live')" data-i18n="navLive">📡 Kallattii</button>
+      <button type="button" class="nav-btn" data-tab="messages" onclick="switchTab('messages')" data-i18n="navMessages">💬 Ergaa</button>
+      <button type="button" class="nav-btn" data-tab="notifications" onclick="switchTab('notifications')">🔔 <span data-i18n="navNotif">Beeksisa</span> <span class="badge hidden" id="notifBadge">0</span></button>
+      <button type="button" class="nav-btn" data-tab="profile" onclick="switchTab('profile')" data-i18n="navProfile">👤 Seenaa</button>
+      <button type="button" class="nav-btn" data-tab="settings" onclick="switchTab('settings')" data-i18n="navSettings">⚙️ Qindaa'ina</button>
     </nav>
   </header>
 
@@ -156,7 +156,7 @@
 
       <div id="tab-home">
         <div class="banner">
-          <span>✨ <span data-i18n="bannerText">AI Translate &amp; Voice (Text-to-Speech) qophii dha</span> • <strong id="langLabel">Afaan Oromoo</strong></span>
+          <span>✨ <span data-i18n="bannerText">AI Hiikkaa fi Sagalee (Text-to-Speech) qophii dha</span> • <strong id="langLabel">Afaan Oromoo</strong></span>
           <span class="muted">1x</span>
         </div>
 
@@ -170,15 +170,15 @@
               </div>
             </div>
             <div style="display:flex;align-items:center;gap:10px;">
-              <span style="color:var(--ok);font-size:13px;font-weight:700;" data-i18n="onlineText">● Online</span>
-              <button type="button" class="btn" onclick="switchTab('profile')" data-i18n="navProfile">👤 Profile</button>
+              <span style="color:var(--ok);font-size:13px;font-weight:700;" data-i18n="onlineText">● Tora irra</span>
+              <button type="button" class="btn" onclick="switchTab('profile')" data-i18n="navProfile">👤 Seenaa</button>
             </div>
           </div>
         </div>
 
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-            <h3 style="margin:0;" data-i18n="communityTitle">Community</h3>
+            <h3 style="margin:0;" data-i18n="communityTitle">Hawaasa</h3>
             <span class="muted" data-i18n="communitySub">Ilaaluu, like gochuu ykn dhaggeeffachuu cuqaasi</span>
           </div>
         </div>
@@ -190,7 +190,7 @@
               <option value="en">English</option>
               <option value="am">አማርኛ</option>
             </select>
-            <input id="postMediaUrl" type="url" placeholder="Photo / Video URL (Optional)" data-i18n-ph="mediaPlaceholder" />
+            <input id="postMediaUrl" type="url" placeholder="URL Suuraa / Viidiyoo (Dirqama miti)" data-i18n-ph="mediaPlaceholder" />
           </div>
           <textarea id="postInput" rows="3" placeholder="Maal yaadaa jirta?"></textarea>
           <div style="display:flex;justify-content:flex-end;margin-top:10px;">
@@ -206,7 +206,7 @@
 
       <div id="tab-friends" class="hidden">
         <div class="card">
-          <h3 style="margin:0 0 10px;" data-i18n="pendingTitle">Friend Requests (Pending) — Confirm</h3>
+          <h3 style="margin:0 0 10px;" data-i18n="pendingTitle">Gaaffii Hiriyyummaa (Eegamaa) — Mirkaneessi</h3>
           <div id="pendingRequestsBox" class="muted" data-i18n="noPendingText">Gaaffii eegamaa jiru hin jiru.</div>
         </div>
         <div class="card">
@@ -217,29 +217,29 @@
           <div id="usersSearchBox" class="muted" data-i18n="loadingText">Fe'amaa jira...</div>
         </div>
         <div class="card">
-          <h3 style="margin:0 0 8px;" data-i18n="friendsTitle">Hiriyyoota Confirm Ta'an</h3>
-          <div id="friendsListBox" class="muted" data-i18n="noFriendsText">Ammaaf hiriyyaa Confirm ta'e hin qabdu.</div>
+          <h3 style="margin:0 0 8px;" data-i18n="friendsTitle">Hiriyyoota Mirkanaa'an</h3>
+          <div id="friendsListBox" class="muted" data-i18n="noFriendsText">Ammaaf hiriyyaa mirkanaa'e hin qabdu.</div>
         </div>
       </div>
 
       <div id="tab-videos" class="hidden">
         <div class="card">
-          <h3 style="margin:0 0 10px;" data-i18n="navVideos">🎬 Videos</h3>
+          <h3 style="margin:0 0 10px;" data-i18n="navVideos">🎬 Viidiyoo</h3>
           <div id="videosFeedBox" class="muted" data-i18n="noVideosText">Viidiyoon hin jiru.</div>
         </div>
       </div>
 
       <div id="tab-live" class="hidden">
         <div class="card">
-          <h3 style="margin:0 0 8px;" data-i18n="navLive">📡 Live</h3>
+          <h3 style="margin:0 0 8px;" data-i18n="navLive">📡 Kallattii</h3>
           <p class="muted" style="margin:0;" data-i18n="liveText">Tamsaasa kallattii yeroo dhiyootti asirratti banama.</p>
         </div>
       </div>
 
       <div id="tab-messages" class="hidden">
         <div class="card">
-          <h3 style="margin:0 0 8px;" data-i18n="messagesTitle">Messages &amp; Chat</h3>
-          <div id="friendsChatPills" style="margin-bottom:10px;" class="muted" data-i18n="noFriendsText">Ammaaf hiriyyaa Confirm ta'e hin qabdu.</div>
+          <h3 style="margin:0 0 8px;" data-i18n="messagesTitle">Ergaa fi Chat</h3>
+          <div id="friendsChatPills" style="margin-bottom:10px;" class="muted" data-i18n="noFriendsText">Ammaaf hiriyyaa mirkanaa'e hin qabdu.</div>
           <div id="chatTitle" class="muted" style="margin-bottom:6px;" data-i18n="selectFriendText">Hiriyyaa filadhuutii ergaa ergi.</div>
           <div id="chatBox" class="chat-box"></div>
           <div style="display:flex;gap:8px;">
@@ -251,14 +251,14 @@
 
       <div id="tab-notifications" class="hidden">
         <div class="card">
-          <h3 style="margin:0 0 10px;" data-i18n="navNotif">Notifications</h3>
+          <h3 style="margin:0 0 10px;" data-i18n="navNotif">Beeksisa</h3>
           <div id="notificationsBox" class="muted" data-i18n="noNotifText">Beeksisni haaraan hin jiru.</div>
         </div>
       </div>
 
       <div id="tab-profile" class="hidden">
         <div class="card">
-          <h3 style="margin:0 0 10px;" data-i18n="navProfile">👤 Profile</h3>
+          <h3 style="margin:0 0 10px;" data-i18n="navProfile">👤 Seenaa</h3>
           <div class="profile-left" style="margin-bottom:12px;">
             <div class="avatar" id="profAvatar" style="width:62px;height:62px;font-size:22px;">SM</div>
             <div>
@@ -276,8 +276,8 @@
 
       <div id="tab-settings" class="hidden">
         <div class="card">
-          <h3 style="margin:0 0 10px;" data-i18n="navSettings">⚙️ Settings</h3>
-          <button type="button" class="btn danger" onclick="doLogout()" data-i18n="logoutBtn">Logout</button>
+          <h3 style="margin:0 0 10px;" data-i18n="navSettings">⚙️ Qindaa'ina</h3>
+          <button type="button" class="btn danger" onclick="doLogout()" data-i18n="logoutBtn">Ba'i</button>
         </div>
       </div>
     </section>
@@ -292,7 +292,7 @@
               <div class="muted" id="sideEmail" style="font-size:12px;"></div>
             </div>
           </div>
-          <span style="color:var(--ok);font-size:12px;font-weight:700;" data-i18n="onlineText">● Online</span>
+          <span style="color:var(--ok);font-size:12px;font-weight:700;" data-i18n="onlineText">● Tora irra</span>
         </div>
       </div>
       <div class="card">
@@ -673,9 +673,26 @@
       const text = (inp?.value || "").trim();
       if (!text) return;
       openCommentPanels.add(postId);
-      await fetch(`${API_BASE}/posts/${postId}/comments`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ text, authorEmail: userEmail, authorName: userName }) });
-      inp.value = "";
-      loadPostsFeed();
+      try {
+        const res = await fetch(`${API_BASE}/posts/${postId}/comments`, {
+          method: "POST",
+          headers: authHeaders(),
+          body: JSON.stringify({
+            text,
+            authorEmail: userEmail,
+            authorName: userName
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.ok === false) {
+          return setMsg("err", data.error || `Comment hin galmoofne (HTTP ${res.status}).`);
+        }
+        inp.value = "";
+        setMsg("ok", "Comment ni galmaa'e!");
+        await loadPostsFeed();
+      } catch (err) {
+        setMsg("err", "Network error: " + (err.message || err));
+      }
     }
     async function sharePost(postId) {
       const link = getPostShareUrl(postId);
