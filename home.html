@@ -76,7 +76,7 @@
 
     .h-strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; }
     .story-card { position: relative; min-width: 126px; max-width: 126px; height: 184px; border-radius: 16px; overflow: hidden; flex-shrink: 0; border: 1px solid var(--border); background: linear-gradient(160deg, #1d4ed8, #0ea5e9); cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; }
-    .story-card img.story-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .story-card img.story-bg-img, .story-card video.story-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .story-card .story-grad { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.78), rgba(0,0,0,0.12)); }
     .story-create { background: var(--surface-2); justify-content: space-between; }
     .story-create-top { height: 124px; display: grid; place-items: center; padding: 10px; text-align: center; font-size: 12px; color: var(--muted); background: var(--bg); position: relative; }
@@ -84,6 +84,10 @@
     .story-create-lbl { padding: 20px 8px 10px; text-align: center; font-size: 12px; font-weight: 800; }
     .story-badge-num { position: absolute; top: 8px; left: 8px; z-index: 2; background: var(--primary); color: #fff; font-size: 11px; font-weight: 900; padding: 2px 7px; border-radius: 8px; }
     .story-caption { position: relative; z-index: 2; color: #fff; padding: 8px; font-size: 12px; font-weight: 800; line-height: 1.25; }
+
+    .story-modal { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82); z-index: 100; display: grid; place-items: center; padding: 16px; }
+    .story-modal-box { background: var(--surface); color: var(--text); border-radius: 18px; max-width: 440px; width: 100%; overflow: hidden; border: 1px solid var(--border); }
+    .story-modal-media { width: 100%; max-height: 420px; object-fit: contain; background: #000; display: block; }
 
     .msg-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
     .msg-head-left { display: flex; align-items: center; gap: 8px; }
@@ -122,7 +126,7 @@
     .translated-box { background: rgba(37, 99, 235, 0.08); border: 1px solid rgba(37, 99, 235, 0.25); border-radius: 10px; padding: 8px 10px; font-size: 14px; margin-bottom: 10px; }
     .post-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
     .post-tools select { width: auto; padding: 4px 8px; font-size: 12px; border-radius: 8px; }
-    .post-media { width: 100%; max-height: 360px; object-fit: cover; border-radius: 12px; margin-bottom: 10px; display: block; }
+    .post-media { width: 100%; max-height: 380px; object-fit: cover; border-radius: 12px; margin-bottom: 10px; display: block; background: #000; }
     .post-actions { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; border-top: 1px solid var(--border); padding-top: 8px; }
     .act-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 8px; padding: 7px 6px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; }
     .comments-panel { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); }
@@ -201,16 +205,19 @@
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
             <h3 style="margin:0;" data-i18n="historyTitle">⏱️ History (Sa'aatii 24)</h3>
-            <div id="storyComposerBar" class="hidden" style="display:flex;gap:6px;flex-wrap:wrap;">
-              <input id="storyTextInput" type="text" data-i18n-ph="storyTextPh" placeholder="Barreeffama gabaabaa..." style="width:170px;padding:6px 10px;font-size:13px;" />
-              <input id="storyMediaInput" type="url" data-i18n-ph="storyMediaPh" placeholder="URL Suuraa (opt)" style="width:150px;padding:6px 10px;font-size:13px;" />
+            <div id="storyComposerBar" class="hidden" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%;margin-top:8px;">
+              <input id="storyTextInput" type="text" data-i18n-ph="storyTextPh" placeholder="Barreeffama gabaabaa..." style="flex:1;min-width:160px;padding:7px 10px;font-size:13px;" />
+              <input id="storyMediaInput" type="text" data-i18n-ph="storyMediaPh" placeholder="URL Suuraa (opt)" style="flex:1;min-width:150px;padding:7px 10px;font-size:13px;" />
+              <button type="button" class="btn" onclick="document.getElementById('storyFileInput').click()">📁 Suuraa</button>
+              <input id="storyFileInput" type="file" accept="image/*,video/*" class="hidden" onchange="handleStoryFile(event)" />
               <button type="button" class="btn primary" onclick="submitStory()" data-i18n="addStoryBtn">+ History</button>
             </div>
           </div>
+          <div id="storyPreviewTag" class="muted" style="margin-bottom:6px;"></div>
           <div id="storiesStrip" class="h-strip"></div>
         </div>
 
-        <!-- Post Composer with Text, Sound (Voice-to-Text), and Upload (Images/Videos/Files) -->
+        <!-- Post Composer -->
         <div class="card">
           <div class="composer-modes">
             <button type="button" class="btn primary" id="modeTextBtn" onclick="focusTextComposer()">✍️ Text</button>
@@ -225,7 +232,7 @@
               <option value="en">English</option>
               <option value="am">አማርኛ</option>
             </select>
-            <input id="postMediaUrl" type="url" data-i18n-ph="mediaPh" placeholder="URL Suuraa / Viidiyoo (.mp4, YouTube, kkf)" />
+            <input id="postMediaUrl" type="text" data-i18n-ph="mediaPh" placeholder="URL Suuraa / Viidiyoo (.mp4, YouTube, kkf)" />
           </div>
           <textarea id="postInput" rows="3" data-i18n-ph="postPh" placeholder="Maal yaadaa jirta?"></textarea>
           <div id="selectedFilesBox"></div>
@@ -313,7 +320,7 @@
             <input id="editNameInput" type="text" data-i18n-ph="editNamePh" />
             <input id="editPhoneInput" type="text" data-i18n-ph="editPhonePh" />
             <input id="editLocationInput" type="text" data-i18n-ph="editLocPh" />
-            <input id="editPhotoInput" type="url" data-i18n-ph="editPhotoPh" />
+            <input id="editPhotoInput" type="text" data-i18n-ph="editPhotoPh" />
             <textarea id="editBioInput" rows="2" data-i18n-ph="editBioPh"></textarea>
             <button type="button" class="btn primary" onclick="saveProfileFull()" data-i18n="saveBtn">Save</button>
           </div>
@@ -326,7 +333,7 @@
           <h3 style="margin:0 0 10px;" data-i18n="promoTitle">🛍️ File Promotion</h3>
           <div style="display:grid;gap:8px;margin-bottom:14px;">
             <div style="display:grid;grid-template-columns:1fr 140px;gap:8px;"><input id="promoTitle" type="text" data-i18n-ph="promoNamePh" /><input id="promoPrice" type="text" data-i18n-ph="promoPricePh" /></div>
-            <input id="promoMedia" type="url" data-i18n-ph="promoMediaPh" />
+            <input id="promoMedia" type="text" data-i18n-ph="promoMediaPh" />
             <input id="promoPhone" type="text" data-i18n-ph="promoPhonePh" />
             <textarea id="promoDesc" rows="2" data-i18n-ph="promoDescPh"></textarea>
             <button type="button" class="btn primary" onclick="submitPromotion()" data-i18n="promoBtn">Promote</button>
@@ -349,9 +356,21 @@
 
     <aside>
       <div class="card"><div class="profile-row"><div class="profile-left"><div class="avatar" id="sideAvatar" style="width:42px;height:42px;font-size:15px;">SM</div><div><div style="font-weight:800;font-size:14px;" id="sideName">Miseensa</div><div class="muted" id="sideEmail" style="font-size:12px;"></div></div></div><span style="color:var(--ok);font-size:12px;font-weight:700;" data-i18n="onlineLbl">● Online</span></div></div>
-      <div class="card"><h3 style="margin:0 0 8px;" data-i18n="sideTitle">Maaltu SM Adda Godha?</h3><p class="muted" style="margin:0;line-height:1.5;" data-i18n="sideBody">History sa'aatii 24, Promotion, Group/Game Live, D1 Search, fi Active Device Control waliin.</p></div>
+      <div class="card"><h3 style="margin:0 0 8px;" data-i18n="sideTitle">Maaltu SM Adda Godha?</h3><p class="muted" style="margin:0;line-height:1.5;" data-i18n="sideBody">History sa'aatii 24, Voice-to-Text, Upload, Translate, TTS, Promotion, fi Live.</p></div>
     </aside>
   </main>
+
+  <!-- Story Viewer Modal -->
+  <div id="storyModal" class="story-modal hidden" onclick="if(event.target===this)closeStoryModal()">
+    <div class="story-modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--border);">
+        <strong id="storyModalAuthor">Story</strong>
+        <button type="button" class="btn" onclick="closeStoryModal()">✕</button>
+      </div>
+      <div id="storyModalMedia"></div>
+      <div id="storyModalText" style="padding:14px;font-size:15px;"></div>
+    </div>
+  </div>
 
   <script>
     const API_BASE = "https://fragrant-king-fb88.nanbonfikadu4.workers.dev";
@@ -375,10 +394,12 @@
     let userEmail = normalizeEmail(profile?.email || "");
     let userName = profile?.name || userEmail.split("@")[0] || "Miseensa";
     let activeFriend = null, cachedFriends = [], liveMode = "", liveVideoOn = true, liveMuted = false, liveGuests = [], currentLang = "om";
-    let selectedAttachments = []; // { name, type, dataUrl }
+    let selectedAttachments = [];
+    let storyUploadedMedia = "";
+    let cachedStories = [];
     let recognition = null, isListening = false;
     const openCommentPanels = new Set();
-    const translatedCache = new Map(); // `${postId}_${targetLang}` -> text
+    const translatedCache = new Map();
 
     function setMsg(type, text) {
       const el = document.getElementById("appMsg");
@@ -402,7 +423,7 @@
       document.querySelectorAll("[data-i18n-ph]").forEach(el => { const k = el.getAttribute("data-i18n-ph"); if (d[k]) el.placeholder = d[k]; });
       const sel = document.getElementById("postLangSelect");
       if (sel) { sel.options[0].textContent = d.optOm; sel.options[1].textContent = d.optEn; sel.options[2].textContent = d.optAm; sel.value = currentLang; }
-      loadStories();
+      renderStoriesStrip();
     }
 
     const themeBtn = document.getElementById("themeBtn");
@@ -442,80 +463,104 @@
     }
     renderBasicUser();
 
-    // --- VOICE TO TEXT (Sound -> Text) ---
-    function focusTextComposer() {
-      document.getElementById("modeTextBtn").classList.add("primary");
-      document.getElementById("postInput").focus();
-    }
-    function toggleVoiceToText() {
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRec) return setMsg("err", "Browser keessan Voice-to-Text hin deggeru (Chrome fayyadamaa).");
-      const btn = document.getElementById("modeSoundBtn");
-      if (isListening && recognition) { recognition.stop(); return; }
-      recognition = new SpeechRec();
-      recognition.lang = currentLang === "am" ? "am-ET" : (currentLang === "en" ? "en-US" : "om-ET");
-      recognition.interimResults = false;
-      recognition.onstart = () => { isListening = true; btn.classList.add("recording"); btn.textContent = "⏹️ Listening..."; };
-      recognition.onresult = (e) => {
-        const transcript = e.results?.[0]?.[0]?.transcript || "";
-        const inp = document.getElementById("postInput");
-        inp.value = (inp.value ? inp.value + " " : "") + transcript;
-        setMsg("ok", "Sagaleen gara barreeffamaatti jijjiirameera!");
-      };
-      recognition.onerror = () => setMsg("err", "Sagalee hubachuun hin danda'amne.");
-      recognition.onend = () => { isListening = false; btn.classList.remove("recording"); btn.textContent = "🎤 Sound (Voice → Text)"; };
-      recognition.start();
-    }
-
-    // --- FILE UPLOAD (Images, Videos, Audio, Docs) ---
-    function handleFilesSelected(e) {
-      const files = Array.from(e.target.files || []);
-      for (const file of files) {
+    // Compress image so D1 accepts it reliably
+    function compressImageFile(file, maxW = 900, quality = 0.72) {
+      return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = () => {
-          selectedAttachments.push({ name: file.name, type: file.type || "file", dataUrl: String(reader.result || "") });
-          renderSelectedFiles();
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = () => resolve(String(reader.result || ""));
+          img.src = String(reader.result || "");
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleStoryFile(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (file.type.startsWith("image/")) {
+        storyUploadedMedia = await compressImageFile(file, 720, 0.68);
+        document.getElementById("storyMediaInput").value = file.name;
+        document.getElementById("storyPreviewTag").textContent = `✅ Suuraa qophaa'e: ${file.name}`;
+      } else {
+        const reader = new FileReader();
+        reader.onload = () => {
+          storyUploadedMedia = String(reader.result || "");
+          document.getElementById("storyMediaInput").value = file.name;
+          document.getElementById("storyPreviewTag").textContent = `✅ Faayila qophaa'e: ${file.name}`;
         };
         reader.readAsDataURL(file);
       }
       e.target.value = "";
     }
+
+    // --- VOICE TO TEXT ---
+    function focusTextComposer() { document.getElementById("modeTextBtn").classList.add("primary"); document.getElementById("postInput").focus(); }
+    function toggleVoiceToText() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) return setMsg("err", "Browser keessan Voice-to-Text hin deggeru.");
+      const btn = document.getElementById("modeSoundBtn");
+      if (isListening && recognition) { recognition.stop(); return; }
+      recognition = new SpeechRec();
+      recognition.lang = currentLang === "am" ? "am-ET" : (currentLang === "en" ? "en-US" : "om-ET");
+      recognition.onstart = () => { isListening = true; btn.classList.add("recording"); btn.textContent = "⏹️ Listening..."; };
+      recognition.onresult = (e) => { const t = e.results?.[0]?.[0]?.transcript || ""; const inp = document.getElementById("postInput"); inp.value = (inp.value ? inp.value + " " : "") + t; };
+      recognition.onend = () => { isListening = false; btn.classList.remove("recording"); btn.textContent = "🎤 Sound (Voice → Text)"; };
+      recognition.start();
+    }
+
+    // --- FILE UPLOAD ---
+    async function handleFilesSelected(e) {
+      const files = Array.from(e.target.files || []);
+      for (const file of files) {
+        if (file.type.startsWith("image/")) {
+          const dataUrl = await compressImageFile(file, 960, 0.72);
+          selectedAttachments.push({ name: file.name, type: "image/jpeg", dataUrl });
+        } else {
+          const reader = new FileReader();
+          await new Promise((res) => {
+            reader.onload = () => { selectedAttachments.push({ name: file.name, type: file.type || "file", dataUrl: String(reader.result || "") }); res(); };
+            reader.readAsDataURL(file);
+          });
+        }
+        renderSelectedFiles();
+      }
+      e.target.value = "";
+    }
     function removeAttachment(idx) { selectedAttachments.splice(idx, 1); renderSelectedFiles(); }
     function renderSelectedFiles() {
-      const box = document.getElementById("selectedFilesBox");
-      box.innerHTML = selectedAttachments.map((f, i) => `<span class="file-chip">📎 ${esc(f.name)} <button type="button" onclick="removeAttachment(${i})" style="border:none;background:none;color:var(--danger);font-weight:900;cursor:pointer;">✕</button></span>`).join("");
+      document.getElementById("selectedFilesBox").innerHTML = selectedAttachments.map((f, i) => `<span class="file-chip">📎 ${esc(f.name)} <button type="button" onclick="removeAttachment(${i})" style="border:none;background:none;color:var(--danger);font-weight:900;cursor:pointer;">✕</button></span>`).join("");
     }
 
     // --- TRANSLATE & TTS ---
     async function translatePost(postId, encodedText) {
       const text = decodeURIComponent(encodedText);
       const targetLang = document.getElementById(`tr-lang-${postId}`)?.value || "en";
-      const cacheKey = `${postId}_${targetLang}`;
-      const box = document.getElementById(`tr-box-${postId}`);
+      const key = `${postId}_${targetLang}`, box = document.getElementById(`tr-box-${postId}`);
       if (!box) return;
-      if (translatedCache.has(cacheKey)) {
-        box.textContent = translatedCache.get(cacheKey);
-        box.classList.remove("hidden");
-        return;
-      }
-      box.textContent = "Translating...";
-      box.classList.remove("hidden");
+      if (translatedCache.has(key)) { box.textContent = translatedCache.get(key); box.classList.remove("hidden"); return; }
+      box.textContent = "Translating..."; box.classList.remove("hidden");
       try {
         const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=autodetect|${encodeURIComponent(targetLang)}`);
         const data = await res.json();
-        const out = data?.responseData?.translatedText || text;
-        translatedCache.set(cacheKey, out);
-        box.textContent = `🌐 [${targetLang.toUpperCase()}] ${out}`;
-      } catch {
-        box.textContent = "Translation unavailable offline.";
-      }
+        const out = `🌐 [${targetLang.toUpperCase()}] ${data?.responseData?.translatedText || text}`;
+        translatedCache.set(key, out); box.textContent = out;
+      } catch { box.textContent = "Translation unavailable offline."; }
     }
-
     function listenPost(postId, encodedText) {
       const trBox = document.getElementById(`tr-box-${postId}`);
-      const useTranslated = trBox && !trBox.classList.contains("hidden") && trBox.textContent.trim();
-      const raw = useTranslated ? trBox.textContent.replace(/^🌐\s*\[[A-Z]+\]\s*/, "") : decodeURIComponent(encodedText);
-      if (!("speechSynthesis" in window)) return setMsg("err", "TTS not supported.");
+      const raw = (trBox && !trBox.classList.contains("hidden") && trBox.textContent.trim()) ? trBox.textContent.replace(/^🌐\s*\[[A-Z]+\]\s*/, "") : decodeURIComponent(encodedText);
+      if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(raw);
       const langSel = document.getElementById(`tr-lang-${postId}`)?.value || currentLang;
@@ -531,43 +576,60 @@
 
     // --- GLOBAL SEARCH ---
     async function runGlobalSearch() {
-      const q = document.getElementById("globalSearchInput").value.trim();
-      const box = document.getElementById("globalSearchResults");
+      const q = document.getElementById("globalSearchInput").value.trim(), box = document.getElementById("globalSearchResults");
       if (!q) { box.innerHTML = ""; return; }
-      const res = await fetch(`${API_BASE}/users?q=${encodeURIComponent(q)}&me=${encodeURIComponent(userEmail)}`, { headers: authHeaders() });
-      const data = await res.json().catch(() => ({}));
+      const res = await fetch(`${API_BASE}/users?q=${encodeURIComponent(q)}&me=${encodeURIComponent(userEmail)}`, { headers: authHeaders() }); const data = await res.json().catch(() => ({}));
       const list = (data.users || []).filter(u => normalizeEmail(u.email) !== userEmail);
       box.innerHTML = list.map(u => `<div class="item"><div><strong>${esc(u.name)}</strong><div class="muted">${esc(u.email)}</div></div><button type="button" class="btn ok" onclick="sendFriendRequest('${esc(u.email)}')">Add Friend</button></div>`).join("") || `<div class="muted">No match.</div>`;
     }
 
     // --- STORIES ---
     function toggleStoryComposer() { document.getElementById("storyComposerBar").classList.toggle("hidden"); }
-    async function loadStories() {
-      const res = await fetch(`${API_BASE}/stories`);
-      const data = await res.json().catch(() => ({}));
+    function renderStoriesStrip() {
       const d = I18N[currentLang];
       const createCard = `<div class="story-card story-create" onclick="toggleStoryComposer()"><div class="story-create-top"><span>+ 24h</span><div class="story-plus">+</div></div><div class="story-create-lbl">${esc(d.createStoryLbl)}</div></div>`;
-      const cards = (data.stories || []).map((s, idx) => `<div class="story-card" onclick='alert(${JSON.stringify((s.author_name||"")+": "+(s.text||""))})'><div class="story-badge-num">${idx+1}</div>${s.media_url?`<img class="story-bg-img" src="${esc(s.media_url)}" />`:""}<div class="story-grad"></div><div class="story-caption">${esc(s.text||"")}<div style="font-size:10px;opacity:.85;">${esc(s.author_name||"Member")}</div></div></div>`).join("");
+      const cards = cachedStories.map((s, idx) => {
+        const isVid = s.media_url && (s.media_url.startsWith("data:video/") || /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(s.media_url));
+        const mediaEl = s.media_url ? (isVid ? `<video class="story-bg-img" src="${esc(s.media_url)}" muted></video>` : `<img class="story-bg-img" src="${esc(s.media_url)}" alt="story" />`) : "";
+        return `<div class="story-card" onclick="openStoryModal(${idx})"><div class="story-badge-num">${idx+1}</div>${mediaEl}<div class="story-grad"></div><div class="story-caption">${esc(s.text||"")}<div style="font-size:10px;opacity:.85;">${esc(s.author_name||"Member")}</div></div></div>`;
+      }).join("");
       document.getElementById("storiesStrip").innerHTML = createCard + cards;
     }
+    function openStoryModal(idx) {
+      const s = cachedStories[idx]; if (!s) return;
+      document.getElementById("storyModalAuthor").textContent = s.author_name || s.author_email || "Story";
+      document.getElementById("storyModalText").textContent = s.text || "";
+      const isVid = s.media_url && (s.media_url.startsWith("data:video/") || /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(s.media_url));
+      document.getElementById("storyModalMedia").innerHTML = s.media_url ? (isVid ? `<video class="story-modal-media" controls autoplay src="${esc(s.media_url)}"></video>` : `<img class="story-modal-media" src="${esc(s.media_url)}" />`) : "";
+      document.getElementById("storyModal").classList.remove("hidden");
+    }
+    function closeStoryModal() { document.getElementById("storyModal").classList.add("hidden"); document.getElementById("storyModalMedia").innerHTML = ""; }
+
+    async function loadStories() {
+      const res = await fetch(`${API_BASE}/stories`); const data = await res.json().catch(() => ({}));
+      cachedStories = data.stories || [];
+      renderStoriesStrip();
+    }
     async function submitStory() {
-      const text = document.getElementById("storyTextInput").value.trim(), mediaUrl = document.getElementById("storyMediaInput").value.trim();
-      if (!text && !mediaUrl) return;
+      const text = document.getElementById("storyTextInput").value.trim();
+      const typedUrl = document.getElementById("storyMediaInput").value.trim();
+      const mediaUrl = storyUploadedMedia || (/^https?:\/\//i.test(typedUrl) ? typedUrl : "");
+      if (!text && !mediaUrl) return setMsg("err", "Suuraa filadhu ykn barreeffama galchi.");
       const res = await fetch(`${API_BASE}/stories`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ authorEmail: userEmail, authorName: userName, text, mediaUrl }) });
-      if (res.ok) { document.getElementById("storyTextInput").value = ""; document.getElementById("storyMediaInput").value = ""; document.getElementById("storyComposerBar").classList.add("hidden"); loadStories(); }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) return setMsg("err", data.error || "History hin maxxanfamne (suuraa xiqqaa yaali).");
+      document.getElementById("storyTextInput").value = "";
+      document.getElementById("storyMediaInput").value = "";
+      document.getElementById("storyPreviewTag").textContent = "";
+      storyUploadedMedia = "";
+      document.getElementById("storyComposerBar").classList.add("hidden");
+      setMsg("ok", "History maxxanfameera!");
+      loadStories();
     }
 
     // --- PROMOTIONS ---
-    async function loadPromotions() {
-      const res = await fetch(`${API_BASE}/promotions`); const data = await res.json().catch(() => ({}));
-      document.getElementById("promotionsGrid").innerHTML = (data.promotions || []).map(p => `<div class="promo-card">${p.media_url?`<img src="${esc(p.media_url)}" />`:""}<div class="promo-body"><strong>${esc(p.title)}</strong><div style="color:var(--ok);font-weight:900;">${esc(p.price)}</div><div class="muted">${esc(p.description||"")}</div><button type="button" class="btn ok" onclick="openChat('${esc(p.seller_email)}','${esc(p.seller_name||p.seller_email)}')">Buy / Chat</button></div></div>`).join("") || `<div class="muted">No promotions.</div>`;
-    }
-    async function submitPromotion() {
-      const payload = { sellerEmail: userEmail, sellerName: userName, title: document.getElementById("promoTitle").value.trim(), price: document.getElementById("promoPrice").value.trim(), mediaUrl: document.getElementById("promoMedia").value.trim(), phone: document.getElementById("promoPhone").value.trim(), description: document.getElementById("promoDesc").value.trim() };
-      if (!payload.title || !payload.price) return;
-      const res = await fetch(`${API_BASE}/promotions`, { method: "POST", headers: authHeaders(), body: JSON.stringify(payload) });
-      if (res.ok) { ["promoTitle","promoPrice","promoMedia","promoPhone","promoDesc"].forEach(id => document.getElementById(id).value = ""); loadPromotions(); }
-    }
+    async function loadPromotions() { const res = await fetch(`${API_BASE}/promotions`); const data = await res.json().catch(() => ({})); document.getElementById("promotionsGrid").innerHTML = (data.promotions || []).map(p => `<div class="promo-card">${p.media_url?`<img src="${esc(p.media_url)}" />`:""}<div class="promo-body"><strong>${esc(p.title)}</strong><div style="color:var(--ok);font-weight:900;">${esc(p.price)}</div><div class="muted">${esc(p.description||"")}</div><button type="button" class="btn ok" onclick="openChat('${esc(p.seller_email)}','${esc(p.seller_name||p.seller_email)}')">Buy / Chat</button></div></div>`).join("") || `<div class="muted">No promotions.</div>`; }
+    async function submitPromotion() { const payload = { sellerEmail: userEmail, sellerName: userName, title: document.getElementById("promoTitle").value.trim(), price: document.getElementById("promoPrice").value.trim(), mediaUrl: document.getElementById("promoMedia").value.trim(), phone: document.getElementById("promoPhone").value.trim(), description: document.getElementById("promoDesc").value.trim() }; if (!payload.title || !payload.price) return; const res = await fetch(`${API_BASE}/promotions`, { method: "POST", headers: authHeaders(), body: JSON.stringify(payload) }); if (res.ok) { ["promoTitle","promoPrice","promoMedia","promoPhone","promoDesc"].forEach(id => document.getElementById(id).value = ""); loadPromotions(); } }
 
     // --- LIVE ---
     function startLive(mode) { liveMode = mode; document.getElementById("liveModeBadge").textContent = `🔴 ${mode}`; document.getElementById("liveCanvasMsg").textContent = `${mode} LIVE`; }
@@ -577,32 +639,12 @@
     function addLiveGuest() { const inp = document.getElementById("guestNameInput"); if (!inp.value.trim()) return; liveGuests.push({ id: Date.now(), name: inp.value.trim(), muted: false }); inp.value = ""; renderLiveGuests(); }
     function removeLiveGuest(id) { liveGuests = liveGuests.filter(g => g.id !== id); renderLiveGuests(); }
     function toggleGuestMute(id) { liveGuests = liveGuests.map(g => g.id === id ? { ...g, muted: !g.muted } : g); renderLiveGuests(); }
-    function renderLiveGuests() {
-      document.getElementById("liveGuestsStage").innerHTML = liveGuests.map(g => `<span class="pill" style="color:#0f172a;">${g.muted?"🔇":"🎤"} ${esc(g.name)}</span>`).join("");
-      document.getElementById("liveGuestsList").innerHTML = liveGuests.map(g => `<div class="item"><strong>${esc(g.name)}</strong><div style="display:flex;gap:6px;"><button type="button" class="btn" onclick="toggleGuestMute(${g.id})">${g.muted?"Unmute":"Mute"}</button><button type="button" class="btn danger" onclick="removeLiveGuest(${g.id})">Remove</button></div></div>`).join("");
-    }
+    function renderLiveGuests() { document.getElementById("liveGuestsStage").innerHTML = liveGuests.map(g => `<span class="pill" style="color:#0f172a;">${g.muted?"🔇":"🎤"} ${esc(g.name)}</span>`).join(""); document.getElementById("liveGuestsList").innerHTML = liveGuests.map(g => `<div class="item"><strong>${esc(g.name)}</strong><div style="display:flex;gap:6px;"><button type="button" class="btn" onclick="toggleGuestMute(${g.id})">${g.muted?"Unmute":"Mute"}</button><button type="button" class="btn danger" onclick="removeLiveGuest(${g.id})">Remove</button></div></div>`).join(""); }
 
     // --- PROFILE & SETTINGS ---
-    async function loadProfileFull() {
-      const res = await fetch(`${API_BASE}/profile?email=${encodeURIComponent(userEmail)}`, { headers: authHeaders() }); const data = await res.json().catch(() => ({})); if (!data.ok) return;
-      const u = data.user || {}; userName = u.name || userName;
-      document.getElementById("profPhone").textContent = u.phone || ""; document.getElementById("profBio").textContent = u.bio || "";
-      document.getElementById("editNameInput").value = userName; document.getElementById("editPhoneInput").value = u.phone || ""; document.getElementById("editLocationInput").value = u.location || ""; document.getElementById("editPhotoInput").value = u.avatar_url || ""; document.getElementById("editBioInput").value = u.bio || "";
-      document.getElementById("profileLockToggle").checked = !!u.profile_locked;
-      if (u.avatar_url) { const img = document.getElementById("profAvatarImg"); img.src = u.avatar_url; img.classList.remove("hidden"); document.getElementById("profAvatar").classList.add("hidden"); }
-      document.getElementById("statPosts").textContent = data.stats?.posts || 0; document.getElementById("statFollowers").textContent = data.stats?.followers || 0; document.getElementById("statFollowing").textContent = data.stats?.following || 0;
-      renderBasicUser();
-    }
-    async function saveProfileFull() {
-      const payload = { email: userEmail, name: document.getElementById("editNameInput").value.trim(), phone: document.getElementById("editPhoneInput").value.trim(), location: document.getElementById("editLocationInput").value.trim(), avatar_url: document.getElementById("editPhotoInput").value.trim(), bio: document.getElementById("editBioInput").value.trim() };
-      const res = await fetch(`${API_BASE}/profile/update`, { method: "POST", headers: authHeaders(), body: JSON.stringify(payload) });
-      if (res.ok) { userName = payload.name || userName; localStorage.setItem(SM_PROFILE_KEY, JSON.stringify({ ...profile, name: userName, phone: payload.phone })); setMsg("ok", "Saved!"); loadProfileFull(); }
-    }
-    async function loadSessions() {
-      const res = await fetch(`${API_BASE}/sessions?email=${encodeURIComponent(userEmail)}`, { headers: authHeaders() }); const data = await res.json().catch(() => ({}));
-      const list = data.sessions || []; document.getElementById("deviceCountText").textContent = `Devices: ${list.length}`;
-      document.getElementById("sessionsListBox").innerHTML = list.map(s => `<div class="item"><div><strong>${esc(s.device_name||"Device")}${s.id===data.currentSessionId?" (Current)":""}</strong><div class="muted" style="font-size:11px;">${esc((s.user_agent||"").slice(0,70))}</div></div><button type="button" class="btn danger" onclick="removeSession('${esc(s.id)}')">Remove</button></div>`).join("");
-    }
+    async function loadProfileFull() { const res = await fetch(`${API_BASE}/profile?email=${encodeURIComponent(userEmail)}`, { headers: authHeaders() }); const data = await res.json().catch(() => ({})); if (!data.ok) return; const u = data.user || {}; userName = u.name || userName; document.getElementById("profPhone").textContent = u.phone || ""; document.getElementById("profBio").textContent = u.bio || ""; document.getElementById("editNameInput").value = userName; document.getElementById("editPhoneInput").value = u.phone || ""; document.getElementById("editLocationInput").value = u.location || ""; document.getElementById("editPhotoInput").value = u.avatar_url || ""; document.getElementById("editBioInput").value = u.bio || ""; document.getElementById("profileLockToggle").checked = !!u.profile_locked; if (u.avatar_url) { const img = document.getElementById("profAvatarImg"); img.src = u.avatar_url; img.classList.remove("hidden"); document.getElementById("profAvatar").classList.add("hidden"); } document.getElementById("statPosts").textContent = data.stats?.posts || 0; document.getElementById("statFollowers").textContent = data.stats?.followers || 0; document.getElementById("statFollowing").textContent = data.stats?.following || 0; renderBasicUser(); }
+    async function saveProfileFull() { const payload = { email: userEmail, name: document.getElementById("editNameInput").value.trim(), phone: document.getElementById("editPhoneInput").value.trim(), location: document.getElementById("editLocationInput").value.trim(), avatar_url: document.getElementById("editPhotoInput").value.trim(), bio: document.getElementById("editBioInput").value.trim() }; const res = await fetch(`${API_BASE}/profile/update`, { method: "POST", headers: authHeaders(), body: JSON.stringify(payload) }); if (res.ok) { userName = payload.name || userName; localStorage.setItem(SM_PROFILE_KEY, JSON.stringify({ ...profile, name: userName, phone: payload.phone })); setMsg("ok", "Saved!"); loadProfileFull(); } }
+    async function loadSessions() { const res = await fetch(`${API_BASE}/sessions?email=${encodeURIComponent(userEmail)}`, { headers: authHeaders() }); const data = await res.json().catch(() => ({})); const list = data.sessions || []; document.getElementById("deviceCountText").textContent = `Devices: ${list.length}`; document.getElementById("sessionsListBox").innerHTML = list.map(s => `<div class="item"><div><strong>${esc(s.device_name||"Device")}${s.id===data.currentSessionId?" (Current)":""}</strong><div class="muted" style="font-size:11px;">${esc((s.user_agent||"").slice(0,70))}</div></div><button type="button" class="btn danger" onclick="removeSession('${esc(s.id)}')">Remove</button></div>`).join(""); }
     async function removeSession(sid) { await fetch(`${API_BASE}/sessions/remove`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ email: userEmail, sessionId: sid }) }); loadSessions(); }
     async function toggleProfileLock() { await fetch(`${API_BASE}/profile/update`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ email: userEmail, name: userName, profile_locked: document.getElementById("profileLockToggle").checked?1:0 }) }); }
     async function blockUserAction() { const target = document.getElementById("blockEmailInput").value.trim(); if (!target) return; await fetch(`${API_BASE}/users/block`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ blockerEmail: userEmail, blockedEmail: target }) }); setMsg("ok", "Blocked."); }
@@ -610,68 +652,34 @@
     async function deleteMyAccount() { if (!confirm("Delete account?")) return; await fetch(`${API_BASE}/account/delete`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ email: userEmail }) }); doLogout(); }
 
     // --- FRIENDS & CHAT ---
-    async function loadUsersD1() {
-      const q = encodeURIComponent(document.getElementById("searchUsersInput").value.trim());
-      const res = await fetch(`${API_BASE}/users?q=${q}&me=${encodeURIComponent(userEmail)}`, { headers: authHeaders() }); const data = await res.json().catch(() => ({}));
-      const users = (data.users || []).filter(u => normalizeEmail(u.email) !== userEmail);
-      document.getElementById("usersSearchBox").innerHTML = users.map(u => {
-        const em = esc(u.email), nm = esc(u.name || u.email);
-        let btn = `<button type="button" class="btn ok" onclick="sendFriendRequest('${em}')">Add Friend</button>`;
-        if (u.relation === "outgoing") btn = `<button type="button" class="btn" disabled>Pending...</button>`;
-        if (u.relation === "incoming") btn = `<button type="button" class="btn ok" onclick="confirmFriend('${em}')">Confirm</button>`;
-        if (u.relation === "friends") btn = `<button type="button" class="btn" onclick="openChat('${em}','${nm}')">Chat</button>`;
-        return `<div class="item"><div><strong>${nm}</strong><div class="muted">${em}</div></div><div>${btn}</div></div>`;
-      }).join("") || `<div class="muted">No users.</div>`;
-      const noteChip = `<div class="online-chip" onclick="toggleStoryComposer()"><div class="online-avatar note-ring">Share a<br/>note...</div><span>Your note</span></div>`;
-      const onlineChips = users.filter(u => u.online).map(u => `<div class="online-chip" onclick="openChat('${esc(u.email)}','${esc(u.name||u.email)}')"><div class="online-avatar">${esc((u.name||"S").slice(0,2).toUpperCase())}</div><span>${esc((u.name||"").split(" ")[0])}</span></div>`).join("");
-      document.getElementById("onlineUsersStrip").innerHTML = noteChip + onlineChips;
-    }
-    async function loadFriendsAndPending() {
-      const res = await fetch(`${API_BASE}/friends/requests?email=${encodeURIComponent(userEmail)}`, { headers: authHeaders() }); const data = await res.json().catch(() => ({})); if (!data.ok) return;
-      const incoming = data.incoming || [], badge = document.getElementById("notifBadge");
-      if (incoming.length > 0) { badge.textContent = incoming.length; badge.classList.remove("hidden"); } else badge.classList.add("hidden");
-      const pendingHtml = incoming.map(r => `<div class="item"><div><strong>${esc(r.from_name||r.from_email)}</strong></div><div style="display:flex;gap:6px;"><button type="button" class="btn ok" onclick="confirmFriend('${esc(r.from_email)}')">Confirm</button><button type="button" class="btn danger" onclick="rejectFriend('${esc(r.from_email)}')">Reject</button></div></div>`).join("") || `<div class="muted">No pending requests.</div>`;
-      document.getElementById("pendingRequestsBox").innerHTML = pendingHtml; document.getElementById("notificationsBox").innerHTML = pendingHtml;
-      cachedFriends = data.friends || []; renderMessageFriends(cachedFriends);
-    }
-    function renderMessageFriends(list) {
-      document.getElementById("friendsListBox").innerHTML = list.map(f => `<button type="button" class="pill" onclick="openChat('${esc(f.email)}','${esc(f.name)}')">💬 ${esc(f.name)}</button>`).join("") || `<div class="muted">No friends.</div>`;
-      document.getElementById("friendsChatPills").innerHTML = list.map(f => `<div class="thread-row ${activeFriend?.email===f.email?"active":""}" onclick="openChat('${esc(f.email)}','${esc(f.name)}')"><div class="thread-avatar">${esc((f.name||"S").slice(0,2).toUpperCase())}</div><div><strong>${esc(f.name)}</strong><div class="muted">${esc(f.email)}</div></div></div>`).join("") || `<div class="muted">No friends.</div>`;
-    }
+    async function loadUsersD1() { const q = encodeURIComponent(document.getElementById("searchUsersInput").value.trim()); const res = await fetch(`${API_BASE}/users?q=${q}&me=${encodeURIComponent(userEmail)}`, { headers: authHeaders() }); const data = await res.json().catch(() => ({})); const users = (data.users || []).filter(u => normalizeEmail(u.email) !== userEmail); document.getElementById("usersSearchBox").innerHTML = users.map(u => { const em = esc(u.email), nm = esc(u.name || u.email); let btn = `<button type="button" class="btn ok" onclick="sendFriendRequest('${em}')">Add Friend</button>`; if (u.relation === "outgoing") btn = `<button type="button" class="btn" disabled>Pending...</button>`; if (u.relation === "incoming") btn = `<button type="button" class="btn ok" onclick="confirmFriend('${em}')">Confirm</button>`; if (u.relation === "friends") btn = `<button type="button" class="btn" onclick="openChat('${em}','${nm}')">Chat</button>`; return `<div class="item"><div><strong>${nm}</strong><div class="muted">${em}</div></div><div>${btn}</div></div>`; }).join("") || `<div class="muted">No users.</div>`; const noteChip = `<div class="online-chip" onclick="toggleStoryComposer()"><div class="online-avatar note-ring">Share a<br/>note...</div><span>Your note</span></div>`; const onlineChips = users.filter(u => u.online).map(u => `<div class="online-chip" onclick="openChat('${esc(u.email)}','${esc(u.name||u.email)}')"><div class="online-avatar">${esc((u.name||"S").slice(0,2).toUpperCase())}</div><span>${esc((u.name||"").split(" ")[0])}</span></div>`).join(""); document.getElementById("onlineUsersStrip").innerHTML = noteChip + onlineChips; }
+    async function loadFriendsAndPending() { const res = await fetch(`${API_BASE}/friends/requests?email=${encodeURIComponent(userEmail)}`, { headers: authHeaders() }); const data = await res.json().catch(() => ({})); if (!data.ok) return; const incoming = data.incoming || [], badge = document.getElementById("notifBadge"); if (incoming.length > 0) { badge.textContent = incoming.length; badge.classList.remove("hidden"); } else badge.classList.add("hidden"); const pendingHtml = incoming.map(r => `<div class="item"><div><strong>${esc(r.from_name||r.from_email)}</strong></div><div style="display:flex;gap:6px;"><button type="button" class="btn ok" onclick="confirmFriend('${esc(r.from_email)}')">Confirm</button><button type="button" class="btn danger" onclick="rejectFriend('${esc(r.from_email)}')">Reject</button></div></div>`).join("") || `<div class="muted">No pending requests.</div>`; document.getElementById("pendingRequestsBox").innerHTML = pendingHtml; document.getElementById("notificationsBox").innerHTML = pendingHtml; cachedFriends = data.friends || []; renderMessageFriends(cachedFriends); }
+    function renderMessageFriends(list) { document.getElementById("friendsListBox").innerHTML = list.map(f => `<button type="button" class="pill" onclick="openChat('${esc(f.email)}','${esc(f.name)}')">💬 ${esc(f.name)}</button>`).join("") || `<div class="muted">No friends.</div>`; document.getElementById("friendsChatPills").innerHTML = list.map(f => `<div class="thread-row ${activeFriend?.email===f.email?"active":""}" onclick="openChat('${esc(f.email)}','${esc(f.name)}')"><div class="thread-avatar">${esc((f.name||"S").slice(0,2).toUpperCase())}</div><div><strong>${esc(f.name)}</strong><div class="muted">${esc(f.email)}</div></div></div>`).join("") || `<div class="muted">No friends.</div>`; }
     function filterMessageFriends() { const q = document.getElementById("msgSearchInput").value.trim().toLowerCase(); renderMessageFriends(!q ? cachedFriends : cachedFriends.filter(f => (f.name||"").toLowerCase().includes(q) || (f.email||"").toLowerCase().includes(q))); }
     async function sendFriendRequest(toEmail) { await fetch(`${API_BASE}/friends/request`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ fromEmail: userEmail, toEmail }) }); loadUsersD1(); loadFriendsAndPending(); }
     async function confirmFriend(fromEmail) { await fetch(`${API_BASE}/friends/confirm`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ email: userEmail, fromEmail }) }); loadUsersD1(); loadFriendsAndPending(); }
     async function rejectFriend(otherEmail) { await fetch(`${API_BASE}/friends/reject`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ email: userEmail, otherEmail }) }); loadUsersD1(); loadFriendsAndPending(); }
-    function openChat(email, name) {
-      const sec = JSON.parse(localStorage.getItem(SM_MSG_SEC_KEY) || "{}");
-      if (sec.locked && sec.pin && prompt("Enter Message PIN:") !== sec.pin) return setMsg("err", "Wrong PIN.");
-      activeFriend = { email, name }; switchTab("messages");
-      document.getElementById("chatTitle").textContent = `${name} (${email})`; document.getElementById("chatInput").disabled = false; document.getElementById("sendChatBtn").disabled = false;
-      loadChatMessages();
-    }
-    async function loadChatMessages() {
-      if (!activeFriend) return;
-      const res = await fetch(`${API_BASE}/messages?me=${encodeURIComponent(userEmail)}&with=${encodeURIComponent(activeFriend.email)}`, { headers: authHeaders() }); const data = await res.json().catch(() => ({}));
-      const box = document.getElementById("chatBox");
-      if (data.isFriend === false) { box.innerHTML = `<div class="muted">Confirm friend first.</div>`; return; }
-      box.innerHTML = (data.messages || []).map(m => `<div class="bubble ${normalizeEmail(m.sender_email)===userEmail?"me":"them"}"><div>${esc(m.text)}</div><div style="font-size:11px;opacity:.75;margin-top:3px;">${new Date(m.created_at).toLocaleTimeString()}</div></div>`).join("");
-      box.scrollTop = box.scrollHeight;
-    }
-    async function sendChatMessage() {
-      if (!activeFriend) return; const inp = document.getElementById("chatInput"), text = inp.value.trim(); if (!text) return;
-      const res = await fetch(`${API_BASE}/messages`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ senderEmail: userEmail, recipientEmail: activeFriend.email, text }) });
-      if (res.ok) { inp.value = ""; loadChatMessages(); }
-    }
+    function openChat(email, name) { const sec = JSON.parse(localStorage.getItem(SM_MSG_SEC_KEY) || "{}"); if (sec.locked && sec.pin && prompt("Enter Message PIN:") !== sec.pin) return setMsg("err", "Wrong PIN."); activeFriend = { email, name }; switchTab("messages"); document.getElementById("chatTitle").textContent = `${name} (${email})`; document.getElementById("chatInput").disabled = false; document.getElementById("sendChatBtn").disabled = false; loadChatMessages(); }
+    async function loadChatMessages() { if (!activeFriend) return; const res = await fetch(`${API_BASE}/messages?me=${encodeURIComponent(userEmail)}&with=${encodeURIComponent(activeFriend.email)}`, { headers: authHeaders() }); const data = await res.json().catch(() => ({})); const box = document.getElementById("chatBox"); if (data.isFriend === false) { box.innerHTML = `<div class="muted">Confirm friend first.</div>`; return; } box.innerHTML = (data.messages || []).map(m => `<div class="bubble ${normalizeEmail(m.sender_email)===userEmail?"me":"them"}"><div>${esc(m.text)}</div><div style="font-size:11px;opacity:.75;margin-top:3px;">${new Date(m.created_at).toLocaleTimeString()}</div></div>`).join(""); box.scrollTop = box.scrollHeight; }
+    async function sendChatMessage() { if (!activeFriend) return; const inp = document.getElementById("chatInput"), text = inp.value.trim(); if (!text) return; const res = await fetch(`${API_BASE}/messages`, { method: "POST", headers: authHeaders(), body: JSON.stringify({ senderEmail: userEmail, recipientEmail: activeFriend.email, text }) }); if (res.ok) { inp.value = ""; loadChatMessages(); } }
 
-    // --- POSTS, UPLOAD ATTACHMENTS, TRANSLATE, TTS ---
-    function isVideoUrl(url) { return !!url && (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url) || /youtube\.com|youtu\.be/i.test(url) || url.startsWith("data:video/")); }
+    // --- POSTS & VIDEOS FEED ---
+    function isVideoUrl(url) {
+      if (!url) return false;
+      const u = String(url).trim();
+      return /\.(mp4|webm|ogg|mov|m4v)(\?.*)?$/i.test(u) || /youtube\.com|youtu\.be|vimeo\.com/i.test(u) || u.startsWith("data:video/") || u.includes("video");
+    }
     function renderMediaHtml(url) {
       if (!url) return "";
-      if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url) || url.startsWith("data:video/")) return `<video class="post-media" controls src="${esc(url)}"></video>`;
-      if (url.startsWith("data:audio/")) return `<audio controls style="width:100%;margin-bottom:10px;" src="${esc(url)}"></audio>`;
-      if (/youtu\.be\/([a-zA-Z0-9_-]+)/i.test(url)) return `<iframe class="post-media" height="280" src="https://www.youtube.com/embed/${url.match(/youtu\.be\/([a-zA-Z0-9_-]+)/i)[1]}" frameborder="0" allowfullscreen></iframe>`;
-      if (url.startsWith("data:image/") || /^https?:\/\//i.test(url)) return `<img class="post-media" src="${esc(url)}" alt="media" />`;
-      return `<div class="file-chip">📎 ${esc(url)}</div>`;
+      const u = String(url).trim();
+      if (/\.(mp4|webm|ogg|mov|m4v)(\?.*)?$/i.test(u) || u.startsWith("data:video/")) {
+        return `<video class="post-media" controls playsinline preload="metadata" src="${esc(u)}"></video>`;
+      }
+      if (u.startsWith("data:audio/")) return `<audio controls style="width:100%;margin-bottom:10px;" src="${esc(u)}"></audio>`;
+      if (/youtu\.be\/([a-zA-Z0-9_-]+)/i.test(u)) return `<iframe class="post-media" height="280" src="https://www.youtube.com/embed/${u.match(/youtu\.be\/([a-zA-Z0-9_-]+)/i)[1]}" frameborder="0" allowfullscreen></iframe>`;
+      if (/youtube\.com\/watch\?v=([a-zA-Z0-9_-]+)/i.test(u)) return `<iframe class="post-media" height="280" src="https://www.youtube.com/embed/${u.match(/v=([a-zA-Z0-9_-]+)/i)[1]}" frameborder="0" allowfullscreen></iframe>`;
+      if (u.startsWith("data:image/") || /^https?:\/\//i.test(u)) return `<img class="post-media" src="${esc(u)}" alt="media" />`;
+      return `<div class="file-chip">📎 ${esc(u)}</div>`;
     }
 
     async function loadPostsFeed() {
@@ -680,36 +688,7 @@
       const posts = data.posts || [];
       const renderPost = (p) => {
         const comments = p.comments || [], isOpen = openCommentPanels.has(p.id), encTxt = encodeURIComponent(p.text || "");
-        return `
-          <div class="post-card" id="post-${p.id}">
-            <div class="post-meta"><strong>${esc(p.author_name||p.author_email)}</strong><span>${new Date(p.created_at).toLocaleString()}</span></div>
-            <div class="post-body">${esc(p.text||"")}</div>
-            <div id="tr-box-${p.id}" class="translated-box hidden"></div>
-            ${renderMediaHtml(p.media_url)}
-            <div class="post-tools">
-              <select id="tr-lang-${p.id}">
-                <option value="om">Afaan Oromoo</option>
-                <option value="en">English</option>
-                <option value="am">አማርኛ</option>
-                <option value="ar">العربية</option>
-                <option value="fr">Français</option>
-              </select>
-              <button type="button" class="btn" style="padding:4px 10px;font-size:12px;" onclick="translatePost(${p.id},'${encTxt}')">🌐 Translate</button>
-              <button type="button" class="btn" style="padding:4px 10px;font-size:12px;" onclick="listenPost(${p.id},'${encTxt}')">🔊 Listen</button>
-            </div>
-            <div class="post-actions">
-              <button type="button" class="act-btn" onclick="reactPost(${p.id},'like')">👍 (${p.likes||0})</button>
-              <button type="button" class="act-btn" onclick="reactPost(${p.id},'love')">❤️ (${p.loves||0})</button>
-              <button type="button" class="act-btn" onclick="toggleComments(${p.id})">💬 (${comments.length})</button>
-              <button type="button" class="act-btn" onclick="sharePost(${p.id})">↗️ (${p.shares||0})</button>
-              <button type="button" class="act-btn" onclick="repostPost(${p.id})">🔁 (${p.reposts||0})</button>
-              <button type="button" class="act-btn" onclick="copyPostLink(${p.id})">🔗</button>
-            </div>
-            <div class="comments-panel ${isOpen?"":"hidden"}" id="comments-panel-${p.id}">
-              <div>${comments.map(c=>`<div class="comment-row"><strong>${esc(c.author_name||c.author_email)}:</strong> ${esc(c.text)}</div>`).join("")}</div>
-              <div style="display:flex;gap:6px;margin-top:6px;"><input id="comment-input-${p.id}" type="text" style="flex:1;" onkeydown="if(event.key==='Enter')submitComment(${p.id})" /><button type="button" class="btn ok" onclick="submitComment(${p.id})">Send</button></div>
-            </div>
-          </div>`;
+        return `<div class="post-card" id="post-${p.id}"><div class="post-meta"><strong>${esc(p.author_name||p.author_email)}</strong><span>${new Date(p.created_at).toLocaleString()}</span></div><div class="post-body">${esc(p.text||"")}</div><div id="tr-box-${p.id}" class="translated-box hidden"></div>${renderMediaHtml(p.media_url)}<div class="post-tools"><select id="tr-lang-${p.id}"><option value="om">Afaan Oromoo</option><option value="en">English</option><option value="am">አማርኛ</option><option value="ar">العربية</option><option value="fr">Français</option></select><button type="button" class="btn" style="padding:4px 10px;font-size:12px;" onclick="translatePost(${p.id},'${encTxt}')">🌐 Translate</button><button type="button" class="btn" style="padding:4px 10px;font-size:12px;" onclick="listenPost(${p.id},'${encTxt}')">🔊 Listen</button></div><div class="post-actions"><button type="button" class="act-btn" onclick="reactPost(${p.id},'like')">👍 (${p.likes||0})</button><button type="button" class="act-btn" onclick="reactPost(${p.id},'love')">❤️ (${p.loves||0})</button><button type="button" class="act-btn" onclick="toggleComments(${p.id})">💬 (${comments.length})</button><button type="button" class="act-btn" onclick="sharePost(${p.id})">↗️ (${p.shares||0})</button><button type="button" class="act-btn" onclick="repostPost(${p.id})">🔁 (${p.reposts||0})</button><button type="button" class="act-btn" onclick="copyPostLink(${p.id})">🔗</button></div><div class="comments-panel ${isOpen?"":"hidden"}" id="comments-panel-${p.id}"><div>${comments.map(c=>`<div class="comment-row"><strong>${esc(c.author_name||c.author_email)}:</strong> ${esc(c.text)}</div>`).join("")}</div><div style="display:flex;gap:6px;margin-top:6px;"><input id="comment-input-${p.id}" type="text" style="flex:1;" onkeydown="if(event.key==='Enter')submitComment(${p.id})" /><button type="button" class="btn ok" onclick="submitComment(${p.id})">Send</button></div></div></div>`;
       };
       box.innerHTML = posts.map(renderPost).join("") || `<div class="muted">No posts.</div>`;
       const vids = posts.filter(p => isVideoUrl(p.media_url) || isVideoUrl(p.text));
@@ -723,7 +702,7 @@
       const text = inp.value.trim();
       const fileNames = selectedAttachments.map(f => f.name);
       if (!mediaUrl && selectedAttachments.length) {
-        mediaUrl = selectedAttachments[0].dataUrl.length < 350000 ? selectedAttachments[0].dataUrl : fileNames.join(", ");
+        mediaUrl = selectedAttachments[0].dataUrl.length < 450000 ? selectedAttachments[0].dataUrl : fileNames.join(", ");
       }
       const finalText = fileNames.length && mediaUrl && !mediaUrl.startsWith("data:") ? `${text}\nFiles: ${fileNames.join(", ")}`.trim() : text;
       if (!finalText && !mediaUrl) return;
@@ -743,6 +722,7 @@
 
     loadMsgSecurity();
     setLang(localStorage.getItem(SM_LANG_KEY) || "om");
+    loadStories();
     loadUsersD1();
     loadFriendsAndPending();
     loadPostsFeed();
